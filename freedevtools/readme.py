@@ -12,33 +12,51 @@ def _cell(text: str) -> str:
     return " ".join(str(text).replace("|", "\\|").split())
 
 
+def _check_frequency(cfg: dict) -> tuple[str, str, str, int, str]:
+    checks = cfg.get("checks", {})
+    shards = max(1, int(checks.get("shards", 4)))
+    every = max(1, int(checks.get("every_hours", max(1, 24 // shards))))
+    every_label = "Every hour" if every == 1 else f"Every {every} hours"
+    share = {1: "the entire list", 2: "half of the list", 3: "a third of the list",
+             4: "a quarter of the list"}.get(shards, f"1/{shards} of the list")
+    tool_hours = every * shards
+    per_day = 24 / tool_hours
+    if per_day >= 1:
+        n_str = str(int(per_day)) if per_day.is_integer() else f"{per_day:.1f}".rstrip("0").rstrip(".")
+        badge_msg = f"{n_str}× a day"
+        times_str = f"{n_str} time{'s' if n_str != '1' else ''} a day"
+    else:
+        days = tool_hours / 24
+        d_str = str(int(days)) if days.is_integer() else f"{days:.1f}".rstrip("0").rstrip(".")
+        badge_msg = f"every {d_str}d"
+        times_str = f"every {d_str} day{'s' if d_str != '1' else ''}"
+    return badge_msg, every_label, share, tool_hours, times_str
+
+
 def build(categories: list[dict], status: dict, cfg: dict) -> str:
-    site, repo, author = cfg["site"], cfg["site"]["repo"], cfg["author"]
+    site, author = cfg["site"], cfg["author"]
     s = summary(categories, status)
+    badge_msg, every_label, share, tool_hours, times_str = _check_frequency(cfg)
     badge = lambda label, msg, color: (f"![{label}](https://img.shields.io/badge/"
                                        f"{quote(label)}-{quote(str(msg))}-{color})")
     out = [
         f"# {site['name']}",
         "",
-        f"**{site['tagline']}** A curated list of free plans for developers, re-checked automatically "
-        "several times a day by a GitHub Actions bot. When a free plan changes or disappears, the list "
-        "updates itself and the change is logged.",
+        f"**{site['tagline']}** A curated directory of free plans for developers, re-checked automatically "
+        "several times a day against each tool's official pricing page. When a free plan changes or "
+        "disappears, the directory updates and logs the change.",
         "",
         " ".join([
             badge("tools", s["tools"], "2ea44f"),
             badge("verified free", s["verified"], "2ea44f"),
-            badge("checked", "6× a day", "0969da"),
-            f"[![update](https://github.com/{repo}/actions/workflows/update.yml/badge.svg)]"
-            f"(https://github.com/{repo}/actions/workflows/update.yml)",
-            badge("cost", "$0", "6e7781"),
+            badge("checked", badge_msg, "0969da"),
         ]),
         "",
         f"🌐 **Website with search:** [{site['url'].removeprefix('https://')}]({site['url']}/) · "
         f"📰 [Changelog]({site['url']}/changes/) · 🪦 [Free Tier Graveyard]({site['url']}/graveyard/) · "
-        f"📡 [RSS]({site['url']}/feed.xml) · 🔌 [JSON API]({site['url']}/api/)",
+        f"🧭 [Comparisons]({site['url']}/compare/) · 📡 [RSS]({site['url']}/feed.xml)",
         "",
-        f"Built and maintained by **[{author['name']}]({author['url']})** "
-        f"([@{author['github']}](https://github.com/{author['github']})).",
+        f"Built and maintained by **[{author['name']}]({author['url']})**.",
         "",
         "## Status legend",
         "",
@@ -53,7 +71,7 @@ def build(categories: list[dict], status: dict, cfg: dict) -> str:
     for cat in categories:
         out.append(f"- [{cat.get('emoji', '')} {cat['name']}](#{cat['slug']}) ({len(cat['tools'])})")
     out += ["- [🪦 Free Tier Graveyard](#-free-tier-graveyard)", "- [Recent changes](#recent-changes)",
-            "- [How it works](#how-it-works)", "- [Contributing](#contributing)", ""]
+            "- [How verification works](#how-verification-works)", "- [Listing standards](#listing-standards)", ""]
 
     for cat in categories:
         out += [f'<a id="{cat["slug"]}"></a>', "", f"## {cat.get('emoji', '')} {cat['name']}", "",
@@ -79,38 +97,24 @@ def build(categories: list[dict], status: dict, cfg: dict) -> str:
             out.append(f"- {e['date']} · **{e['name']}**: {EVENT_LABELS[e['type']]}"
                        + (f" → {e['new']}" if e.get("new") else ""))
     else:
-        out.append("No changes recorded yet. The bot logs every change here.")
+        out.append("No changes recorded yet. Plan updates and removals appear here as they are verified.")
     out += [
         "", f"[Full changelog →]({site['url']}/changes/)", "",
-        "## How it works", "",
-        "1. **Every hour** a scheduled GitHub Actions run checks a quarter of the list, so every tool is "
-        "re-read every 4 hours (6 times a day).",
-        "2. It opens each tool's website and plans page, keeps only the lines about plans and limits, and "
-        "compares them with the last snapshot in [`data/snapshots/`](data/snapshots/).",
-        "3. When something changed (or a tool was never verified), an AI model reads the page and answers "
-        "*does the free plan we list still match?* It must quote the page word for word; answers whose "
-        "quote is not on the page are thrown away.",
-        "4. Corrections are applied automatically. A removal needs **two checks on different days** before a "
-        "tool moves to the Graveyard, and an issue is opened in the meantime.",
-        "5. The README, website, RSS feed and JSON API are rebuilt and committed. Every change is logged in "
-        "[`data/changes.jsonl`](data/changes.jsonl).",
+        "## How verification works", "",
+        f"1. **{every_label}** an automated check reviews {share}, so every listed tool is "
+        f"re-checked every {tool_hours} hours ({times_str}).",
+        "2. Each tool's official website and pricing page are inspected for updates to free-tier limits, "
+        "credit card requirements, or plan availability.",
+        "3. Any detected change must be backed by verbatim wording from the official pricing page before "
+        "the listing is updated.",
+        "4. Plan removals require **two separate checks on different days** before a tool is moved to "
+        f"the [Free Tier Graveyard]({site['url']}/graveyard/).",
+        f"5. Updated listings, comparisons, the [Changelog]({site['url']}/changes/), and the "
+        f"[RSS feed]({site['url']}/feed.xml) are published on [{site['url'].removeprefix('https://')}]({site['url']}/).",
         "",
-        "Everything runs on free tiers: GitHub Actions and Pages, plus free AI APIs (Groq, Gemini, "
-        "OpenRouter free models) with a strict daily budget and a template fallback.",
-        "",
-        "## Contributing", "",
-        f"Know a free tool that belongs here? [Suggest it](https://github.com/{repo}/issues/new?template=suggest-tool.yml) "
-        "through the issue form. The bot checks the link and the free plan and opens a pull request for you. "
-        "You can also edit the YAML files in [`data/tools/`](data/tools/) directly.",
-        "",
-        "Rules: the tool must have a free plan that does not expire (no time-limited trials), be useful to "
-        "developers, and have a public page that describes the free plan.",
-        "",
-        "## License", "",
-        f"Code: MIT. Data (the list): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). "
-        f"Please credit **Free Dev Tools by {author['name']}** with a link when you reuse the data.",
-        "",
-        "<!-- This file is generated by `python -m freedevtools build`. Edit data/tools/*.yml instead. -->",
+        "## Listing standards", "",
+        "Every entry in the directory must offer a permanent free plan (no time-limited trials), serve "
+        "developers directly, and document its free tier on a public pricing or plans page.",
         "",
     ]
     return "\n".join(out)

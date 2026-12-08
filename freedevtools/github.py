@@ -1,6 +1,7 @@
 """Tiny GitHub REST helper for opening and commenting on issues from Actions (uses GITHUB_TOKEN)."""
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import urllib.error
@@ -25,7 +26,11 @@ def _call(method: str, path: str, payload: dict | None = None) -> dict | None:
         with urllib.request.urlopen(req, timeout=30) as resp:
             body = resp.read()
             return json.loads(body) if body else {}
-    except (urllib.error.URLError, TimeoutError) as exc:
+    except urllib.error.HTTPError as exc:
+        with exc:
+            print(f"  ! GitHub API {method} {path} failed: HTTP {exc.code}")
+        return None
+    except (urllib.error.URLError, TimeoutError, http.client.HTTPException, json.JSONDecodeError, OSError) as exc:
         print(f"  ! GitHub API {method} {path} failed: {exc}")
         return None
 
@@ -38,7 +43,7 @@ def open_issue(title: str, body: str, labels: list[str]) -> int | None:
     return res.get("number") if res else None
 
 
-def comment(number: int, body: str, close: bool = False) -> None:
+def comment(number: int | None, body: str, close: bool = False) -> None:
     if not enabled() or not number:
         return
     repo = os.environ["GITHUB_REPOSITORY"]

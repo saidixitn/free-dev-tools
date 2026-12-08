@@ -11,6 +11,7 @@ import re
 import subprocess
 import urllib.request
 from datetime import datetime, timezone
+from urllib.parse import urlparse
 
 from .ai import AI
 from .catalog import all_tools, domain, load_catalog, load_config, save_category, slugify, validate
@@ -85,6 +86,10 @@ def _account_age_days(login: str) -> int:
         return 0
 
 
+def _norm_url(url: str) -> str:
+    return domain(url) + urlparse(url).path.rstrip("/")
+
+
 def review(fields: dict, categories: list[dict], ai: AI) -> tuple[dict | None, str, float]:
     """Return (tool, message, confidence). tool is None when the suggestion is rejected."""
     name = " ".join(fields.get("tool name", "").split())[:60]
@@ -96,16 +101,20 @@ def review(fields: dict, categories: list[dict], ai: AI) -> tuple[dict | None, s
 
     if not name or not url:
         return None, "The tool name and website are required.", 0
+    slug = slugify(name)
+    if not slug:
+        return None, "The tool name must contain at least one letter or digit.", 0
     for u in (url, plan_url):
         if not re.match(r"^https://[^\s/$.?#][^\s]*$", u):
             return None, f"`{u}` is not a valid https:// URL.", 0
         if domain(u) in SHORTENERS:
             return None, "Please use the tool's real website, not a link shortener.", 0
     existing = all_tools(categories)
-    if any(t["slug"] == slugify(name) or domain(t["url"]) == domain(url) for t in existing):
-        return None, f"**{name}** (or another tool on `{domain(url)}`) is already on the list. Thanks!", 0
+    norm = _norm_url(url)
+    if any(t["slug"] == slug or _norm_url(t["url"]) == norm for t in existing):
+        return None, f"**{name}** (or `{norm}`) is already on the list. Thanks!", 0
 
-    tool = {"name": name, "url": url, "pricing_url": plan_url, "slug": slugify(name)}
+    tool = {"name": name, "url": url, "pricing_url": plan_url, "slug": slug}
     fetched = fetch_tool(tool)
     if fetched.link_state not in ("ok", "moved", "blocked"):
         return None, f"The website could not be reached (`{fetched.link_state}`). Please check the URL.", 0
@@ -174,20 +183,34 @@ def main() -> int:
     commit = cfg["commit"]
     _git("config", "user.name", commit["name"])
     _git("config", "user.email", commit["email"])
-    _git("checkout", "-b", branch)
+    _git("checkout", "-B", branch)
     _git("add", "data/tools")
     _git("commit", "-m", f"add: {tool['name']} ({tool['category']})", "-m", f"Suggested in #{number} by @{author}.")
-    _git("push", "-u", "origin", branch)
+    _git("push", "--force", "-u", "origin", branch)
     body = (f"Adds **{tool['name']}** to `{tool['category']}`, suggested in #{number} by @{author}.\n\n"
             f"- Website: {tool['url']}\n- Free plan page: {tool['pricing_url']}\n"
             f"- Free plan: {tool['free_tier']}\n- Description: {tool['description']}\n\n{message}\n\nCloses #{number}")
-    pr_url = _gh("pr", "create", "--title", f"Add {tool['name']}", "--body", body, "--head", branch, "--base", "main")
+    try:
+        pr_url = _gh("pr", "create", "--title", f"Add {tool['name']}", "--body", body, "--head", branch, "--base", "main")
+    except subprocess.CalledProcessError:
+        pr_url = _gh("pr", "view", branch, "--json", "url", "--jq", ".url")
 
     auto = cfg.get("submissions", {}).get("auto_merge", False)
     trusted = _account_age_days(author) >= MIN_ACCOUNT_DAYS
     if auto and confidence >= AUTO_MERGE_CONF and trusted:
-        _gh("pr", "merge", pr_url, "--squash", "--delete-branch")
-        _comment(number, f"🤖 Verified and added: {pr_url}. It will appear on the site after the next update. Thank you!")
+        merged = False
+        try:
+            _gh("pr", "merge", pr_url, "--squash", "--delete-branch")
+            merged = True
+        except subprocess.CalledProcessError:
+            try:
+                _gh("pr", "merge", pr_url, "--auto", "--squash", "--delete-branch")
+            except subprocess.CalledProcessError:
+                pass
+        if merged:
+            _comment(number, f"🤖 Verified and added: {pr_url}. It will appear on the site after the next update. Thank you!")
+        else:
+            _comment(number, f"🤖 Verified and opened {pr_url} (waiting for checks/merge). {message}")
     else:
         _comment(number, f"🤖 Thanks! I opened {pr_url} for review. {message}")
     return 0

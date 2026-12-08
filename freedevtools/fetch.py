@@ -1,8 +1,11 @@
 """Polite HTTP fetching with robots.txt support and a JS-rendering fallback (Jina Reader)."""
 from __future__ import annotations
 
+import http.client
+import re
 import socket
 import ssl
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -11,12 +14,13 @@ from dataclasses import dataclass
 from urllib.parse import urlparse
 
 USER_AGENT = ("Mozilla/5.0 (compatible; FreeDevToolsBot/1.0; "
-              "+https://github.com/saidixitn/free-dev-tools)")
+              "+https://saidixitn.github.io/free-dev-tools)")
 BOT_TOKEN = "FreeDevToolsBot"
 MAX_BYTES = 3_000_000
 JINA_PREFIX = "https://r.jina.ai/"
 
 _robots_cache: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+_robots_lock = threading.Lock()
 
 
 @dataclass
@@ -30,9 +34,8 @@ class Response:
 
 
 def _decode(raw: bytes, content_type: str) -> str:
-    charset = "utf-8"
-    if "charset=" in content_type:
-        charset = content_type.split("charset=")[-1].split(";")[0].strip() or "utf-8"
+    m = re.search(r"charset=([^;]+)", content_type or "", re.I)
+    charset = (m.group(1).strip().strip("\"'") if m else "") or "utf-8"
     try:
         return raw.decode(charset, errors="replace")
     except LookupError:
@@ -51,8 +54,9 @@ def get(url: str, timeout: float = 20, headers: dict | None = None) -> Response:
             return Response(url, resp.status, resp.geturl(), _decode(raw, resp.headers.get("Content-Type", "")),
                             elapsed=time.monotonic() - start)
     except urllib.error.HTTPError as exc:
-        return Response(url, exc.code, exc.geturl() if hasattr(exc, "geturl") else None, error="http",
-                        elapsed=time.monotonic() - start)
+        with exc:
+            return Response(url, exc.code, exc.geturl() if hasattr(exc, "geturl") else None, error="http",
+                            elapsed=time.monotonic() - start)
     except urllib.error.URLError as exc:
         reason = exc.reason
         if isinstance(reason, socket.gaierror):
@@ -66,7 +70,7 @@ def get(url: str, timeout: float = 20, headers: dict | None = None) -> Response:
         return Response(url, None, error=kind, elapsed=time.monotonic() - start)
     except (socket.timeout, TimeoutError):
         return Response(url, None, error="timeout", elapsed=time.monotonic() - start)
-    except (ssl.SSLError, ConnectionError, OSError):
+    except (ssl.SSLError, ConnectionError, http.client.HTTPException, OSError):
         return Response(url, None, error="connection", elapsed=time.monotonic() - start)
 
 
@@ -85,15 +89,19 @@ def allowed_by_robots(url: str) -> bool:
     """Respect robots.txt. If robots.txt can't be read, fetching is allowed."""
     parts = urlparse(url)
     base = f"{parts.scheme}://{parts.netloc}"
-    if base not in _robots_cache:
-        rp = urllib.robotparser.RobotFileParser()
+    with _robots_lock:
+        cached = base in _robots_cache
+        rp = _robots_cache.get(base)
+    if not cached:
+        fetched_rp = urllib.robotparser.RobotFileParser()
         resp = get(base + "/robots.txt", timeout=10)
         if resp.status == 200 and resp.text:
-            rp.parse(resp.text.splitlines())
-            _robots_cache[base] = rp
+            fetched_rp.parse(resp.text.splitlines())
+            new_rp = fetched_rp
         else:
-            _robots_cache[base] = None
-    rp = _robots_cache[base]
+            new_rp = None
+        with _robots_lock:
+            rp = _robots_cache.setdefault(base, new_rp)
     return True if rp is None else rp.can_fetch(BOT_TOKEN, url)
 
 
