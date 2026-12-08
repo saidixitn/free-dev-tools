@@ -1,0 +1,68 @@
+# ImageKit | https://imagekit.io/plans | checked 2026-12-08T15:56:16Z
+Forever free
+For low-traffic websites and apps, side projects, or just testing with all essential features.
+20 GB bandwidth
+Monthly limit
+3 GB DAM storage
+Fixed limit
+500 purge requests
+Access to all media optimizations, transformations and streaming features with monthly limits
+Limited AI-powered operations every month
+Limited Creative Automation exports every month
+Integrated media library storage
+For websites and apps that require image optimization, transformation, and storage with no limits.
+40 GB bandwidth
+$0.5/GB after that
+10 GB DAM storage
+$0.1/GB after that
+1000 purge requests
+Everything in Forever free, plus:
+Overage allowed for bandwidth and storage
+Higher upload and processing limits
+Email support
+$89
+For complete image and video processing with advanced DAM features and no limits.
+225 GB bandwidth
+$0.45/GB after that
+225 GB DAM storage
+$0.09/GB after that
+$9/10000 VPU after that
+$9/5000 ext unit after that
+$9/user after that
+$9/1500 requests after that
+Overage allowed for all core items like bandwidth, storage, AI-transformations, and more
+Unlimited AI-powered operations every month
+Unlimited Creative Automation exports every month
+Even higher upload and processing limits
+Enterprise-grade features, custom limits, on-call support, and more, tailored to your requirements.
+Custom processing limits
+Key features & limits
+$0/mo
+$9/mo
+$89/mo
+Bandwidth
+DAM storage
+User seats
+$9/5000 ext unit after that. Default cap: 8000 units - adjustable.
+$9/domain after that
+Limits
+Unlimited
+25 MB
+40 MB
+50 MB
+100 MB
+300 MB
+2 GB
+Media library storage
+Get an instant 15% discount when you prepay any amount between $500 and $5,000.
+We'll reach out as soon as your monthly usage exceeds $300 to discuss a custom pricing plan.
+Credit balanceBilling alerts
+BillingPaymentSupport & UptimeDigital Asset ManagementFree Plan Limitations
+Is there minimum billing even if I don't use included bandwidth?
+How is the bandwidth calculated for my account?
+How is the storage consumption calculated for my account?
+I have credits available. How will I be billed?
+How do I move from my current plan to the Pro plan or to the Forever Free plan?
+Start my free planTalk to a technical expert
+Free media hosting
+Free background remover

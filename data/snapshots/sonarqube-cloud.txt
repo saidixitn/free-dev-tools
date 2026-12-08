@@ -1,0 +1,38 @@
+# SonarQube Cloud | https://www.sonarsource.com/plans-and-pricing/sonarcloud/ | checked 2026-12-08T15:56:16Z
+Free IDE extension that provides on-the-fly analysis and coding guidance
+Token optimization
+Events hub
+Code quality, security, and AI code review on one platform. Start in minutes with a 14-day trial, no credit card. Free tier never expires.
+$34
+monthly
+SonarQube Advanced Security (included in trial)
+Start free SonarQube trial
+Reviews every pull request in full context, writes the fix, and iterates until CI passes. Unlimited public and private repos.
+$20
+/user/mo, billed annually
+Start free Gitar trial
+Gitar AI Code ReviewOutcome-based pricing per PR, not per seat, with unlimited iterations
+Sonar VortexContext before the agent writes, verification as it writes. Fewer tokens, fewer outages
+Free forever
+SonarQube Team Plan, free for your private projects up to 50k LOC. No card, no expiry.
+Start for free
+Open source and free. Bring analysis into any MCP-capable agent.
+Free extension. On-the-fly analysis and guidance as you type.
+How does pricing work for private projects?
+Subscribing to a paid plan on SonarQube allows you to create a private organization containing private projects.
+SonarQube plan pricing starts at $34 monthly for analysis of up to 100k LOC. Other LOC increments are available.
+We also offer a free tier that allows you to explore SonarQube using your private projects up to a maximum of 50k LoC.
+For the Team plan, payment is completed online via credit card and will happen automatically every month. For all billing questions, use the Contact Us form.
+LOCs are computed by summing up the lines of code of each project analyzed in SonarQube. The LOCs used for a project are the ones found during the most recent analysis of this project.
+Only LOCs from your private projects are counted toward your maximum number of LOCs.
+If your project contains branches, we only count the lines of code in your largest branch
+The count is not related to how frequently the source code is analyzed. If your private project has 6K LOCs and you analyze it 100 times in the month, this will be counted as 6K for the billing.
+If you are getting close to the threshold, you will be notified to either upgrade your plan or reduce the number of LOCs in your projects.
+For the Free plan (as well as Enterprise and Team plans) the Sonar Community is a channel for you to ask questions and receive help from our community members.
+Can I try a private project on SonarQube for free?
+Yes. The free tier enables you to explore SonarQube with your private project up to a maximum size of 50k LoC. Sign up here
+Of course! There's no commitment. You can delete your paid organization whenever you wish. Or simply downgrade to the free tier if you wish to keep on analyzing some public projects.
+Yes. Please contact sales and request a trial of SonarQube Enterprise features to discover the value they will bring to your organization.
+Is SonarQube Free?
+See what's in your code in under 10 minutes
+Connect a repo and get your first analysis today. No credit card required.

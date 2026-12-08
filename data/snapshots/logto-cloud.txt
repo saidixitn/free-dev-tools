@@ -1,0 +1,71 @@
+# Logto Cloud | https://logto.io/pricing | checked 2026-12-08T15:56:16Z
+API resourcesRBACOrg rolesApp-level accessCustom claimsToken validation
+Password policyMFA & step-upBot protectionLockout & limitsAudit logs
+Third-party appsM2M & API keysToken exchangeManagement APIWebhooks & ActionsSecret Vault
+Build
+Build your own auth?CLI AuthMCP AuthAuth Wiki
+Free tools
+Star 15kSign inGet started free
+Free
+$0/mo
+For starting out and trying Logto, no credit card required.
+Up to 50,000 MAU
+50K tokens
+Start building
+From $24/mo
+50K free tokens, then billed by usage
+Unlimited MAU and total applications
+Freeper month
+Proper month
+Enterpriseper month
+Base priceThe standard cost before extra token usage and add-ons
+$24
+MAUMaximum number of active users allowed in Logto Cloud platform in a given period (month)
+Unlimited
+TokensOnly access tokens are counted. Learn what tokens are and how they relate to MAU
+50K included$0.08 per 100 extra
+1 included$8 each extra
+$8Each third-party app
+$96Each SAML app
+3 included$4 each extra
+1 included$48 for up to 10 domains
+Passwordless - Email and SMSLog in with a one-time code sent via email or SMS
+Email magic linksMagic links for organization member invitation, user invitation, or sign-in
+Email connectorIncluding pre-built email services, SMTP, HTTPS
+$48Each connector
+Secret VaultStore access and refresh tokens from OAuth/OIDC providers for third-party API access
+Multi-factor authenticationAdd-onPasskeys, authenticator app TOTP, SMS, email and backup codes
+$48All factors
+Personal access tokenSecure token-based access, no credentials required
+Account APIBuild a fully custom account center with APIs end users can access directly
+$32
+$48
+Rotate signing keyPrevents key leaks and token tampering
+Identifier lockout (brute-force protection)Limit login attempts to prevent brute-force attacks
+Block disposable email addressesBlock log in attempts from known disposable email services
+Block sub-email addressesPrevent the use of "+" email addresses
+Email blocklistBlock users based on specific attributes or domains
+Custom token claimsAllow to add personalized data to a user and machine-to-machine authentication token
+$128Each connector
+Email ticket supportDirectly reach out Logto service team with email communication
+"Unlimited" refers to features without a fixed limit, but is subject to system policies to ensure fair usage, security, and optimal performance.
+What are tokens and how are they related to MAU?
+For billing purposes, only access tokens are counted (ID tokens and refresh tokens are excluded).
+An access token is issued and counted in the following scenarios:
+User sign-in: After a user successfully signs in, an opaque access token is issued. This token can be used to call the UserInfo endpoint or Logto Account API for account management.
+Backend API authorization (RBAC): When Role-Based Access Control (RBAC) is enabled to protect your backend APIs, a JWT access token is issued for each resource-specific authorization request following the user’s initial authentication.
+Organization authorization: If the organization feature is enabled, Logto provides organization-level access control by issuing organization access tokens. A separate organization access token is generated for each organization-specific authorization request.
+Machine-to-Machine (M2M) authorization: An access token is issued for each client_credentials authorization request (e.g., when accessing the Logto Management API).
+Token exchanges: A new access token is issued during personal access token exchanges or user impersonation token exchanges.
+Refresh token usage: If offline_access is enabled, a new access token is issued each time a valid refresh token is exchanged after the previous token expires.
+Token vs. MAU and why token-based billing is better
+MAU-based billing charges per unique user per month, regardless of activity. Token-based billing instead charges by actual usage: every time an access token is issued.
+Our pricing is based on each Logto tenant. Each Logto tenant starts at $24 + add-ons.
+Is it possible for me to downgrade to Free plan?
+It's worth noting that both downgrades and upgrades take immediate effect. Your quota will be immediately shifted to the Free plan quota. Your base price will be adjusted proportionately, and any refunds owed to you will be deducted from your current bill.
+Safely migrate your critical data and resources to an alternative platform or storage solution.
+Feel free to reach out to us for expert assistance during this process.
+Start on Free. Go to production when you're ready.
+50,000 MAU and 50K tokens a month, with a custom domain. No credit card required.
+Get started freeContact us
+Build your own auth?

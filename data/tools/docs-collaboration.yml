@@ -1,0 +1,98 @@
+category:
+  slug: docs-collaboration
+  name: Docs, Project Management & Collaboration
+  emoji: 📝
+  description: Documentation sites, issue tracking, wikis and team chat with free plans.
+tools:
+- name: Notion
+  url: "https://www.notion.com"
+  pricing_url: "https://www.notion.com/pricing"
+  description: Connected workspace for docs, wikis and projects.
+  free_tier: Free plan for individuals with unlimited pages and blocks, and limited guests.
+  card_required: false
+  tags:
+  - docs
+  - wiki
+- name: Linear
+  url: "https://linear.app"
+  pricing_url: "https://linear.app/pricing"
+  description: Issue tracking and project planning for software teams.
+  free_tier: Free plan for small teams with a limit on active issues.
+  card_required: false
+  tags:
+  - issues
+  - project-management
+- name: Jira
+  url: "https://www.atlassian.com/software/jira"
+  pricing_url: "https://www.atlassian.com/software/jira/pricing"
+  description: Issue and project tracking for software teams.
+  free_tier: Free for up to 10 users.
+  card_required: false
+  tags:
+  - issues
+  - agile
+- name: Trello
+  url: "https://trello.com"
+  pricing_url: "https://trello.com/pricing"
+  description: Kanban boards for organizing tasks and projects.
+  free_tier: Free plan with unlimited cards and up to 10 boards per workspace.
+  card_required: false
+  tags:
+  - kanban
+  - tasks
+- name: GitBook
+  url: "https://www.gitbook.com"
+  pricing_url: "https://www.gitbook.com/pricing"
+  description: Documentation platform with Git sync.
+  free_tier: Free plan for one user, with a public documentation site.
+  card_required: false
+  tags:
+  - docs
+  - git-sync
+- name: Mintlify
+  url: "https://www.mintlify.com"
+  pricing_url: "https://www.mintlify.com/pricing"
+  description: Modern documentation platform with API references and AI search.
+  free_tier: Free Hobby plan for a docs site on a custom domain.
+  card_required: false
+  tags:
+  - docs
+  - api-reference
+- name: Read the Docs
+  url: "https://about.readthedocs.com"
+  pricing_url: "https://about.readthedocs.com/pricing/"
+  description: Build and host documentation for Sphinx and MkDocs projects.
+  free_tier: Free for open-source projects (Community plan, ad-supported).
+  card_required: false
+  tags:
+  - docs
+  - sphinx
+  - mkdocs
+- name: Docusaurus
+  url: "https://docusaurus.io"
+  pricing_url: "https://github.com/facebook/docusaurus"
+  description: Open-source static site generator for documentation websites.
+  free_tier: Open source (MIT); host free on GitHub Pages, Netlify or Cloudflare Pages.
+  card_required: false
+  tags:
+  - docs
+  - static-site-generator
+  - open-source
+- name: Slack
+  url: "https://slack.com"
+  pricing_url: "https://slack.com/pricing"
+  description: Team messaging with channels, huddles and integrations.
+  free_tier: Free plan with 90 days of message history and up to 10 app integrations.
+  card_required: false
+  tags:
+  - chat
+  - team
+- name: Discord
+  url: "https://discord.com"
+  pricing_url: "https://discord.com/nitro"
+  description: Voice, video and text chat for communities.
+  free_tier: Free servers with unlimited message history and members.
+  card_required: false
+  tags:
+  - chat
+  - community

@@ -1,0 +1,146 @@
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-08T15:56:16Z
+Events
+Free Trial
+Now it takes an hour. We can release daily if we wanted to.
+Business email
+Please share a valid email of format name@example.com
+Request received! We will respond back shortly to
+Live events with industry expertsView Events
+Monthly
+1099/month
+5 users: $300
+500 pages: $1039
+Requestly API Platform
+Save over $10,000 of real device cost per tester in your team
+Requestly Pro (HTTP Interceptor)
+Modify HTTP requests/responses, redirect URLs, and mock API responses. Access advanced HTTP Interception & Mocking for Teams
+Test Case Generator Agent (10 PRD uploads per user per month)
+Unlimited Testing Minutes
+24X7 Active Support via Email
+Idle Session Timeout Limit
+Easily clear Cache Storage as well as Memory Cache from your browser
+Requestly
+HTTP interception, debugging and mocking tool. Unlimited Rules, Groups, Mock Endpoints, Unlimited Files (JS / CSS), Collaborate with teammates & Daily backups (Encrypted)
+Includes Requestly Pro (HTTP Interceptor)
+10 test case generations per month
+24/5 Support with 6 hour response times SLA
+Freelancer Plan
+Billed Annually. $19 month-to-month.
+100 minutes of Live - Desktop & Mobile.
+“If we have a critical bug, our end-to-end time to get a fix out the door with BrowserStack is now just a couple of hours. That is a big, big drop in turnaround time”
+Reddit slashes regression cycles from 5 days to hours with BrowserStack App Automate
+“Mastercard accelerates releases, saving 9 hours per iteration with AI-powered Percy”
+Parallel tests indicate the number of automated tests that can be run simultaneously. This helps reduce build time. Learn more.
+Free 3-Months Live Team - 5 Users Access (New Customer only)
+Unlimited Automate Users & testing minutes
+Troubleshoot and pinpoint frontend web performance issues with a hassle-free setup & intuitive workflow
+Build insights, AI agent for test failure analysis, custom dashboards, quality gates and more
+Quickly find and run tests most likely to fail based on code changes, reducing build time and infrastructure costs
+Build Comparison
+Compare any build run with a target build run to detect test changes and anomalies
+Email & Slack Notifications on Builds
+Automate the verification of builds basis your own quality standards to achieve automatic PR merges and deployments
+Multi-Project Customisable Dashboard with Pluggable Widgets
+Archive Build Runs
+Configurable Alerts & Notifications on Email and Slack
+Unlimited
+10,000 screenshots/month
+25,000 screenshots/month
+Each additional screenshot at $0.036
+Unlimited users
+1 year build history
+Optimize the sensitivity of image comparisons to match your project needs
+Each additional screenshot at $0.048
+Get started for free
+Free
+Get started with visual testing for free
+Unlimited users and 5000 free monthly screenshots for comprehensive visual testing
+1 month build history
+Percy determines the optimal base build for comparison on every build you create and maintains your baselines
+View comprehensive reports on review efficiency, time saved, and ROI from your Percy builds
+Build history
+Duration for which you can access older builds and screenshots
+Build Sequencing
+Allow a build to wait until its ideal base build is finished instead of running with an older build
+Trace visual issues by analyzing network activity for failed asset requests
+Run multiple comparisons in parallel for faster build times
+Unlimited Interactive App Testing
+Direct and URL uploads, beta distribution tool integrations, build tool integrations or App Store/Play Store installation, Test Flight or App Centre
+Troubleshoot and pinpoint frontend app performance issues with a hassle-free setup & intuitive workflow
+Email Support
+100 minutes of App Live.
+Unlimited Users & testing minutes
+Multi-Project Customisable Dashboards with Pluggable Widgets
+Upload directly or via URL, build tool integrations or use App Store/Play Store installation
+Free, plus:
+Adjust the diff sensitivity when differentiating between the base build (Original) and the head build (New) as per your project needs
+Unlimited Testing Minutes across our Real Device Cloud
+Fast Build Times with Parallelization on Real Devices
+Get started with Visual App Testing for free
+1000 free monthly screenshots and 100 minutes of infrastructure for seamless testing and deployment
+Unlimited App Percy Users
+Retain 1 month of Build History
+100 minutes
+App Percy determines the optimal base build for comparison on every build you create and maintains your baselines
+View comprehensive reports on review efficiency, time saved, and ROI from your App Percy builds
+Unlimited Figma file scans
+Monitor build health
+Unlimited website accessibility scans for up to 5 pages
+Accessibility Design Toolkit (upto 20 frames/month)
+Report Notifications via Email
+Run your builds as they are, with scans triggered automatically on DOM changes within existing test cases
+Build Health Monitoring
+Analyze up to 20 frames/month
+Unlimited scans
+Scan multiple files or entire directories at once, and add accessibility as a quality check to your Git commits or CI/CD builds.
+Additional test executions
+Reports Across All Projects
+Get QA insights across all projects
+Create custom dashboards for precise monitoring - combining data from multiple projects, use extensive filters and drill down into any data point easily
+Customize, standardize, personalize, and govern agent behavior across every user, project, and team
+Custom API Rate Limit
+Custom Data Storage
+Boost productivity with intuitive workflows and unlimited test cases
+Unlimited test cases and test runs to streamline and scale testing
+Unlimited Manual Test Runs
+Projects
+Storage Space for Attachments
+10 GB
+50 GB
+100 GB
+150 GB
+Reuse a single test case across projects with one source of truth and no duplicates
+Set reusable rules at user, project, or org levels to standardize AI outputs
+Automatically remember user and project preferences across sessions, with full edit control
+Test Reporting & Analytics for Automated Test Executions - Scaled to Match Your Team
+Create, manage and track your automated test executions
+API Rate Limit for Test Runs
+50 requests per minute
+100 requests per minute
+200 requests per minute
+Archive specific build runs to exclude their results from overall metrics, ensuring accurate reporting and clean test suite analysis
+Re-run your entire build or selected tests directly from Test Reporting & Analytics with integrations to CI’s like Jenkins and Azure Pipelines.
+REST API to access information about your project, build, and test details via the command-line interface
+Configure Threshold-based Alerts for Email and Slack
+Receive Email or Slack notifications with build insights, daily build summaries, breach of QA metrics & more.
+See who changed what across your project in one chronological feed
+Granular Notification Preferences for Email and Slack
+Choose exactly which updates reach you on email and Slack
+Automate repetitive actions with rules that trigger on events in Test Management
+Basic Cross-Project Reporting
+Create reports across projects in one place for organisation-wide visibility
+24/5 Support with 6 hour response time SLA
+Invite your entire team with free unlimited Viewer role users
+Spot inactive users and view their last activity to manage licences and access
+Stay informed instantly with automated notifications triggered by events in your system
+Debug using text logs, video recordings, historic runs, build tags screenshots, console & network logs and more.
+Simulate user states with cookie, headers, local storage configuration
+Manage authentication, headers, cookies, and local storage to simulate different user states and conditions
+Speed up builds with 5 Parallel Tests
+Test workflows with email interactions
+Capture, validate and extract key information such as subject, OTP and more from emails
+Accessibility issue detection on all builds
+Start by creating your first Low Code Automation test in 2 minutes
+Intelligently detects optimal wait time-out based on network requests and page navigations and waits for element to become actionable
+Immediate Email Notification of Build result
+Get the build results wherever you are

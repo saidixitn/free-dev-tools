@@ -1,0 +1,52 @@
+# Cloudflare Email Routing | https://developers.cloudflare.com/email-routing/ | checked 2026-12-08T15:56:16Z
+Fetch the complete documentation index at: https://developers.cloudflare.com/email-service/llms.txt
+/Email Service
+Cloudflare Email Service
+Send transactional email and route incoming email with Cloudflare Email Service. Both are available on the Workers Free and Workers Paid plans.
+Cloudflare Email Service sends transactional email and handles incoming email.
+Email Sending Beta sends outbound transactional emails.
+Available on Free and Paid plans
+Email Routing processes incoming emails with Workers or forwards them to destination addresses.
+On the Workers Free plan, Email Sending sends only to verified destination addresses in your account. Sending to any other recipient requires the Workers Paid plan. Sends to verified destination addresses are free on both plans, even when only Email Routing is configured.
+Use Email Sending for account emails, order confirmations, and alerts. Use Email Routing to process or forward incoming messages.
+Send email through the Workers binding, REST API, or authenticated SMTP.
+Email Sending
+Send transactional emails from Workers or other applications.
+Use Email Sending
+Email Routing
+Route incoming emails to custom addresses, Workers, or external destinations.
+Use Email Routing
+Review email authentication and sender reputation factors.
+Send and route emails using the REST
+Send and process email from Workers.
+Send Email Sending events to a queue.
+Store custom metrics from email Workers.
+Platform limits
+Review Email Service limits and quotas.
+Review Email Service pricing and plans.
+View Email Service code examples.
+Ask questions and discuss Email Service with other developers.
+NextSend emails
+Email Service
+Send emailsBeta
+Route emails
+Email lifecycle
+Email deliverability
+Email authentication
+Email a login link
+Email attachments
+Send email over SMTP
+Email storage and processing
+Email routing rules
+Email headers
+Email Sending Workers API
+Email Routing REST API ↗︎API
+Email Sending REST API ↗︎API
+Test email sending locally
+Test email routing locally
+Limits
+Email Service llms.txt ↗︎
+Email Service llms-full.txt ↗︎
+Project GalileoAthenian ProjectCloudflare for CampaignsProject FairshotImpact/ESG
+App innovation reportCloudflare RadarCase studiesStatusSupportEventsBlog
+Start BuildingLog In

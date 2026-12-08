@@ -1,0 +1,40 @@
+# GitHub Codespaces | https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces | checked 2026-12-08T15:56:16Z
+Usage-based licenses
+Learn about the costs for using GitHub Codespaces, and the monthly usage quotas included with GitHub personal accounts.
+Free and billed use by personal accounts
+Storage: amount of disk space the codespace or prebuild occupies, while it exists.
+In addition, generating prebuilt codespaces uses GitHub Actions runner compute. The calculated runner cost can draw from your included compute usage. See About GitHub Codespaces prebuilds.
+Compute time: Your included compute hours reset to the full amount at the start of each billing cycle. Compute usage is charged to the account that owns the codespace.
+Storage: Storage charges accumulate throughout the month based on hourly usage. Your accrued storage charges reset to zero at the start of each billing cycle.
+Storage volume for codespaces
+Storage is a time-based measurement of the amount of storage used, reported in GB-months. Usage is measured hourly, and each hour adds a fraction of a GB-month to your total. The storage measured for codespaces includes:
+Any prebuilt codespaces, see About GitHub Codespaces prebuilds
+Storage volume for codespaces built from custom configurations
+By default, your codespace is built from the default Linux image, also known as the "default dev container configuration". If you build a codespace from a custom dev container configuration, you will see an increased storage volume. See Introduction to dev containers.
+Default Linux image: the storage volume for your codespace is based only on the files in your repository and any files you add to the codespace.
+Custom base image: the storage volume for your codespace includes the custom dev container, in addition to all the files in the repository and codespace.
+Containers based on the default image are not included in your storage volume, even if you add features in your dev container configuration. See Adding features to a devcontainer.json file.
+GitHub plans for organizations and enterprises do not include a free quota for GitHub Codespaces.
+Free quota
+All GitHub personal accounts include a quota of free compute time and storage for GitHub Codespaces. Any usage beyond the included amounts is billed to the personal account.
+Storage per month
+Compute time per month
+GitHub Free for personal accounts
+15 GB-month
+20 GB-month
+Wait for your monthly included usage to reset at the start of the next monthly billing cycle.
+To view your current minutes and storage, see Viewing your usage of metered products and licenses.
+The compute cost is proportional to the number of processor cores in the machine type you choose for your codespace, as shown in the following table. For example, the compute cost of using a codespace for an hour on a 16-core machine is eight times greater than a 2-core machine.
+1 hour
+$0.18
+$0.36
+$0.72
+$1.44
+$2.88
+Codespaces storage
+Storage
+1 GB-month
+$0.07
+If you have a valid payment method on file, spending may be limited by one or more budgets. Check the budgets set for your account to ensure they are appropriate for your usage needs. See Setting up budgets to control spending on metered products.
+You can also receive email notifications when your included GitHub Codespaces usage reaches 90% and 100% during a billing period. For more information, see Budgets and alerts.
+All Docs are open source. See something that's wrong or unclear? Submit a pull request.

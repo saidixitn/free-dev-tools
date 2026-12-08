@@ -1,0 +1,127 @@
+# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-08T15:56:16Z
+Free$0/mo.Free forever for production apps within its limits. No credit card.
+StarterMost popular$10/mo.For apps that need backups or outgrow Free.
+Pro$49/mo.For apps with real traffic.
+Business$129/mo.For teams with compliance needs.
+Requests included
+360 GB-hours · 4 vCPU-hours · 10 GBincluded, no usage billing
+The same on Starter, Pro and Business: Extra requests$1 per millionMemory$0.006 per GB-hourActive CPU$0.064 per vCPU-hourOutbound bandwidth$0.025 per GB
+$8 per million
+$2 per million
+$1 per million
+Storage included
+2 GB
+10 GB
+50 GB
+100 GB
+Extra storage
+$2.00 per GB
+$1.50 per GB
+$1.00 per GB
+Daily, 7-day retention
+Daily, 30-day retention
+Spend limits
+Fixed at $0
+Start for free
+Start on Starter
+Free
+$0/mo.
+Free forever for production apps within its limits. No credit card.
+StarterMost popular
+$10/mo.
+For apps that need backups or outgrow Free.
+$49/mo.
+$129/mo.
+Prisma Compute requests included per plan
+Starter
+Usage rates, the same on Starter, Pro and Business
+Extra requests
+$0.006 per GB-hour
+$0.064 per vCPU-hour
+Outbound bandwidth
+$0.025 per GB
+Free: 360 GB-hours, 4 vCPU-hours and 10 GB included. No usage billing.
+Prisma Postgres operations and storage per plan
+Storage
+1Mthen $8 per million
+10 GBthen $2.00 per GB
+10Mthen $2 per million
+50 GBthen $1.50 per GB
+50Mthen $1 per million
+100 GBthen $1.00 per GB
+PlatformSpend limits on every paid plan. Business adds HIPAA, SOC 2 and ISO 27001.
+Spend limits and compliance per plan
+idle · $0
+RequestsScaled to zero
+Limit
+75% · email
+No surprise bills: set a spending limit on any paid plan. It caps usage charges, not the plan fee. Your team gets an email at 75%, and at 100% database queries are blocked until you raise the limit. It doesn't reduce charges already incurred, and no data is deleted.
+How spending limits work →
+Team seats
+Free on every plan
+Deployments, creating preview branches, team seats and database data transfer cost nothing. Every plan also includes connection pooling, query insights, Prisma Studio and Prisma ORM.
+At around 50K monthly active users, Prisma Pro can cost less than half as much as Netlify Pro, with database data transfer included and a hard spend limit you set.
+$130–240/month
+at ~50K MAU
+One Netlify bill; app and database usage both paid in credits
+20 credits per GB out of the database (about $0.13 per GB)
+Sites pause when credits run out, unless auto recharge is on
+$95–145/month
+250 GB egress included, then $0.09 per GB
+$70–125/month
+Egress $0.05 per GB; app-to-database traffic stays on the private network
+Email alerts and a hard usage limit you set; services go offline when it's hit
+$72–90/month
+Estimated at list prices for about 50K monthly active users: 10M requests, 10–20M database operations, a 40 GB database, about 250 GB of data out and 1–3 developer seats. Prices checked 3 December 2026.
+Monthly price
+$10
+$49
+$129
+Storage overage
+Unlimited
+Fixed at $0, no card required
+Request price
+360 GB-hours / month
+4 vCPU-hours / month
+10 GB / month
+60 minutes
+10 min pooled, unlimited direct
+$0.018 per 1,000
+$0.008 per 1,000
+$0.006 per 1,000
+$0.09 per GiB
+$0.08 per GiB
+$0.002 per 1,000, max 10,000 per day
+$0.001 per 1,000, max 100,000 per day
+Cache purge requests
+5 per hour
+10 per hour
+20 per hour
+Point-in-time recoveryRestore to any moment from your earliest backup up to 10 minutes ago, into a new database.
+Start freeStarterProBusiness
+Feature and limit comparison across the Free, Starter, Pro and Business plans
+Free$0/ month
+StarterMost popular$10/ month
+Pro$49/ month
+Business$129/ month
+Restore to any moment from your earliest backup up to 10 minutes ago, into a new database.
+Real teams, real builds
+Start building on Prisma today
+Prisma ORM is free and always will be. Spin up a Prisma Postgres database and deploy your first app in minutes.
+No credit card required to start
+Free tier with no time limit
+Get started freeTalk to us
+At around 50K monthly active users, Prisma Pro comes to about $72–90 a month, against $70–125 for Railway Pro, $95–145 for Supabase Pro and $130–240 for Netlify Pro. Database data transfer is included, and you can set a hard spend limit. See the comparison.
+Is usage-based pricing cheaper than a fixed plan for a small app?
+Can I run a production app on the Free plan?
+Is Prisma ORM really free?
+Yes. Prisma ORM is open source and will always be free. The paid plans cover Prisma Postgres (managed database hosting) and Prisma Compute (app hosting).
+Overage rates kick in automatically at the per-million rate shown on your plan. You can set a spend limit on any paid plan: it counts usage charges in a billing cycle, and queries to your workspace's databases stop when it is reached.
+Are connection limits per database or per workspace?
+Not for your database. Unlimited data transfer is included with Prisma Postgres on all plans. Prisma Compute includes 10 GB of outbound bandwidth per month on Free. Paid plans bill outbound bandwidth at $0.025 per GB.
+Yes. Set a spending limit on any paid plan. It counts usage charges for your apps and databases, not the plan fee. Your team gets an email at 75%, and at 100% database queries are blocked until you raise the limit. No data is deleted.
+Deploying and creating preview branches are free. A preview only costs money when it does work, such as serving traffic, and an idle one scales to zero. In the Compute pricing docs, a preview an agent deploys several times while fixing a change comes to about $0.03.
+Prisma Postgres vs NeonManaged PostgreSQL compared: optional Prisma ORM and Prisma Compute in one project, or Neon Functions, Auth, Object Storage, and AI Gateway.
+Prisma Postgres vs PlanetScaleManaged PostgreSQL compared: optional Prisma ORM and Prisma Compute in one project, or database-first SKUs, Metal, and Neki.
+Prisma Postgres vs SupabaseManaged PostgreSQL compared: optional Prisma ORM and Prisma Compute in one project, or Auth, Storage, Realtime, and Edge Functions.
+Neon vs Prisma Postgres for hosting and the database in one placeNeon alternatives when the app and its database should live in one project.

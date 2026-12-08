@@ -1,0 +1,82 @@
+# Formspree | https://formspree.io/plans | checked 2026-12-08T15:56:16Z
+Formspree handles form submissions for sites without a backend: point a form at a Formspree endpoint and submissions arrive by email, in the dashboard, and through integrations.
+Prices are in USD. Monthly plans are billed each month; yearly plans are billed once for the year, at a lower effective monthly rate.
+Free
+Monthly: $0/month
+Yearly: free
+Monthly: $15/month
+Yearly: $120/year ($10/month billed annually)
+For freelancers and startups
+Monthly: $30/month
+Yearly: $240/year ($20/month billed annually)
+Monthly: $90/month
+Yearly: $720/year ($60/month billed annually)
+Feature | Free | Personal | Professional | Business | Custom
+Forms | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited
+Projects | Unlimited | Unlimited | Unlimited | Unlimited | Unlimited
+Team Members | 1 | 1 | 2 | Unlimited | Unlimited
+Monthly Submissions | 50 | 200 | 2,000 | 20,000 | Unlimited
+Submission Archive | 30 Days | Unlimited | Unlimited | Unlimited | Unlimited
+Linked Emails | 2 | Unlimited | Unlimited | Unlimited | Unlimited
+File Uploads | 0 GB | 1 GB | 5 GB | 10 GB | Unlimited
+Private Emails | Yes | Yes | Yes | Yes | Yes
+Custom Email Templates | — | — | — | Yes | Yes
+Custom Email Domains | — | — | — | Yes | Yes
+Auto-Verified Emails | — | — | — | — | Yes
+Multiple To Emails | — | Yes | Yes | Yes | Yes
+Forms**: Make as many forms as you want. You can even group them into separate "projects" to stay organized.
+Projects**: Group forms by project. Used to manage site-wide settings. Also used for automatic deployment by the Formspree CLI
+Monthly Submissions**: This is how many times a month someone fills out and submits one of your forms. Don't worry—if you need more submissions you can always upgrade.
+Submission Archive**: Every submission is stored until you delete it. On the Free plan, your dashboard shows submissions from the last 30 days. Upgrade anytime to see your full history.
+Linked Emails**: Link your clients’ email addresses to your account so you can set up and manage all their forms in one place.
+File Uploads**: You can accept up to 10 files in each form submission (each limited to 25MB). They'll be stored safely on a remote server and you'll receive links to them in your submission emails. No files will be sent directly by email.
+Private Emails**: Hide your email address from spam-bots and human visitors: use a random string instead of your email address in the action attribute of your form.
+Autoresponses**: Send an email to submitters confirming that you've received their submission. Read More.
+Custom Email Templates**: Customize the content and style of your submission notification and autoresponse emails. Replace the Formspree branding with your own, or customize the email markup however you like.
+Custom Email Domains**: Make emails more recognizable and consistent with your brand by setting up a custom domain. Submission emails and autoresponses are sent from your domain instead of formspree.io
+Rules Engine**: Dynamically route submissions to different emails, flag spam, or change the form redirect with your own logic rules. Read more.
+Priority Support**: Support requests sent through our help center and in-app feedback forms will be placed at the top of our support queue.
+Phone Support**: Our support team will be just a phone call away to help you with any issues you encounter during business hours.
+Multiple To Emails**: Send submissions to multiple email addresses
+Whether you're building a personal website or managing client projects,
+Monthly billingYearly billing
+$10 /mo
+200 Submissions /mo
+$20 /mo
+2K Submissions /mo
+$60 /mo
+20K Submissions /mo
+Customize Emails
+Submissions /mo
+Free Forever
+limited to 50 submissions/mo.
+$0 /mo
+Limits
+Monthly Submissions
+You can accept up to 5 files in each form submission (each limited to 25MB). They'll be stored safely on a remote server and you'll receive links to them in your submission emails. No files will be sent directly by email.
+Every submission is stored until you delete it. On the Free plan, your dashboard shows submissions from the last 30 days. Upgrade anytime to see your full history.
+Make as many forms as you want. You can even group them into separate "projects" to stay organized.
+Custom Email Templates
+Customize the content and style of your submission notification and autoresponse emails. Replace the Formspree branding with your own, or customize the email markup however you like.
+Custom Email Domains
+Make emails more recognizable and consistent with your brand by setting up a custom domain. Submission emails and autoresponses are sent from your domain instead of formspree.io
+Auto-Verified Emails
+Skip the email verification step. New email addresses can be automatically verified allowing you to streamline new project setup and offer a fully white-labeled experience. Also removes the requirement for an unsubscribe link at the bottom of each notification email.
+Linked Emails
+Link your clients’ email addresses to your account so you can set up and manage all their forms in one place.
+Multiple To Emails
+Send submissions to multiple email addresses
+Send an email to submitters confirming that you've received their submission. Read More.
+Dynamically route submissions to different emails, flag spam, or change the form redirect with your own logic rules. Read more.
+Private Emails
+Hide your email address from spam-bots and human visitors: use a random string instead of your email address in the action attribute of your form.
+Support requests sent through our help center and in-app feedback forms will be placed at the top of our support queue.
+Our support team will be just a phone call away to help you with any issues you encounter during business hours.
+1 GB
+5 GB
+10 GB
+Just email and chat
+Email Plugins
+Email
+Send an email for each form submission
+Send a confirmation email to the submitter that their submission has been received

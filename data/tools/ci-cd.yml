@@ -1,0 +1,62 @@
+category:
+  slug: ci-cd
+  name: CI/CD & Build
+  emoji: ⚙️
+  description: Build, test and deploy automatically on every push with free CI minutes.
+tools:
+- name: GitHub Actions
+  url: "https://github.com/features/actions"
+  pricing_url: "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions"
+  description: CI/CD and automation built into GitHub.
+  free_tier: Free and unlimited on standard GitHub-hosted runners for public repositories; 2,000 minutes per month for private repositories on the Free plan.
+  card_required: false
+  tags:
+  - github
+  - automation
+  - workflows
+- name: GitLab CI/CD
+  url: "https://docs.gitlab.com/ci/"
+  pricing_url: "https://about.gitlab.com/pricing/"
+  description: CI/CD pipelines built into GitLab.
+  free_tier: "GitLab Free: 400 compute minutes per month on GitLab-hosted runners."
+  card_required: false
+  tags:
+  - gitlab
+  - pipelines
+- name: CircleCI
+  url: "https://circleci.com"
+  pricing_url: "https://circleci.com/pricing/"
+  description: Cloud CI/CD platform with Docker, Linux, macOS and Windows executors.
+  free_tier: Free plan with a monthly allowance of credits (several thousand build minutes on small Linux machines).
+  card_required: false
+  tags:
+  - docker
+  - pipelines
+- name: Bitbucket Pipelines
+  url: "https://www.atlassian.com/software/bitbucket/features/pipelines"
+  pricing_url: "https://www.atlassian.com/software/bitbucket/pricing"
+  description: CI/CD built into Bitbucket Cloud.
+  free_tier: "Free plan: 50 build minutes per month for up to 5 users."
+  card_required: false
+  tags:
+  - bitbucket
+  - atlassian
+- name: Azure Pipelines
+  url: "https://azure.microsoft.com/products/devops/pipelines"
+  pricing_url: "https://azure.microsoft.com/pricing/details/devops/azure-devops-services/"
+  description: Cloud CI/CD for any language and platform, part of Azure DevOps.
+  free_tier: Free Microsoft-hosted parallel job with 1,800 minutes per month for private projects (public projects can request more).
+  card_required: false
+  tags:
+  - azure
+  - pipelines
+- name: Codemagic
+  url: "https://codemagic.io"
+  pricing_url: "https://codemagic.io/pricing/"
+  description: "CI/CD for mobile apps: Flutter, React Native, iOS and Android."
+  free_tier: 500 free build minutes per month on macOS M2 machines for personal accounts.
+  card_required: false
+  tags:
+  - mobile
+  - flutter
+  - ios

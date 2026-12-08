@@ -1,0 +1,31 @@
+# PythonAnywhere | https://www.pythonanywhere.com/pricing/ | checked 2026-12-08T15:56:16Z
+guarantee — you're billed monthly and you can cancel at any time.
+your applications, unlimited in-browser Python, Bash
+All accounts (including free ones) have screen-sharing with
+other PythonAnywhere accounts, and free SSL support.
+$10/month
+A Python IDE in your browser with unlimited Python/bash consoles
+Enough power to run a typical 150,000 hit/day website.
+5,000 CPU-seconds per day for consoles, scheduled tasks and always-on tasks
+$10 to $500/month
+Up to 100,000 CPU-seconds per day for consoles, scheduled tasks and always-on tasks
+If you sign up for a year or more, we give you 2 months free per
+Explore with a limited account
+Explore PythonAnywhere with a limited free account. You'll get one web app at
+for input or for a web request to return) then it's not using
+hit their limit yet, but they get any spare capacity that we
+What do we mean by a "typical" website? Why don't we just guarantee a certain number of hits/day capacity?
+but how many hits/day you can get out of that depends on you. If you
+write a website that does tons of calculations for every request
+then you won't be able to handle as many hits per day as our estimate. If you write a super-efficient
+one, while one is busy handling one request another can take over.
+requests are queued up and served when a worker becomes available.
+$0/month
+Monthly billing, cancel at any time
+Unlimited
+20, hourly or daily
+Bandwidth
+Private file storage
+CPU time per day:
+Price for this plan: $ / month
+Sorry, you have reached the sending limit for feedback. Please try again in a few moments.

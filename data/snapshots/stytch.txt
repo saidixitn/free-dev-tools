@@ -1,0 +1,29 @@
+# Stytch | https://stytch.com/pricing | checked 2026-12-08T15:56:16Z
+Pay as you go
+/Month
+Always free:
+10,000 monthly active users and AI agents
+Unlimited Organizations
+1,000 M2M Tokens
+JIT provisioning controls by email domain & SSO Connection
+Est. monthly:
+Monthly active users:
+M2M TokensM2M
+Full email customization and Stytch brand removal ($99)
+Start Building for Free
+No feature gaps, no limits means never being forced to talk to sales
+Unlimited
+Additional monthly active member cost
+External active M2M tokens
+Additional M2M token cost
+One fixed fee, available for all projects
+$99
+$.005/fingerprint
+$125/connection
+Intelligent rate limiting
+Dashboard seats
+Email support
+What happens if I surpass the usage included for free?
+Our pricing does not include any hard caps or pricing cliffs. If you surpass the 10,000 MAUs, 5 SSO or SCIM connections, 1000 M2M tokens, or 10,000 fingerprints included in our free tier, you'll pay for only what you use at the rates outlined above.
+What is a Monthly Active User (MAU)?
+Start building for freeExplore our docs

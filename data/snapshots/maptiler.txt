@@ -1,0 +1,92 @@
+# MapTiler | https://www.maptiler.com/cloud/pricing/ | checked 2026-12-08T15:56:16Z
+Ready to use mapsCreate mapsBuild applicationsLocation servicesBring your dataOn-prem
+Build applications
+Flexible pricing for maps, data processing & storage
+START FOR FREECONTACT US
+Free
+Usage limits
+No credit card needed
+5 GB storage (1 file limit)
+pay as you go
+$30/month (USD)
+Extra traffic billed monthly
+Team account - 3 seats
+10 GB storage (scalable)
+Unlimited number of files
+Soft-limits
+Custom quotas with soft-limit
+All the storage you need
+Soft-limit on usage quotas
+sessions /month
+Alternatively, use vector or raster tile requests with third-party SDKs of your choice.
+Storage
+uploads /month
+M points /month
+tiles /month
+512px map tiles (counts as 4 requests)
+requests /month
+images /month
+1 image = 15 requests
+routes /month
+1 route = 8 requests
+Extra sessions0k$0
+Extra search sessions0k$0
+Extra 3D sessions0k$0
+Extra API requests0k$0
+Extra storage0$0
+Extra uploads0$0
+Extra 3D uploads0M$0
+What is session and request?
+5 GB / 1 File
+10 GB
+5k/month
+25k/month
+1k/month
+3k/month
+2k/month
+10k/month
+API requests
+100k/month
+500k/month
+100 uploads/month
+1k uploads/month
+100 GB tiled
+1 GB raw
+1 GB tiled
+10 MB editable
+10M points/month
+50M points/month
+10 prints per month
+$2.50/1k sessions
+$6.00/1k sessions
+$0.15/1k requests
+$5.00/500 datasets
+$9.00/100M points
+Extra storage
+Storage 100 GB
+$20/month
+Storage 1 TB
+$140/month
+Storage 5 TB
+$520/month
+Start for Free
+Sign up for a free account or contact us for a free trial!
+Map Sessions allow for unlimited user interaction with the map without impacting your bill. A Weather Map Session is counted when adding the weather data overlays to the map.
+unlimited requests to all MapTiler tilesets
+unlimited requests to customer-hosted data (vector or raster)
+3D terrain (tilt limited to 65 Degrees)
+What is a tile API Request?
+Tile API Requests are billed for usage of MapTiler maps with third-party SDKs. API Requests are generated as users interact with the display and load different parts of the map (e.g. panning & zooming).
+Where can I see the sessions, requests data processing and storage I am using?
+On a FREE plan service will pause until the next month without an upgrade to paid plans.
+On FLEX, you will receive automatic overuse charges for additional usage at the end of the monthly billing period. You can set a spending limit to control costs.
+CUSTOM plans offer a soft limit on usage. If usage significantly exceeds quotas, your Account Manager will contact you.
+FREE plans do not require billing information.
+FLEX plans are charged via credit card or PayPal, with quota overuse charged automatically at the end of each monthly billing period.
+CUSTOM plan are charged with invoices, prepaid via credit card or bank transfer.
+What is storage for?
+Storage enables you to host geodata which is private to your account and integrate these data into custom maps.
+What is a request?
+We charge based on the number of requests, so you pay only for what you use. A single map view usually generates 4 requests if vector tiles are used, or 10-16 requests for raster tiles with 256px size.
+Requests
+DocumentationShowcases & toolsAttribution free mapOpen sourceSupportConnect Conference

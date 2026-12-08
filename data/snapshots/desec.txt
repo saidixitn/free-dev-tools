@@ -1,0 +1,7 @@
+# deSEC | https://desec.io | checked 2026-12-08T15:56:16Z
+.dedyn.io registration is now suspended until further notice. Do NOT email us for exceptions.
+deSEC is a free DNS hosting service, designed with security in mind.
+Running on open-source software and supported by SSE, deSEC is free for everyone to use.
+Accidentally shared your password with someone? Enable MFA to keep your account safe. We currently support TOTP tokens (Authenticator app), with WebAuthn in the making.
+deSEC runs 100% on free and open-source software. Start hacking away!
+Through their Community Projects Fund, RIPE NCC in 2023 supported the ongoing operation of our DNS platform and covers global Anycast network expenses in particular. We greatly appreciate their support.

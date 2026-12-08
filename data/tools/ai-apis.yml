@@ -1,0 +1,84 @@
+category:
+  slug: ai-apis
+  name: AI & LLM APIs
+  emoji: 🤖
+  description: Call large language models and other AI models through free API tiers, ideal for prototypes and automations.
+tools:
+- name: Groq
+  url: "https://groq.com"
+  pricing_url: "https://console.groq.com/docs/rate-limits"
+  description: Very fast inference API for open models such as Llama, Qwen and GPT-OSS.
+  free_tier: Free tier with per-model rate limits (requests per minute and per day), no card required.
+  card_required: false
+  tags:
+  - llm
+  - fast-inference
+  - openai-compatible
+- name: Google Gemini API
+  url: "https://ai.google.dev/gemini-api/docs"
+  pricing_url: "https://ai.google.dev/gemini-api/docs/pricing"
+  description: Google's Gemini models via Google AI Studio, with an OpenAI-compatible endpoint.
+  free_tier: Free tier for Flash and Flash-Lite models with per-project daily request limits; Pro models are paid.
+  card_required: false
+  tags:
+  - llm
+  - multimodal
+  - google
+- name: OpenRouter Free Models
+  url: "https://openrouter.ai"
+  pricing_url: "https://openrouter.ai/docs/api-reference/limits"
+  description: "One API for hundreds of models, including a rotating set of free (:free) models."
+  free_tier: Free models are limited to 20 requests per minute and 50 requests per day (1,000 per day after a one-time $10 credit purchase).
+  card_required: false
+  tags:
+  - llm
+  - router
+  - openai-compatible
+- name: Cloudflare Workers AI
+  url: "https://developers.cloudflare.com/workers-ai/"
+  pricing_url: "https://developers.cloudflare.com/workers-ai/platform/pricing/"
+  description: Run open models for text, images, speech and embeddings on Cloudflare's GPU network.
+  free_tier: 10,000 Neurons per day free.
+  card_required: false
+  tags:
+  - llm
+  - embeddings
+  - edge
+- name: Mistral AI
+  url: "https://mistral.ai"
+  pricing_url: "https://mistral.ai/pricing"
+  description: API access to Mistral's open and commercial models.
+  free_tier: Free experiment plan for API access with rate limits (phone verification required).
+  card_required: false
+  tags:
+  - llm
+  - european
+- name: Hugging Face Inference Providers
+  url: "https://huggingface.co/docs/inference-providers"
+  pricing_url: "https://huggingface.co/pricing"
+  description: Serverless access to thousands of models through Hugging Face and partner providers.
+  free_tier: Free accounts get a small amount of monthly inference credits.
+  card_required: false
+  tags:
+  - llm
+  - open-models
+- name: NVIDIA API Catalog
+  url: "https://build.nvidia.com"
+  pricing_url: "https://build.nvidia.com/explore/discover"
+  description: Try and call NVIDIA NIM microservices for popular open models.
+  free_tier: Free API access to hosted models for prototyping, with rate limits.
+  card_required: false
+  tags:
+  - llm
+  - nim
+  - prototyping
+- name: Cohere
+  url: "https://cohere.com"
+  pricing_url: "https://cohere.com/pricing"
+  description: LLMs, embeddings and rerank models for enterprise search and RAG.
+  free_tier: Free trial API key with rate limits for non-production use.
+  card_required: false
+  tags:
+  - embeddings
+  - rerank
+  - rag

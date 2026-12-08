@@ -1,0 +1,71 @@
+name: Suggest a free tool
+description: Suggest a developer tool with a free plan. A bot verifies it and opens a pull request.
+title: 'Add: '
+labels:
+- new-tool
+body:
+- type: markdown
+  attributes:
+    value: Thanks for helping! The tool needs a **free plan that does not expire** (trials don't count) and a public page that describes it.
+- type: input
+  id: name
+  attributes:
+    label: Tool name
+    placeholder: Supabase
+  validations:
+    required: true
+- type: input
+  id: url
+  attributes:
+    label: Website
+    placeholder: https://supabase.com
+  validations:
+    required: true
+- type: input
+  id: plan
+  attributes:
+    label: Free plan page
+    description: The page that shows the free plan (usually Pricing or Plans).
+    placeholder: https://supabase.com/pricing
+  validations:
+    required: true
+- type: dropdown
+  id: category
+  attributes:
+    label: Category
+    options:
+    - ai-apis (AI & LLM APIs)
+    - ai-infra (Vector Databases, ML & AI Infrastructure)
+    - analytics (Analytics & Product Insights)
+    - apis-data (Free APIs & Data)
+    - app-hosting (Backend, Serverless & App Hosting)
+    - auth (Authentication & User Management)
+    - backend-services (Forms, Realtime, Queues & Search)
+    - ci-cd (CI/CD & Build)
+    - databases (Databases)
+    - design (Design, Diagrams & Assets)
+    - dev-tools (IDEs, Cloud Dev Environments & API Tools)
+    - docs-collaboration (Docs, Project Management & Collaboration)
+    - email (Email Sending & Inbound)
+    - monitoring (Monitoring, Logging & Error Tracking)
+    - networking-security (Domains, DNS, Networking & Security)
+    - static-hosting (Frontend & Static Hosting)
+    - storage-cdn (Storage, Media & CDN)
+    - testing-quality (Testing & Code Quality)
+  validations:
+    required: true
+- type: textarea
+  id: free
+  attributes:
+    label: What is free?
+    placeholder: 2 projects, 500 MB database, 50,000 monthly active users
+  validations:
+    required: true
+- type: dropdown
+  id: card
+  attributes:
+    label: Credit card required?
+    options:
+    - 'No'
+    - 'Yes'
+    - Not sure

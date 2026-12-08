@@ -1,0 +1,18 @@
+# Bitbucket Pipelines | https://www.atlassian.com/software/bitbucket/pricing | checked 2026-12-08T15:56:16Z
+Get it Free
+Free
+Free forever for up to 5 users
+$3.65
+Start free trial
+Definitions of user, workspace, build minute, and file storage
+Build minutes measure CI/CD pipeline execution time on Atlassian cloud runners. Total build minutes is calculated based on runner size used, for example, a 5-minute step on a 2× runner would count as 10 build minutes.
+1 GB of file storage is the available storage space, currently through LFS, for media or other large files. This storage space is in addition to 1 GB of storage per repository. You share build minutes and storage with all users on your workspace.
+We accept credit cards (including MasterCard, Visa or American Express) on our secure online order form, which you’ll see at the end of your signup.
+Free, Standard, and Premium plan details
+Bitbucket is free for individuals and small teams with up to 5 users, with unlimited public and private repositories. You also get 1 GB file storage for LFS and 50 build minutes to get started with Pipelines. You share build minutes and storage with all users in your workspace.
+Get a free community or academic subscription
+For academic subscriptions: When you sign up with your academic email address, we’ll automatically convert your account to an unlimited academic plan. If your account doesn't automatically convert, apply to have your institution added.
+Buying additional build minutes and Git LFS
+If you need more build minutes or Git LFS than your plan allows, you can buy additional minutes and storage. Get 1,000 more minutes or 100 GB for $10 a month. Learn more.
+Cloud migration trial
+Events

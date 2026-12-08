@@ -1,0 +1,38 @@
+# Turso | https://turso.tech/pricing | checked 2026-12-08T15:56:16Z
+LoginTry Cloud free
+Try Cloud freeOpen main menu
+Start free, no credit card required. The same architecture carries you from your first prototype to your ten-millionth customer. When a database is as lightweight as a file, creating one costs almost nothing.
+Start for free now
+MonthlyYearly
+Storage
+Monthly Rows Read
+Monthly Rows Written
+Monthly Syncs
+Free
+$0/month
+$4.99/month
+Save $1/month
+Unlimited
++ $0.75 / GB
++ $1 / Billion
++ $1 / Million
++ $0.35 / GB
+$24.92/month
+Save $4.08/month
++ $0.50 / GB
++ $0.80 / Billion
++ $0.80 / Million
++ $0.25 / GB
+$416.58/month
+Save $82.42/month
++ $0.45 / GB
++ $0.75 / Billion
++ $0.75 / Million
++ $0.15 / GB
+Priority Email
+24x7 Priority Email
+Extra storage, reads, writes, and syncs beyond your plan are billed automatically once enabled, at per-unit rates that drop as you scale up.
+Start for free nowTalk to sales→
+Will I be charged if I exceed my plan's usage limits?
+If I hit the limit on one metric, am I blocked from using the others?
+Can I restore a database that was deleted while I was on the Free plan?

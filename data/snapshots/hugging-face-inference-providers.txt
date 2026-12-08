@@ -1,0 +1,103 @@
+# Hugging Face Inference Providers | https://huggingface.co/pricing | checked 2026-12-08T15:56:16Z
+Daily Papers
+Storage Buckets
+Give your personal account or your organization the most advanced platform to build AI.
+$9 /month
+10× private storage capacity
+2× public storage capacity
+$2 of included inference credits monthly
+$20 /month per user
+Get Team (via credit card)
+Data location control with Storage Regions
+Centralized token control and approvals
+$500 /month per user
+Highest storage, bandwidth, and API rate limits
+Storage
+Store your AI models, datasets, Spaces, and Buckets with simple per-TB pricing. Egress and CDN included
+$23
+$15
+$8–12
+$12 /TB/mo
+$18 /TB/mo
+$10 /TB/mo
+$16 /TB/mo
+$9 /TB/mo
+$14 /TB/mo
+$8 /TB/mo
+Explore, experiment, collaborate and build technology with Machine Learning
+The HF Hub is the central place to explore, experiment, collaborate and build technology with Machine
+Build your ML portfolio
+Share your work with the world and build your own ML profile.
+On-demand GPU hardware. Starting at $0.
+→ Get started with Spaces per hour per month
+Hourly price Monthly price
+16 GB
+FREE
+32 GB
+$0.03 $22
+up to 96 GB
+15 GB
+$0.40 $288
+30 GB
+$0.60 $432
+24 GB
+$0.80 $576
+186 GB
+96 GB
+$3.80 $2,736
+62 GB
+48 GB
+$1.80 $1,296
+382 GB
+192 GB
+$8.30 $5,976
+1534 GB
+384 GB
+$23.50 $16,920
+$1.00 $720
+46 GB
+$1.50 $1,080
+92 GB
+$3.00 $2,160
+184 GB
+$5.00 $3,600
+142 GB
+80 GB
+$2.50 $1,800
+568 GB
+320 GB
+$10.00 $7,200
+1136 GB
+640 GB
+$20.00 $14,400
+256 GB
+$2.75 $1,980
+512 GB
+$5.50 $3,960
+1024 GB
+$11.00 $7,920
+2048 GB
+768 GB
+$22.00 $15,840
+Building something cool as a side project? We also offer community GPU grants.
+Dedicated inference, starting at $0.033/hour.
+→ Learn more per hour per month
+CPU Instances Hourly price Monthly price
+$0.03 $24
+$0.07 $48
+$0.13 $96
+$0.27 $193
+$0.54 $386
+$0.06 $43
+$0.12 $86
+$0.24 $173
+$0.48 $346
+Accel Instances Hourly price Monthly price
+$1.95 $1,404
+$12.00 $8,640
+GPU Instances Hourly price Monthly price
+$0.50 $360
+$40.00 $28,800
+Upgrade your HF experience for $9/month.
+Private storage
+Public storage

@@ -1,0 +1,78 @@
+# Azure Pipelines | https://azure.microsoft.com/pricing/details/devops/azure-devops-services/ | checked 2026-12-08T15:56:16Z
+Azure Container Storage
+Free Azure services
+Events and Webinars
+United States – Dollar ($) USD
+Australia – Dollar ($) AUD
+Brazil – Real (R$) BRL
+Canada – Dollar ($) CAD
+Euro Zone – Euro (€) EUR
+India – Rupee (₹) INR
+New Zealand – Dollar ($) NZD
+Taiwan – Dollar (NT$) TWD
+United Kingdom – Pound (£) GBP
+US government entities are eligible to purchase Azure Government services from a licensing solution provider with no upfront financial commitment, or directly through a pay-as-you-go online subscription.
+Important—The price in R$ is merely a reference; this is an international transaction and the final price is subject to exchange rates and the inclusion of IOF taxes. An eNF will not be issued.
+GitHub Copilot code review billed via GitHub AI Credits for Azure DevOps ($-/credit)
+1 Free Microsoft-hosted CI/CD
+1 Free Self-Hosted CI/CD
+1 Microsoft-hosted job with 1,800 minutes per month for CI/CD and 1 self-hosted job with unlimited minutes per month
+$40 per extra Microsoft-hosted CI/CD parallel job and $15 per extra self-hosted CI/CD parallel job with unlimited minutes
+Mac OS Standard – $-/min
+Mac OS XL – $-/min
+Linux 8-core - $-/min
+Linux 16-core - $-/min
+Windows 8-core - $-/min
+Windows 16-core - $-/min
+1 free parallel job with 1,800 minutes
+$40 per extra parallel job with unlimited minutes
+/mo
+1 free parallel job with unlimited minutes
+$15 per extra parallel job with unlimited minutes
+2 GiB free,
+then starting at $2 per GiB
+Code Security: $30 per committer per month
+Secret Protection: $19 per committer per month
+Copilot Autofix provides AI-powered fix suggestions via Code Security with additional charges billed via GitHub AI Credits for Azure DevOps ($-/credit)
+1,800 minutes free with 1 free parallel job
+$40 per parallel job with unlimited minutes
+First 2 GiB free
+$0/extra gigabyte
+$2/extra gigabyte
+$1/extra gigabyte
+$0.5/extra gigabyte
+$0.25/extra gigabyte
+$30/committer/month
+0 - 2 GiB = Free
+2 - 10 GiB = $2 per GiB
+10 - 100 GiB = $1 per GiB
+100 - 1,000 GiB = $0.5 per GiB
+1,000+ GiB = $0.25 per GiB
+$19/committer/month
+First 5 users free,
+then $6 per user per month
+Azure Pipelines: Includes the free offer from INDIVIDUAL SERVICES
+Azure Repos: Unlimited private Git repos
+Azure Artifacts: 2 GiB free per organization
+First 5 users free
+$6/user/month
+$52 per user
+per month
+30 day free trial
+First 5 users free. For additional users, use slider
+Additional users are charged $6/user/month
+$52 per user per month
+$52/user/month
+Visual Studio subscribers get free access to Azure DevOps.
+Subscribers get access to any number of organizations and don't count against your 5 free users.
+Stakeholders (Free)
+Request feedback
+Unlimited Git repositories
+Store 2 GiB free in artifacts
+We guarantee at least 99.9% availability to execute build and deployment operations using the paid Azure Pipelines.
+Availability is calculated over a monthly billing cycle.
+Do I need a credit card to start using Azure DevOps?
+No, a credit card isn’t necessary to get started. When you’re ready to use more services or add more users, we’ll set up your credit card as part of the purchase experience.
+How do the free minutes for CI/CD work?
+Additionally, each Azure DevOps organization gets one free self-hosted agent that can be used to run one parallel job with unlimited minutes. If you need to run more parallel jobs, simply buy more self-hosted pipelines.
+You’ll be charged daily based on the number of users assigned, the number of build and deployment agents you purchased, and your actual usage of other services. The free build and cloud-based load testing reset on the first day of each month.

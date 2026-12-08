@@ -1,0 +1,98 @@
+# Grafana Cloud | https://grafana.com/pricing/ | checked 2026-12-08T15:56:16Z
+free
+Always free
+Perfect for personal projects, exploring new ideas, and early-stage startups. No charges ever.
+Start free
+All Grafana Cloud services, with usage limits
+$19/ month + usage
+Ready for scaling with more retention, basic support, and usage-based pricing.
+Everything in Free plus:
+Unlimited access to all Grafana Cloud services; simply pay as you go above the free tier
+8X5 email support
+$25,000/ year spend commit
+No credit card required
+Actually useful free tier with access to everything that Grafana Cloud has to offer.
+Limited to 10k active series per month
+$6.50/ 1k seriesi
+Platform fee of $19 per month includes:
+10k active series per month then pay as you go
+As low as $3/ 1k series
+Minimum commit of $25,000 per year.
+Limited to 50 GB ingested per month
+$0.050/GB Processi
+$0.400/GBWritei
+$0.100/GBRetaini
+50 GB ingested per month then pay as you go
+8×5 email support
+$0.05/GB Processi
+$0.40/GBWritei
+$0.10/GBRetaini
+Limited to 2,232 host hours & 37,944 container hours per month
+$0.01/ host hour ($7.20/host)i
+$0.0007/ container hour ($0.50/container)i
+2,232 host hours & 37,944 container hours per month then pay as you go (including telemetry generated)
+What exactly is a "Host Hour"?
+When does host hour pricing apply?
+Limited to 2,232 host hours per month
+$0.025/ host hour ($18/host)i
+Limited to 50k sessions per month
+Limited to 10k replay sessions per month
+$0.75/ 1k sessionsi
+$2per 1k replay sessionsi
+50k sessions per month then pay as you go
+10k replay sessions per month then pay as you go
+Limited to 2,232 host hours (3 database hosts)
+Telemetry usage counts toward Grafana Cloud free tier allowances
+$0.07/ host hour (~$51 / host)i
+2,232 database host hours, then pay as you go
+What exactly is a "Host Hour" for Database Observability?
+Your AI teammate for Grafana Cloud — ask questions, build dashboards, run investigations, and automate routine work, from Grafana, Slack, your terminal, or your pocket.
+Limited to 3 active AI users per month (40M tokens / user / mo) & 25M tokens per month for system-initiated usage
+$20/ active AI user (includes 40M tokens per user)i
+$2/ 1M tokens (for additional tokens)
+3 active AI users per month (40M tokens / user / mo) & 25M tokens per month for system-initiated usage, then pay as you go
+What consumes my tokens?
+Does using gcx or the Grafana MCP server consume my tokens?
+Does Assistant Search consume my tokens?
+What is an AI token?
+Automatically triggered investigations (alerts, incidents) draw from the system-initiated token pool (25M tokens per month)
+Investigations you run yourself count toward per-user Assistant allowances (40M tokens / user / mo)
+$2/ 1M tokens (beyond included allowances)
+No separate subscription — pay only for the tokens investigations consume
+25M tokens per month for system-initiated usage & 40M tokens per active AI user per month, then pay as you go
+Investigation reports, history, and IRM webhook triggers included — no per-seat or per-investigation fee
+How many tokens does an investigation use?
+What is a token?
+Watcher runs and calibrations draw from the system-initiated token pool (25M tokens per month)
+$2/ 1M tokens
+25M tokens per month for system-initiated usage, then pay as you go
+How many tokens does a watcher use?
+Do investigations started by a watcher consume tokens?
+Limited to 30k generations per month & 25M tokens per month for system-initiated usage (Evals & Guards)
+$1.50/ 1k generationsi
+$2/ 1M tokens (for Evals & Guards)
+30k generations per month & 25M tokens per month for system-initiated usage (Evals & Guards), then pay as you go
+When am I charged for tokens?
+Limited to 100k API test executions & 10k browser test executions per month
+$5/ 10k API test executionsi
+100k API test executions & 10k browser test executions per month then pay as you go
+How do I estimate the number of test executions?
+$50/ 10k browser test executionsi
+Limited to 500 virtual user hours per month
+$0.15/ virtual user houri
+500 virtual user hours per month then pay as you go
+Virtual user hour pricing goes down with volume. See how much with our calculator.
+What is a virtual user hour (VUh)?
+What limitations are there in the free tier?
+Limited to 3 active users per month
+$8/ active useri
+3 active users per month then pay as you go
+Does the Cloud Pro Pay As You Go plan include Enterprise plugins?
+$55 / user with Enterprise Pluginsi
+Limited to 3 active IRM users per month
+$20/ active IRM useri
+3 active IRM users per month then pay as you go
+What's in the free tier?
+Our Projects
+Events
+Grafana Pricing | Free, Pro, Enterprise | Grafana Labs

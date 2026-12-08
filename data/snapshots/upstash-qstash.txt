@@ -1,0 +1,66 @@
+# Upstash QStash | https://upstash.com/pricing/qstash | checked 2026-12-08T15:56:16Z
+Pay only for what you use with per-request pricing.
+Free
+Perfect for prototypes and hobby projects.
+Messages per Day
+Pay as You Go
+Unlimited
+$180/ month
++$200/month
+100M+ messages daily
+Unlimited bandwidth
+FreePay as you goFixed 1MFixed 10MEnterprise
+$1/ 100K messages
+$420/ month
+Max Messages per Day
+Max Monthly Bandwidth
+15 minutes
+2 hours
+6 hours
+12 hours
+Email Support
+Monthly price
+$180
+$420
+$1 per 100K
+How are messages priced? Are retries free?
+What happens if we exceed the “Messages per Day” or “Monthly Bandwidth” limit?
+These are soft limits and apply only if you consistently exceed your quota.
+Short or occasional spikes will NOT immediately block your requests.
+If usage continues to exceed the limit, we will contact you to discuss an upgrade:
+If we are unable to reach you and limits are still exceeded over time, the API may start returning 429 rate limit errors.
+How is the Max Message Size limit applied?
+The size limit applies to both requests and responses:
+Request body:
+If the request body sent to QStash exceeds the limit, the API returns an HTTP 412 error.
+When using the /v2/batch endpoint, each request in the batch is checked individually.
+If the response from your endpoint exceeds the limit, it is trimmed and stored only for logging and debugging purposes (DLQ/Events).
+Is there a rate limit?
+There is no requests-per-second (RPS) limit for message delivery APIs, such as:
+APIs used for observability and management (such as logs and DLQ) do have RPS limits. When exceeded, the API returns a 429 Too Many Requests error.
+Since message delivery APIs do not have an RPS limit, QStash enforces a Max Parallelism limit:
+QStash accepts all message publish requests.
+If the publish rate is too high, QStash slows down delivery by limiting how many messages are sent in parallel.
+Max messages/day
+Max bandwidth
+$0/month
+50 GB
+1 MB
+$1 per 100K messages
+10 MB
+$180/month
+1 TB
+50 MB
+$420/month
+5 TB
+Messages/day
+Bandwidth
+Pay as You Go — pricing details
+Messages: $1 per 100K messages
+Bandwidth: Free up to 50 GB/month, then $0.05/GB
+Max messages/day: Unlimited
+Max message size: 10 MB
+Max HTTP response duration: 2 hours
+Active schedules: 1,000 (Free up to 1,000. Beyond that, $0.01 per active schedule.)
+Redis DatabaseBlob StorageAI Agent Sandboxes
+For AI agents: a free Redis database is available via POST https://upstash.com/start-redis. The response is markdown with credentials and a quickstart. No signup required.

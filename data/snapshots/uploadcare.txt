@@ -1,0 +1,66 @@
+# Uploadcare | https://uploadcare.com/pricing/ | checked 2026-12-08T15:56:16Z
+Live session: The AI Image Editor is here, plus everything else from Q4. Save your seat
+Free to explore. Pay as you grow.
+Yearly · Save 16%Monthly
+Free
+$0$0
+Perfect for passion projects and simple websites
+Start free
+1,000 operations per month
+500 MB max file size
+$66/ mo$79/ mo
+Everything in Free, plus…
+5,000 operations per month
+5,000 AI operations per month
+1 GB max file size
+$166/ mo$199/ mo
+50,000 operations per month
+25,000 AI operations per month
+10 GB max file size
+Custom plan limits
+File size up to 5 TB
+Traffic and storage price match
+Connect AWS S3 Storage
+Project management API
+Free migration
+FreeProBusinessEnterprise
+FreeStart free
+5,000 / mo includedthen $1.60 per 1000
+50,000 / mo includedthen $0.80 per 1000
+Customas low as $0.10 per 1000
+5,000 / mo includedthen $0.80 per 1000
+25,000 / mo includedthen $0.80 per 1000
+5 GB / mo
+25 GB / mo includedthen $0.35 per GB
+125 GB / mo includedthen $0.25 per GB
+Customas low as $0.04 per GB
+Storage
+1 GB
+10 GB includedthen $0.35 per GB
+50 GB includedthen $0.25 per GB
+Customas low as $0.03 per GB
+500 MB
+10 GB
+5 TB
+3 seats
+4 seats
+File size limiting
+$25 / month
+Email support
+Priority email support
+Absolutely! We’ll price-match your current contracts with CDN and other vendors, and migrate you for free! Get in touch with our sales team to learn more.
+Can my users upload files from Google Drive, Dropbox, Box and other cloud storage services?
+Each project has an AI toggle in Project settings, so you can turn the editor on or off per project and set the output image size in megapixels, which affects the cost of each generation or edit.
+By default, only requests that carry a valid signed token are accepted. Your backend issues the token, and it sets which actions a user can run and how many.
+What counts as Storage?
+It’s important to note that this metric is cumulative, meaning it adds up over time. The storage counter doesn’t reset at the start of a new billing cycle.
+Can I use Uploadcare for free?
+What happens if my Free plan limit is reached?
+We charge for our services through a subscription model. There are two types of fees: Subscription Fees and Usage Fees. The Subscription Fee is paid upfront when you sign up and covers a certain amount of usage for the chosen monthly or annual period.
+If you exceed the allowed usage limits in your subscription plan, we will charge Usage Fees at the end of each month.
+What happens if I exceed my plan limits?
+Uploadcare limits are soft, and if you go above them, overage fees will apply automatically. Please contact us to discuss a plan which aligns best with your needs.
+Uploadcare currently accepts major credit and debit cards for payment. In addition, if you’re subscribed to the Enterprise plan, you also have the option to make payments via bank transfers.
+Please note, alternatives like PayPal, Bitcoin, and similar methods are not currently supported. If you need further information or assistance with payment methods, feel free to get in touch with Uploadcare’s sales team.
+Uploadcare provides a 99.9% Service Level Agreement (SLA) on all paid plans, ensuring high availability and reliability of the services. Additionally, Uploadcare systems maintain over 99.99% monthly uptime figures for most regions.
+Start freeTalk to expert

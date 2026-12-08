@@ -1,0 +1,53 @@
+# Aiven | https://aiven.io/pricing | checked 2026-12-08T15:56:16Z
+Free tier
+Free tools
+View all free tools
+Get building
+Aiven's pricing is all-inclusive and transparent, providing you with the confidence and ease to forecast monthly expenses without any surprises from variable costs.
+Free
+$0/month
+1 GB RAM per VM
+1 GB total storage
+$5/month
+8 GB total storage
+Hobbyist
+$12/month
+$0.02/hour
+$75/month
+$0.10/hour
+4-192 GB RAM per VM
+80 GB-11 TB total storage
+$180/month
+$0.25/hour
+$270/month
+$0.37/hour
+Data retention is only limited by storage, with the exception of Free plan. For information about annual discount or plan capacity beyond the listed plans, please contact us
+1 GB
+4-192 GB
+Total storage
+8 GB
+80 GB-11 TB
+Limited
+Add or remove additional storage to meet your growing business needs
+Support through email with best-effort responses during the same or next business day
+You pay an hourly rate per service. That rate covers the managed data service itself, the underlying cloud infrastructure, and everything Aiven does to keep it running: provisioning, monitoring, local backups, version upgrades, security patching, and 24/7 reliability operations.
+Your bill changes only when you change something: choose a larger plan, add extra storage, spin up additional services, upgrade your support tier, or enable BYOC. Services are billed by the hour and invoiced monthly, so you only pay for what you actually run.
+Automated backups and storage retention
+Does Aiven offer a free plan?
+Free plans do not have any time limitations. However, Aiven reserves the right to shut down services if we believe they violate the acceptable use policy or are unused for an extended period of time. For more details, check out our documentation.
+If you need more memory or access to more advanced features, try a free 30-day trial.
+Yes, in fact it's very common for Aiven customers to provision multiple services to develop real-time application platforms using Kafka, Postgres, and Valkey or build an operational analytics stack with Kafka, OpenSearch, and Clickhouse.
+See our case studies page to learn what you can build with Aiven, and contact sales to ask about Aiven solutions.
+Annual commitments and prepaid discounts: Available for eligible customers. Committing to usage upfront typically unlocks better pricing than pay-as-you-go.
+Running open source databases and streaming services yourself looks free until you price in everything it actually requires.
+The software license is free. The operational burden is not.
+Cloud compute and storage
+You build and test it; failures are on you
+Studies consistently put the fully-loaded engineering cost of self-managing a production database or streaming cluster at $150,000–$300,000+ per year per service, when you factor in salary, on-call, and incident time.
+Aiven replaces all of that operational work with a single hourly rate. Your engineers stop being infrastructure operators and start being builders again.
+This is meaningfully different from hyperscalers, where even basic technical support often costs a fixed monthly percentage of your cloud bill, meaning your support cost grows automatically as you scale, regardless of whether you use it.
+Aiven Runtime bills like every other Aiven service: an hourly rate for your plan, starting when your app is created and running until you power it off or delete it. There's no separate charge for build time or idle periods.
+Billing will move to usage-based, including active app runtime, plus applicable storage and network egress costs.
+STOP MANAGING, START BUILDING
+Events
+Events calendar

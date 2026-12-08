@@ -1,0 +1,86 @@
+# Postman | https://www.postman.com/pricing/ | checked 2026-12-08T15:56:16Z
+Design & Build
+Events
+Contact SalesSign InSign Up for Free
+Pay monthlyPay annually (Save up to 25%)
+Free
+For individuals building and testing APIs
+per month
+100 AI credits
+per month (billed annually)
+Everything in Free, and:
+400 AI credits / month
+Unlimited private NPM packages & library
+Unlimited custom domains
+For teams building and shipping APIs together
+$19
+per user/month (billed annually)
+400 AI credits / user / month
+Unlimited workspace & collection viewers
+For organizations building, managing, and distributing APIs at scale
+800 AI credits / user / month (pooled)
+Unlimited private and Partner workspaces
+Postman AI credits
+$0.05 / credit
+$0.04 / credit
+$0.035 / credit
+Free, 24 hr refresh
+1,000 / month, then $0.01 / query
+5,000 / month, then $0.01 / query
+Reusable requests
+Test data storage
+Unlimited manual Flows
+Automated API testing (Unlimited, Collection Runner)
+Unlimited local performance testing
+$0.04 / VuH
+25 credits / month
+50 credits / month
+100 credits / team / month
+500 credits / team / month
+API monitoring (per team, per month)
+1,000 requests
+10,000 requests
+Custom domains (unlimited)
+Unlimited
+Calls to Postman API (monthly)
+Community & Email
+$6 per user/month
+Organization-level add-on. Must be enabled for all licensed users. Included with Enterprise plans. Not available on Free or Solo. SCIM provisioning not included.
+Enable domain capture to automatically route corporate email logins into your managed Enterprise organization.
+Detect Postman usage across your company network regardless of the email address used to authenticate (Account Discovery).
+Contractual SLAs – 1-hour response for critical issues, 4-hour for major degradation.
+Usage-Based Services
+Extend your API development and testing with pay-as-you-go capabilities on paid plans only. Usage-based pricing lets you start small and scale intentionally.
+AI Credits
+Flows Credits
+Each paid plan includes a monthly allotment of AI credits to power AI-driven actions across Postman including generating requests, writing tests, updating documentation, and executing workflow steps.
+If you exceed your included credits, you can continue using Postman AI with pay-as-you-go pricing when enabled by your Billing Admin. Enterprise customers can contact Sales to discuss volume pricing options.
+AI credits can be used to:
+$20 per 50,000 requests / team / month
+Track request volume and trends over time
+Each plan includes a monthly allotment of Flows credits. If you exceed your included credits, usage can continue with pay-as-you-go pricing when enabled by your Billing Admin. Enterprise customers can contact sales to discuss volume pricing.
+Flows credits power API orchestration and automation steps within Postman Flows.
+Use Flows to design and run API-driven workflows across systems using a visual builder. Credits are consumed as flows execute and perform usage-based operations.
+$1 per 1000 Flows credits
+Run performance tests on Postman-hosted infrastructure so load is not limited by your local machine.
+Scale virtual users beyond local machine limits
+$0.04 per virtual user hour
+Postman is priced per user, per month, with discounts for annual billing. Plans are designed around how you work:
+Free and Solo are single-player plans.
+Some capabilities are usage-based, and a small number of security features are available as add-ons.
+What's the difference between Free and Solo?
+Free supports core solo API development and testing for individual developers.
+Solo builds on that foundation with higher limits, expanded AI usage, and automation for developers who want to move faster on their own.
+Free is for basic solo API work
+Existing Basic customers will move to the Team plan over time, which is designed for collaborative API work. Certain custom plans will continue to be available for eligible customers for a limited period, including their current pricing and features.
+All plans include access to Postman AI, with usage limits that vary by plan.
+Free includes limited AI usage
+Solo and Team include higher per-user limits
+What does "usage-based" pricing mean?
+Usage-based pricing, available on any paid plan, helps keep entry costs predictable while fairly supporting higher-scale use cases. You can see consumption costs above this FAQ section.
+We'll notify you as you approach usage limits.
+Additional usage may be billed on eligible paid plans where pay-as-you-go is enabled.
+Or the specific usage-based feature may pause until the next billing cycle.
+You can find details for each service in the Usage-based services section above, or in our documentation.
+Yes. Teams can trial Enterprise features to evaluate advanced collaboration, security, and governance before upgrading.
+Sign up for Free

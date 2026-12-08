@@ -1,0 +1,23 @@
+# BrowserStack Open Source | https://www.browserstack.com/open-source | checked 2026-12-08T15:56:16Z
+Requestly
+Deliver bug-free web experiences
+Deliver bug-free app experiences
+Stable builds & faster releases
+Events
+Unlimited access for open source
+Free Trial
+You move new ideas forward and make software better for everyone. Get lifetime access to test your open source project on 3500+ browsers and devices.
+Email ID
+Project Info
+Project URL
+Unlimited testing on desktop and mobile: Live, Automate and Percy
+Program membership lasts for the duration of your projects.
+Every pull-request and commit to Ember.js keeps our browser-support commitments. Testing supported browsers on BrowserStack allows us to develop faster and accept contributions without worrying we may accidentally break support.
+Sign up for a Free Trial
+Before BrowserStack, it took eight test engineers a whole day to test. Now it takes an hour. We can release daily if we wanted to.
+Our team will get in touch with you within 12 hours
+Email
+Business email
+Request received!
+Live events with industry experts
+View Events

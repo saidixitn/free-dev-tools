@@ -1,0 +1,113 @@
+category:
+  slug: networking-security
+  name: Domains, DNS, Networking & Security
+  emoji: 🛡️
+  description: Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects.
+tools:
+- name: Cloudflare DNS
+  url: "https://www.cloudflare.com/application-services/products/dns/"
+  pricing_url: "https://www.cloudflare.com/plans/"
+  description: Fast, authoritative DNS with DNSSEC and a free plan.
+  free_tier: "Free plan: unlimited DNS queries and records for your domains."
+  card_required: false
+  tags:
+  - dns
+  - dnssec
+- name: Let's Encrypt
+  url: "https://letsencrypt.org"
+  pricing_url: "https://letsencrypt.org/about/"
+  description: Free, automated certificate authority for TLS/SSL certificates.
+  free_tier: Completely free TLS certificates, automated with ACME clients.
+  card_required: false
+  tags:
+  - ssl
+  - tls
+  - certificates
+- name: deSEC
+  url: "https://desec.io"
+  pricing_url: "https://desec.io"
+  description: Free, secure DNS hosting with DNSSEC by default and a REST API.
+  free_tier: Free DNS hosting for your domains, run by a non-profit.
+  card_required: false
+  tags:
+  - dns
+  - dnssec
+  - non-profit
+- name: is-a.dev
+  url: "https://www.is-a.dev"
+  pricing_url: "https://github.com/is-a-dev/register"
+  description: Free is-a.dev subdomains for developers, registered with a pull request.
+  free_tier: Free subdomain for personal developer sites and portfolios.
+  card_required: false
+  tags:
+  - subdomain
+  - portfolio
+- name: Cloudflare Tunnel
+  url: "https://www.cloudflare.com/products/tunnel/"
+  pricing_url: "https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/"
+  description: Expose local or private services to the internet without opening ports.
+  free_tier: Free to use with a Cloudflare account.
+  card_required: false
+  tags:
+  - tunnel
+  - localhost
+  - zero-trust
+- name: Cloudflare Zero Trust
+  url: "https://www.cloudflare.com/zero-trust/"
+  pricing_url: "https://www.cloudflare.com/plans/zero-trust-services/"
+  description: Access control, secure web gateway and VPN replacement.
+  free_tier: Free plan for up to 50 users.
+  card_required: false
+  tags:
+  - zero-trust
+  - vpn
+  - access
+- name: ngrok
+  url: "https://ngrok.com"
+  pricing_url: "https://ngrok.com/pricing"
+  description: Secure tunnels to localhost for webhooks, demos and testing.
+  free_tier: Free plan with one static domain and a monthly data transfer allowance.
+  card_required: false
+  tags:
+  - tunnel
+  - localhost
+  - webhooks
+- name: Tailscale
+  url: "https://tailscale.com"
+  pricing_url: "https://tailscale.com/pricing"
+  description: WireGuard-based mesh VPN that connects your devices and servers.
+  free_tier: Personal plan free for up to 3 users and 100 devices.
+  card_required: false
+  tags:
+  - vpn
+  - wireguard
+  - mesh
+- name: Snyk
+  url: "https://snyk.io"
+  pricing_url: "https://snyk.io/plans/"
+  description: Security scanning for dependencies, code, containers and IaC.
+  free_tier: Free plan with a monthly allowance of open-source, code and container tests.
+  card_required: false
+  tags:
+  - sca
+  - sast
+  - dependencies
+- name: GitGuardian
+  url: "https://www.gitguardian.com"
+  pricing_url: "https://www.gitguardian.com/pricing"
+  description: Secrets detection for code repositories and CI.
+  free_tier: Free for individual developers and small teams (up to 25 developers).
+  card_required: false
+  tags:
+  - secrets
+  - scanning
+- name: Socket
+  url: "https://socket.dev"
+  pricing_url: "https://socket.dev/pricing"
+  description: Supply chain security that detects risky and malicious open-source packages.
+  free_tier: Free plan for open source and small teams with GitHub app integration.
+  card_required: false
+  tags:
+  - supply-chain
+  - npm
+  - pypi

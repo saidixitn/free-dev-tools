@@ -1,0 +1,122 @@
+# MailerSend | https://www.mailersend.com/pricing | checked 2026-12-08T15:56:16Z
+Email API
+Inbound email routing
+Marketing emails
+Email verification
+Email validation API
+Email activity
+Create emails
+Drag & drop builder
+HTML builder
+Rich-text email editor
+Dynamic email templates
+Email split testing
+Email for SaaS
+Email for agencies
+Email for e-commerce
+Send bulk emails
+Personalize emails
+Process inbound emails
+Email Templates
+Free HTML templates
+Transactional email glossary
+Try for free
+14 days free to integrate, send and validate
+Start your free trial and get access to all Professional plan features, then subscribe to a plan when you’re ready.
+How many emails do you plan to send?
+Free
+Pay monthly
+/month
+€25
+£25
+emails /month
+SMS /month
+$1.30
+€1.20
+£1.03
+/1,000 emails
+Start free trial
+Try Professional features free for 14 days
+All in Starter, plus:
+Usage limits
+500,000 daily API requests
+Starter
+All in Hobby, plus:
+5 seats
+100,000 daily API requests
+Hobby
+For personal projects and side hustles
+$67.20 billed yearly
+€5.15
+€61.83 billed yearly
+£4.43
+£53.18 billed yearly
+$7.00
+€6.44
+£5.53
+$1.50
+€1.50
+£1.50
+All in Free, plus:
+Bulk emailing
+1,000 daily API requests
+For occasional email testing and sending
+Get started for free — includes:
+500 emails /month
+Email API and SMTP relay
+Email threads support
+Drag & Drop email builder
+$5.60
+Daily API requests
+Unlimited
+Email activity data retention
+1 domain (30-day free trial)
+7 days (30-day free trial)
+User seats
+1 user seat + 1 accountant role
+Priority email support
+Email support
+Limited
+Learn more about plan limits.
+Try the Professional plan for free
+Explore every MailerSend feature free for 14 days without committing to a plan; no automatic subscription when your trial ends.
+Start your free trial
+All MailerSend plans can access Email Verification. Domain spaces and Phone numbers are available for Starter, Professional, and Enterprise plans. Dedicated IPs are available for Enterprise accounts that send over 100K emails/week.
+$/1,000
+Verify email addresses in bulk or real-time.
+How many credits do you need?
+per credit
+$4.00
+$2.00
+From $5.00
+For Professional plans that need to monitor more than 10 domains, plus Starter plans.
+You can pay for your MailerSend subscription via credit/debit card or PayPal. The option to pay via bank transfer is available for Professional and Enterprise plans. If you're interested in paying via bank transfer, contact our support team.
+Are there any limits to the free trial?
+What is the trial domain?
+The trial domain is a free domain you can use to conveniently test out MailerSend before adding and verifying your own domain.
+Why do you need my credit card details for the Free plan?
+You won't be charged for anything on the Free plan; we just ask that you provide this information to prevent abuse of the platform.
+What are extra emails?
+MailerSend ensures you can keep sending emails if you reach your monthly subscription quota. For example, an $68 subscription includes 100,000 emails on the Starter plan. Any extra email sent above that allowance has a cost of $1.30 for a block of 1,000 emails.
+What if I hit a limit on my Free plan?
+Our Free plan has a few limits per account: 1 template, 1 domain, 1 user (plus 1 accountant), 1 API token, 1 webhook, and 100 daily requests. To increase your limits, and have the full MailerSend experience, you will need to upgrade to a Hobby, Starter or Professional plan.
+Is there a trial period?
+Yes, MailerSend offers a 2-week free trial period of the Professional plan so you can fully evaluate the fit for your use case before committing to a plan. The trial gives you access to all MailerSend features, with 500 emails/month.
+What happens when my free trial expires?
+Once your free trial expires, you won’t be charged or automatically upgraded. Instead, you’ll be transferred to the Free plan. We’ll never charge you unless you follow the steps to upgrade to a paid plan.
+What are the advantages of using the trial domain?
+How does the Free plan work?
+Once your account is approved, you can subscribe to a Free plan. This plan lets you send up to 500 emails per month for free!
+Simply go to the Plan and billing page and enter your organization’s address and credit card information to complete your subscription. The billing period starts right after you enter your credit card details.
+The number of emails that you have sent automatically resets every 30 days.
+How does the Hobby / Starter / Professional plan work?
+Once your account is approved, you can pick a Hobby, Starter or Professional plan to match the number of emails that you send every month. Save money as you send more emails!
+In addition to all the features of the Hobby plan, Starter and Professional plans enjoy multiple sending domains, more templates, webhooks and API tokens, plus 30 days of log retention (Professional), and live chat support.
+Subscribe to a Hobby, Starter or Professional plan by choosing a monthly plan on the Plan and billing page. Then enter your organization’s details and credit card information to complete your purchase.
+If you exceed the monthly quota of your plan, don’t worry—you can continue sending emails without disruption. These will be charged at an additional low cost per 1,000 emails (applies to all plans). The number of emails that you have sent automatically resets every 30 days.
+If you no longer wish to use MailerSend, you may cancel at any time. Your subscription will remain active for the remainder of that month's billing cycle, at the end of which you will receive a final charge for any additional emails sent outside of your current plan’s allowance.
+Yes! Both the Hobby and Starter plans include up to 5 users while Professional and Enterprise plans offer unlimited user seats. What's more, you can assign each user a role or give them custom access permissions.
+Transactional emails
+Email delivery
+Sign up for our monthly newsletter and MailerSend updates.
+Look for a confirmation email shortly to complete your subscription.

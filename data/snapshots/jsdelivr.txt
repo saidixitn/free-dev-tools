@@ -1,0 +1,21 @@
+# jsDelivr | https://www.jsdelivr.com/terms | checked 2026-12-08T15:56:16Z
+We are Volentio JSD Limited ("us", "we", or "our") (trading as jsDelivr), a company registered in England and Wales under company registration number 14984373. Our registered office is at Suite 2a1, Northside House, Mount Pleasant, Barnet, England, EN4 9EB.
+Previously served immutable files may be retained in permanent storage even after upstream deletion. We do not accept removal requests simply because a package or version was unpublished, deleted upstream, or is no longer needed.
+using jsDelivr CDN is free for both personal and commercial use,
+there are no limits on bandwidth or number of requests,
+we will provide a reasonable level of support via GitHub issues and email for urgent and private matters.
+4. Hard Limits and Restrictions (jsDelivr CDN)
+To maintain the performance and security of jsDelivr CDN, we have various limits and restrictions in place. These may include but are not limited to:
+When requesting a resource that does not meet these limits, you will get an error response indicating the reason. The limits are set considerably higher than needed for most projects and may be further increased or removed for legitimate projects on request.
+5. Soft Limits and Recommendations (jsDelivr CDN)
+These limits are not automatically enforced by us, but you agree not to exceed them.
+For projects using our GitHub proxy:
+We recommend that the number of actively accessed files per repository does not exceed 10 000. If you have considerably more files, a custom proxy endpoint for your project may be a better fit.
+The soft limit for the number of files per repository is 100 000.
+These recommendations are not automatically enforced by our Service but may indicate whether a project falls within the Permitted or the Prohibited use when it is not immediately clear. We recommend that each project:
+running an image hosting website and using jsDelivr CDN as a storage for all uploaded images,
+We recognize that there are legitimate projects that consist of a large number of files, and these are not considered abuse. For example: icons packs, apps, or games with a large number of assets.
+Scraping large amounts of otherwise infrequently accessed content. jsDelivr CDN is designed to cache and serve a subset of available files repeatedly. Requesting unique files across hundreds of packages or repositories for more than a few minutes may be considered abuse.
+Trying to bypass our limits or restrictions in any way. We will be happy to remove limits or provide custom solutions for legitimate projects.
+12. Limitation of Liability
+By email: legal@jsdelivr.com

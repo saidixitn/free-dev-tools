@@ -1,0 +1,15 @@
+# Playwright | https://github.com/microsoft/playwright | checked 2026-12-08T15:56:16Z
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+Build
+Build with Copilot
+Events & webinars
+Pull requests18 (18)
+page.getByLabel('Email')
+await page.context().storageState({ path: 'auth.json' });
+test.use({ storageState: 'auth.json' });
+Tracing. Capture execution traces, screenshots, and videos on failure. Inspect every action, DOM snapshot, network request, and console message in the Trace Viewer:
+Playwright CLI is a command-line interface for browser automation designed for coding agents. It's more token-efficient than MCP — commands avoid loading large tool schemas and accessibility trees into the model context.
+It uses element refs like e5 and e10 to click, type, and interact — deterministically and without visual ambiguity. Tools cover navigation, form filling, screenshots, network mocking, storage management, and more.
+Intercept network requests:
+Trace Viewer integration. Enable "Show Trace Viewer" in the sidebar to get a full execution trace after each test run — DOM snapshots, network requests, console logs, and screenshots at every step.

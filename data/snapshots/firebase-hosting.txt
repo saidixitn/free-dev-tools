@@ -1,0 +1,114 @@
+# Firebase Hosting | https://firebase.google.com/pricing | checked 2026-12-08T15:56:16Z
+Build
+Go to Build
+Build Products
+Cloud Storage
+if eligible, get $300 in free credit
+Generous no-cost usage limits
+Pay as you go
+No-cost, subject to quotas and limits that vary based on attestation provider.
+Outgoing bandwidth
+No-cost up to 10 GiB/month, then
+$0.20/GiB
+$0.15/GiB
+Storage
+No-cost up to 5 GB
+Then $0.10/GB
+Cloud Build
+Cloud Build pricing
+to estimate project costs.
+Monthly active users
+Monthly active users - SAML/OIDC
+1 GiB total
+No-cost up to 1 GiB total
+10 GiB/month
+No-cost up to 10 GiB/month
+20K writes/day
+No-cost up to 20K writes/day
+50K reads/day
+No-cost up to 50K reads/day
+20K deletes/day
+No-cost up to 20K deletes/day
+40K write units/day
+No-cost up to 40K write units/day
+50K read units/day
+No-cost up to 50K read units/day
+50K realtime update units/day
+No-cost up to 50K update units/day
+Invocations
+No-cost up to 2M/month
+Then $0.40/million
+GB-seconds
+No-cost up to 400K/month
+No-cost up to 200K/month
+No-cost up to 5 GB/month
+Then $0.12/GB
+Cloud Build minutes
+No-cost up to 120 min/day
+Then $0.003/min
+Container storage in
+No-cost up to 500MB of storage
+No-cost limits are enforced daily and refreshed at midnight. On the Blaze plan, fees are based on usage volume:
+For the default *.firebasestorage.app bucket and any additional buckets, fees are processed as Google Cloud Storage usage fees.
+GB stored
+Then $0.026/GB
+GB downloaded
+No-cost up to 1 GB/day
+No-cost up to 20K/day
+Then $0.05/10K
+No-cost up to 50K/day
+Then $0.004/10K
+.firebasestorage.app
+No-cost up to 5 GB-months
+Cloud Storage pricing
+No-cost up to 100 GB/month
+No-cost up to 5K/month
+No-cost up to 50K/month
+Multiple buckets per project
+330 MiB/day
+during 3-month trial
+8,300K/day
+No-cost up to 250K operations per month
+Then $0.90 per million operations
+no-cost trial.
+Limit 1 per project.
+If you have not upgraded your project to a paid plan (Blaze) by the end of your trial, your instance will be archived. After an additional 90 days, it will be deleted.
+no-cost trial
+starting as low as $9.37 / month
+10 GB
+No-cost up to 10 GB
+360 MB/day
+No-cost up to 360 MB/day
+Then $0.15/GB
+Multiple sites per project
+You can create multiple database instances to go beyond the 200K concurrent limit. See
+1 GB
+No-cost up to 1 GB
+Then $5/GB
+10 GB/month
+(equivalent to ~10 GB/month)
+Then $1/GB
+Multiple databases per project
+Fetch Requests
+Up to 100,000 per day per project
+No-cost up to 100,000 per day per project.
+Then, $0.000006 per request
+($0.06 / 10K requests)
+per day per project
+$0.000001 per request
+($0.01 / 10K requests)
+Quotas and Limits
+Remote Config Quotas and Limits
+10 tests/day
+No-cost up to 60 min/day
+Then $1/device/hour
+5 tests/day
+No-cost up to 30 min/day
+Then $5/device/hour
+30 no-cost minutes per project, per month
+limits
+Export project data to BigQuery
+Firebase is deeply integrated with Google Cloud, allowing you to use Google's Infrastructure-as-a-Service directly within your Firebase project. See
+No-cost usage on Blaze plan is calculated daily. Details differ slightly for Cloud Functions, Phone Auth, and Test Lab.
+No-cost usage quotas apply at the project-level, not at the app-level or for individual resources.
+Use our pricing calculator to get an estimate for your monthly costs on the Blaze plan. If eligible, you'll get $300 in free credit when you upgrade to the Blaze plan.

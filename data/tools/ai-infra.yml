@@ -1,0 +1,90 @@
+category:
+  slug: ai-infra
+  name: Vector Databases, ML & AI Infrastructure
+  emoji: 🧠
+  description: Vector search, LLM observability, notebooks and GPU compute you can start using for free.
+tools:
+- name: Pinecone
+  url: "https://www.pinecone.io"
+  pricing_url: "https://www.pinecone.io/pricing/"
+  description: Managed vector database for semantic search and RAG.
+  free_tier: Starter plan with 2 GB storage and monthly read and write unit allowances.
+  card_required: false
+  tags:
+  - vector-db
+  - rag
+- name: Qdrant Cloud
+  url: "https://qdrant.tech"
+  pricing_url: "https://qdrant.tech/pricing/"
+  description: Open-source vector search engine with a managed cloud.
+  free_tier: Free 1 GB cluster, no card required.
+  card_required: false
+  tags:
+  - vector-db
+  - open-source
+- name: Zilliz Cloud
+  url: "https://zilliz.com/cloud"
+  pricing_url: "https://zilliz.com/pricing"
+  description: Managed Milvus vector database.
+  free_tier: Free plan with serverless clusters and a storage allowance.
+  card_required: false
+  tags:
+  - vector-db
+  - milvus
+- name: Upstash Vector
+  url: "https://upstash.com/vector"
+  pricing_url: "https://upstash.com/pricing/vector"
+  description: Serverless vector database with per-request pricing.
+  free_tier: Free plan with a daily query and update allowance.
+  card_required: false
+  tags:
+  - vector-db
+  - serverless
+- name: Langfuse Cloud
+  url: "https://langfuse.com"
+  pricing_url: "https://langfuse.com/pricing"
+  description: Open-source LLM engineering platform for tracing, evals and prompt management.
+  free_tier: Hobby plan with a monthly allowance of observation units and 2 users; self-hosting is free.
+  card_required: false
+  tags:
+  - llm-observability
+  - open-source
+- name: LangSmith
+  url: "https://www.langchain.com/langsmith"
+  pricing_url: "https://www.langchain.com/pricing"
+  description: Tracing, evaluation and monitoring for LLM applications.
+  free_tier: Developer plan for one seat with a monthly allowance of base traces.
+  card_required: false
+  tags:
+  - llm-observability
+  - evals
+- name: Google Colab
+  url: "https://colab.research.google.com"
+  pricing_url: "https://colab.research.google.com/signup"
+  description: Hosted Jupyter notebooks with free access to GPUs and TPUs.
+  free_tier: Free notebooks with access to GPUs when available, subject to usage limits.
+  card_required: false
+  tags:
+  - notebooks
+  - gpu
+  - python
+- name: Kaggle Notebooks
+  url: "https://www.kaggle.com/code"
+  pricing_url: "https://www.kaggle.com/docs/notebooks"
+  description: Free cloud notebooks with GPUs and TPUs, plus public datasets.
+  free_tier: Free weekly GPU and TPU quota (around 30 GPU hours per week).
+  card_required: false
+  tags:
+  - notebooks
+  - gpu
+  - datasets
+- name: Modal
+  url: "https://modal.com"
+  pricing_url: "https://modal.com/pricing"
+  description: Serverless platform for running Python, GPUs and AI workloads.
+  free_tier: Starter plan includes free compute credits every month.
+  card_required: false
+  tags:
+  - gpu
+  - serverless
+  - python

@@ -1,0 +1,11 @@
+# Hoppscotch | https://hoppscotch.com/pricing | checked 2026-12-08T15:56:16Z
+Hoppscotch is free to use for everyone. We also offer paid plans with additional features and support.
+PlatformCloudSelf-HostPlan PeriodAnnuallyMonthly
+Free
+Pre-request scripts and tests
+per user/month, billed annually
+Everything in free plan
+Email support
+$11
+Trusted by millions of developers to build, test and share APIs.
+Receive monthly updates on new posts and features.

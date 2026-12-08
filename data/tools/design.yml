@@ -1,0 +1,99 @@
+category:
+  slug: design
+  name: Design, Diagrams & Assets
+  emoji: 🎨
+  description: Design tools, diagramming, icons, fonts and images that are free to use in your projects.
+tools:
+- name: Figma
+  url: "https://www.figma.com"
+  pricing_url: "https://www.figma.com/pricing/"
+  description: Collaborative interface design, prototyping and whiteboarding.
+  free_tier: Starter plan with a limited number of design and FigJam files.
+  card_required: false
+  tags:
+  - ui-design
+  - prototyping
+- name: Penpot
+  url: "https://penpot.app"
+  pricing_url: "https://penpot.app/pricing"
+  description: Open-source design and prototyping platform built on open standards.
+  free_tier: Free cloud plan for individuals and teams; open source and self-hostable.
+  card_required: false
+  tags:
+  - ui-design
+  - open-source
+- name: Excalidraw
+  url: "https://excalidraw.com"
+  pricing_url: "https://plus.excalidraw.com/pricing"
+  description: Hand-drawn style virtual whiteboard for diagrams and sketches.
+  free_tier: Free and open source, with live collaboration and end-to-end encryption.
+  card_required: false
+  tags:
+  - diagrams
+  - whiteboard
+  - open-source
+- name: tldraw
+  url: "https://www.tldraw.com"
+  pricing_url: "https://tldraw.dev"
+  description: Infinite canvas whiteboard, also available as an SDK.
+  free_tier: Free whiteboard app with collaboration.
+  card_required: false
+  tags:
+  - whiteboard
+  - diagrams
+- name: draw.io (diagrams.net)
+  url: "https://www.drawio.com"
+  pricing_url: "https://www.drawio.com"
+  description: Open-source diagramming for flowcharts, architecture and UML.
+  free_tier: Completely free, in the browser or as a desktop app.
+  card_required: false
+  tags:
+  - diagrams
+  - architecture
+  - open-source
+- name: Canva
+  url: "https://www.canva.com"
+  pricing_url: "https://www.canva.com/pricing/"
+  description: Online graphic design for social images, presentations and more.
+  free_tier: Free plan with thousands of templates and 5 GB storage.
+  card_required: false
+  tags:
+  - graphics
+  - templates
+- name: Lucide Icons
+  url: "https://lucide.dev"
+  pricing_url: "https://lucide.dev/license"
+  description: Beautiful, consistent open-source icon library.
+  free_tier: Free and open source (ISC license).
+  card_required: false
+  tags:
+  - icons
+  - open-source
+- name: Iconify
+  url: "https://iconify.design"
+  pricing_url: "https://iconify.design/docs/"
+  description: Over 200,000 open-source icons from 150+ icon sets with one API.
+  free_tier: Free public icon API and open-source tools.
+  card_required: false
+  tags:
+  - icons
+  - api
+- name: Google Fonts
+  url: "https://fonts.google.com"
+  pricing_url: "https://developers.google.com/fonts/faq"
+  description: Library of open-source fonts free for personal and commercial use.
+  free_tier: All fonts free, including the Google Fonts API.
+  card_required: false
+  tags:
+  - fonts
+  - typography
+- name: Unsplash API
+  url: "https://unsplash.com/developers"
+  pricing_url: "https://unsplash.com/documentation#rate-limiting"
+  description: API for free high-quality photos.
+  free_tier: Free demo apps get 50 requests per hour; production approval raises the limit.
+  card_required: false
+  tags:
+  - images
+  - photos
+  - api

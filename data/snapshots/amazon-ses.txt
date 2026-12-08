@@ -1,0 +1,134 @@
+# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-08T15:56:16Z
+Build & Deploy AI Agents
+Sign up free, connect your coding agent, and start building
+Storage
+Get production-ready AI that automates, builds, creates, decides, and engages at scale
+The trusted platform to run inference and build agents at scale
+AWS Free Tier
+Get free, hands-on experience with AWS products and services
+Build and validate your AWS cloud skills and technical expertise
+Builder Center
+Learn, build, and connect with builders in the AWS community
+Events and webinars
+Get started for free
+Request a pricing quote
+Amazon Simple Email Service (SES) is a pay-as-you-go service based on the volume of emails sent and received. There are no contract negotiations and no upfront commitments.
+Amazon SES offers three pricing plans to choose from, each designed to match your email needs at every stage of growth.
+0 – 10M emails1 / month
+$0.16 per 1,000 emails2
+$0.22 per 1,000 emails
+$0.23 per 1,000 emails
+10 – 100M emails / month
+$0.14 per 1,000 emails
+$0.17 per 1,000 emails
+$0.18 per 1,000 emails
+100M emails / month
+$0.11 per 1,000 emails
+$0.12 per 1,000 emails
+$0.13 per 1,000 emails
+Per account per region per month
+$105
+$500
+1. Could be an email sent using SES Outbound (charged per recipient) or email processed using SES Mail Manager (charged per email).
+2. Tiered rates are applied marginally — each rate applies only to the emails within that tier, not to your entire volume. Volume tiers apply independently to outbound emails sent and inbound emails processed via Mail Manager.
+Get started with Amazon SES. Monitor how emails perform and get insights to help improve deliverability over time.
+Outbound Email 1
+Send transactional and marketing email at scale using the SES API, SMTP interface, or an AWS SDK.
+Insights and recommendations on email sent through SES to monitor delivery rates, track engagement, and resolve reputation issues affecting inbox placement.
+Extends deliverability visibility beyond SES with campaign analytics, inbox placement testing, and blocklist monitoring across other email providers your domains send through.
+Email Validation 4
+Verifies recipient email addresses before sending to improve list quality, reduce bounces, and protect your sending reputation.
+Email Processing 8
+Route and manage inbound email through Mail Manager using traffic policies and rule sets that determine which messages to allow, block, or act on.
+An inbound endpoint that requires senders to authenticate (SMTP password, secret, or mTLS) before email is accepted.
+An inbound endpoint that accepts mail without authentication, typically set as your domain's MX record to receive email.
+Email Add-Ons 10
+Specialized security tools from SES-approved providers, activated in Mail Manager on a metered basis to scan and enforce policies on inbound email.
+Outbound sending & Inbound processing and Email routing (Mail Manager)
+Stores sent and received email in secure, long-term storage with advanced search and export for compliance and retention.
+3. Pro includes 1 domain, 1 DIPs and 5 seedlist tests; Enterprise includes 5 domains, 12 DIPs, and 25 seed list tests; Essentials plan customers pay $1,250 per month (includes 5 domains, 12 DIPs, and 25 seed list tests).
+4. Includes Auto Validation for all emails sent. Pro plan includes 2,500 API validations/account/region/month and Enterprise plan includes 5,000 API validations/account/region/month; Extra API validations at $0.01/validation.
+6. 1,000 tenants included per account per region; $0.005/month/tenant for additional tenants.
+8. $0.09/1000 incoming email chunks and $0.10/1000 recipients beyond the first recipient when using the 'Send to Internet' rule action.
+With Amazon SES à la carte pricing, you pay only for what you use with no minimum fees or mandatory service usage. You are billed separately for sending and receiving emails, data usage, and additional features.
+Outbound email
+$0.10 / 1,000 emails
+$0.12 per GB of attachment data sent 1
+$0.03 / 1,000 emails
+Email Validation
+$0.01 per validation; $0.01/1,000 for Auto Validation
+$0.01 per email address validated using API or console; $0.01 for every 1,000 validations using Auto Validation 5
+$0.005 / month / tenant + $0.005 / 1,000 emails
+$24.95 / month / IP
+$15 / month / account + per-email fee
+Per email fee: $0.08/1,000 emails (0–10M emails per month), $0.04/1,000 emails (10–50M emails per month), $0.02/1,000 emails (50–100M emails per month), Contact us (>100M emails per month)
+The minimum number of addresses you can bring is 256 which creates a minimum cost of $24.95 x 256 = $6,387.20 per month.
+Per-email fee + query fee
+Per email fee: $0.07/1,000 emails (0–10M emails per month), $0.05/1,000 emails (10–100M emails per month), $0.02/1,000 emails (>100M emails per month). Queries: $0.0005/1,000 queries (first 5K queries/month are free)
+$1,250 / month
+Per region per account. Includes 5 domains, 12 IPs, and 25 seed list tests/month. Overages: $25/domain, $12.50/IP, $10/seed list test.
+$50 / month / endpoint
+Mail Manager – Email Processing 3
+$0.15 / 1,000 emails
+$0.10/1,000 recipients beyond the first recipient when using the Send to Internet rule action.
+Email size over 256KB will be charged at $0.09 for every 1,000 mail chunks [a chunk is 256 kilobytes (KB) of incoming data, including headers, message content (text and images), and attachments].
+$2 per GB of emails ingested; $0.19 per GB per month for storage and search
+Mail Manager – Email Add-Ons
+Trend Micro Virus Scanning: $0.1875/1,000 emails; SpamHaus IP Reputation: $0.125/1,000 emails; Abusix Guardian Mail: $0.125/1,000 emails; Vade Advanced Email Security: $0.415/1,000 emails
+Inbound email
+$0.09 for every 1,000 incoming email chunks
+3. Email processing refers to emails processed by Mail Manager regardless of inbound receiving or outbound sending.
+5. Email sending charges still apply for email sends where Auto Validation suppresses a recipient address due to the address's failure to meet the validation threshold you set.
+You send 250,000 emails per month. You choose the Essentials plan. Every message is 32KB.
+250,000 × $0.16 / 1,000
+$40.00
+(0.000032 GB × 250,000) × $0.12/GB
+$0.96
+Total monthly cost
+$40.96
+You send 2M emails per month. You choose the Pro plan for improved deliverability with Dedicated IPs (Managed), Email Validation, and Virtual Deliverability Manager. Every message is 32KB.
+2M × $0.22 / 1,000
+$440.00
+(0.000032 GB × 2M) × $0.12/GB
+$7.68
+Fixed monthly charge (Pro)
+$105/account/region/month
+$105.00
+$552.68
+You send 50M emails per month and receive 300,000 emails via Mail Manager. You choose the Enterprise plan for comprehensive feature access. Every message is 50KB.
+10M × $0.23/1K + 40M × $0.18/1K
+$9,500.00
+(0.00005 GB × 50M) × $0.12/GB
+$300.00
+Email processing (Mail Manager)
+300K x $0.23/1K
+$69
+(50KB × 300K) ÷ 256KB × $0.09/1K
+$5.27
+Fixed monthly charge (Enterprise)
+$500/account/region/month
+$500.00
+$10,374.27
+You send 2M emails per month using SES Outbound with VDM, Dedicated IPs (Managed), and Global Endpoints. You also receive 500,000 emails via Mail Manager with 1 Open Ingress Endpoint. Every message is 32KB. You use à la carte pricing (no plan).
+2M × $0.10 / 1,000
+$200.00
+2M × $0.07 / 1,000
+$140.00
+$1,250.00
+$15/month + 2M × $0.08 / 1,000
+$175.00
+2M × $0.03 / 1,000
+$60.00
+Mail Manager – Email Processing
+500,000 × $0.15 / 1,000
+$75.00
+(32KB × 500,000) ÷ 256KB × $0.09/1K
+$5.62
+1 × $50/month
+$50.00
+$1,963.31
+Depending on how you set up and use Amazon SES, you may pay monthly fees for using other AWS Services. For example:
+If you send email by using an application hosted in Amazon EC2, you pay for your compute usage, as well as data transfer fees for the data you send out of EC2. For more information, see Amazon EC2 Pricing.
+If you transfer incoming messages to an Amazon Simple Storage Service (Amazon S3) bucket, you pay based on amount of data you store. For more information, see Amazon S3 Pricing.
+If you use custom dashboards or metrics in Amazon CloudWatch, you pay additional monthly fees based on the number of custom metrics and dashboards you create. For more information, see Amazon CloudWatch Pricing.
+You can estimate your monthly charges for all AWS Services by using the Billing Dashboard in the AWS Management Console.

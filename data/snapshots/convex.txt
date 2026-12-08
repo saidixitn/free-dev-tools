@@ -1,0 +1,75 @@
+# Convex | https://www.convex.dev/pricing | checked 2026-12-08T15:56:16Z
+ComponentsIndependent, modular, TypeScript building blocks for your backend
+ExamplesWorking apps to start your project from
+Convex for Open SourceSupport for open source projects
+CustomersMeet the teams building with Convex
+Stack is the Convex developer portal and blog, sharing bright ideas and techniques for building with Convex.
+Log inStart building
+Scale your applications with confidence. From hobby projects to enterprise solutions.
+Free & Starter
+For personal projects and prototypes
+Freeor $0/month and pay as you go
+File storage
+Start for Free
+$25per developer/month
+Everything in Free & Starter, plus…
+Daily backups
+Email support
+$2,500monthly minimum
+Deployment limit
+Unlimited
+1M included ($2.20 per additional 1M)
+$2.20 per additional 1M
+25M included ($2 per additional 1M)
+$2 per additional 1M
+Query/mutation compute (per GB-hour)
+Free
+Action compute (per GB-hour)
+20 GB-hours included ($0.33 per additional GB-hour)
+20 GB-hours included
+$0.33 per additional GB-hour
+250 GB-hours included ($0.30 per additional GB-hour)
+250 GB-hours included
+$0.30 per additional GB-hour
+Storage
+Database storage (per GB)
+0.5 GB included ($0.22 per additional GB)
+0.5 GB included
+$0.22 per additional GB
+50 GB included ($0.20 per additional GB)
+50 GB included
+$0.20 per additional GB
+File storage (per GB)
+1 GB included ($0.033 per additional GB)
+1 GB included
+$0.033 per additional GB
+100 GB included ($0.03 per additional GB)
+100 GB included
+$0.03 per additional GB
+Search storage (per GB)
+0.5 GB included ($0.55 per additional GB)
+$0.55 per additional GB
+1 GB included ($0.50 per additional GB)
+$0.50 per additional GB
+Database I/O (per GB)
+1 GB included ($0.22 per additional GB)
+3,000 query-GBs included ($0.11 per additional 1000 query-GBs)
+$0.11 per additional 1000 query-GBs
+50,000 query-GBs included ($0.10 per additional 1000 query-GBs)
+$0.10 per additional 1000 query-GBs
+Data egress (per GB)
+1 GB included ($0.132 per additional GB)
+$0.132 per additional GB
+50 GB included ($0.12 per additional GB)
+$0.12 per additional GB
+Same as OpenRouter(Starter plan only)
+Free plan has built-in resources. Starter plan is pay-as-you-go beyond free tier limits. Professional includes higher built-in resources and lower per-unit rates. Included amounts are shared across regions.
+Build a production app this afternoon
+Convex project (`convex` in `package.json`): `npx convex ai-files install`
+Any other project: `npm install convex`, add an empty `convex/schema.ts` and a `convex dev` script, then `npx convex ai-files install`. Never `npm create convex` here, it replaces the folder.
+Start a new Convex projectnpm create convex@latest
+Build anything with Convex
+Build a multiplayer YouTube app
+Start a new Convex project: npm create convex@latest
+Read the docsStart building
+CompanyAbout usBrandInvestorsBecome a partnerJobsNewsEventsSecurityLegal

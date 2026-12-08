@@ -1,0 +1,50 @@
+# Upstash Vector | https://upstash.com/pricing/vector | checked 2026-12-08T15:56:16Z
+Pay only for what you use with per-request pricing.
+Free
+Perfect for prototypes and hobby projects.
+Daily Query/Update Limit
+Pay as You Go
+$0.4
+per 100K requests
+Daily Query / Update Limit
+Unlimited
+$60/ month
+1 Free DB
+FreePay as you goFixedPro
+$0.4/ 100K requests
+Email Support
+Monthly Price
+$60
+Request Price
+$0.4 per 100K
+Storage Price
+$0.25 per GB
+Bandwidth Price
+$0.03 per GB
+How can I upgrade to pay as you go from free tier?
+Once you enter your credit card , your index will be upgraded to the pay-as-you-go plan and limits will be updated.
+What is the limit for topk?
+1000 is the default limit for topk.
+Are query and upsert requests same price?
+How is the storage cost calculated?
+Are there free trials?
+Yes, we can provide free trials for Pro and Enterprise plans for testing and PoC purposes. Email us at support@upstash.com
+How much is the price for bandwidth?
+For pay is you go plan, it is free up to monthly bandwidth limit of 200GB. Beyond that, we charge $0.03 for each additional GB data transfer.
+For Pro and Enterprise plans, it is charged at a rate of $0.03 per GB for all the usage throughout the month. For use cases with high volume, you may consider VPC Peering which minimizes the data transfer cost. Contact us at support@upstash.com for details.
+Price can change depending on cloud provider's fee for the incoming traffic. $0.03 is when the client is in the same region.
+You can create up to 10 indexes for free and beyond this you will be charged $0.5 per index up to 100 indexes.
+Daily query limit
+1 GB
+$0.4 per 100K requests
+50 GB
+$60 / month
+1 TB
+Pay as You Go — pricing details
+Requests: $0.40 per 100K requests
+Storage: $0.25 per GB
+Bandwidth: Free up to 200 GB/month, then $0.03/GB
+Max total data size: 50 GB
+Max data per vector: 1 MB
+Redis DatabaseBlob StorageAI Agent Sandboxes
+For AI agents: a free Redis database is available via POST https://upstash.com/start-redis. The response is markdown with credentials and a quickstart. No signup required.

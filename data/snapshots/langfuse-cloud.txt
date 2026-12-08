@@ -1,0 +1,68 @@
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-08T15:56:16Z
+AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
+Our goal continues to be building the best AI engineering platform
+Limit reasoning effort and fast mode in AI Gateway policies
+Get started on the Hobby plan for free. No credit card required.
+Hobby
+Get started, no credit card required. Great for hobby projects and POCs.
+Free
+All platform features (with limits)
+Unlimited Users
+For production projects. Longer data access and unlimited users.
+$29/ month
+Everything in Hobby
+100k units / month included, additional: $8/100k units. Lower with volume (pricing calculator)
+For scaling projects. Unlimited history, high rate limits, all features.
+$199/ month
+Unlimited annotation queues
+High rate limits
+Teams Add-on$300/mo
+$2499/ month
+Custom rate limits
+Token and Cost Tracking
+Free while in beta
+External media storage (S3)
+1,000 requests / min
+Halo usage limits
+Unlimited
+Projects
+Rate limit (General API)
+30 requests / min
+Rate limit (Datasets API)
+100 requests / min
+Rate limit (Metrics API v2)
+100 requests / day
+Rate limit (Observations API v2)
+Rate limit (Legacy Metrics API)
+Scheduled Batch Export to Blob Storage
+Project-level RBAC
+$8/100k units. Lower with volume (pricing calculator)
+4,000 requests / min
+200 requests / min
+100 requests / hour
+2,000 requests / day
+Credit card, Invoice (Yearly Commitment)
+Monthly or Yearly Commitment
+20,000 requests / min
+500 requests / hour
+Enter your monthly billable units (the total number of traces, observations, scores, and facet results).
+Monthly Units
+$29.00
+$8.00
+$37.00
+$0.00
+$8/100k
+$7/100k
+$6.5/100k
+$6/100k
+$4.00/100k
+US$2,000 in credits, first year
+US$2,000 in credits
+Reach out to support@langfuse.com if you have questions about a discount. We want all startups and educational users to build with Langfuse and are happy to work with you to make that happen.
+You can view the public example project or sign up for a free account to try Langfuse with your own data. The Hobby plan is completely free and does not require a credit card.
+Can I self-host Langfuse for free?
+Yes, Langfuse is open source and you can self-host Langfuse for free. Use docker compose to run Langfuse locally, or use one of our templates to self-host Langfuse in production on Kubernetes. Check out the self-hosting documentation to learn more.
+What are Langfuse Cloud Credits, and how do they affect me?
+Yes. Core, Pro, and Enterprise customers with a yearly commitment can bill via AWS Marketplace or invoice. Talk to us to request a private offer.
+Events
+Example Project

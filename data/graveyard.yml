@@ -1,0 +1,68 @@
+# Free tiers that were removed or ended. New entries are added automatically
+# once a removal is confirmed by two independent checks on different days.
+entries:
+- name: GitHub Models
+  category: ai-apis
+  date: '2026-07-30'
+  what_happened: GitHub Models (playground and free inference API) was fully retired.
+  alternatives:
+  - Groq
+  - Google Gemini API
+  - OpenRouter Free Models
+  - Cloudflare Workers AI
+  source: "https://github.blog/changelog/2026-07-30-github-models-is-now-retired/"
+- name: Cirrus CI
+  category: ci-cd
+  date: '2026-06-01'
+  what_happened: Cirrus CI stopped running jobs after the Cirrus Labs team joined OpenAI, ending its free CI for open-source projects.
+  alternatives:
+  - GitHub Actions
+  - GitLab CI/CD
+  - CircleCI
+  - Azure Pipelines
+  source: "https://www.postgresql.org/message-id/3ydjipcr7kbss57nvi67noplncqhesl5eyb6wgol4ccjxynspv%40yatlykpribmm"
+- name: Glitch project hosting
+  category: app-hosting
+  date: '2025-07-08'
+  what_happened: Glitch stopped hosting projects and ended its free app hosting.
+  alternatives:
+  - Render
+  - Val Town
+  - Deno Deploy
+  - Cloudflare Workers
+- name: Fauna
+  category: databases
+  date: '2025-05-30'
+  what_happened: The Fauna database service was shut down.
+  alternatives:
+  - Supabase
+  - Convex
+  - MongoDB Atlas
+  - Firebase Firestore
+- name: ElephantSQL
+  category: databases
+  date: '2025-01-27'
+  what_happened: ElephantSQL reached end of life and shut down, including its free Postgres plan.
+  alternatives:
+  - Neon
+  - Supabase
+  - Aiven
+  - Prisma Postgres
+- name: PlanetScale Hobby plan
+  category: databases
+  date: '2024-04-08'
+  what_happened: PlanetScale removed its free Hobby plan for MySQL databases.
+  alternatives:
+  - Aiven
+  - TiDB Cloud
+  - Neon
+  - Turso
+- name: Heroku free dynos
+  category: app-hosting
+  date: '2022-11-28'
+  what_happened: Heroku ended free dynos, free Postgres and free Redis plans.
+  alternatives:
+  - Render
+  - Koyeb
+  - Google Cloud Run
+  - Oracle Cloud Always Free

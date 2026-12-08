@@ -1,0 +1,27 @@
+# Socket | https://socket.dev/pricing | checked 2026-12-08T15:56:16Z
+Events
+Billing cycleMonthlyYearly (save 20%)
+Free
+Stay secure as you build, solo or small team
+dev seat / month
+API requests
+$25
+Everything in Free, plus:
+$50
+$0dev seat / month
+$25dev seat / month
+$50dev seat / month
+Dev Seats
+Free Dashboard users
+Unlimited
+Scans per month
+500 / hour
+1,000 / hour
+API tokens
+We accept all major credit and debit cards on all plans; ACH/Wire on Enterprise plans. Your payment info is stored and processed securely by Stripe, a PCI Level 1 certified payments provider, and never touches our servers.
+Yes. You can downgrade or cancel your subscription anytime. When you cancel, you'll still have access to the plan's features for the time you've already paid for. After that period, your account will be downgraded to the Free plan.
+Yes. If you choose to pay annually, you’ll save up to 20% compared to paying monthly. We offer volume based discounts for Enterprise plans.
+Upgrading or downgrading your plan works similarly to adding and removing users. Your account will be charged or credited based on the percentage of the billing cycle left at the time the plan was changed.
+Do I have to pay for open-source projects?
+Raised $125M
+Enter email

@@ -1,0 +1,39 @@
+# GitGuardian | https://www.gitguardian.com/pricing | checked 2026-12-08T15:56:16Z
+Honeytoken
+Free Tools
+Events
+Labs Projects
+free
+Starter
+No credit card required
+free Plan also includes:
+Unlimited real-time scanning
+Start Trial
+Everything in free Plan, plus:
+Scan Git repository up to 12 Gb
+NHI Governance (Honeytoken included)
+Unlimited teams, API calls & custom detectors
+10K API calls/month
+Start for free
+Everything in Starter, plus:
+Public secrets monitoring (limited)
+Public secrets monitoring (unlimited)
+Enterprise data sources: file storage, CI logs
+Unlimited teams + custom RBAC
+1 GB
+12 GB
+60 GB
+Included (up to seat count)
+Real-time and unlimited historical scanning
+Unlimited
+Remediation playbooks + notifiers (Slack, Teams, email, Jira, ServiceNow)
+Limited
+If you are a large organization looking to acquire several hundred licenses, you can also request a private offer from the GitGuardian team. Please contact [email protected].
+‍For Interal Secrets Monitoring and NHI Governance: any active contributor to a project you are securing with GitGuardian who has made at least one commit in the last 90 days.
+Developer Endpoint Protection is included in Growth and Enterprise, up to your platform seat count. Additional endpoints are priced per endpoint per year.
+Developer endpoints — priced per endpoint/year, mapped 1:1 to the developer seats you already have on the GitGuardian Platform. If you have 1,000 platform seats, you have 1,000 developer endpoints.
+Each endpoint includes at least one Honeytoken for passive threat detection. Contact us to get a count of your endpoints and a custom quote.
+Are contributors to my Open Source projects counted?
+Our GitGuardian platform is free for repositories hosted under your GitHub Organization.
+Quota usage is based on requests and not on content amount or size. As an example, the scan of a single file, via single scan endpoint, and the scan of a commit involving multiple files, via multiple scan endpoint, both use 1 API call per request.
+The quota is set on a rolling month basis (and not on calendar month). By default, we grant 10,000 calls/month on our free plans and 1M calls/month for our customers on the business plan. Those quotas can be fine tuned upon request.

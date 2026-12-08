@@ -1,0 +1,50 @@
+# Codacy | https://www.codacy.com/pricing | checked 2026-12-08T15:56:16Z
+Start free
+Plug and play. Predictable cost. No usage limits.
+Free forever
+Monthly
+$18
+$21
+Start free trial
+Start free trialStart free trial
+Free forever for open-source projects
+Up to 100 private repos & unlimited LOC
+AI Reviewer & Merge Gates for Pull Requests
+Trends across teams & projects
+Request pricing
+Request pricingRequest pricing
+Unlimited private projects
+Daily re-scans against new CVEs
+"SonarQube’s pricing changed, so we needed an alternative that we could deploy across all projects. Because Codacy makes it so easy and economical we were able to onboard all of our projects right away.”
+of projects migrated to Codacy within weeks
+of devs adopting Codacy Guardrails in their daily workflow
+Unlimited public repositories
+Unlimited private repositories
+Enforceable security and quality gates for Pull Requests
+AI-powered Pull Request feedback
+AI-powered fix suggestions in Pull Requests
+Real-time Commit & Pull Request scans
+Pull Request merge gates
+Daily SCA and Malicious Package re-scans across all repositories
+Customizable management reports across teams and projects
+Standard support via email & in-app chat
+Extended proof-of-value (trial)
+Full scan within minutes | Free trial for 14 days | No credit card required
+Add your repositories with the click of a button. Codacy scans the entire codebase for quality and security violations within minutes. Easily browse all findings, and tackle the most critical risks before they cause damage.
+As the codebase evolves, every new Pull/Merge Request is scanned in real time, catching new quality and security violations before they get merged, built and released.
+On top of code scanning, Codacy tracks test coverage results across files and Pull Requests, preventing untested critical code from being merged.
+Codacy's code scanning as-a-service allows businesses to reduce hosting and maintaining complex, dynamic and costly pipeline integrations while ensuring full quality and security coverage across all projects and languages.
+Does Codacy support projects versioned on self-hosted GitHub, GitLab or Bitbucket?
+No, Codacy currently does not support projects hosted on any on-premise Git deployments.
+Does Codacy support projects versioned on Azure Repos?
+The Codacy plugin also shows scan results and fix suggestions for every open Pull Request right inside the IDE for more seamless code reviews, faster remediation, and to help avoid context switching.
+Developer (free): For individual devs who require local quality and security scanning inside the IDE.
+Team: For individuals and teams of up to 30 contributors working on up to 100 private projects.
+Business: For engineering organizations with more than 30 contributors or more than 100 private projects, as well as teams with advanced security, reporting, and support requirements (see comparison table above)
+How does Codacy count user seats?
+Codacy requires a seat for every Git contributor who commits code changes to a private repo added to Codacy. Typically, the required number of seats reflects the total size of the development team.
+What is a 14-day trial?
+Simply sign up with your Git provider (no credit card required), and enjoy full access to the Codacy platform for 14 days, free of charge.
+After the trial period, you can upgrade to a paid plan to continue using Codacy with private repositories, or keep scanning your public repositories for free on the Open Source plan.
+Codacy accepts credit cards by Visa, Mastercard, American Express, and Discover. Wire transfers and ACH are accepted only for annual Pro and Business plans.
+Send an email

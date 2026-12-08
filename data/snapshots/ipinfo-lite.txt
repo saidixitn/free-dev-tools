@@ -1,0 +1,36 @@
+# IPinfo Lite | https://ipinfo.io/pricing | checked 2026-12-08T15:56:16Z
+AnnualSave 17%Monthly
+Choose an annual plan and get 2 months free
+$0/mo
+Free forever · no credit card
+API req / moUnlimitedCountry-level only
+$26/mo
+$310 billed annuallySave 17% · $62/yr
+API req / mo
+$68/mo
+$820 billed annuallySave 17% · $164/yr
+$212/mo
+$2,540 billed annuallySave 17% · $508/yr
+API req / mo1M+
+Looking for database downloads?Starting at $1,000/month.
+Unlimited
+Scale with confidence— Ship to production knowing the limits and the support.
+API Requests per Month
+$0.34 per +1k
+$0.91 per +1k
+$1.68 per +1k
+Upon request
+You can explore individual response formats in our developer docs, or get in touch to build the right setup for your business.
+How will you track my requests?
+We track your API usage through your access token, which you include in each request. You can find your token in your dashboard. Your request volume is monitored against this token, and we’ll notify you by email as you approach your monthly plan limit — and again if you reach it.
+How can I keep an eye on my request volumes?
+We display a graph of your request volumes that updates real-time. You can view your requests by heading to your Dashboard. We also send a weekly summary email about the requests you've made.
+Overages are billed monthly at your plan's overage rate, prorated per request and rounded to the nearest $0.01. No minimum charge.
+What if I only go a few hundred requests over my quota? How much will it cost?
+We bill each extra request at your plan’s exact PPQ (price-per-query) and round the month-end total to the nearest cent. Current PPQs are:
+Core: $0.000342 per request
+Plus: $0.00091 per request
+Max: $0.001678 per request
+237 extra requests × $0.000342 = $0.081054 → rounded on your invoice to $0.08.
+So whether you exceed your quota by 1 request or 999, you’re charged only for the traffic you actually send, never a full block.
+Events

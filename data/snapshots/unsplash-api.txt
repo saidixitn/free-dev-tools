@@ -1,0 +1,45 @@
+# Unsplash API | https://unsplash.com/documentation#rate-limiting | checked 2026-12-08T15:56:16Z
+Guidelines & Crediting
+Rate limiting
+Follow the instructions to register as a developer and then setup your application(s). When you’re ready, you can apply for a higher rate limit, provided your application follows the guidelines.
+If you have any problems or requests, please contact our API team.
+Initially, your application will be in demo mode and will be rate-limited to 50 requests per hour. This is perfect for demo apps, trying out the API, and for educational purposes.
+If ready to move to production mode, follow the ‘Apply for Production’ instructions. If approved, your rate limit will be increased to the full amount.
+For more on when to apply for rate limits, see our help center.
+All requests receive the v1 version of the API. We encourage you to specifically request this via the Accept-Version header:
+We use conventional HTTP response codes to indicate the success or failure of an API request.
+400 - Bad Request
+The request was unacceptable, often due to missing a required parameter
+Invalid Access Token
+Missing permissions to perform request
+The requested resource doesn’t exist
+To authenticate requests in this way, pass your application’s access key via the HTTP Authorization header:
+For example, after requesting page 3 of the photo list:
+For applications in demo mode, the Unsplash API currently places a limit of 50 requests per hour. After approval for production, this limit is increased to 1000 requests per hour. On each request, your current rate limit status is returned in the response headers:
+X-Ratelimit-Limit: 1000
+X-Ratelimit-Remaining: 999
+Note that only the json requests (i.e., those to api.unsplash.com) are counted. Image file requests (images.unsplash.com) do not count against your rate limit.
+If you think you’ll need a higher rate limit, contact us.
+We’re currently testing support for non-english languages on search endpoints. To access the beta, email api@unsplash.com with your application ID.
+Note: Without a Bearer token (i.e. using a Client-ID token) this request will return a 401 Unauthorized response.
+"email": "jim@example.com",
+email
+Email.
+"bio": "Follow me on Twitter &amp; Instagram @anniespratt\r\nEmail me at hello@fableandfolk.com",
+] // array of hashes with all the dates requested and number of new downloads for each date
+] // array of hashes with all the dates requested and the number of new views for each date
+"blur_hash": "LFC$yHwc8^$yIAS$%M%00KxukYIp",
+Limit selection to a single user.
+Limit selection to photos matching a search term.
+Limit results by content safety. Default: low. Valid values are low and high.
+Note: You can’t use the collections or topics filtering with query parameters in the same request
+To abide by the API guidelines, you need to trigger a GET request to this endpoint every time your application performs a download of a photo. To understand what constitutes a download, please refer to the ‘Triggering a download’ guideline.
+Limit results by content safety. (Optional; default: low). Valid values are low and high.
+Beta parameters (for access to beta parameters, email api@unsplash.com with your application ID):
+"bio": "Buildin' Unsplash.",
+Limit to only matching topic ids or slugs. (Optional; Comma separated string)
+"description": "From epic drone shots to inspiring moments in nature, find free HD wallpapers worthy of your mobile and desktop screens. Finally.",
+"bio": "Behind the scenes of the team building the internet’s open library of freely useable visuals.",
+"requests": 8000
+GET /stats/month
+"new_requests": 100

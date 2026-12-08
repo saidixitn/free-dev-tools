@@ -1,0 +1,77 @@
+category:
+  slug: testing-quality
+  name: Testing & Code Quality
+  emoji: 🧪
+  description: Code coverage, static analysis, visual testing and load testing with free plans, especially for open source.
+tools:
+- name: Codecov
+  url: "https://about.codecov.io"
+  pricing_url: "https://about.codecov.io/pricing/"
+  description: Code coverage reporting integrated with pull requests.
+  free_tier: Free for open-source projects and for individual developers.
+  card_required: false
+  tags:
+  - coverage
+  - pull-requests
+- name: SonarQube Cloud
+  url: "https://www.sonarsource.com/products/sonarcloud/"
+  pricing_url: "https://www.sonarsource.com/plans-and-pricing/sonarcloud/"
+  description: Static code analysis for bugs, code smells and security issues (formerly SonarCloud).
+  free_tier: Free for public projects, and a free tier for small private codebases.
+  card_required: false
+  tags:
+  - static-analysis
+  - security
+- name: Codacy
+  url: "https://www.codacy.com"
+  pricing_url: "https://www.codacy.com/pricing"
+  description: Automated code reviews and quality monitoring.
+  free_tier: Free for open-source projects and individual developers.
+  card_required: false
+  tags:
+  - static-analysis
+  - code-review
+- name: Chromatic
+  url: "https://www.chromatic.com"
+  pricing_url: "https://www.chromatic.com/pricing"
+  description: Visual testing and review for Storybook from the Storybook team.
+  free_tier: Free plan with 5,000 snapshots per month.
+  card_required: false
+  tags:
+  - visual-testing
+  - storybook
+- name: Percy
+  url: "https://percy.io"
+  pricing_url: "https://www.browserstack.com/pricing?product=percy"
+  description: Visual testing and review platform by BrowserStack.
+  free_tier: Free plan with 5,000 screenshots per month.
+  card_required: false
+  tags:
+  - visual-testing
+- name: BrowserStack Open Source
+  url: "https://www.browserstack.com/open-source"
+  pricing_url: "https://www.browserstack.com/open-source"
+  description: Real-device and cross-browser testing.
+  free_tier: Free for qualifying open-source projects.
+  card_required: false
+  tags:
+  - cross-browser
+  - open-source
+- name: Grafana k6 Cloud
+  url: "https://grafana.com/products/cloud/k6/"
+  pricing_url: "https://grafana.com/pricing/"
+  description: Load and performance testing with k6, run from the cloud.
+  free_tier: Included in the Grafana Cloud free tier with a monthly virtual-user-hour allowance.
+  card_required: false
+  tags:
+  - load-testing
+  - performance
+- name: Playwright
+  url: "https://playwright.dev"
+  pricing_url: "https://github.com/microsoft/playwright"
+  description: Open-source end-to-end testing for Chromium, Firefox and WebKit.
+  free_tier: Open source (Apache 2.0) and completely free.
+  card_required: false
+  tags:
+  - e2e
+  - open-source

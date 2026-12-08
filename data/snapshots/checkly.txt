@@ -1,0 +1,71 @@
+# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-08T15:56:16Z
+Start for freeBook a demoTalk to SalesMonitoring as Code
+DocumentationLearn key concepts and featuresAPI DocsBuild on the Checkly REST APICLI DocsBring monitoring to your terminal
+BlogRead about the latest news at ChecklyLearnTips and best practices for learning Playwright and moreWebinarsRegister or view webinars on-demandEventsMeet the team in person
+LoginStart for free
+Start for freeLogin
+MonthlyAnnualSave up to 20%
+Hobby
+Perfect for personal projects and learning
+$0 per month
+Email, Slack, Webhooks for Alerting
+Starter
+Great for startups and growing projects
+$24 per month
+Try for Free
+Email, Slack, SMS, Webhooks for Alerting
+$64 per month
+MonthlyAnnually
+$0 per month, billed annually
+$24 per month, billed annually
+$64 per month, billed annually
+Browser Check / Playwright Check Suite RunsThe total number of browser check or Playwright check suite executions included per month.
+1,000per month
+3,000per month
+12,000per month
+$4.00 per 1k
+$6.50
+$6.25
+API & Multistep ChecksMonitor API endpoints with HTTP requests. Multistep checks chain multiple API calls together to test complex workflows.
+API Check RunsThe total number of API check executions included per month.
+10,000per month
+25,000per month
+100,000per month
+$1.80 per 10k
+$2.60
+$2.50
+Email AlertsReceive alert notifications via email when a check fails or recovers.
+SMS AlertsReceive alert notifications via text message. The number shown is your included monthly SMS credits.
+100/month
+200/month
+Phone AlertsReceive alert notifications via automated phone calls. The number shown is your included monthly call credits.
+$9 per month, billed annually
+$30 per month, billed annually
+SubscribersThe number of people who can subscribe to receive status page updates via email or RSS.
+$12 per month, billed annually
+$39 per month, billed annually
+InvocationsYour AI invocations for each billing period. AI conversations, root cause analyses and check repairs share this budget. A check repair uses 1 more on top of its analysis. Annual plans get the full year's allowance up front.
+Playwright Check Suites are similar to Browser Checks, but are able to run your Playwright test suites completely natively, with custom dependencies, shared storage state, and more.
+How does the Hobby plan work?
+By signing up for the Hobby plan, you get access to almost all of Checkly’s features. You do not need a credit card to get started. You get access to 10 Uptime Monitors and can execute up to 10,000 API and 1,000 Browser Check runs per month.
+Yes. You can change between our Hobby, Starter, and Team plans using our self-serve billing portal.
+Uptime monitors (URL, TCP, DNS, ICMP, SSL, gRPC, Traceroute, Heartbeat) are billed based on the number of monitors in your account. Once you reach the limit, you won't be able to create more unless you purchase additional uptime monitors.
+Multistep Checks: Each request counts as one run. For example, if your Multistep Check script makes 3 requests, then that counts as 3 runs each time your check executes.
+The Hobby plan is hard-capped at 10k API and 1k Browser Check runs. If you need more, upgrade to the Starter or Team plan.
+Check scheduling frequency. If you run a check every minute, your usage would be higher than if you run it every hour.
+For example, a check running every hour from 1 location would use 24 check runs a day. If it ran from 2 parallel locations, then that would be 48 runs/day. All retries would be added to that, i.e. 2 retries would result in 2 additional check runs.
+What happens if I reach my synthetic check run limits?
+The Hobby plan is hard-capped at 10k API and 1k Browser Check runs. We will stop running your checks when your credits are exhausted. If you need more, upgrade to the Starter or Team plan.
+Adding more consumption: If you increase your consumption allowance, you'll be charged the pro-rated amount for the remainder of your current billing cycle (monthly or annual). The additional consumption will be added to your account and available for use immediately.
+Reducing consumption: If you decrease your consumption allowance, the change will be scheduled to take effect at the beginning of your next billing cycle. You'll continue to have access to your current consumption limits until then.
+On the Starter plan, Browser Check overages are $6.50 per 1k additional runs. API Check overages are $2.60 per 10k additional runs.
+On the Team plan, Browser Check overages are $6.25 per 1k additional runs. API Check overages are $2.50 per 10k additional runs.
+Can I limit how much I spend on overage?
+Yes. On Starter and Team, you can set an overage spending limit: the most you want to pay for overage in a billing period, on top of your plan. For example, a $29 plan with a $50 limit costs up to $79 for the period.
+Only API, Multistep, Browser and Playwright Check Suite runs count toward it. Your plan price, add-ons, and uptime and heartbeat monitors don't. On yearly plans, one limit covers the whole year. A $0 limit allows no overage.
+What happens when I reach my overage spending limit?
+Stopped checks can't detect failures or send alerts. Uptime and heartbeat monitors keep running. Checks can take up to several minutes to stop, so overage can go slightly over your limit. Raise the limit above what you've used, or remove it, and checks start again within minutes.
+We accept Visa, Mastercard, and American Express credit card payments. Stripe handles all payments. For Enterprise plans, we also accept invoice payments.
+Try out Checkly for free
+No credit card required
+BlogLearnWebinarsEvents

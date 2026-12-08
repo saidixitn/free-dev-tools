@@ -1,0 +1,22 @@
+# PocketBase | https://github.com/pocketbase/pocketbase | checked 2026-12-08T15:56:16Z
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+Build
+Build with Copilot
+Events & webinars
+Pull requests
+PocketBase is distributed as a regular Go library package which allows you to build
+Create a new project directory with the following main.go file inside it:
+se.Router.GET("/hello", func(re *core.RequestEvent) error {
+To build a statically linked executable, you can run CGO_ENABLED=0 go build and then start the created executable with ./myapp serve.
+Building and running the repo main.go example
+To build the minimal standalone executable, like the prebuilt ones in the releases page, you can simply run go build inside the examples/base directory:
+Run CGO_ENABLED=0 go build to build a binary for your current environment
+(or to target other platforms use GOOS=linux GOARCH=amd64 CGO_ENABLED=0 go build; see https://go.dev/doc/install/source#environment)
+Note that the supported build targets by the pure Go SQLite driver at the moment are:
+freebsd
+You could find more details in the project Security policy.
+PocketBase is free and open source project licensed under the MIT License.
+You are free to do whatever you want with it, even offering it as a paid service.
+Later we can always refer to it and/or take pieces of your implementation when the time comes to work on the issue (don't worry you'll be credited in the release notes).
+This status may change in the future in case GitHub finally decide to do something about the constant spam, or when I find time to move the project somewhere else.

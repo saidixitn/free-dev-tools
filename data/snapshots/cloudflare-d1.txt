@@ -1,0 +1,32 @@
+# Cloudflare D1 | https://developers.cloudflare.com/d1/platform/pricing/ | checked 2026-12-08T15:56:16Z
+Scale-to-zero: You are not billed for hours or capacity units. If you are not running queries against your database, you are not billed for compute.
+Storage: You are only billed for storage above the included limits of your plan.
+Databases: The Workers Paid plan includes 100,000 databases per account. Each additional database costs $0.10 per month.
+Workers Free
+First 25 billion / month included + $0.001 / million rows
+First 50 million / month included + $1.00 / million rows
+Storage (per GB stored)
+5 GB (total)
+First 5 GB included + $0.75 / GB-mo
+First 100,000 included + $0.10 per additional database per month.
+You pay $0.10 per month for each D1 database above the included amount, even when it is empty or receives no traffic. Usage and storage are billed separately.
+Refer to D1 limits for database creation and storage limits.
+Storage is based on gigabytes stored per month, and is based on the sum of all databases in your account. Tables and indexes both count towards storage consumed.
+Free daily usage limits reset at . Monthly included usage resets based on your monthly subscription renewal date, which is determined by the day you first subscribed.
+There are no data transfer (egress) or throughput (bandwidth) charges for data accessed from D1.
+Will D1 always have a Free plan?
+Yes, the Workers Free plan will always include the ability to prototype and experiment with D1 for free.
+What happens if I exceed the daily limits on reads and writes, or the total storage limit, on the Free plan?
+Upgrading to the Workers Paid plan will remove these limits, typically within minutes.
+What happens if I exceed the monthly included reads, writes and/or storage on the paid tier?
+You will be billed for the additional reads, writes and storage according to D1's pricing metrics.
+Does a freshly created database, and/or an empty table with no rows, contribute to my storage?
+Yes, although minimal. An empty table consumes at least a few kilobytes, based on the number of columns (table width) in the table. An empty database consumes approximately 12 KB of storage.
+The Workers Paid plan includes 100,000 databases per account. Each additional database costs $0.10 per month. Query and storage charges apply separately.
+For example, 100,020 databases existing for a full billing month cost (100,020 - 100,000) × $0.10 = $2.00 for the 20 additional databases.
+PreviousDemos and architecturesNextLimits
+Limits
+Choose a data or storage product ↗︎
+Project GalileoAthenian ProjectCloudflare for CampaignsProject FairshotImpact/ESG
+App innovation reportCloudflare RadarCase studiesStatusSupportEventsBlog
+Start BuildingLog In

@@ -1,0 +1,34 @@
+# WorkOS AuthKit | https://workos.com/pricing | checked 2026-12-08T15:56:16Z
+Build and host secure internal apps with AI
+Pay as you go
+First 1 million active users free
+Deploy in minutes
+Annual Credits
+Everything in Pay as you go, plus...
+Pre-pay credit discounts
+$0 / month
+Free
+$2,500 / mo
+$125
+vs $100 to build it yourself
+$125 / ea
+$100 / ea
+$80 / ea
+$65 / ea
+Capture and export compliance events from your app
+$125 / mo
+Per million events stored
+$99 / mo
+$100 / mo
+Custom domain for AuthKit, Admin Portal, and email sender address
+Email support
+Email + Password
+Passwordless auth using six digit codes sent via email
+Email verification
+Verify user email addresses with magic codes
+Automatic provisioning based on email or SSO
+WorkOS is free to get started and you don't need to add a credit card until you are ready to move to production.
+Yes, Admin Portal is fully functional without customization and is included in all WorkOS accounts. Custom branding and custom domains can be applied for an additional monthly fee.
+How do you count the 1 million free users?
+WorkOS User Management is free for up to 1 million monthly active users. A user is considered active if they perform any user action (for example: sign up, sign in, or profile update) within the calendar month. Contact us to learn more about volume pricing.
+In the past, building for the enterprise was complex, time-consuming, and distracting from core features. Deals would slip away, perhaps forever, due to requirements from IT admins.

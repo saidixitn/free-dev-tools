@@ -1,0 +1,12 @@
+# Iconify | https://iconify.design/docs/ | checked 2026-12-08T15:56:16Z
+buildIcon()
+Getting Access Token
+Import Limitations
+Build SVG
+buildParsedSVG()
+Build API
+Breathe life into your projects
+Find icon you want, select it, copy code sample or SVG to clipboard, paste it in your project.
+Unlike other projects, Iconify is not a dump of SVG files.
+Where to get icon data to use in your projects.
+How to building a custom icon set, if you want to use your icons with Iconify ecosystem.

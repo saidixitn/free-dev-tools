@@ -1,0 +1,61 @@
+# Slack | https://slack.com/pricing | checked 2026-12-08T15:56:16Z
+ListsManage projects in Slack
+Slack CodeNewBuild with people and agents
+BUILD
+Workflow BuilderAutomate everyday tasks
+Project management
+Manage projects
+Project tracking
+Events
+Or start with the basics for free, and upgrade at any time.
+Free
+Free forever
+AI daily recaps
+₹545₹245.25
+per user/month, when paying yearly
+₹294.75 per user/month, when paying monthly
+Unlimited message history
+Unlimited app integrations
+₹1,238₹557.10
+₹668.25 per user/month, when paying monthly
+Build workflows from a single prompt with the power of Slack AI and Workflow Builder.
+Get a daily digest of what’s happening across all of your teams and projects.
+Add Slack CRMFree
+A conversational CRM in Slack, with Slackbot as an AI agent to keep deals up to date. Track pipelines, collaborate in deal channels and stay on top of next steps. Free with Business+. Built on Salesforce.
+Slackbot with no weekly message limits
+No weekly message limits for your whole team, subject to our usage guidelines. Inclusion of advanced capabilities may be subject to advanced feature limits.
+FreeGet started
+90-day limit
+Channels bring order and clarity to work – create them for every project, topic or team.
+Collaboratively manage projects and organise tasks in Slack lists.
+Keep projects and teams organised. Group channels and conversations into custom sidebar sections.
+Find answers, summarise channels and work across your apps. Limits vary by subscription. Contact sales to add more.
+Daily recaps
+AI steps in Workflow Builder
+Enhance workflows with AI-powered steps like channel summaries for daily or weekly recaps.
+Instantly understand acronyms, projects or jargon with clear explanations drawn from your team’s conversations.
+Upon request
+Use Slackbot skills such as meeting prep, lead or account research for more personalised customer interactions. Slackbot’s pipeline updates feature reviews your CRM data, connected email or calendar, and Slack to flag stale records and suggest next steps.
+Workflow Builder
+Conditional branching in Workflow Builder
+Defend against risks by automatically ending user sessions on anomalous events.
+Free Slack deletes data after one year. Paid subscriptions keep it for life by default, with adjustable settings.
+Unlimited
+Control who can post or @mention everyone in channels. This keeps large announcement channels distraction-free.
+Limited to #general channel only
+Free, always-on resources and essential support – live help via Help Agent and chat, with target case response time of two working days.
+Personalised programmes, expert guidance and expedited support – live help via Help Agent, chat and phone, with 24/7/365 one-hour target response time for business-stopping issues.
+FreeProBusiness+Enterprise+
+111Unlimited
+Limited to #general channel onlyLimited to #general channel onlyPosting permissions in any channelPosting permissions in any channel
+How can I pay for Slack? Can I pay by credit card, or can you invoice me?
+You can use a credit card to pay for any subscription. If you choose to pay annually, you may be eligible to be invoiced and pay by ACH or bank transfer. Visit our Help Centre for more details, or contact us to start the process.
+If you choose to pay by credit card, you’ll see the first credit card charge from Slack on the day that you purchase a paid subscription. Here are some other times when you’ll see charges:
+On your monthly renewal date if you pay monthly.
+Can I try Slack CRM for free?
+Slack CRM is a simple way for small businesses to get started with a CRM. It’s included in Business+ at no extra cost. Not ready to buy? Try Business+ for free for 30 days. Slack CRM is built on Salesforce, the world’s No. 1 AI CRM.
+Existing Salesforce customers on Slack Free and Pro invoice subscriptions can get access to Slackbot, and Slack Business+ customers on invoice subscriptions can unlock higher message limits by purchasing Flex Credits through Salesforce.
+Please get in touch with your sales executive to buy Flex Credits.
+Get more information on billing at Slack and Slackbot subscription limits.
+Paid vs Free
+Slack vs email

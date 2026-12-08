@@ -1,0 +1,27 @@
+# Surge | https://surge.sh/pricing | checked 2026-12-08T15:56:16Z
+Free to publish. One plan if you need more.
+Plans are per account, not per project. Custom domains and certificates are free on every plan, and the bill is always the plan price.
+Free
+Everything you need to publish and run real projects.
+Unlimited projects and domains
+Scoped tokens for CI and agents
+For projects that need the platform to do per-request work.
+$30 / month
+Everything in Free
+$ surge planHow upgrading works
+Limits
+The same limits on every plan.
+Limits pause publishing for a while; they never stop a live project from serving. A limited publish answers with how long to wait.
+15 minutes
+Project size
+450 MB, 10,100 files
+New accounts publish at half the rate until the email is verified. Details in Publishing limits.
+Is Free really free, with a custom domain?
+Yes. Custom domains and their certificates are free for every account, with no trial period and no project cap.
+What happens if I hit a limit?
+No. There's no bandwidth billing and no overage charge. The bill is the plan price.
+No. Tokens, previews and rollbacks are on every plan.
+Higher limits
+Publishing at scale, or building a platform?
+Higher publishing limits, and Surge as the deployment step inside your own product, are arranged directly. Tell us what you publish and how often.
+Email support@surge.sh

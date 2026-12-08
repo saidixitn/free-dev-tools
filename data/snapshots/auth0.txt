@@ -1,0 +1,45 @@
+# Auth0 | https://auth0.com/pricing | checked 2026-12-08T15:56:16Z
+Build
+Events Catalog
+Build in 30+ of your favorite languages & frameworks
+Token Vault
+Start building for free
+MonthlyYearly
+How many monthly active users?
+Free
+$0/ month
+No credit card needed
+Up to 25,000 monthly active users
+Unlimited Social Connections
+credit card verification required for custom domains.
+subject to system limitations.
+$35/ month
+For projects with higher production demands.
+Up to 500 monthly active users
+Everything in Free, plus...¹
+Higher Auth, API limits, and Feature limits
+$240/ month
+Best for teams and projects that need added security.
+Custom Token
+M2M Tokens
+Enterprise Rate Limits
+Machine-to-Machine Tokens
+Unlock deep customization to meet your unique needs for Customer Identity. With Actions, Forms, and Auth0 Marketplace, leverage the maximum number of Actions and Forms (within platform performance limits) to customize and extend Identity with both pro- and no-code solutions.
+Congrats on building something extraordinary. Let us make your customer login experience awesome so you can focus on everything else. Did we mention our startup program is free for a year?
+Start building →
+External Active Users
+Unlimited
+Custom Token Exchange
+Email Workflow
+credit card verification required for custom domains
+subject to system limitations
+We also implement proactive security measures for your projects such as password breach detection, using a huge database of leaked passwords, and brute-force attack detection. Automated rate-limiting checks and denial of service mitigation procedures are also in place.
+If I surpass the 25,000 users Free Plan do I need to select a Paid Plan with a higher MAU Quota?
+Private Cloud Basic: Dedicated option that builds on Public Cloud performance and management that addresses specific data residency needs
+Private Cloud Performance: Includes all Private Cloud Basic capabilities and increases requests per second (RPS) to 500, and includes options for upgrade control, load testing, and a GEO-HA add-on.
+Auth0 systems have over 99.99% monthly uptime figures for most regions. You can check the current and past status and uptime figures at the status and uptime pages.
+How long does my trial last?
+The trial period lasts 22 days. After that, the Free Plan gets activated automatically. If you wish to continue using some of the features from our paid plans, please choose one from above.
+We are committed to Secure Access For Everyone and making the world a SAFEr place. With our Social Impact Program, we want to make sure your technology is running alongside your ambitions from day one. All paid plans are eligible for a Social Impact discount.
+Request the Nonprofit and Social Good Benefits and Pricing Sheet here which includes the Criteria and Validation Steps.
+Get started for free

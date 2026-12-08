@@ -1,0 +1,94 @@
+category:
+  slug: apis-data
+  name: Free APIs & Data
+  emoji: 🔌
+  description: Weather, maps, geolocation, currency and other data APIs with free tiers for your apps.
+tools:
+- name: Open-Meteo
+  url: "https://open-meteo.com"
+  pricing_url: "https://open-meteo.com/en/pricing"
+  description: Open-source weather API with forecasts and historical data, no API key needed.
+  free_tier: Free for non-commercial use with up to 10,000 calls per day.
+  card_required: false
+  tags:
+  - weather
+  - no-key
+- name: OpenWeather
+  url: "https://openweathermap.org/api"
+  pricing_url: "https://openweathermap.org/price"
+  description: Current weather, forecasts and historical weather API.
+  free_tier: Free plan with 1,000 calls per day (One Call API) and current weather and forecast endpoints.
+  card_required: false
+  tags:
+  - weather
+- name: MapTiler
+  url: "https://www.maptiler.com"
+  pricing_url: "https://www.maptiler.com/cloud/pricing/"
+  description: Maps, geocoding and map tiles built on OpenStreetMap.
+  free_tier: Free plan for non-commercial use with 100,000 requests per month.
+  card_required: false
+  tags:
+  - maps
+  - geocoding
+- name: Mapbox
+  url: "https://www.mapbox.com"
+  pricing_url: "https://www.mapbox.com/pricing"
+  description: Maps, navigation and location search APIs and SDKs.
+  free_tier: Free monthly allowance, including 50,000 web map loads.
+  card_required: false
+  tags:
+  - maps
+  - navigation
+- name: IPinfo Lite
+  url: "https://ipinfo.io/lite"
+  pricing_url: "https://ipinfo.io/pricing"
+  description: IP geolocation (country and ASN) API and database.
+  free_tier: Lite API and database free with unlimited requests for country and ASN data.
+  card_required: false
+  tags:
+  - ip
+  - geolocation
+- name: ExchangeRate-API
+  url: "https://www.exchangerate-api.com"
+  pricing_url: "https://www.exchangerate-api.com/#pricing"
+  description: Currency conversion rates API.
+  free_tier: Free plan with 1,500 requests per month and daily updates; an open no-key endpoint is also available.
+  card_required: false
+  tags:
+  - currency
+  - finance
+- name: REST Countries
+  url: "https://restcountries.com"
+  pricing_url: "https://restcountries.com"
+  description: Information about countries via a free REST API.
+  free_tier: Free, no API key required.
+  card_required: false
+  tags:
+  - countries
+  - no-key
+- name: NewsAPI
+  url: "https://newsapi.org"
+  pricing_url: "https://newsapi.org/pricing"
+  description: Search news articles and headlines from thousands of sources.
+  free_tier: "Developer plan: 100 requests per day for development use only."
+  card_required: false
+  tags:
+  - news
+- name: The Movie Database (TMDB) API
+  url: "https://www.themoviedb.org/documentation/api"
+  pricing_url: "https://www.themoviedb.org/documentation/api/terms-of-use"
+  description: Movie and TV show metadata, images and ratings.
+  free_tier: Free for non-commercial use with attribution.
+  card_required: false
+  tags:
+  - movies
+  - entertainment
+- name: NASA APIs
+  url: "https://api.nasa.gov"
+  pricing_url: "https://api.nasa.gov"
+  description: Space imagery, astronomy picture of the day, Mars rover photos and more.
+  free_tier: Free API key with 1,000 requests per hour.
+  card_required: false
+  tags:
+  - space
+  - open-data

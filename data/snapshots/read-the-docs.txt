@@ -1,0 +1,31 @@
+# Read the Docs | https://about.readthedocs.com/pricing/ | checked 2026-12-08T15:56:16Z
+Which site best fits your project?
+For free and open-source projects
+Free for open-source software.
+For commercial and non-free projects
+Plans starting at $50/month.
+Get started for free with a 30-day trial.
+Documenting an open source project? Read the Docs Community is free, forever.
+Host your project for free
+$50
+per month
+2 concurrent builds
+$150
+4 concurrent builds
+$250
+6 concurrent builds
+Start your 30-day free trial
+Enterprise plans start at $10,000 per year and offer SAML SSO, dedicated
+builders, advanced audit tracking, and a support SLA.
+Billed monthly, with annual plans available
+Email support
+Get help with your projects and documentation
+Build concurrency
+Concurrent build processes
+Redirect requests for moved and deleted content
+Security log of all authentication across your projects
+Every plan includes automatic builds, direct upload, versioning, search, pull request
+What happens when the trial ends?
+What about open source projects?
+Open source documentation is always free on
+Configure your project

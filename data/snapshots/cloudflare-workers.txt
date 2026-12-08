@@ -1,0 +1,212 @@
+# Cloudflare Workers | https://developers.cloudflare.com/workers/platform/pricing/ | checked 2026-12-08T15:56:16Z
+By default, users have access to the Workers Free plan. The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive. Read more about the Free plan limits.
+All included usage is on a monthly basis.
+Set a Workers spending limit to block new invocations at a spending threshold. The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account.
+For email without blocking usage, configure an email alert. Durable Objects and other products have separate charges.
+Requests1, 2, 3, 4
+Free
+100,000 per day
+10 million included per month
++$0.30 per additional million
+No charge or limit for duration
+30 million CPU milliseconds included per month
++$0.02 per additional million CPU milliseconds
+Max of 5 minutes of CPU time per invocation (default: 30 seconds)
+Max of 15 minutes of CPU time per Cron Trigger invocation for intervals of 1 hour or more
+1 Inbound requests to your Worker. Cloudflare does not bill for
+subrequests you make from your Worker.
+2 WebSocket connections made to a Worker are charged as a request,
+WebSocket messages routed through a Worker do not count as requests.
+3 Requests to static assets are free and unlimited.
+4 When Workers Caching is enabled, requests served
+from the Worker's cache are billed at the same per-request rate as requests that
+invoke the Worker. This includes requests to static
+invocations.
+A Worker that serves 15 million requests per month, and uses an average of 7 milliseconds (ms) of CPU time per request, would have the following estimated costs:
+Monthly Costs
+$5.00
+Requests
+$1.50
+(15,000,000 requests - 10,000,000 included requests) / 1,000,000 * $0.30
+((7 ms of CPU time per request * 15,000,000 requests) - 30,000,000 included CPU ms) / 1,000,000 * $0.02
+$8.00
+A project that serves 15 million requests per month, with 80% (12 million) requests serving static assets and the remaining invoking dynamic Worker code. The Worker uses an average of 7 milliseconds (ms) of time per request.
+Requests to static assets are free and unlimited. This project would have the following estimated costs:
+Requests to static assets
+Requests to Worker
+A Worker that runs on a Cron Trigger once an hour to collect data from multiple APIs, process the data and create a report.
+720 requests/month
+3 minutes (180,000ms) of CPU time per request
+In this scenario, the estimated monthly cost would be calculated as:
+$0.00
+$1.99
+((180,000 ms of CPU time per request * 720 requests) - 30,000,000 included CPU ms) / 1,000,000 * $0.02
+$6.99
+A high traffic Worker that serves 100 million requests per month, and uses an average of 7 milliseconds (ms) of CPU time per request, would have the following estimated costs:
+$27.00
+(100,000,000 requests - 10,000,000 included requests) / 1,000,000 * $0.30
+$13.40
+((7 ms of CPU time per request * 100,000,000 requests) - 30,000,000 included CPU ms) / 1,000,000 * $0.02
+$45.40
+The same Worker as Example 4, but with Workers Caching enabled and an 80% cache hit rate. 80 million requests are served from cache and 20 million invoke the Worker. Cache hits count as requests but do not consume CPU time.
+$2.20
+((7 ms of CPU time per request * 20,000,000 requests) - 30,000,000 included CPU ms) / 1,000,000 * $0.02
+$34.20
+Custom limits
+If you had a Worker on the Bundled usage model prior to the migration to Standard pricing on , Cloudflare has automatically added a 50 ms CPU limit on your Worker.
+Workers Logs follows Cloudflare Observability pricing. Ingestion and storage allowances are shared across included products at the account level.
+Workers Trace Events Logpush
+Requests 1
+10 million / month, +$0.05/million
+1 Workers Logpush charges for request logs that reach your end
+Workers KV is included in both the Free and Paid Workers plans.
+Free plan1
+10 million/month, + $0.50/million
+1 million/month, + $5.00/million
+List requests
+1 GB
+1 GB, + $0.50/ GB-month
+Unlimited, with a default limit of 1,000. First 1,000 included + $0.10 per additional namespace per month.
+Refer to KV limits for namespace creation limits and limit increases.
+1 The Workers Free plan includes limited Workers KV usage. Daily
+usage limits reset daily at . If you exceed any one of these limits,
+Hyperdrive is included in both the Free and Paid Workers plans.
+Unlimited
+1: The Workers Free plan includes limited Hyperdrive usage. All limits reset daily at . If you exceed any one of these limits, further operations of that type will fail with an error.
+The Workers Free plan includes limited Hyperdrive usage. All limits reset daily at . If you exceed any one of these limits, further operations of that type will fail with an error. ↩
+There are no data transfer (egress) or throughput (bandwidth) charges.
+Workers Free
+10,000 operations/day included
+1,000,000 operations/month included + $0.40/million operations
+Unlimited, with a default limit of 10,000. First 10,000 included + $0.10 per additional queue per month.
+24 hours (non-configurable)
+Refer to Queues limits for queue creation limits and how to request a limit increase.
+In most cases, it takes 3 operations to deliver a message: 1 write, 1 read, and 1 delete. Therefore, you can use the following formula to estimate your monthly operations charges, excluding charges for additional queues:
+((Number of Messages * 3) - 1,000,000) / 1,000,000 * $0.40
+Requests (millions)
+100,000 per day (shared with Workers requests)
+10 million included per month + $0.30 per additional million
+30 million CPU milliseconds included per month + $0.02 per additional million CPU milliseconds
+Storage (GB-mo)
+1 GB-month
+1 GB-month included + $0.20/ GB-month
+3,000 per day
+500,000 included per month + $0.80/ additional 100,000 per month
+Cloudflare will not bill step and storage usage before the start date announced in the Workflows billing changelog.
+D1 is available on both the Workers Free and Workers Paid plans.
+First 25 billion / month included + $0.001 / million rows
+First 50 million / month included + $1.00 / million rows
+Storage (per GB stored)
+5 GB (total)
+First 5 GB included + $0.75 / GB-mo
+First 100,000 included + $0.10 per additional database per month.
+You pay $0.10 per month for each D1 database above the included amount, even when it is empty or receives no traffic. Usage and storage are billed separately.
+Refer to D1 limits for database creation and storage limits.
+Storage is based on gigabytes stored per month, and is based on the sum of all databases in your account. Tables and indexes both count towards storage consumed.
+Free daily usage limits reset at . Monthly included usage resets based on your monthly subscription renewal date, which is determined by the day you first subscribed.
+There are no data transfer (egress) or throughput (bandwidth) charges for data accessed from D1.
+Durable Objects are available both on Workers Free and Workers Paid plans.
+Workers Free plan: Only Durable Objects with SQLite storage backend are available.
+Workers Paid plan: Durable Objects with the SQLite storage backend are available. The key-value storage backend is only available to accounts that already have a key-value-backed namespace.
+If you wish to downgrade from a Workers Paid plan to a Workers Free plan, you must first ensure that you have deleted all Durable Object namespaces with the key-value storage backend.
+Free plan
+1 million / month, + $0.15/million
+Includes HTTP requests, RPC sessions1, WebSocket messages2, and alarm invocations
+13,000 GB-s / day
+400,000 GB-s / month, + $12.50/million GB-s4,5
+1 Each RPC session is billed as one request to your Durable Object. Every RPC method call on a Durable Objects stub is its own RPC session and therefore a single billed request.
+RPC method calls can return objects (stubs) extending RpcTarget and invoke calls on those stubs. Subsequent calls on the returned stub are part of the same RPC session and are not billed as separate requests. For example:
+using foo = await durableObjectStub.bar(); // billed as a request
+await foo.baz(); // treated as part of the same RPC session created by calling bar(), not billed as a request
+await durableObjectStub.cat(); // billed as a request
+Storage billing
+The Durable Objects Storage API is only accessible from within Durable Objects. Pricing depends on the storage backend of your Durable Objects.
+SQLite-backed Durable Objects (recommended): SQLite storage backend is recommended for all new Durable Object classes. Workers Free plan can only create and access SQLite-backed Durable Objects.
+Key-value backed Durable Objects: Key-value storage backend is only available on the Workers Paid plan.
+SQLite storage backend
+Storage billing on SQLite-backed Durable Objects
+Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to Billing for SQLite Storage.
+Workers Free plan
+5 GB-month, + $0.20/ GB-month
+1 Rows read and rows written included limits and rates match D1 pricing, Cloudflare's serverless SQL database.
+Key-value storage backend
+Read request units1,2
+1 million, + $0.20/million
+Write request units3
+1 million, + $1.00/million
+Delete requests4
+1 GB, + $0.20/ GB-month
+1 A request unit is defined as 4 KB of data read or written. A request that writes or reads more than 4 KB will consume multiple units, for example, a 9 KB write will consume 3 write request units.
+3 Each setAlarm is billed as a single write request unit.
+4 Delete requests are unmetered. For example, deleting a 100 KB value will be charged one delete request.
+Requests that hit the Durable Objects in-memory cache or that use the multi-key versions of get()/put()/delete() methods are billed the same as if they were a normal, individual request for each key.
+First 50 million queried vector dimensions / month included + $0.01 per million
+First 10 million stored vector dimensions + $0.05 per 100 million
+Unlimited, with a default limit of 50,000. First 50,000 included + $0.10 per additional index per month.
+Separately, and excluding the included monthly allocation, this would be calculated as (30,000 + 10,000) * 768 * ($0.01 / 1,000,000) + (10,000 * 768 * ($0.05 / 100,000,000)) and sum to $0.31 per month.
+There are no charges for egress bandwidth.
+R2 Standard storage pricing is increasing to $0.0185 / GB-month on . Existing pay-as-you-go subscriptions move to the new rate on .
+Standard storage
+Infrequent Access storage
+Storage
+10 GB-month / month
+$0.0185 / GB-month
+$0.01 / GB-month
+1 million requests / month
+$4.50 / million requests
+$9.00 / million requests
+10 million requests / month
+$0.36 / million requests
+$0.90 / million requests
+$0.01 / GB
+Containers are billed for every 10ms that they are actively running at the following rates, with included monthly usage as part of the $5 USD per month Workers Paid plan:
+25 GiB-hours/month included
++$0.0000025 per additional GiB-second
+375 vCPU-minutes/month
++ $0.000020 per additional vCPU-second
+200 GB-hours/month
++$0.00000007 per additional GB-second
+You only pay for what you use — charges start when a request is sent to the container or when it is manually started. Charges stop after the container instance goes to sleep, which can happen automatically after a timeout.
+Price per GB
+Included Allotment per month
+$0.025
+1 TB
+$0.05
+500 GB
+$0.04
+Requests made from your Worker to another worker via a Service Binding do not incur additional request fees. This allows you to split apart functionality into multiple Workers, without incurring additional costs.
+For example, if Worker A makes a subrequest to Worker B via a Service Binding, or calls an RPC method provided by Worker B via a Service Binding, this is billed as:
+One request (for the initial invocation of Worker A)
+If your Worker is on the deprecated Bundled or Unbound pricing plans, incoming requests from Service Bindings are charged the same as requests from the Internet. In the example above, you would be charged for two requests, one to Worker A, and one to Worker B.
+Workers Paid plan is separate from any other Cloudflare plan (Free, Professional, Business) you may have. If you are an Enterprise customer, reach out to your account team to confirm pricing details.
+Only requests that hit a Worker will count against your limits and your bill. Since Cloudflare Workers runs before the Cloudflare cache, the caching of a request still incurs costs. Refer to Limits to review definitions and behavior after a limit is hit.
+Deploy an existing project
+Billing and Limitations
+Rate Limiting
+EventSource
+Email Handler ↗︎
+AsyncLocalStorage
+Request
+Builds
+Automatic pull requests
+Build image
+Build caching
+Build branches
+Build watch paths
+Troubleshooting builds
+Builds API reference
+Limits & pricing
+Limitations
+Known limitations
+Query Builder
+Mock outbound requests
+Fetch Events
+Scheduled Events
+1. Migrate webpack projects
+Custom builds
+Limits
+Choose a data or storage product
+Spending limits
+Project GalileoAthenian ProjectCloudflare for CampaignsProject FairshotImpact/ESG
+App innovation reportCloudflare RadarCase studiesStatusSupportEventsBlog
+Start BuildingLog In

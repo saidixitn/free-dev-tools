@@ -1,0 +1,136 @@
+# Google Cloud Run | https://cloud.google.com/run/pricing | checked 2026-12-08T15:56:16Z
+Cloud Run charges you only for the resources you use, rounded up to the nearest 100 millisecond. Your total Cloud Run bill will be the sum of the resource usage in the pricing table after the free tier is applied.
+When setting concurrency higher than one request at a time, multiple requests can share the allocated CPU and memory of an instance.
+The following pricing tables use the GiB-second unit. A GiB-second means for example running a 1 gibibyte instance for 1 second, or running a 256 mebibyte instance for 4 seconds. The same principle applies for the vCPU-second unit. CUD refers to committed use discounts.
+The free tier usage is aggregated across projects by billing account and resets every month; you are billed only for usage past the free tier. The free tier is applied as a spending based discount using Tier 1 pricing.
+Free tier (based on us-central1 pricing):
+CPU - First 240,000 vCPU-seconds free per month
+RAM - First 450,000 GiB-seconds free per month
+$0.000018
+$0.00001494
+$0.00001296
+$0.00000972
+Memory (per GiB-second)
+$0.000002
+$0.00000166
+$0.00000144
+$0.00000108
+$0.0001867
+$0.0002909
+$0.00036522
+$0.00056913
+Each consumption model has a unique ID. You may need to opt-in to be eligible for consumption model discounts. Click here to learn more.
+Services (Requests-based billing)
+Services with request-based billing during billed instance time
+Free tier (based on us-central1 active pricing):
+CPU - First 180,000 vCPU-seconds free per month
+RAM - First 360,000 GiB-seconds free per month
+Requests - 2 million requests free per month
+$0.000024
+$0.00001992
+$0.0000025
+$0.000002075
+Requests (per 1,000,000)
+$0.40
+$0.332
+Requests are only billed when they reach the container after successfully being authenticated, requests denied by IAM policy are not billed.
+CPU - First 342,857 vCPU-seconds free per month
+RAM - First 642,857 GiB-seconds free per month
+$0.0000126
+$0.000009072
+$0.000006804
+$0.0000014
+$0.000001008
+$0.000000756
+CPU - First 384,204 vCPU-seconds free per month
+RAM - First 728,744 GiB-seconds free per month
+$0.000011244
+$0.000008096
+$0.000006072
+$0.000001235
+$0.000000889
+$0.000000667
+$0.00000027
+$0.000000194
+$0.000000146
+$0.00000193
+$0.00000139
+$0.000001042
+HourlyHourly
+MonthlyMonthly
+$0.000109589 / 1 gibibyte hour
+$0.000078904 / 1 gibibyte hour
+$0.000059178 / 1 gibibyte hour
+Billable instance time for services with Request-based billing
+At least one request is being processed by the instance. Billable instance time begins with the start of the first request and ends at the end of the last request, as shown in the following diagram:
+If you set a minimum number of instances, you are also billed at a different "idle" rate when these instances are not processing requests. See the table above.
+Outbound internet data transfer uses the Premium Network Service Tier and is charged at Google Cloud networking pricing with a free tier of 1GiB free data transfer within North America per month.
+Usage-Based Rates
+Free Tier
+$0 / month
+$0 (Unlimited requests)
+$2.00 / Million requests
+Your estimated monthly cost for this workload is $13.69. Without the vCPU/Memory free tier, the cost would be $18.91.
+Example 2: Single Concurrency - CPU-intensive/non-thread-safe app, one request per instance
+Your estimated monthly cost for this workload is $81.72. Without the vCPU/Memory free tier, the cost would be $86.49.
+Your estimated monthly cost for this workload is $822.40. Without the vCPU/Memory free tier, the cost would be $827.62.
+Your estimated monthly cost for this workload is $7.25. Without the vCPU/Memory free tier, the cost would be $12.47.
+Your estimated monthly cost for this workload is $0.00. Without the vCPU/Memory free tier, the cost would be $0.45.
+Your estimated monthly cost for this workload is $11.61. Without the vCPU/Memory free tier, the cost would be $16.83.
+Pricing for Cloud Build and Artifact Registry is not included in Cloud Run pricing. To review pricing for these services, see the Cloud Build Pricing and Artifact Registry Pricing pages.
+Request a custom quote
+Start free
+Build on the same infrastructure as Google.
+AI-driven solutions to build and scale games faster.
+Data storage, AI, and analytics solutions for government agencies.
+Unlock legacy applications and build new digital channels using APIs and automation.
+Managed services and golden paths to build, manage, and scale internal developer platforms.
+Build and manage agents that live across the entire customer lifecycle.
+Simulate, train, and operate the next generation of robots, autonomous vehicles, industrial devices, and machines.
+Built-in agents for data lifecycle and tools to build your own agents.
+Managed services and integrated workflows to build, manage, and scale data science.
+Build global, live games with Google Cloud databases.
+Compute, storage, and networking options to support any high-performance workload.
+Build better SaaS products, scale efficiently, and grow your business.
+Storage
+Unified platform for ML models, generative AI, and agent building.
+Cloud Storage
+Object storage that’s secure, durable, and scalable.
+Build conversational AI with both deterministic and gen AI functionality.
+Build Google-quality search for your enterprise apps and experiences.
+Cloud Build
+Solution for running build steps in a Docker container.
+Package manager for build artifacts and dependencies.
+Open lakehouse platform with enterprise storage and performance capabilities.
+Free-to-use, cloud-native and AI-powered data migration services.
+Cloud-native relational database with unlimited scale and 99.999% availability.
+Universal package manager for build artifacts and dependencies.
+Service for executing builds on Google Cloud infrastructure.
+Data integration for building and managing data pipelines.
+Build an event-driven architecture that can connect any service.
+Storage server for moving large volumes of data to Google Cloud.
+Storage Transfer Service
+Data transfers from online and on-premises sources to Cloud Storage.
+Single VPC for an entire organization, isolated within projects.
+No-code development platform to build and extend applications.
+Build automations and applications on a unified platform.
+Platform for creating functions that respond to cloud events.
+Block Storage
+High-performance storage for AI, analytics, databases, and enterprise applications.
+File storage that is highly scalable and secure.
+Block storage for virtual machine instances running on Google Cloud.
+Cloud Storage for Firebase
+Object storage for storing and serving user-generated content.
+Block storage that is locally attached for high-performance needs.
+File storage service for NFS, SMB, and multi-protocol environments.
+Enterprise-grade RPC for building on the blockchain.
+Google Cloud's pay-as-you-go pricing offers automatic savings based on monthly usage and discounted rates for prepaid resources. Contact us today to get a quote.
+Request a quote
+Google Cloud free tier
+Explore products with free monthly usage.
+Learn & build
+Google Cloud Free Program
+$300 in free credits and 20+ free products.
+Events and webinars
+Browse upcoming and on demand events.
+Work with our experts on cloud projects.

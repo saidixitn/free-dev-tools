@@ -1,0 +1,50 @@
+# CockroachDB Cloud | https://www.cockroachlabs.com/pricing/ | checked 2026-12-08T15:56:16Z
+Try for Free
+With Cockroach Continuum, pay only for what you use. New Cloud organizations get a 30-day free trial with $400 in credit.
+Start free with a $400 credit today
+$0.092 per vCPU-hour* ≈ $203/mo based on 2 vCPU · 100 GB
+Usage-based storage
+1-hour P1 support response
+$0.162 per vCPU-hour* ≈ $1,528/mo based on 12 vCPU · 100 GB
+Provisioned storage, or usage-based storage (preview)
+Rates shown are for AWS us-east-1; compute and storage vary by region. Compare all features.
+Both editions are billed per vCPU-hour on the vCPUs your cluster runs.
+100 GiB
+Storage
+Provisioned reserves disk with your cluster. Usage-based bills only what you store (single-region, in preview).
+ProvisionedUsage-basedpreview
+Monthly estimate
+$1,528 /month
+ComputeStorageBackups
+Compute — N. Virginia (us-east-1)$1,420
+12 vCPUs × $0.162/vCPU-hr
+Storage — provisioned$70
+100 GiB × 4.5× durability = 450 GiB × $0.155/GiB-mo
+Backups$38
+default policy · hourly · 30-day retention
+from $0.057 / vCPU-hr
+from $0.162 / vCPU-hr
+Usage-based
+Provisioned or usage-based (in preview)
+$0.006 / vCPU-hr
+$0.023 / vCPU-hr
+$0.023 / vCPU-hr (limited access)
+$0.023 / vCPU-hr (in preview)
+Start building on Continuum
+Create a free Continuum Cloud organization and run your first workload in minutes. No credit card required.
+Start for free
+No matter how you choose to buy, cloud usage is billed monthly and metered by the minute: compute for the vCPUs you provision (adjustable anytime), plus the storage, backups, data transfer, and add-ons you use.
+Customers with annual and committed-use contracts purchase credits upfront for the term - each credit is worth $1, and all monthly usage draws down from their available credit balance.
+Is there a free trial?
+Yes. Every new Cloud organization gets a 30-day free trial with $400 in credit. No credit card is required to try Standard; Mission Critical requires a credit card because it runs on dedicated infrastructure.
+What happens after the trial?
+The trial ends after 30 days, or once you have used the $400 credit. Your clusters are then paused, and you have a 30-day grace period to keep them by adding a payment method. Add one and they resume on usage-based pricing; if you do not, they are deleted.
+Yes. Billing is based on what you provision and store, not how much you query. To lower charges, scale down or delete the cluster, reduce provisioned storage, tune backup retention and frequency, or turn off add-ons.
+Briefly. Managed backups are kept for their retention period after the cluster is deleted, and you are billed for that storage until they expire.
+What is the difference between provisioned and usage-based storage?
+The difference is whether you size storage yourself or let it scale for you:
+Usage-based storage scales automatically: there is nothing to provision or resize, and you only pay for the data you actually store.
+Provisioned storage means you allocate a fixed amount of storage capacity up front and pay for what you’ve provisioned, whether or not it’s full.
+Availability depends on edition: Standard edition uses usage-based storage. Mission Critical uses provisioned storage today; usage-based storage is in single-region preview for Mission Critical, so it has feature limitations and isn’t recommended for production environments.
+Compute, storage, backups, and data transfer track the underlying cloud provider's costs, which differ by region. Rates are generally higher in Asia-Pacific and South America than in North America and Europe.
+Events

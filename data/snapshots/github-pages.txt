@@ -1,0 +1,13 @@
+# GitHub Pages | https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits | checked 2026-12-08T15:56:16Z
+GitHub Pages limits
+Jekyll build errors for Pages
+Learn about the limits and limitations of GitHub Pages.
+GitHub Pages is available in public repositories with GitHub Free and GitHub Free for organizations, and in public and private repositories with GitHub Pro, GitHub Team, GitHub Enterprise Cloud, and GitHub Enterprise Server. See GitHub's plans.
+Usage limits
+GitHub Pages sites are subject to the following usage limits:
+GitHub Pages source repositories have a recommended limit of 1 GB. For more information, see About large files on GitHub.
+Published GitHub Pages sites may be no larger than 1 GB.
+GitHub Pages deployments will timeout if they take longer than 10 minutes.
+GitHub Pages sites have a soft bandwidth limit of 100 GB per month.
+GitHub Pages sites have a soft limit of 10 builds per hour. This limit does not apply if you build and publish your site with a custom GitHub Actions workflow.
+All Docs are open source. See something that's wrong or unclear? Submit a pull request.

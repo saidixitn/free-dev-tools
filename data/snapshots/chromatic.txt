@@ -1,0 +1,26 @@
+# Chromatic | https://www.chromatic.com/pricing | checked 2026-12-08T15:56:16Z
+Start free with your whole team. Add more billed snapshots, control, and coverage as you grow.
+Free
+No credit card required
+$0/ month
+Unlimited projects & users
+Unlimited collaborators
+Starter
+Start for free
+$179/ month
+Everything in Free
+Extra billed snapshots $0.008
+Ship bug-free at scale
+$399/ month
+Everything in Starter
+Unlimited accessibility usage
+Most visual testing tools snapshot every test on every build. As your team ships faster, you run more builds against a bigger test suite, and cost compounds.
+FreeStarterProEnterprise
+Projects
+Unlimited
+Billed snapshots per month
+Email support
+Free for open source
+Building in the open? We’d love to support your project. Contact us to see if you’re eligible.
+Get started for freeBook a demo
+What if I exceed my plan's monthly snapshot limit?

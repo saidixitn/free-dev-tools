@@ -1,0 +1,35 @@
+# Cloudflare Web Analytics | https://www.cloudflare.com/web-analytics/ | checked 2026-12-08T15:56:16Z
+Events
+Request a demo
+Email security
+1.1.1.1Free DNS resolver
+Application demosExplore what you can build
+TutorialsStep-by-step build tutorials
+WorkersBuild, deploy serverless apps
+RealtimeBuild real-time audio/video apps
+Storage & database
+WorkersBuild and deploy serverless apps
+Explore projectsCustomer stories
+Explore Workers PlaygroundBuild, test, and deploy
+Start building
+Build
+Cloudflare TVInnovative series and events
+EventsUpcoming regional events
+HumanitarianProject Galileo
+GovernmentAthenian Project
+HealthProject Fair Shot
+Free website analytics
+Privacy-first, lightweight, accurate web analytics—for free
+At Cloudflare, our mission is to help build a better Internet — and part of that is to deliver essential web analytics to everyone with a website without compromising user privacy. For free.
+Get started for free
+Request demo
+Work email:
+Gibraltar
+[Required] Sharing of a limited amount of your Personal Information overseas - view
+[Optional] Sharing of a limited amount of your Personal Information to marketing third-parties - view
+Building technologies with data privacy in mind is a core tenet of Cloudflare’s mission to help build a better Internet. With Cloudflare, you don’t have to sacrifice your visitor privacy to get essential and accurate metrics on the usage of your website.
+Cloudflare Web Analytics does not use any client-side state, such as cookies or localStorage, to collect usage metrics. We also don’t “fingerprint” individuals via their IP address, User Agent string, or any other data for the purpose of displaying analytics.
+"I love the new level of detail, I’ve always put a lot of weight in the value of Cloudflare stats as they capture absolutely every request being sent to the website so it’s fantastic to see more information surfaced. It’s also a great privacy-centric way of monitoring traffic."
+Sign up now for free
+Proxy your website behind Cloudflare within minutes with a simple change to your DNS settings and start collecting metrics right away.
+Free plans

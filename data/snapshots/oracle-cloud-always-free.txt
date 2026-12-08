@@ -1,0 +1,38 @@
+# Oracle Cloud Always Free | https://www.oracle.com/cloud/free/ | checked 2026-12-08T15:56:16Z
+Oracle Cloud Free Tier
+Build, test, and deploy applications on Oracle Cloud—for free.
+Start for free
+Here is how Oracle Cloud Free Tier works
+Start with a US$300 cloud credit.
+You’ll have 30 days to use it to test your applications on all OCI services, in addition to Always Free Services in your Free Tier account.
+At any time during or after the 30-day period,* switch to a Pay As You Go account. Pay only for services that exceed the monthly free amounts from Always Free Services.
+If you do nothing after 30 days, you’ll continue to get Always Free Services in your Free Tier account.
+Get cloud credits and start using Oracle Cloud services.
+Services available on Oracle Cloud Free Tier
+Always Free
+Trial
+Here are some resources to enhance your Oracle Cloud Free Tier experience
+Discover, learn, and build.
+Free training and accreditation
+The Oracle Learning Explorer program offers entry-level training courses and accreditation for Oracle's entire product portfolio.
+Learn more about Free training and accreditation
+What is Oracle Cloud Free Tier?
+What are Always Free Services?
+Always Free services are part of Oracle Cloud Free Tier. Always Free services are available for an unlimited time. Some limitations apply. As new Always Free services become available, you will automatically be able to use those as well.
+The following services are available as Always Free:
+Object Storage
+Archive Storage
+Content Management Starter Edition
+Email Delivery
+Is Oracle Cloud Free Tier available in all countries?
+Who is eligible for Oracle Cloud Free Tier?
+One Oracle Cloud Free Trial or Always Free account is permitted per person. Please note:
+Creating or attempting to create multiple free accounts is prohibited.
+Accounts left idle for 30 days or more may be deemed abandoned and become eligible for suspension or termination.
+Why do I need to provide credit or debit card information when I sign up for Oracle Cloud Free Tier?
+We accept credit cards and debit cards that function like credit cards. We do not accept debit cards with a PIN or virtual, single-use, or prepaid cards.
+What is the advantage of moving to Pay As You Go accounts after the trial?
+How do I know how much I am going be charged for Pay As You Go services?
+You will only be charged for services that you use that exceeds Always Free. You can find information about costs in the Oracle Cloud Price List and the Oracle cloud cost estimator.
+View all Oracle Cloud Free Tier FAQ
+Subscribe to emails

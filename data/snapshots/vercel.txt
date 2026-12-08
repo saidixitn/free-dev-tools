@@ -1,0 +1,148 @@
+# Vercel | https://vercel.com/pricing | checked 2026-12-08T15:56:16Z
+Build and deploy
+Build
+Hobby
+$0/mo.
+$20/mo.
+Everything you need to build and scale your app.
+All Hobby features, plus:
+$20 of included usage credit
+Team collaboration & free viewer seats
+Free custom domain
+Start a free trial
+Set a limit, get alerts, and we'll stop usage before you go over budget.
+HobbyProEnterprise
+CDN Requests
+100 GB / month included
+Firewall Rate Limit Requests
+1M allowed requests / month included
+Starting at $0.50 per 1M allowed requests
+$1 per 1,000 Deep Analysis checks
+Priority Projects
+$200 / project / month
+Higher Firewall Limits
+$2 per 1,000 views
+Starting at $0.40 per 1M
+Starting at $4 per 1M
+1K included per project
+$50 / month per 25K redirects
+Blob Storage Size
+1 GB / month included
+Starting at $0.023 per GB
+Starting at $0.35 per 1M
+Starting at $4.50 per 1M
+10 GB / month included
+Starting at $0.05 per 1K
+$3 per 1M reads
+$1 per 100 writes
+2 included projects
+then $250 per additional project
+50K routed requests / month included
+$2 per 1M routed requests
+4 hours / month included
+Starting at $0.128 per hour
+360 GB-hrs / month included
+Starting at $0.0106 per GB-hr
+Function Invocations
+$0.60 per 1M
+Service Requests
+1M requests / month included
+Starting at $0.50 per 1M
+5 hours / month included
+420 GB-hrs / month included
+Starting at $0.0212 per GB-hr
+$0.60 per 1,000,000 creations
+20 GB / month included
+Snapshot Storage
+15 GB
+$0.08 per GB-month
+Drive Storage
+15 GB (lifetime) included
+Starting at $0.05 per GB-month
+30 GB / month included
+Starting at $0.0015 per GB
+Starting at $0.004 per GB
+Vercel Container Registry Image Storage
+$0.10 per GB-month
+Starting at $0.06 per GB
+Workflow Events
+50K events / month included
+$20 per 1,000,000 events
+Workflow Storage Writes
+1 GB
+$0.50 per GB
+Workflow Storage Retention
+$0.50 per GB-month
+Starting at $0.60 per 1M
+Build, deploy, and scale AI features with secure inference, durable workflows, and intelligent assistance.
+$0.25 / million tokens
++ pass-through token cost
+Token Requests
+500 requests / month included
+$3.00 per 1,000 requests
+$0.95 per 1,000 triggers
+Build & Deploy
+Builds
+Build Logs
+Build minutes
+$0.007 per minute
+$0.014 per minute
+$0.028 per minute
+$0.105 per minute
+$0.0035 per CPU minute
+200 CPU minutes / month included
+Unlimited Deployments
+Deployment Storage
+10 GB included
+1 project included
+$100 / month
+Team Seats
+Developer seat
+$20 / month
+Viewer seat
+Unlimited
+Billing seat
+Flags Explorer - Unlimited Overrides
+then $250 for unlimited overrides
+Flag Requests
+10K requests / month included
+$0.03 per 1K requests
+Observability Events
+$1.20 per 1M events
+$0.0035 per GB scanned
+Free
+10K events / team / rolling 30 days
+Speed Insights Plus Events
+$10 / project / month
+$0.65 per 10K events
+Web Analytics Events
+$3 per 100K events
+$10 / month
+1 hour of logs
+$0.50 per 1M span units
+$0.50 per 1 GB
+Vercel protects your projects across access, application, and infrastructure security.
+Team & project level
+$300 / month
+$20 / project / month
+$100 / project / month
+Starting at $0.15 per GB
+$350 / month
+Sign up for free
+Start a free Pro trial
+What are the limits for each plan?
+Our limits are listed here. Pro plans have a $20 included credit to use across resources. Finally, check out our Fair Use Policy.
+I went over my included credit. What can I do?
+Yes! On top of your included credit on Pro, you can pay as you go, uncapped. If you have a free Hobby account, you are limited to the usage caps and cannot purchase additional usage. Read more details in our documentation.
+I have a Hobby account, how do I upgrade to a paid plan?
+Is there a limit to how many teams I can have?
+No, there is not a limit.
+New Pro teams have a default on-demand usage budget of $200 (which can be customized) and receive email, web, and SMS notifications as you reach that amount. When reaching 100%, you can optionally configure Vercel to automatically pause all projects with a hard limit.
+Over the past year, we've added features to the platform based on your feedback to help automatically prevent runaway spend, including recursion protection, improved function defaults, hard spend limits, Attack Challenge Mode, and more.
+What can I spend my included usage credit on?
+The included monthly usage credit can be spent as outlined in vercel.com/docs/plans/pro-plan#monthly-credit
+Flat Rate CDN is an alternative to usage-based CDN billing available on Pro that provides teams with a predictable monthly bill and traffic spike protection. There are several advantages:
+Fixed monthly price: Pay a fixed amount for Vercel CDN each month, regardless of traffic and usage.
+Covers traffic spikes: CDN Requests, Fast Data Transfer, and other resources are no longer billed directly.
+Talk to salesGet started for free
+Events

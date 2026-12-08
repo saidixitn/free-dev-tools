@@ -1,0 +1,46 @@
+# Healthchecks.io | https://healthchecks.io/pricing/ | checked 2026-12-08T15:56:16Z
+Fully Managed, Worry-Free Cron Job Monitoring Service
+Hobbyist
+$0 / month
+$5 / month
+$20 / month
+50 SMS & WhatsApp credits
+20 phone call credits
+Email support
+$80 / month
+500 SMS & WhatsApp credits
+100 phone call credits
+Priority email support
+The "Business" plan is $192 / year ($16 / month).
+The "Business Plus" plan is $768 / year ($64 / month).
+is requested within 14 days of the billing date. The paid subscription
+must be cancelled to qualify for this refund. To request a refund,
+and will notify the account owner about the billing problem via email.
+it will generate and email you a PDF invoice. If you've specified
+on the invoices. You can specify a separate email address
+Yes! We offer the Business plan free of charge
+for open-source projects and nonprofits. Please
+Features, Limits and Alternatives
+What's the difference between "Hobbyist" and "Supporter" plans?
+The "Hobbyist" and "Supporter" plans have the same limits.
+The "Supporter" plan is offered in case "Hobbyist" fits your usage,
+plan does not raise the check limit, and does not make it okay to
+exceed the check limit by creating multiple accounts.
+The number limits how many log entries Healthchecks.io
+will keep for each monitored job. When the limit is reached,
+new ones. You can increase the limit by upgrading to paid plans.
+hand, if the cron job runs every 5 minutes, the 100
+log entries will only cover 8 hours.
+Please do not use multiple accounts to get around the limits of the
+Hobbyist plan. This will be considered abuse. There are a couple of
+it on new projects, because it's really easy to set up and offers reliable
+Create Free Account
+job. When the limit is reached, the oldest log entries start getting removed to
+The maximum number of SMS and WhatsApp notifications per month.
+The limit is applied to the combined number of sent SMS and WhatsApp
+The maximum number of phone call notifications per month.
+The "Hobbyist" and "Supporter" plans have the same limits. The "Supporter" plan is
+offered in case "Hobbyist" fits your usage, but you wish to support
+Enter your email address.
+We will email you a magic log in link.
+Email Me a Link

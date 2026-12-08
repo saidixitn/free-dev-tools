@@ -1,0 +1,33 @@
+# Kaggle Notebooks | https://www.kaggle.com/docs/notebooks | checked 2026-12-08T15:56:16Z
+Kaggle Datasets provides a rich variety of interesting datasets for any kind of data science project.
+By chaining Notebooks as data sources in this way, it’s possible to build pipelines and generate more and better content than you could in a single notebook alone.
+Notebooks collaboration is a powerful feature. It allows multiple users to co-own and edit a Notebook. For example, you can work with Competition teammates to iterate on a model or collaborate with classmates on a data science project.
+When you add a collaborator, they will receive a notification via email.
+You can request a modification to the default environment by submitting a pull request or an issue to the R or Python container on GitHub. This is also a good way to let us know if something in our image is broken, which we try to prevent but can happen occasionally.
+Adding a free GPU
+To add a GPU, navigate to the “Settings” pane from the Notebook editor and click the “Accelerator" > GPU option. Your session will restart which may take a few moments to several minutes if you don’t need to wait in a queue to access a GPU-enabled machine.
+Adding a free TPU
+To add a TPU, navigate to the “Settings” pane from the Notebook editor and click the “Accelerator" > TPU v3-8 option. Your session will restart which may take a few moments to several minutes if you don’t need to wait in a queue to access a TPU-enabled machine.
+Set your own project id here
+PROJECT_ID = 'your-google-cloud-project'
+bigquery_client = bigquery.Client(project=PROJECT_ID)
+Google Cloud Storage (GCS)
+Google Cloud Storage allows for storage and retrieval of data at any time across the globe. Users are able to use the storage space for any type of data and only pay for used storage space (per GB per month).
+Google Cloud Storage is a paid service and requires a billing-enabled GCP account. You should carefully review the prices of GCS before trying the integration in Kaggle Notebooks, as it can be easy to incur charges.
+from google.cloud import storage
+storage_client = storage.Client(project=PROJECT_ID)
+Set your own project id and compute region here
+project_location = automl_client.location_path(PROJECT_ID, COMPUTE_REGION)
+If you run into compute constraints while using notebooks on Kaggle, you can consider upgrading to Google Cloud AI Notebooks. These notebooks run under your project in Google Cloud, and can be configured to use your choice of virtual machine, accelerators and run without limits
+Time-based (Frequency): set the notebook to run daily, weekly, or monthly.
+Dataset update: have the notebook run whenever the datasets it uses change. This will happen at most once per day, even if the data changes multiple times.
+Note that there are limits to the number of notebooks you can have scheduled. See the Active Events pane for a listing of all your scheduled notebooks.
+12 hours execution time for CPU and GPU notebook sessions and 9 hours for TPU notebook sessions
+We're introducing an experimental feature that gives you access to additional GPU hours on Kaggle if you are a Colab Pro customer. This is a limited time promotion and we expect it to modify and graduate to a sustainable, long term pay to scale feature on Kaggle.
+Colab Pro and Pro+ users will get 15 and 30 hours of extra GPU hours per week respectively on Kaggle. To claim this benefit, you will verify your Colab subscription by linking your Kaggle account with an active Colab Pro account.
+These extra GPU hours don't consume your Colab compute units.
+Once the account is verified to have an active Colab subscription, you will be granted additional GPU hours and you can see them in quotas in your Kaggle account settings.
+Kaggle reserves the right to modify the amount of extra GPU hours offered or the terms of the Promotion at any time without prior notice.
+This Promotion is limited to one linked Kaggle account for each Colab Pro subscriber.
+If a Kaggle user cancels their Colab Pro account, Kaggle may terminate the extra GPU hours for their linked Kaggle account.
+The extra GPU hours are non-transferable and cannot be exchanged for cash or any other goods or services.

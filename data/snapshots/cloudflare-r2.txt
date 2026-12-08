@@ -1,0 +1,84 @@
+# Cloudflare R2 | https://developers.cloudflare.com/r2/pricing/ | checked 2026-12-08T15:56:16Z
+For the Infrequent Access storage class, data retrieval fees apply. There are no charges for egress for any storage class.
+All included usage is on a monthly basis.
+Standard storage pricing change
+R2 Standard storage pricing is changing from $0.015 / GB-month to $0.0185 / GB-month:
+New pay-as-you-go subscriptions: If you subscribe or re-subscribe on or after , you pay $0.0185 / GB-month from the start.
+Existing pay-as-you-go subscriptions: If your subscription started before , you keep the $0.015 / GB-month rate until , then pay $0.0185 / GB-month.
+All other R2 rates stay the same, and egress remains free.
+Standard storage
+Infrequent Access storage
+Storage
+$0.0185 / GB-month
+$0.01 / GB-month
+$4.50 / million requests
+$9.00 / million requests
+$0.36 / million requests
+$0.90 / million requests
+$0.01 / GB
+Free 1
+Bandwidth
+First 100,000 included + $0.10 per additional bucket per month
+The bucket allowance is shared across all storage classes and applies regardless of your Workers plan. Refer to R2 limits for bucket creation limits and how to request a limit increase.
+If you have used 1.1 GB-month, you will be billed for 2 GB-month.
+If you have retrieved data (for infrequent access storage) for 1.1 GB, you will be billed for 2 GB.
+Free tier
+You can use the following amount of storage and operations each month for free.
+Free
+10 GB-month / month
+1 million requests / month
+10 million requests / month
+The free tier only applies to Standard storage, and does not apply to Infrequent Access storage.
+Storage usage
+Storage is billed using gigabyte-month (GB-month) as the billing metric. A GB-month is calculated by averaging the peak storage per day over a billing period (30 days).
+Storing 1 GB constantly for 30 days will be charged as 1 GB-month.
+Storing 3 GB constantly for 30 days will be charged as 3 GB-month.
+Storing 1 GB for 5 days, then 3 GB for the remaining 25 days will be charged as 1 GB * 5/30 month + 3 GB * 25/30 month = 2.66 GB-month
+For objects stored in Infrequent Access storage, you will be charged for the object for the minimum storage duration even if the object was deleted or moved before the duration specified.
+Free operations
+Free operations include DeleteObject, DeleteBucket and AbortMultipartUpload.
+Each Cloudflare account has a default R2 bandwidth limit of up to 100 Gbps for uploads and 100 Gbps for downloads. For more details, refer to R2 bandwidth limits.
+If your workload needs faster throughput for data ingestion or delivery, high-bandwidth options are available:
+Reserved bandwidth: Guaranteed bandwidth through dedicated network links, reserved for your usage. Dedicated network links are available in increments of 100 Gbps.
+Higher bandwidth limit: A higher R2 bandwidth limit across locations in Cloudflare's shared network.
+Data retrieval fees apply when you access or retrieve data from the Infrequent Access storage class. This includes any time objects are read or copied.
+Minimum storage duration
+For objects stored in Infrequent Access storage, you will be charged for the object for the minimum storage duration even if the object was deleted, moved, or replaced before the specified duration.
+Storage class
+Basin Catalog charges for catalog operations and compaction data processed, in addition to standard R2 storage and operations. For full details, refer to Basin Catalog pricing.
+Once migration completes, you are charged for storage & Class A/B operations as described in previous sections.
+As objects are migrated to R2, they are served from R2, and you are charged for storage & Class A/B operations as described in previous sections.
+R2 Standard storage pricing is increasing to $0.0185 / GB-month on , and these examples use the new rate. Existing pay-as-you-go subscriptions move to the new rate on .
+Standard storage example
+If a user writes 1,000 objects in R2 Standard storage for 1 month with an average size of 1 GB and reads each object 1,000 times during the month, the estimated cost for the month would be:
+(1,000 objects) * (1 GB per object) = 1,000 GB-months
+10 GB-months
+990 GB-months
+$18.32
+$0.00
+(1,000 objects) * (1 GB per object) = 1,000 GB
+If a user writes 1,000 objects in R2 Infrequent Access storage with an average size of 1 GB, stores them for 5 days, and then deletes them (delete operations are free), and during those 5 days each object is read 1,000 times, the estimated cost for the month would be:
+1,000 GB-months
+$10.00
+$9.00
+$0.90
+1,000 GB
+$29.90
+Note that the minimal storage duration for infrequent access storage is 30 days, which means the billable quantity is 1,000 GB-months, rather than 167 GB-months.
+If a user writes 100,000 files with an average size of 100 KB object and reads 10,000,000 objects per day, the estimated cost in a month would be:
+0 GB-months
+(10,000,000 reads per day) * (30 days)
+$104.40
+Will I be charged for failed requests to my R2 bucket?
+Requests that fail during authentication or authorization are not charged. This includes:
+HTTP 403 when caused by an authentication failure such as SignatureDoesNotMatch, ExpiredRequest, or RequestTimeTooSkewed.
+Some requests that pass authentication and authorization but fail for other reasons are counted and billed according to the operation's class. For example:
+Egressing directly from R2, including via the Workers API, S3 API, and r2.dev domains does not incur data transfer (egress) charges and is free. If you connect other metered services to an R2 bucket, you may be charged by those services. ↩ ↩2 ↩3
+The bandwidth limit is shared across all storage classes in an account. For faster throughput options, including reserved bandwidth and higher bandwidth limits, refer to Bandwidth. ↩ ↩2
+Storage classes
+Authenticate against R2 API using auth tokens
+Choose a storage product ↗︎
+Limits
+Project GalileoAthenian ProjectCloudflare for CampaignsProject FairshotImpact/ESG
+App innovation reportCloudflare RadarCase studiesStatusSupportEventsBlog
+Start BuildingLog In

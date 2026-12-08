@@ -1,0 +1,93 @@
+# Tailscale | https://tailscale.com/pricing | checked 2026-12-08T15:56:16Z
+Community Projects
+Events
+Get started - it’s free!
+For individuals who want to securely connect devices, servers, or software. Access nearly all of Tailscale's offerings and products for free, indefinitely.
+$0Free forever
+Unlimited user devices
+1,000 mins per month for ephemeral resourcesEphemeral resources enable short-lived workloads like CI/CD runners and Kubernetes pods. Premium plan is ideal for heavy usage.
+$8Per user, per month
+Unlimited users
+$18Per user, per month
+10,000 mins per month for ephemeral resourcesEphemeral resources enable short-lived workloads like CI/CD runners and Kubernetes pods. Premium plan is ideal for heavy usage.
+Custom device quantities and limits
+$5Per month for every 5 devices
+Scale your needs beyond the 50 tagged resources given free each month.
+$1Per month for every tagged resource
+Scale beyond your monthly allotted minutes for ephemeral resources.
+$0 for up to 6 users
+$8 per user, per month
+$18 per user, per month
+Unlimited
+50 tagged resources included; add more for $1/month each.
+1,000 mins per month
+10,000 mins per month
+Simplify procurement by purchasing Tailscale through AWS Marketplace. Enjoy flexible terms, consolidated billing, and utilize your existing AWS spend commitments and credits. Benefit from seamless AWS integration, automated deployment, and centralized vendor management.
+Buy with AWSView on AWS MarketplaceRequest a quote
+Free trial
+Does Tailscale offer a free trial?
+Yes! When you sign up for Tailscale with a custom domain, your tailnet starts with a 14-day Enterprise trial.
+During the trial, you can explore all Enterprise features with unlimited users, devices, and usage, so you can evaluate Tailscale across your team and network without needing to choose a plan right away.
+Personal users have access to the free tier plan for non-commercial use, which will be free forever.
+What do I have access to with a free trial?
+For 14 days, you have access to the full Enterprise experience, including all Enterprise features and no limits on users, devices, or usage.
+You can choose a plan at any time during or after the trial from the Plans page.
+What happens when the trial ends?
+Until you choose a plan, however, some changes are restricted. These changes include, but are not limited to:
+Choosing a plan restores full access to tailnet changes. Any users or devices that joined while your trial was inactive will remain pending until an administrator approves them.
+Can I get a trial of a paid plan from the Personal plan?
+We highly recommend signing up with a separate work email. This way, you get access to our full suite of enterprise features, which ensures you get the most out of your trial period.
+If you don’t have access to a work email, our sales team is happy to help.
+First, make sure that you’re either the account Owner, Admin, or Billing admin for the tailnet. If you are on a monthly subscription plan or a Personal plan, you can change your plan from the Billing page of the admin console.
+What is the difference between business and personal use? What determines who gets access to trials and who stays on the Personal plan?
+If you create a tailnet with a public domain, such as Gmail, Apple, or a personal GitHub account, it’s treated as personal use. These tailnets are automatically enrolled in the free Personal plan.
+If you create a tailnet with a custom domain, it’s considered business use, and you’ll be automatically enrolled in a free trial. This setup is ideal for securely connecting critical infrastructure like production clusters, Kubernetes clusters, on-premises databases, and more.
+You can choose Tailscale's generous Free plan from the Plans page and continue using Tailscale for your personal tailnet.
+Yes! Tailscale offers special pricing for eligible not-for-profit organizations and educational institutions.
+Seat-based pricing, devices, and resources
+Why does Tailscale use a seat-based pricing model?
+Our pricing model is focused on giving you more value and ensuring your bill is as predictable as possible. Previously, we charged based on monthly active users, but we heard from customers that this led to unpredictable billing.
+What is seat-based pricing, and how does it work?
+Just as the name suggests, it’s all about seats. Not user devices, those are unlimited on every plan. With Tailscale, you pay for a certain number of seats on your tailnet. When a user joins your tailnet, they “occupy” a seat. A user can also “vacate” that seat to free it up.
+You choose the number of seats your tailnet has. At the start of the month, you will be billed based on the number of seats. There’s no hard limit on seats—you can scale up as needed.
+A user device is simply anything that is not tagged as a resource! User devices are free and unlimited.
+What counts as an occupied seat? What counts as a vacant seat?
+For a user to join a tailnet, a vacant seat must be available for them to occupy. Seats are reusable, meaning they can be continually vacated and occupied by different users.
+A user vacates a seat when they leave the tailnet, or if their account is deleted, suspended, or otherwise deprovisioned by the IdP (a user just deleting all of their devices is not enough). This allows a different user to occupy it.
+What about users who have not accepted an invite or are pending approval? Do they occupy a seat?
+Do users provisioned by SCIM occupy a seat?
+Users provisioned by SCIM do not occupy a seat until they log in. Once they first log in to the admin console or when they first authenticate a device, they are charged normally as a user occupying a seat.
+How do you add and remove seats?
+The tailnet Owner, Admin, or Billing admin can increase or decrease the number of purchased seats per month.
+Can you give me the billing specifics around seat number changes?
+Adding seats within a monthly billing period will charge the prorated seat cost. In other words, if you add a seat halfway through the month, you will only be charged half a month for that seat.
+Removing seats within a monthly billing period does not affect the cost for that month. Changes will reflect on the next month’s billing cycle.
+The number of seats you have can’t go below the number of actively-filled seats. After all, every user who logs in needs to occupy a seat.
+Can a seat be reused by multiple users in a single billing period?
+Yes! We were very intentional in our design and choice of seat-based pricing to ensure this aspect is as fair and flexible as possible.
+A seat can be reused by multiple users. For example, a user can join a tailnet and occupy a seat. They can vacate that seat, such as by being deleted, and a second user can then join and occupy that same seat. In that case, you’re only charged for one seat, not two.
+What happens if we have vacant seats at the end of a billing period?
+In practice, you’re charged for all seats on your tailnet, including any that are currently vacant. The good news is that avoiding charges is as easy as removing seats that are not in use.
+Yes! Adding more tagged resources is now available as a self-serve option. You can purchase them yourself here, though feel free to contact us with any questions or bespoke needs that may require an Enterprise plan.
+No, unlike seats, tagged resources do not automatically increase or decrease based on usage.
+Has the maximum number of users changed for the free Personal plan?
+Much like with the legacy Personal and Personal Plus plans, Personal Pro accounts stand to gain a lot from a migration to the new Personal plan, which now grants more free benefits.
+To grant these accounts those free and added benefits, we will migrate former Personal Pro plans to the new Personal plan. For anyone interested in what the new Standard plan offers, we’ll also provide a discount to help make that transition easier.
+What happens to accounts on the former Starter and Premium plans?
+This will be handled the same way as accounts on the former Starter plan, as detailed in “What happens to accounts on the former Starter and Premium plans?”
+This will be handled the same way as accounts on the former Premium plan, as detailed in “What happens to accounts on the former Starter and Premium plans?”
+This will be handled the same way as accounts on the former Starter and Premium plans, as detailed in “What happens to accounts on the former Starter and Premium plans?”
+I’m on a paid plan, but have been getting up to three free users through a previous plan. What happens to me?
+If you have six or fewer users, we encourage you to check out our free personal plan. We’ve added more to this plan and expect that this may meet your needs for free.
+How will we know when an account approaches its plan limits?
+We believe the best user experience comes from having clear visibility into approaching plan limits and receiving appropriate and timely alerts, like email notifications, so that there are no surprises.
+With that in mind, we are currently not enforcing the hard limits or overages of ACL groups, multiple tailnets, tagged resources, and ephemeral resources.
+What happens when a user joins a tailnet with full seats?
+Upon inviting or provisioning a user, that user does not immediately occupy a seat. If the approvals feature is enabled as recommended, users also need admin approval before joining the tailnet.
+If a user logs in to the tailnet while seats are full, the seat count will automatically increase by 1 to accommodate and match the number of logged-in users.
+What happens if an account exceeds the number of prepaid seats?
+How can I avoid overage charges? Can I remove users and seats after exceeding my number of prepaid seats?
+We recommend working with our sales team to figure out the right allocation of seats for your needs. That said, removing a user and decreasing the number of seats right after an overage occurrence does not remove the charge on the account.
+Webhooks let you subscribe to events on your Tailscale network and process the event notifications through an integration or app. Configuration audit logs let you identify who did what, and when, in your tailnet.
+All plans include Standard support: best-effort help during business hours.
+Silver: Contracted first-response SLAs during business hours, available self-serve.

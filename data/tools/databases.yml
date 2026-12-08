@@ -1,0 +1,144 @@
+category:
+  slug: databases
+  name: Databases
+  emoji: 🗄️
+  description: Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that are enough for side projects and prototypes.
+tools:
+- name: Supabase
+  url: "https://supabase.com"
+  pricing_url: "https://supabase.com/pricing"
+  description: Open-source Postgres platform with auth, storage, realtime and edge functions.
+  free_tier: 2 free projects with 500 MB database, 1 GB file storage and 50,000 monthly active users; projects pause after 1 week of inactivity.
+  card_required: false
+  tags:
+  - postgres
+  - auth
+  - realtime
+- name: Neon
+  url: "https://neon.com"
+  pricing_url: "https://neon.com/pricing"
+  description: Serverless Postgres with branching, autoscaling and scale-to-zero.
+  free_tier: Free plan with multiple projects, 0.5 GB storage per project and a monthly compute-hour allowance; scales to zero when idle.
+  card_required: false
+  tags:
+  - postgres
+  - serverless
+  - branching
+- name: MongoDB Atlas
+  url: "https://www.mongodb.com/atlas"
+  pricing_url: "https://www.mongodb.com/pricing"
+  description: Managed MongoDB on AWS, Google Cloud and Azure.
+  free_tier: Free M0 cluster with 512 MB storage, shared vCPU and RAM.
+  card_required: false
+  tags:
+  - mongodb
+  - nosql
+  - document
+- name: Turso
+  url: "https://turso.tech"
+  pricing_url: "https://turso.tech/pricing"
+  description: Managed SQLite-compatible databases (libSQL) with embedded replicas and per-tenant databases.
+  free_tier: Free plan with up to 100 databases, 5 GB total storage and generous monthly row reads.
+  card_required: false
+  tags:
+  - sqlite
+  - edge
+  - multi-tenant
+- name: Upstash Redis
+  url: "https://upstash.com/redis"
+  pricing_url: "https://upstash.com/pricing/redis"
+  description: Serverless Redis with per-request pricing and a REST API.
+  free_tier: Free database with 256 MB data and 500,000 commands per month.
+  card_required: false
+  tags:
+  - redis
+  - serverless
+  - cache
+- name: Cloudflare D1
+  url: "https://developers.cloudflare.com/d1/"
+  pricing_url: "https://developers.cloudflare.com/d1/platform/pricing/"
+  description: Serverless SQLite database built into Cloudflare Workers.
+  free_tier: 5 GB total storage, 5 million rows read and 100,000 rows written per day.
+  card_required: false
+  tags:
+  - sqlite
+  - edge
+  - workers
+- name: CockroachDB Cloud
+  url: "https://www.cockroachlabs.com/product/cloud/"
+  pricing_url: "https://www.cockroachlabs.com/pricing/"
+  description: Distributed SQL database, Postgres-compatible, with serverless scaling.
+  free_tier: Basic plan with a free monthly allowance of storage and request units.
+  card_required: false
+  tags:
+  - postgres-compatible
+  - distributed-sql
+- name: Firebase Firestore
+  url: "https://firebase.google.com/products/firestore"
+  pricing_url: "https://firebase.google.com/pricing"
+  description: Google's serverless NoSQL document database with realtime sync and offline support.
+  free_tier: "Spark plan: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes per day."
+  card_required: false
+  tags:
+  - nosql
+  - realtime
+  - google
+- name: Aiven
+  url: "https://aiven.io"
+  pricing_url: "https://aiven.io/pricing"
+  description: Managed open-source data infrastructure including PostgreSQL, MySQL and Valkey.
+  free_tier: Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node).
+  card_required: false
+  tags:
+  - postgres
+  - mysql
+  - valkey
+- name: Redis Cloud
+  url: "https://redis.io/cloud/"
+  pricing_url: "https://redis.io/pricing/"
+  description: Managed Redis from Redis Inc., with modules for search and JSON.
+  free_tier: Free database with 30 MB memory.
+  card_required: false
+  tags:
+  - redis
+  - cache
+- name: Prisma Postgres
+  url: "https://www.prisma.io/postgres"
+  pricing_url: "https://www.prisma.io/pricing"
+  description: Managed serverless Postgres from the Prisma ORM team, with built-in connection pooling and caching.
+  free_tier: Free plan with a small number of databases, 500 MB storage and 100,000 operations per month.
+  card_required: false
+  tags:
+  - postgres
+  - orm
+  - serverless
+- name: Convex
+  url: "https://www.convex.dev"
+  pricing_url: "https://www.convex.dev/pricing"
+  description: Reactive backend database with TypeScript functions, realtime sync and scheduling.
+  free_tier: Free plan with database storage, function calls and file storage allowances for small projects.
+  card_required: false
+  tags:
+  - realtime
+  - typescript
+  - backend
+- name: Appwrite Cloud
+  url: "https://appwrite.io"
+  pricing_url: "https://appwrite.io/pricing"
+  description: Open-source backend platform with databases, auth, storage, functions and messaging.
+  free_tier: Free plan with 75,000 monthly active users, 10 GB bandwidth and 2 GB storage per project.
+  card_required: false
+  tags:
+  - backend
+  - auth
+  - open-source
+- name: PocketBase
+  url: "https://pocketbase.io"
+  pricing_url: "https://github.com/pocketbase/pocketbase"
+  description: Open-source backend in a single file with an embedded SQLite database, auth and realtime.
+  free_tier: Open source (MIT) and free to self-host; runs on any free VM.
+  card_required: false
+  tags:
+  - sqlite
+  - self-hosted
+  - open-source

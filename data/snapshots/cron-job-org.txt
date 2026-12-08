@@ -1,0 +1,15 @@
+# cron-job.org | https://cron-job.org/en/faq/ | checked 2026-12-08T15:56:16Z
+Our service is entirely free of charge.
+Our promise: We do not share user data with third parties, neither your email address nor your name nor other information. Your password will be stored in our database using state-of-the-art encryption/hashing mechanisms.
+Every cronjob can be executed up to 60 times an hour, i.e. every minute.
+We do not limit the number of cronjobs per account, but we expect fair usage of our services. We reserve the right to delete accounts
+At the moment, all requests made by cron-job.org originate from the following IP addresses:
+Can I send cookies along with my cronjob request?
+Can I use cron-job.org to send POST/PUT/HEAD/... requests?
+Yes, we support almost all HTTP request methods specified in the standard. For methods like POST and PUT you can also specify a request body.
+Yes, for every cronjob you can view the last 50 executions with detail information like scheduled date, execution date and response headers/body. We store response headers
+jobs using a sophisticated algorithm. This way we can keep delays at a minimum. Nevertheless, there may be slight delays during peak hours, i.e. we cannot give a promise or
+date because the service needs to perform a few steps before it can actually submit the request to your website, e.g. to resolve the website's hostname. This way we aim
+You can enable an email notification for this event if you like.
+We offer an email notification feature in case of failed cronjobs. This way you can also use our service to monitor your servers. Just create a job which fetches a small
+file on your website and enable the failure email notification and we will send you an email as soon as we could not reach your server. We can also send you an email as
