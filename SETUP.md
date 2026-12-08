@@ -22,7 +22,7 @@ Website: https://saidixitn.github.io/free-dev-tools/
 
 The bot uses AI to check that each tool's free plan still matches the list. Get **at least two** keys so one can take over when the other hits its daily limit. Groq + Gemini is the recommended pair.
 
-| # | Provider | Sign up / create key | Secret name | Needed? |
+| # | Provider | Sign up / create key | Key name in `.env` | Needed? |
 |---|---|---|---|---|
 | 1 | **Groq** | https://console.groq.com/keys → *Create API Key* | `GROQ_API_KEY` | ⭐ Recommended |
 | 2 | **Google Gemini** | https://aistudio.google.com/apikey → *Create API key* | `GEMINI_API_KEY` | ⭐ Recommended |
@@ -34,15 +34,29 @@ The bot uses AI to check that each tool's free plan still matches the list. Get 
 - Gemini: do **not** click "Set up billing" or link a billing account to the Google project. Without billing it can never charge you.
 - Groq, OpenRouter, Cloudflare, Mistral: do **not** add a card or buy credits. Hitting a free limit just pauses that provider for the day.
 
-## 2. Add the keys to GitHub (2 minutes)
+## 2. Add all keys to GitHub as ONE secret (2 minutes)
 
-1. Open https://github.com/saidixitn/free-dev-tools/settings/secrets/actions/new
-2. **Name** = the secret name from the table (for example `GROQ_API_KEY`), **Secret** = the key you copied
-3. Click **Add secret**. Repeat for each key.
+All keys go into a single secret called **`ENV_FILE`**, written exactly like a `.env` file. The workflows turn it into a `.env` file while they run and delete it afterwards.
 
-Check they're there: https://github.com/saidixitn/free-dev-tools/settings/secrets/actions
+1. Copy this template into a text editor and paste in the keys you got in step 1. Leave a line empty (or delete it) if you skipped that provider:
 
-Never paste keys into code, issues or commits. Secrets are only readable by the workflows.
+   ```dotenv
+   GROQ_API_KEY=gsk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   GEMINI_API_KEY=AIzaxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+   OPENROUTER_API_KEY=
+   CLOUDFLARE_API_TOKEN=
+   CLOUDFLARE_ACCOUNT_ID=
+   MISTRAL_API_KEY=
+   ```
+
+   Rules: one `KEY=value` per line, no spaces around `=`, no quotes needed.
+2. Open https://github.com/saidixitn/free-dev-tools/settings/secrets/actions/new
+3. **Name:** `ENV_FILE`. **Secret:** paste the whole block from step 1 (all lines at once).
+4. Click **Add secret**.
+
+To add or change a key later: open https://github.com/saidixitn/free-dev-tools/settings/secrets/actions → `ENV_FILE` → ✏️ **Update**, and paste the full block again. GitHub never shows a secret's old value, so keep your filled-in block somewhere private, like a password manager.
+
+Never paste keys into code, issues or commits.
 
 ## 3. Run the bot once with AI (1 minute)
 
@@ -125,7 +139,7 @@ MISTRAL_API_KEY=
 | Problem | Fix |
 |---|---|
 | Website shows 404 | Wait for the first **Update** or **Deploy site** run to finish: https://github.com/saidixitn/free-dev-tools/actions |
-| Log says `AI providers: none (template mode)` | Secrets are missing or misspelled; compare names with the table in step 1 |
+| Log says `AI providers: none (template mode)` | The `ENV_FILE` secret is missing, or the key names inside it are misspelled. Compare with the template in step 2 |
 | `HTTP 429` lines in the log | A provider hit its free daily limit. Normal; the next provider takes over and the budget resets daily |
 | Scheduled runs stopped | GitHub pauses schedules after 60 days with no activity. The bot commits every run, so this shouldn't happen; if it does, open the Actions tab and click **Enable workflow** |
 | Tool suggestion bot didn't reply | Check https://github.com/saidixitn/free-dev-tools/settings/actions → *Workflow permissions* → "Allow GitHub Actions to create and approve pull requests" is ticked |

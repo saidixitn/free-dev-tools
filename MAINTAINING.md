@@ -10,9 +10,9 @@ The project runs itself. This page covers the one-time setup and the rules that 
    - Settings → Pages → Source: **GitHub Actions**
    - Settings → Actions → General → Workflow permissions: allow GitHub Actions to **create and approve pull requests** (needed by the submission bot)
    - Labels: `new-tool`, `needs-info`, `free-plan-alert`
-2. **Free AI keys** (Settings → Secrets and variables → Actions → New repository secret). Add any of these; more keys = more resilience:
+2. **Free AI keys**: put them all in **one** repository secret named `ENV_FILE`, in `.env` format (`KEY=value` per line; details in [SETUP.md](SETUP.md)). Any of these keys; more keys = more resilience:
 
-   | Secret | Where to get it (free, no card) |
+   | Key | Where to get it (free, no card) |
    |---|---|
    | `GROQ_API_KEY` | console.groq.com → API Keys |
    | `GEMINI_API_KEY` | aistudio.google.com → Get API key |
