@@ -58,7 +58,7 @@ tools:
   url: "https://developers.cloudflare.com/d1/"
   pricing_url: "https://developers.cloudflare.com/d1/platform/pricing/"
   description: Serverless SQLite database built into Cloudflare Workers.
-  free_tier: 5 GB total storage, 5 million rows read and 100,000 rows written per day.
+  free_tier: 5 GB storage, 25 billion rows read and 50 million rows written per month
   card_required: false
   tags:
   - sqlite
@@ -87,7 +87,7 @@ tools:
   url: "https://aiven.io"
   pricing_url: "https://aiven.io/pricing"
   description: Managed open-source data infrastructure including PostgreSQL, MySQL and Valkey.
-  free_tier: Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node).
+  free_tier: Free plan with 1 GB RAM per VM and 1 GB total storage.
   card_required: false
   tags:
   - postgres

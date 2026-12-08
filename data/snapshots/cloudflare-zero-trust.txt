@@ -1,4 +1,4 @@
-# Cloudflare Zero Trust | https://www.cloudflare.com/plans/zero-trust-services/ | checked 2026-12-08T15:56:16Z
+# Cloudflare Zero Trust | https://www.cloudflare.com/plans/zero-trust-services/ | checked 2026-12-08T16:33:26Z
 Events
 Request a demo
 Email security

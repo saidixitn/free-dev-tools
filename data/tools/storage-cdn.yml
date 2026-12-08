@@ -78,7 +78,7 @@ tools:
   url: "https://www.cloudflare.com/application-services/products/cdn/"
   pricing_url: "https://www.cloudflare.com/plans/"
   description: Global CDN, DNS and DDoS protection in front of any website.
-  free_tier: "Free plan: unmetered CDN bandwidth, universal SSL and DDoS protection."
+  free_tier: Free plan for personal or hobby projects
   card_required: false
   tags:
   - cdn

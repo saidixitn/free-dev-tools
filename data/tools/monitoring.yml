@@ -18,7 +18,7 @@ tools:
   url: "https://uptimerobot.com"
   pricing_url: "https://uptimerobot.com/pricing/"
   description: Website, port, ping and keyword uptime monitoring.
-  free_tier: 50 monitors checked every 5 minutes, free for non-commercial use.
+  free_tier: Free plan is available for personal and commercial projects, with no credit card required.
   card_required: false
   tags:
   - uptime
@@ -27,7 +27,7 @@ tools:
   url: "https://betterstack.com"
   pricing_url: "https://betterstack.com/pricing"
   description: Uptime monitoring, incident management, status pages and log management.
-  free_tier: Free plan with 10 monitors, a status page and a small monthly log allowance.
+  free_tier: Free for personal use with 100,000 exceptions per month
   card_required: false
   tags:
   - uptime
@@ -66,7 +66,7 @@ tools:
   url: "https://axiom.co"
   pricing_url: "https://axiom.co/pricing"
   description: Log, event and trace storage with fast querying.
-  free_tier: Free personal plan with a monthly data ingest allowance and 30-day retention.
+  free_tier: Free personal plan with 500 GB/mo data loading compute, 10 GB-hours query compute, and 25 GB storage
   card_required: false
   tags:
   - logs
@@ -103,7 +103,7 @@ tools:
   url: "https://www.checklyhq.com"
   pricing_url: "https://www.checklyhq.com/pricing/"
   description: Synthetic monitoring and API checks powered by Playwright.
-  free_tier: Hobby plan with monthly API and browser check runs.
+  free_tier: Hobby plan with 10,000 API and 1,000 Browser Check runs
   card_required: false
   tags:
   - synthetic

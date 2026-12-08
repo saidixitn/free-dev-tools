@@ -1,4 +1,4 @@
-# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-08T15:56:16Z
+# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-08T16:33:26Z
 Build agents, apps, and vehicles that understand the physical world
 Events
 Flexible pricing options so you can build without friction.

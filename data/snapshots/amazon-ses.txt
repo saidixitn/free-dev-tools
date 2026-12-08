@@ -1,4 +1,4 @@
-# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-08T15:56:16Z
+# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-08T16:33:26Z
 Build & Deploy AI Agents
 Sign up free, connect your coding agent, and start building
 Storage

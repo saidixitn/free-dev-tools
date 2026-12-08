@@ -1,10 +1,10 @@
-# Playwright | https://github.com/microsoft/playwright | checked 2026-12-08T15:56:16Z
+# Playwright | https://github.com/microsoft/playwright | checked 2026-12-08T16:33:26Z
 CopilotAI coding agent for tasks, projects, and automated work
 Build & Ship
 Build
 Build with Copilot
 Events & webinars
-Pull requests18 (18)
+Pull requests17 (17)
 page.getByLabel('Email')
 await page.context().storageState({ path: 'auth.json' });
 test.use({ storageState: 'auth.json' });

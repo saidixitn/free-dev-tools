@@ -76,7 +76,7 @@ tools:
   url: "https://azure.microsoft.com/products/app-service/static"
   pricing_url: "https://azure.microsoft.com/pricing/details/app-service/static/"
   description: Microsoft's static hosting with integrated serverless APIs and GitHub/Azure DevOps deploys.
-  free_tier: "Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size."
+  free_tier: 100 GB bandwidth per subscription
   card_required: false
   tags:
   - azure

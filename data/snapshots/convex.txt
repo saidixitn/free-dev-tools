@@ -1,4 +1,4 @@
-# Convex | https://www.convex.dev/pricing | checked 2026-12-08T15:56:16Z
+# Convex | https://www.convex.dev/pricing | checked 2026-12-08T16:33:26Z
 ComponentsIndependent, modular, TypeScript building blocks for your backend
 ExamplesWorking apps to start your project from
 Convex for Open SourceSupport for open source projects

@@ -1,4 +1,4 @@
-# Kaggle Notebooks | https://www.kaggle.com/docs/notebooks | checked 2026-12-08T15:56:16Z
+# Kaggle Notebooks | https://www.kaggle.com/docs/notebooks | checked 2026-12-08T16:33:26Z
 Kaggle Datasets provides a rich variety of interesting datasets for any kind of data science project.
 By chaining Notebooks as data sources in this way, it’s possible to build pipelines and generate more and better content than you could in a single notebook alone.
 Notebooks collaboration is a powerful feature. It allows multiple users to co-own and edit a Notebook. For example, you can work with Competition teammates to iterate on a model or collaborate with classmates on a data science project.
