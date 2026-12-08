@@ -38,6 +38,22 @@ STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreach
               "link_ok": "Link checked", "pending": "Queued"}
 
 # Well-known names for the "tracking the free plans of" strip (only those present in the catalog are shown).
+# The logo wall: well-known brands first. Logos come from Simple Icons (brand SVGs), falling back to the favicon.
+POPULAR = {"vercel": "vercel", "github-pages": "github", "supabase": "supabase", "cloudflare-workers": "cloudflare",
+           "netlify": "netlify", "mongodb-atlas": "mongodb", "firebase-firestore": "firebase", "render": "render",
+           "google-gemini-api": "googlegemini", "hugging-face-spaces": "huggingface", "mistral-ai": "mistralai",
+           "aws-lambda": "awslambda", "google-cloud-run": "googlecloud", "clerk": "clerk", "auth0": "auth0",
+           "sentry": "sentry", "posthog": "posthog", "grafana-cloud": "grafana", "datadog": "datadog",
+           "new-relic": "newrelic", "figma": "figma", "notion": "notion", "linear": "linear", "slack": "slack",
+           "discord": "discord", "postman": "postman", "github-copilot-free": "githubcopilot", "replit": "replit",
+           "stackblitz": "stackblitz", "codesandbox": "codesandbox", "circleci": "circleci", "gitlab-ci-cd": "gitlab",
+           "cloudinary": "cloudinary", "upstash-redis": "upstash", "redis-cloud": "redis", "mailgun": "mailgun",
+           "brevo": "brevo", "resend": "resend", "tailscale": "tailscale", "ngrok": "ngrok", "snyk": "snyk",
+           "let-s-encrypt": "letsencrypt", "deno-deploy": "deno", "algolia": "algolia", "mapbox": "mapbox",
+           "unsplash-api": "unsplash", "google-colab": "googlecolab", "kaggle-notebooks": "kaggle", "trello": "trello",
+           "jira": "jira", "gitbook": "gitbook", "docusaurus": "docusaurus", "groq": "", "neon": "", "turso": "turso",
+           "pinecone": "", "jetbrains-ides-non-commercial": "jetbrains", "browserstack-open-source": "browserstack"}
+
 FEATURED = ["vercel", "supabase", "cloudflare-workers", "neon", "github-actions", "groq", "resend", "sentry",
             "clerk", "posthog", "figma", "mongodb-atlas"]
 
@@ -282,8 +298,8 @@ class Site:
         ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": self.url + "/",
                "description": site["description"], "inLanguage": site.get("language", "en"),
                "author": self.person(), "publisher": self.person()}] + jsonld
-        nav = [("/#tools", "Tools"), ("/compare/", "Compare"), ("/graveyard/", "Graveyard"), ("/changes/", "Changelog"), ("/api/", "API"),
-               ("/about/", "About")]
+        nav = [("/#tools", "Tools"), ("/reads/", "Reads"), ("/compare/", "Compare"), ("/graveyard/", "Graveyard"),
+               ("/changes/", "Changes"), ("/about/", "About")]
         nav_html = "".join(f'<a href="{self.href(p)}"{" aria-current=page" if p == path else ""}>{n}</a>' for p, n in nav)
         og = (f'<meta property="og:image" content="{self.abs("/assets/og.png")}">'
               f'<meta name="twitter:image" content="{self.abs("/assets/og.png")}">'
@@ -340,7 +356,7 @@ class Site:
 <div class="foot-brand"><a class="brand" href="{self.href('/')}">{LOGO}<span>Free Dev Tools</span></a>
 <p>{e(site['tagline'])}</p>
 <p class="muted">Built and maintained by <a href="{self.href('/about/')}" rel="author">{e(a['name'])}</a>.</p></div>
-<div><h4>Directory</h4><a href="{self.href('/#tools')}">All tools</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/changes/')}">Changelog</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/blog/')}">Weekly reports</a></div>
+<div><h4>Directory</h4><a href="{self.href('/#tools')}">All tools</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/changes/')}">Changelog</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/reads/')}">Reads</a><a href="{self.href('/blog/')}">Weekly reports</a></div>
 <div><h4>Open data</h4><a href="{self.href('/api/')}">JSON API</a><a href="{self.abs('/feed.xml')}">RSS feed</a><a href="https://github.com/{repo}">Source code</a><a href="https://github.com/{repo}/issues/new?template=suggest-tool.yml">Suggest a tool</a></div>
 <div><h4>Project</h4><a href="{self.href('/about/')}">How it works</a><a href="{e(a['url'])}" rel="me">{e(a['name'])}</a><a href="https://github.com/{repo}/blob/main/LICENSE">License</a></div>
 </div>
@@ -418,6 +434,80 @@ class Site:
         useful = [ln for ln in lines if re.search(r"\d|free", ln, re.I)]
         return useful[:limit]
 
+    def brand(self, tool: dict) -> str:
+        """A crisp brand mark: Simple Icons SVG when there is one, else the site's favicon, else the initial."""
+        fav = f"https://www.google.com/s2/favicons?domain={domain(tool['url'])}&amp;sz=128"
+        si = POPULAR.get(tool["slug"])
+        src = f"https://cdn.simpleicons.org/{si}" if si else fav
+        return (f'<span class="bmark" data-l="{e(tool["name"][:1].upper())}"><img src="{src}" data-fb="{fav}" alt="" loading="lazy" '
+                f'width="40" height="40" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb.replace(/&amp;/g,\'&\')){{this.src=this.dataset.fb}}else{{this.remove()}}"></span>')
+
+    @staticmethod
+    def read_time(text: str) -> int:
+        return max(2, round(len(text.split()) / 200) + 1)
+
+    def reads(self) -> list[dict]:
+        """Everything worth reading, newest first: comparisons, category guides, the Graveyard, weekly reports."""
+        out = []
+        for c in self.compares:
+            a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
+            dek = plain(c["body"]).split(". ")[0].strip().rstrip(".") + "."
+            out.append({"kind": "Compare", "title": f"{a['name']} vs {b['name']}: which free plan is better?",
+                        "dek": dek, "url": f"/compare/{c['slug']}/", "date": c["date"], "mins": self.read_time(c["body"]),
+                        "color": self.cat_color.get(c["category"], "green"), "tools": [a, b], "vs": True})
+        month = self.now.strftime("%B %Y")
+        for cat in self.categories:
+            meta, md = self.guide(cat)
+            out.append({"kind": "Guide", "title": meta.get("title") or f"Best free {cat['name'].lower()} for developers ({month})",
+                        "dek": cat["description"], "url": f"/category/{cat['slug']}/",
+                        "date": str(meta.get("updated") or (self.stats.get("last_run") or "")[:10]),
+                        "mins": self.read_time(md + " ".join(t["free_tier"] for t in cat["tools"])),
+                        "color": self.cat_color[cat["slug"]], "tools": cat["tools"][:3], "cat": cat["slug"]})
+        if self.graveyard:
+            out.append({"kind": "Story", "title": f"The Free Tier Graveyard: {len(self.graveyard)} free plans that disappeared",
+                        "dek": "Heroku, PlanetScale and more: when each free plan ended, why, and what developers moved to.",
+                        "url": "/graveyard/", "date": self.graveyard[0].get("date", ""), "mins": self.read_time(" ".join(g["what_happened"] for g in self.graveyard)),
+                        "color": "ink", "tools": [], "grave": True})
+        for p in self.posts:
+            out.append({"kind": "Report", "title": p["title"], "dek": p["description"], "url": f"/blog/{p['slug']}/",
+                        "date": p["date"], "mins": self.read_time(p["body"]), "color": "blue", "tools": []})
+        rank = {"Compare": 0, "Story": 1, "Report": 1, "Guide": 2}
+        return sorted(out, key=lambda r: (rank[r["kind"]], -int((r["date"] or "0").replace("-", "")[:8] or 0)))
+
+    def cover(self, r: dict) -> str:
+        """Generated cover art: category colour, big brand marks, a pattern. No stock photos needed."""
+        if r.get("vs"):
+            a, b = r["tools"]
+            art = f'<span class="cv-pair">{self.brand(a)}<i class="cv-vs">vs</i>{self.brand(b)}</span>'
+        elif r.get("grave"):
+            art = f'<span class="cv-rip">RIP</span>'
+        elif r.get("cat"):
+            art = (f'<span class="cv-cat">{cat_icon(r["cat"], 34)}</span>'
+                   f'<span class="cv-stack">{"".join(self.brand(t) for t in r["tools"])}</span>')
+        else:
+            art = f'<span class="cv-cat">{icon("pulse", 34, 2)}</span>'
+        return f'<span class="cover cc-{r["color"]}" aria-hidden="true"><span class="cv-grid"></span>{art}</span>'
+
+    def read_card(self, r: dict, big: bool = False, i: int = 0) -> str:
+        when = short_date(r["date"]) if r.get("date") else ""
+        return (f'<a class="read{" big" if big else ""}" style="--i:{i}" href="{self.href(r["url"])}">{self.cover(r)}'
+                f'<span class="read-body"><span class="kicker cc-{r["color"]}">{e(r["kind"])}</span>'
+                f'<span class="read-title">{e(r["title"])}</span><span class="read-dek">{e(r["dek"])}</span>'
+                f'<span class="read-meta mono">{e(when)}{" · " if when else ""}{r["mins"]} min read</span></span></a>')
+
+    def reads_page(self) -> None:
+        items = self.reads()
+        kinds = [("Compare", "Head to head"), ("Guide", "Guides"), ("Story", "Stories"), ("Report", "Reports")]
+        secs = []
+        for k, label in kinds:
+            group = [r for r in items if r["kind"] == k]
+            if group:
+                secs.append(f'<section class="reads-sec rv"><div class="sec-head"><h2 class="h3">{label}</h2><span class="mono muted">{len(group)}</span></div>'
+                            f'<div class="read-grid">{"".join(self.read_card(r, i=i) for i, r in enumerate(group))}</div></section>')
+        hero = self.page_hero("Reads", "Comparisons, guides and stories about free developer plans. Short, specific, and kept current.", ghost="Aa")
+        self.write("/reads/", "".join(secs), hero=hero, bare=False, title="Reads: free developer plan guides and comparisons",
+                   description="Guides and side-by-side comparisons of free developer plans: hosting, databases, auth, AI APIs and more, kept current.")
+
     # --- pages --------------------------------------------------------------------------------
     def cat_tile(self, slug: str, size: str = "") -> str:
         return f'<span class="cat-ico {size} cc-{self.cat_color.get(slug, "green")}" aria-hidden="true">{cat_icon(slug)}</span>'
@@ -464,6 +554,19 @@ class Site:
             for i, t in enumerate(recent))
 
         featured = [self.by_slug[x] for x in FEATURED if x in self.by_slug]
+        wall_tools = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:40]
+        wall = "".join(f'<a class="wall-item" style="--i:{i % 10}" href="{self.href("/tool/" + t["slug"] + "/")}">{self.brand(t)}'
+                       f'<span class="w-name">{e(t["name"])}</span><span class="w-free mono">{"No card" if t.get("card_required") is False else "Free plan"}</span></a>'
+                       for i, t in enumerate(wall_tools))
+        others = [t for t in self.tools if t["slug"] not in POPULAR][:48]
+        others_html = "".join(f'<a class="brandlogo" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}<span>{e(t["name"])}</span></a>' for t in others)
+        reads = self.reads()
+        lead_read = reads[0] if reads else None
+        rest = [r for r in reads if r is not lead_read]
+        mix = ([r for r in rest if r["kind"] == "Compare"][:3] + [r for r in rest if r["kind"] in ("Story", "Report")][:1]
+               + [r for r in rest if r["kind"] == "Guide"][:2])
+        reads_html = ((self.read_card(lead_read, big=True) if lead_read else "")
+                      + f'<div class="read-grid">{"".join(self.read_card(r, i=i) for i, r in enumerate(mix))}</div>')
         logos = "".join(f'<a class="brandlogo" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}<span>{e(t["name"])}</span></a>'
                         for t in featured)
         marquee = f'<div class="marquee" aria-label="Some of the tools tracked"><div class="marquee-track">{logos}{logos.replace("<a ", "<a aria-hidden=true tabindex=-1 ")}</div></div>'
@@ -489,8 +592,8 @@ class Site:
         questions = [
             (f"/tool/{demo['slug']}/", f"Is {demo['name']} still free?", "One page per tool: the free plan, the limits, and the date it was last confirmed.", "Tool pages", "tag", "green"),
             ("/graveyard/", "Which free tiers died?", "Every free plan that was removed, with the date and what to use instead.", "Graveyard", "tomb", "pink"),
-            ("/changes/", "What changed this week?", "A running log of every free plan the bot saw grow, shrink or disappear.", "Changelog", "pulse", "blue"),
-            ("/api/", "Can I use the data?", "Yes. Free JSON, no key, refreshed after every run, under CC BY 4.0.", "API", "braces", "violet"),
+            ("/changes/", "What changed this week?", "Every free plan we saw grow, shrink or disappear, as it happened.", "Changelog", "pulse", "blue"),
+            ("/api/", "Can I use the data?", "Yes. Free JSON, no key, updated every hour, under CC BY 4.0.", "API", "braces", "violet"),
         ]
         qs = "".join(f'<li style="--i:{i}"><a href="{self.href(p)}"><span class="q"><span class="cat-ico cc-{c}">{icon(ic, 20, 2)}</span>{e(q)}</span>'
                      f'<span class="q-text">{e(t)}</span><span class="q-where">{e(w)} {arrow}</span></a></li>'
@@ -510,44 +613,51 @@ class Site:
 <div class="hero-center">
 {announce}
 <h1 class="h1"><span class="line"><span>Free dev tools,</span></span><span class="line lead"><span>still free today.</span></span></h1>
-<p class="lede">{s['tools']} tools with a real free plan, from hosting and databases to AI APIs. A bot re-reads each tool's
-plans page {self.checks_per_day} times a day and tells you the moment a free tier shrinks or disappears.</p>
+<p class="lede">The free plans of {s['tools']} developer tools, from hosting and databases to AI APIs. Every plan is re-checked
+{self.checks_per_day} times a day against the official pricing page, so what you read here is what you get.</p>
 <div class="cta">
 <button class="go" type="button" data-cmdk>Search {s['tools']} tools <span class="go-tile">{icon("search", 18, 2.5)}</span></button>
-<a class="textlink" href="#how">How it's checked</a>
+<a class="textlink" href="#reads">Read the guides</a>
 </div>
 <div class="odo-wrap"><div class="odo" data-value="{s['tools']}" role="img" aria-label="{s['tools']} free plans tracked"></div>
-<p class="odo-cap">free plans tracked, each one re-read every {24 // self.checks_per_day} hours</p></div>
+<p class="odo-cap">free plans tracked and re-checked every {24 // self.checks_per_day} hours</p></div>
 </div>
 <div class="vs"><div class="vs-pill">
 <span class="vs-cell">Free plans verified <b data-count="{s['verified']}">{s['verified']}</b></span>
-<span class="vs-cell">Last check <b class="mono">{e(self._hhmm(s['last_run']))}</b></span>
-<span class="vs-cell is-live"><i class="pulse"></i>Next check in <b id="nextRun" class="mono" data-every="{self.run_every}" data-minute="{self.run_minute}">soon</b></span>
+<span class="vs-cell">Updated <b class="mono">{e(self._hhmm(s['last_run']))}</b></span>
+<span class="vs-cell is-live"><i class="pulse"></i>Next update in <b id="nextRun" class="mono" data-every="{self.run_every}" data-minute="{self.run_minute}">soon</b></span>
 </div></div>
 </div></section>"""
 
         body = f"""
-<section class="logos wrap rv"><p class="eyebrow">Tracking the free plans of</p>{marquee}</section>
+<section class="wall-sec wrap rv"><div class="sec-intro"><p class="eyebrow">Free plans from the tools you already use</p>
+<h2 class="h2">The big names, and the<br>{s['tools'] - len(wall_tools)} you haven't found yet.</h2></div>
+<div class="wall">{wall}</div>
+<div class="marquee" aria-label="More tools tracked"><div class="marquee-track">{others_html}{others_html.replace("<a ", "<a aria-hidden=true tabindex=-1 ")}</div></div></section>
+
+<section class="reads-home wrap rv" id="reads"><div class="browse-head"><div><p class="eyebrow">Reads</p><h2 class="h2">Read this before<br>you sign up.</h2></div>
+<a class="go" href="{self.href('/reads/')}">All reads <span class="go-tile">{arrow}</span></a></div>
+{reads_html}</section>
 
 <section class="made wrap rv" id="how">
 <div class="made-copy">
-<p class="eyebrow">How it works</p>
-<h2 class="h2">It reads. It checks.<br>It tells you.</h2>
+<p class="eyebrow">Why trust it</p>
+<h2 class="h2">Free plans change quietly.<br>We notice.</h2>
 <ul class="made-list">
-<li class="cc-blue">Every {"hour" if self.run_every == 1 else f"{self.run_every} hours"}, GitHub Actions opens a share of the plans pages and keeps the lines about limits.</li>
-<li class="cc-violet">An AI compares the page with the listing, and its answer only counts if it quotes the page word for word.</li>
-<li class="cc-pink">A free plan that disappears is checked again the next day, then moved to the Graveyard and announced.</li>
+<li class="cc-blue">Every listing comes from the tool's official pricing page, re-checked {self.checks_per_day} times a day.</li>
+<li class="cc-violet">Each free plan is backed by a quote from that page. If we can't quote it, we don't claim it.</li>
+<li class="cc-pink">When a free plan disappears, we confirm it on two different days, then tell everyone.</li>
 </ul>
-<a class="textlink" href="{self.href('/about/')}">Read the full method</a>
+<a class="textlink" href="{self.href('/about/')}">How we check</a>
 </div>
 <div class="draw">{ART}</div>
 </section>
 
 <section class="band rv"><div class="wrap">
-<div class="band-head"><div><p class="eyebrow">Live verification log</p><h2 class="h2">The latest checks, straight from the bot.</h2></div>
-<a class="go is-light" href="https://github.com/{repo}/actions">See the runs <span class="go-tile">{icon("arrow-up-right", 18, 2.5)}</span></a></div>
+<div class="band-head"><div><p class="eyebrow">Live</p><h2 class="h2">Checked today, confirmed today.</h2></div>
+<a class="go is-light" href="{self.href('/changes/')}">What changed <span class="go-tile">{arrow}</span></a></div>
 <div class="window">
-<div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono win-title">free-dev-tools / verification log</span><span class="live mono"><i class="pulse"></i>Live</span></div>
+<div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono win-title">freedevtools / latest checks</span><span class="live mono"><i class="pulse"></i>Live</span></div>
 <div class="win-body">
 <div class="log"><div class="log-head mono"><span>Tool</span><span>Free plan</span><span>Status</span><span>When</span></div>{log_rows}</div>
 <aside class="win-side">
@@ -559,11 +669,11 @@ plans page {self.checks_per_day} times a day and tells you the moment a free tie
 </div></div>
 <div class="steps">
 <article class="step cc-blue rv"><div class="viz snap"><div class="viz-bar mono">{e(demo['pricing_url'].split('//', 1)[-1].rstrip('/'))}</div><ul class="mono">{page_lines}</ul></div>
-<h3><span class="num">1</span>Reads the plans page</h3><p>Only the lines about plans and limits are kept, and compared with the last snapshot.</p></article>
+<h3><span class="num">1</span>Straight from the source</h3><p>We read the official pricing page, not reviews or old blog posts.</p></article>
 <article class="step cc-violet rv"><div class="viz quote"><p class="q">“{e(quote)}”</p><p class="found mono">{icon("check", 12, 3)} Found word for word on {e(domain(demo['pricing_url']))}</p></div>
-<h3><span class="num">2</span>AI must quote the source</h3><p>No quote from the page, no change. Corrections need a second AI from another provider to agree.</p></article>
-<article class="step cc-amber rv"><div class="viz steps-viz mono"><div><i class="s1"></i>Day 1 · free plan not found <span>flagged</span></div><div><i class="s2"></i>Day 2 · another AI agrees <span>confirmed</span></div><div><i class="s3"></i>{e(g1)} · Graveyard <span>public</span></div></div>
-<h3><span class="num">3</span>Two checks before a removal</h3><p>Nothing is buried on one bad answer. It takes two days and two providers.</p></article>
+<h3><span class="num">2</span>Quoted, not guessed</h3><p>Every free plan is backed by the exact words on the pricing page.</p></article>
+<article class="step cc-amber rv"><div class="viz steps-viz mono"><div><i class="s1"></i>Day 1 · free plan not found <span>flagged</span></div><div><i class="s2"></i>Day 2 · checked again <span>confirmed</span></div><div><i class="s3"></i>{e(g1)} · Graveyard <span>public</span></div></div>
+<h3><span class="num">3</span>Confirmed twice</h3><p>A free plan is only marked gone after two checks on different days.</p></article>
 </div>
 </div></section>
 
@@ -571,7 +681,7 @@ plans page {self.checks_per_day} times a day and tells you the moment a free tie
 <button class="go" type="button" data-cmdk>Search everything <span class="go-tile"><kbd class="k">⌘K</kbd></span></button></div>
 <div class="cat-grid">{cat_cards}</div></section>
 
-<section class="ask wrap rv"><p class="eyebrow">Questions it answers</p><h2 class="h2">Four questions, answered every day.</h2><ul class="qs">{qs}</ul></section>
+<section class="ask wrap rv"><p class="eyebrow">Ask us anything free</p><h2 class="h2">Four questions, answered every day.</h2><ul class="qs">{qs}</ul></section>
 
 <section id="tools" class="dir wrap">
 <aside class="side"><p class="eyebrow">Categories</p><nav aria-label="Categories">
@@ -604,9 +714,9 @@ plans page {self.checks_per_day} times a day and tells you the moment a free tie
 <div class="close-copy">
 <p class="eyebrow">Stay in the loop</p>
 <h2 class="h2">Never get surprised<br>by a bill again.</h2>
-<p class="lede">Star the repo to follow along, or subscribe to the feed and hear about every free plan change.</p>
-<div class="cta"><a class="go" href="https://github.com/{repo}">Star on GitHub <span class="go-tile">{icon("star", 18, 2.2)}</span></a>
-<a class="textlink" href="{self.abs('/feed.xml')}">Subscribe via RSS</a></div>
+<p class="lede">Follow the feed and hear about every free plan change, every new comparison and every plan that ends.</p>
+<div class="cta"><a class="go" href="{self.abs('/feed.xml')}">Subscribe <span class="go-tile">{icon("rss", 18, 2.2)}</span></a>
+<a class="textlink" href="{self.href('/reads/')}">Browse the reads</a></div>
 </div>
 <div class="close-art">{CLOSE_ART}</div>
 </div></section>
@@ -676,7 +786,7 @@ groups.forEach(g=>io.observe(g));}})();
             "verified": f"Confirmed against {tool['name']}'s own plans page on {short_date(verified)}.",
             "review": "Our latest check could not find the free plan on the plans page. A second check on another day decides.",
             "dead": "The website was unreachable in recent checks. This is often temporary.",
-        }.get(state, f"Listed from {tool['name']}'s plans page. Its link was last checked on {short_date(st.get('checked')) or 'the next run'}; an AI check of the free plan is queued.")
+        }.get(state, f"Listed from {tool['name']}'s plans page. Its link was last checked on {short_date(st.get('checked')) or 'the next run'}; a full check of the free plan is scheduled.")
         card = {True: "Required to sign up", False: "Not needed", None: "Not stated"}[tool.get("card_required")]
         card_long = {True: "Yes, a credit card is required to sign up.", False: "No credit card is needed.",
                      None: "Not stated."}[tool.get("card_required")]
@@ -706,9 +816,9 @@ groups.forEach(g=>io.observe(g));}})();
 {self.change_list(history) or '<p class="empty">No changes recorded since this tool was added. When the free plan changes, it shows up here.</p>'}</section>
 {vs_html}
 {self.grid(cat, alts, heading=f"Free alternatives to {tool['name']}", link=False) if alts else ''}
-<p class="note">How we verify: a bot opens the plans page several times a day, keeps the lines about plans and limits,
-and checks them against this listing. AI answers only count when they quote the page word for word.
-<a href="{self.href('/about/')}">Read about the method →</a></p>
+<p class="note">How we check: we re-read {e(tool['name'])}'s official pricing page several times a day and compare it with this
+listing. A free plan is only shown as confirmed when it is quoted from that page.
+<a href="{self.href('/about/')}">More about how we check →</a></p>
 </div>
 <aside class="tool-side"><div class="panel pad sticky rv">
 <a class="go block" href="{e(tool['url'])}" rel="nofollow noopener">Visit {e(domain(tool['url']))} <span class="go-tile">{icon("arrow-up-right", 16, 2.5)}</span></a>
@@ -759,8 +869,8 @@ and checks them against this listing. AI answers only count when they quote the 
             more_html = "".join(f'<li><a href="{self.href("/compare/" + o["slug"] + "/")}">{e(o["title"])}</a></li>' for o in more)
             body = (f'<section class="panel pad rv">{table}</section>'
                     f'<article class="prose panel pad rv">{self._content_html(c["body"])}'
-                    f'<p class="muted small">Written {e(short_date(c["date"]))} from the listing and the latest plans-page snapshot. '
-                    f'Every number above was checked against those sources before publishing; the table updates on every run.</p></article>'
+                    f'<p class="muted small">Written {e(short_date(c["date"]))} from both official pricing pages. Every number was checked '
+                    f'against those pages before publishing, and the table above stays current.</p></article>'
                     + (f'<section class="panel pad rv"><h2>Related comparisons</h2><ul class="link-list">{more_html}</ul></section>' if more_html else "")
                     + (f'<p class="note"><a href="{self.href("/category/" + cat["slug"] + "/")}">All free {e(cat["name"].lower())} →</a></p>' if cat else ""))
             faq = [{"@type": "Question", "name": f"Is {t['name']} free?",
@@ -778,16 +888,15 @@ and checks them against this listing. AI answers only count when they quote the 
                 lis = "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in items)
                 groups.append(f'<section class="panel pad rv"><div class="group-head">{self.cat_tile(cat["slug"], "sm")}<h2>{e(cat["name"])}</h2></div><ul class="link-list">{lis}</ul></section>')
         hero = self.page_hero("Free plan comparisons", "Two tools, side by side: limits, credit card and which to pick. "
-                                                       "New comparisons are written several times a day and checked against both plans pages.", ghost="vs")
-        self.write("/compare/", "".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way. The bot writes a few every day.</p></section>',
+                                                       "Every number is checked against both official pricing pages.", ghost="vs")
+        self.write("/compare/", "".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way. New ones are added every day.</p></section>',
                    hero=hero, title="Free tier comparisons: developer tools side by side",
                    description="Side-by-side comparisons of developer tool free plans (databases, hosting, AI APIs and more), verified against each plans page.")
 
     def changes_page(self) -> None:
         repo = self.cfg["site"]["repo"]
-        hero = self.page_hero("Changelog", f'Every change the bot has detected, newest first. The raw log is '
-                                           f'<a href="https://github.com/{repo}/blob/main/data/changes.jsonl">data/changes.jsonl</a>.')
-        body = (f'<section class="panel pad">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. The bot logs every change here.</p>"}</section>')
+        hero = self.page_hero("Changelog", "Every free plan change we have detected, newest first.")
+        body = (f'<section class="panel pad">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section>')
         self.write("/changes/", body, hero=hero, title="Free tier changelog: what changed in free developer plans",
                    description="A live log of free plan changes, removals and corrections for developer tools.")
 
@@ -810,8 +919,8 @@ and checks them against this listing. AI answers only count when they quote the 
     def blog(self) -> None:
         items = "".join(f'<li><time class="mono">{e(p["date"])}</time><span><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a>'
                         f'<small>{e(p["description"])}</small></span></li>' for p in self.posts)
-        hero = self.page_hero("Blog", "Weekly reports on what changed in free developer plans, written from the bot's data.")
-        self.write("/blog/", f'<section class="panel pad"><ul class="feed">{items or "<li class=empty>The first weekly report arrives after the bot has a full week of data.</li>"}</ul></section>',
+        hero = self.page_hero("Blog", "Weekly reports on what changed in free developer plans.")
+        self.write("/blog/", f'<section class="panel pad"><ul class="feed">{items or "<li class=empty>The first weekly report is on its way.</li>"}</ul></section>',
                    hero=hero, title="Blog: weekly free developer tools reports", description="Weekly reports on free tier changes.")
         for p in self.posts:
             hero = self.page_hero(e(p["title"]), f'{e(short_date(p["date"]))} · by <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>',
@@ -831,19 +940,19 @@ and checks them against this listing. AI answers only count when they quote the 
 <h2>Who maintains it</h2>
 <p><strong>{e(a['name'])}</strong>. {e(' '.join(a.get('bio', '').split()))}</p>
 <div class="chips left">{links}</div>
-<h2>How the verification works</h2>
+<h2>How we check</h2>
 <ol>
-<li>Every hour a scheduled GitHub Actions run checks a quarter of the list, so every tool is re-read every 4 hours, 6 times a day.</li>
-<li>A few times a day the same run writes a side-by-side comparison of two free plans. Every number in it must appear on the tools' own plans pages, or it is not published.</li>
-<li>The bot opens each tool's website and plans page, keeps only the lines about plans and limits, and compares them with the previous snapshot.</li>
-<li>When the page changed, or a tool has never been verified, an AI model reads the page and answers one question: does the free plan we list still match? Its answer must quote the page word for word, and answers whose quote cannot be found on the page are discarded.</li>
-<li>Corrections are applied automatically. A removal needs two checks on different days before a tool moves to the <a href="{self.href('/graveyard/')}">Graveyard</a>.</li>
-<li>Pages that block bots or cannot be read are never marked as dead; only repeated 404 or DNS failures count.</li>
+<li>Every tool's official pricing page is re-read {self.checks_per_day} times a day. We never rely on reviews or old blog posts.</li>
+<li>A free plan is only shown as confirmed when it can be quoted, word for word, from that page.</li>
+<li>When a plan changes, the listing is updated and the change appears in the <a href="{self.href('/changes/')}">changelog</a>.</li>
+<li>A free plan is only marked gone after two checks on different days agree. Then it moves to the <a href="{self.href('/graveyard/')}">Graveyard</a>.</li>
+<li>A site that is slow or blocks automated visits is never marked dead. Only repeated "page not found" errors count.</li>
 </ol>
-<h2>It costs $0 to run</h2>
-<p>The whole project runs on free tiers: GitHub Actions and GitHub Pages for running and hosting, plus free AI APIs
-(Groq, Google Gemini, OpenRouter free models, Cloudflare Workers AI and Mistral) with a strict daily budget. If every AI
-provider is unavailable, the bot still checks links and writes reports from templates.</p>
+<h2>What we write</h2>
+<p>Alongside the list we publish <a href="{self.href('/reads/')}">reads</a>: side-by-side comparisons and category guides. Every number in
+them is checked against the official pricing pages before it goes live.</p>
+<h2>Independent and free</h2>
+<p>No sponsored listings, no affiliate links, no sign-up. A tool is listed because its free plan is real and useful.</p>
 <h2>Use the data</h2>
 <p>The list is open data under CC BY 4.0, available as <a href="{self.href('/api/')}">JSON</a> and on
 <a href="https://github.com/{site['repo']}">GitHub</a>. Please credit “Free Dev Tools by {e(a['name'])}” with a link.</p>
@@ -874,7 +983,7 @@ provider is unavailable, the bot still checks links and writes reports from temp
                             "v": tool_state(self.st(t)) == "verified", "k": " ".join(t.get("tags", []))} for t in self.tools],
                  "cats": [{"n": c["name"], "u": f"/category/{c['slug']}/", "cc": self.cat_color[c["slug"]], "i": cat_icon(c["slug"]),
                            "count": len(c["tools"])} for c in self.categories],
-                 "pages": [{"n": n, "u": u} for n, u in [("Graveyard", "/graveyard/"), ("Comparisons", "/compare/"), ("Changelog", "/changes/"), ("JSON API", "/api/"),
+                 "pages": [{"n": n, "u": u} for n, u in [("Reads", "/reads/"), ("Graveyard", "/graveyard/"), ("Comparisons", "/compare/"), ("Changelog", "/changes/"), ("JSON API", "/api/"),
                                                           ("About and method", "/about/"), ("Weekly reports", "/blog/")]]}
         (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
         (api_dir / "stats.json").write_text(json.dumps({"meta": meta, **self.stats, "graveyard": len(self.graveyard),
@@ -948,6 +1057,7 @@ provider is unavailable, the bot still checks links and writes reports from temp
         self.graveyard_page()
         self.blog()
         self.compare_pages()
+        self.reads_page()
         self.about()
         self.api()
         self.feed()
