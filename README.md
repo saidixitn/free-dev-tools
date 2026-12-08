@@ -1,12 +1,12 @@
 # Free Dev Tools
 
-**Free developer tools, verified every day.** A curated list of free plans for developers, re-checked automatically several times a day by a GitHub Actions bot. When a free plan changes or disappears, the list updates itself and the change is logged.
+**Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-181-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-27-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da) [![update](https://github.com/saidixitn/free-dev-tools/actions/workflows/update.yml/badge.svg)](https://github.com/saidixitn/free-dev-tools/actions/workflows/update.yml) ![cost](https://img.shields.io/badge/cost-%240-6e7781)
+![tools](https://img.shields.io/badge/tools-181-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-27-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
-🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml) · 🔌 [JSON API](https://saidixitn.github.io/free-dev-tools/api/)
+🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
-Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)** ([@saidixitn](https://github.com/saidixitn)).
+Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ## Status legend
 
@@ -36,8 +36,8 @@ Last check: **Dec 8, 2026** · 27 of 181 free plans verified against the tool's 
 - [🔌 Free APIs & Data](#apis-data) (10)
 - [🪦 Free Tier Graveyard](#-free-tier-graveyard)
 - [Recent changes](#recent-changes)
-- [How it works](#how-it-works)
-- [Contributing](#contributing)
+- [How verification works](#how-verification-works)
+- [Listing standards](#listing-standards)
 
 <a id="static-hosting"></a>
 
@@ -404,24 +404,14 @@ Free plans that were removed or shut down.
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 
-## How it works
+## How verification works
 
-1. **Every hour** a scheduled GitHub Actions run checks a quarter of the list, so every tool is re-read every 4 hours (6 times a day).
-2. It opens each tool's website and plans page, keeps only the lines about plans and limits, and compares them with the last snapshot in [`data/snapshots/`](data/snapshots/).
-3. When something changed (or a tool was never verified), an AI model reads the page and answers *does the free plan we list still match?* It must quote the page word for word; answers whose quote is not on the page are thrown away.
-4. Corrections are applied automatically. A removal needs **two checks on different days** before a tool moves to the Graveyard, and an issue is opened in the meantime.
-5. The README, website, RSS feed and JSON API are rebuilt and committed. Every change is logged in [`data/changes.jsonl`](data/changes.jsonl).
+1. **Every hour** an automated check reviews a quarter of the list, so every listed tool is re-checked every 4 hours (6 times a day).
+2. Each tool's official website and pricing page are inspected for updates to free-tier limits, credit card requirements, or plan availability.
+3. Any detected change must be backed by verbatim wording from the official pricing page before the listing is updated.
+4. Plan removals require **two separate checks on different days** before a tool is moved to the [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/).
+5. Updated listings, comparisons, the [Changelog](https://saidixitn.github.io/free-dev-tools/changes/), and the [RSS feed](https://saidixitn.github.io/free-dev-tools/feed.xml) are published on [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/).
 
-Everything runs on free tiers: GitHub Actions and Pages, plus free AI APIs (Groq, Gemini, OpenRouter free models) with a strict daily budget and a template fallback.
+## Listing standards
 
-## Contributing
-
-Know a free tool that belongs here? [Suggest it](https://github.com/saidixitn/free-dev-tools/issues/new?template=suggest-tool.yml) through the issue form. The bot checks the link and the free plan and opens a pull request for you. You can also edit the YAML files in [`data/tools/`](data/tools/) directly.
-
-Rules: the tool must have a free plan that does not expire (no time-limited trials), be useful to developers, and have a public page that describes the free plan.
-
-## License
-
-Code: MIT. Data (the list): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Please credit **Free Dev Tools by Sai Dixit Naidu** with a link when you reuse the data.
-
-<!-- This file is generated by `python -m freedevtools build`. Edit data/tools/*.yml instead. -->
+Every entry in the directory must offer a permanent free plan (no time-limited trials), serve developers directly, and document its free tier on a public pricing or plans page.

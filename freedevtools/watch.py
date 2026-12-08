@@ -59,8 +59,8 @@ Rules:
   number on the page. Missing details are NOT a reason for "outdated".
 - "no_free_tier": the page clearly shows there is no free plan or free edition of any kind anymore.
 - "unclear": the page text does not say enough to decide. Prefer this over guessing.
-- "free_tier" (only for "outdated"): start from our listing, change only the facts that are wrong, keep every
-  other detail and number, and include the concrete limits. Every number you write must appear on the page.
+- "free_tier" (only for "outdated"): start from our listing, update only the changed facts, keep concrete limits,
+  and avoid marketing fluff. Every number you write must appear on the page.
 - "direction" compares the real free plan to our listing: better (more generous), worse (less generous), same, unknown.
 - The evidence MUST be copied word for word from the page text above."""
 
@@ -102,8 +102,7 @@ def focus_lines(lines: list[str], budget: int = PAGE_BUDGET) -> str:
 
 def numbers_on_page(text: str, lines: list[str]) -> bool:
     page = numbers(" ".join(lines))
-    page_compact = " ".join(lines).replace(",", "")
-    return all(n in page or n in page_compact for n in numbers(text))
+    return all(n in page for n in numbers(text))
 
 
 @dataclass
@@ -147,26 +146,31 @@ def _read_snapshot(slug: str) -> list[str]:
 
 
 def _write_snapshot(tool: dict, lines: list[str], when: str) -> None:
+    SNAPSHOTS.mkdir(parents=True, exist_ok=True)
     header = f"# {tool['name']} | {tool['pricing_url']} | checked {when}\n"
     _snapshot_path(tool["slug"]).write_text(header + "\n".join(lines) + "\n")
 
 
 def fetch_tool(tool: dict) -> Fetched:
-    resp = fetch.get_with_retry(tool["url"])
-    result = Fetched(tool, classify_link(resp, tool["url"]), resp.status, resp.final_url)
+    if fetch.allowed_by_robots(tool["url"]):
+        resp = fetch.get_with_retry(tool["url"])
+        result = Fetched(tool, classify_link(resp, tool["url"]), resp.status, resp.final_url)
+    else:
+        resp = None
+        result = Fetched(tool, "blocked", None, None)
 
     plan_url = tool["pricing_url"]
-    if plan_url == tool["url"] and resp.text:
-        page = resp
-    elif not fetch.allowed_by_robots(plan_url):
+    if not fetch.allowed_by_robots(plan_url):
         result.plan_state = "robots"
         return result
+    if plan_url == tool["url"] and resp is not None:
+        page = resp
     else:
         page = fetch.get_with_retry(plan_url)
 
     lines = pricing_lines(html_to_text(page.text)) if page.text else []
     via = "direct"
-    if len(lines) < MIN_LINES:
+    if len(lines) < MIN_LINES and page.status is not None and (page.status < 400 or page.status in BLOCKED_CODES):
         rendered = fetch.get_rendered(plan_url)
         r_lines = pricing_lines(rendered.text) if rendered.status == 200 and rendered.text else []
         if len(r_lines) > len(lines):
@@ -174,8 +178,10 @@ def fetch_tool(tool: dict) -> Fetched:
     if len(lines) < 2:
         if page.status in BLOCKED_CODES:
             result.plan_state = "blocked"
+        elif page.status is None or page.status >= 400:
+            result.plan_state = "error"
         else:
-            result.plan_state = "unreadable" if (page.status or 0) < 400 else "error"
+            result.plan_state = "unreadable"
         return result
     result.plan_state, result.plan_via, result.lines = "ok", via, lines
     result.old_lines = _read_snapshot(tool["slug"])
@@ -242,7 +248,7 @@ class Run:
             if streak >= DEAD_AFTER_FAILS:
                 state = "dead"
         else:  # blocked / error: we could not tell, keep the previous verdict
-            state = prev_state if prev_state in ("ok", "moved", "dead") and state == "error" else state
+            state = prev_state if prev_state in ("ok", "moved", "dead") else state
         st.update({"link": state, "code": r.link_code, "checked": self.when, "fail_streak": streak,
                    "plan": r.plan_state, "plan_via": r.plan_via, "lines": len(r.lines)})
         if r.plan_state == "ok":
@@ -272,9 +278,11 @@ class Run:
             st = self.status["tools"][r.tool["slug"]]
             flag = st.get("flag")
             last_audit = parse_iso((st.get("audit") or {}).get("time"))
-            if flag and flag.get("checks") and flag["checks"][-1]["date"] != self.today:
-                queue.append((0, "confirm", r))
-            elif r.changed:
+            if flag:
+                if flag.get("checks") and flag["checks"][-1]["date"] != self.today:
+                    queue.append((0, "confirm", r))
+                continue
+            if r.changed:
                 queue.append((1, "changed", r))
             elif not st.get("audit"):
                 queue.append((2, "audit", r))
@@ -313,10 +321,13 @@ class Run:
         except (TypeError, ValueError):
             confidence = 0.0
         grounded = evidence_in(evidence, r.lines)
+        prev_audit = st.get("audit") or {}
         st["audit"] = {"time": self.when, "verdict": kind, "provider": provider, "grounded": grounded,
                        "confidence": round(confidence, 2), "reason": reason}
         if not grounded:
             st["audit"]["verdict"] = "unclear"
+            if st.get("verified") and prev_audit.get("evidence"):
+                st["audit"]["evidence"] = prev_audit["evidence"]
             return
         st["audit"]["evidence"] = evidence[:240]  # the exact line from the plans page, shown on the tool page
 
@@ -329,13 +340,19 @@ class Run:
                 st["audit"]["verdict"] = "unclear"  # paid cloud pages don't disprove a free open-source edition
             else:
                 self._flag_removal(tool, st, evidence, provider)
+        else:
+            st["audit"]["verdict"] = "unclear"
+
+        if st["audit"]["verdict"] == "unclear" and st.get("verified") and prev_audit.get("evidence"):
+            st["audit"]["evidence"] = prev_audit["evidence"]
 
     def _clear_flag(self, tool: dict, st: dict) -> None:
         flag = st.pop("flag", None)
         if flag:
             self._event("flag_cleared", tool)
-            github.comment(flag.get("issue"), "✅ A later check found the free plan is still available. "
-                                              "Clearing this alert.", close=True)
+            if not self.dry_run:
+                github.comment(flag.get("issue"), "✅ A later check found the free plan is still available. "
+                                                  "Clearing this alert.", close=True)
 
     def _mark_verified(self, tool: dict, st: dict, provider: str) -> None:
         st["verified"] = self.when
@@ -419,8 +436,10 @@ class Run:
         self._event("removed", tool, evidence=evidence, provider=provider)
         self.counts["removed"] += 1
         flag = st.get("flag") or {}
-        github.comment(flag.get("issue"), "🪦 Confirmed by a second check on a different day. "
-                                          "Moved to the Graveyard.", close=True)
+        if not self.dry_run:
+            note = (f"🪦 {reason} Moved to the Graveyard." if reason
+                    else "🪦 Confirmed by a second check on a different day. Moved to the Graveyard.")
+            github.comment(flag.get("issue"), note, close=True)
         if self.dry_run:
             return
         graveyard = load_graveyard()
@@ -434,7 +453,8 @@ class Run:
         for tool in list(all_tools(self.categories)):
             st = self.status["tools"].get(tool["slug"], {})
             since = st.get("dead_since")
-            if st.get("link") == "dead" and since and (self.now - parse_iso(since + "T00:00:00Z")).days >= GRAVEYARD_DEAD_DAYS:
+            since_dt = parse_iso(f"{since}T00:00:00Z") if isinstance(since, str) else None
+            if st.get("link") == "dead" and since_dt is not None and (self.now - since_dt).days >= GRAVEYARD_DEAD_DAYS:
                 self._bury(tool, st, "", "link-check",
                            reason=f"The website has been unreachable since {since}.")
 

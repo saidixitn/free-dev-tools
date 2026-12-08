@@ -28,9 +28,14 @@ EVENT_LABELS = {
 }
 
 WRITER_SYSTEM = (
-    "You write short, factual, friendly copy for Free Dev Tools, a list of free developer tools "
-    "that is verified automatically every day. Use only the facts provided. Do not invent numbers, "
-    "tools, dates or quotes. No hype, no emojis, no headings. Plain sentences.")
+    "You write concise, plain-spoken developer copy for Free Dev Tools, a daily-verified "
+    "catalog of free developer tiers. Use only the facts provided; never invent numbers, "
+    "tools, dates, or quotes. Write like a pragmatic senior engineer: focus on concrete "
+    "tradeoffs (pause/sleep rules, credit card walls, egress/bandwidth/concurrency caps, "
+    "seat or MAU limits) and omit filler. Strictly forbidden: emojis, headings, em-dashes, "
+    "filler intros/outros, and AI clichés such as 'In today's...', 'Whether you're...', "
+    "'seamless', 'robust', 'game-changer', 'leverage', 'delve', 'landscape', 'navigate', "
+    "'unlock', or 'empower'. Plain sentences only.")
 
 
 def _write(path, meta: dict, body: str) -> None:
@@ -49,7 +54,14 @@ def _ai_paragraph(ai: AI, prompt: str, max_chars: int = 900) -> str | None:
     if len(text) < 80:
         return None
     if len(text) > max_chars:
-        cut = text[:max_chars].rsplit(". ", 1)[0]
+        head = text[:max_chars]
+        if ". " in head:
+            cut = head.rsplit(". ", 1)[0].rstrip(".")
+            if len(cut) >= 80:
+                return cut + "."
+        cut = head[:max_chars - 1].rsplit(" ", 1)[0].rstrip(".,;:!? ")
+        if not cut:
+            cut = head[:max_chars - 1].rstrip(".")
         text = cut + "."
     return text
 
@@ -70,7 +82,7 @@ def write_weekly(categories: list[dict], status: dict, ai: AI, now: datetime) ->
     if not monday or not first or (now - first).days < 6:
         return None  # wait for a week of data before the first report
     since = now - timedelta(days=7)
-    events = [e for e in load_changes() if (parse_iso(e.get("time")) or now) >= since]
+    events = [e for e in load_changes() if (ts := parse_iso(e.get("time"))) is not None and ts >= since]
     tools = [t for c in categories for t in c["tools"]]
     verified = sum(1 for t in tools if status["tools"].get(t["slug"], {}).get("verified"))
     by_type: dict[str, list[dict]] = {}
@@ -83,7 +95,7 @@ def write_weekly(categories: list[dict], status: dict, ai: AI, now: datetime) ->
         facts.append(f"{EVENT_LABELS.get(kind, kind)}: " + ", ".join(e["name"] for e in evs[:8]))
     intro = _ai_paragraph(ai, "Write a 2-3 sentence intro for this week's report on free developer tools. "
                               "Facts:\n- " + "\n- ".join(facts)) or (
-        f"This week the bot re-checked all {len(tools)} tools in the list. "
+        f"This week all {len(tools)} tools in the directory were re-checked automatically. "
         f"{verified} now have a verified free plan, and {len(events)} changes were recorded.")
 
     lines = [intro, ""]
@@ -100,13 +112,14 @@ def write_weekly(categories: list[dict], status: dict, ai: AI, now: datetime) ->
                 detail = f": now *{e['new']}*"
             elif e.get("evidence"):
                 detail = f": \"{e['evidence']}\""
-            lines.append(f"- [{e['name']}](/tool/{e['slug']}/){detail}")
+            target = "/graveyard/" if kind == "removed" else f"/tool/{e['slug']}/"
+            lines.append(f"- [{e['name']}]({target}){detail}")
         lines.append("")
     if not events:
         lines += ["## No changes", "Every free plan we could read looked the same as last week.", ""]
     lines += ["## How this report is made",
-              "A GitHub Actions bot visits every tool several times a day, reads its plans page and "
-              "checks that the free plan still matches the list. Removals only count after two checks "
+              "Every listed tool is re-checked automatically several times a day against its official plans page "
+              "to confirm that the free plan still matches the list. Removals only count after two checks "
               "on different days agree."]
     title = f"Free dev tools weekly report: {monday}"
     _write(BLOG / f"{monday}-weekly-report.md",
@@ -118,21 +131,39 @@ def write_weekly(categories: list[dict], status: dict, ai: AI, now: datetime) ->
 
 # --- category guides -------------------------------------------------------------------------
 
+def _parse_ymd(value: str) -> datetime | None:
+    try:
+        return datetime.strptime(value, "%Y-%m-%d")
+    except ValueError:
+        return None
+
+
 def guide_due(categories: list[dict], now: datetime) -> dict | None:
     """Pick the category whose guide is missing or oldest, at most one new guide per day."""
     today = now.strftime("%Y-%m-%d")
-    oldest, oldest_date = None, "9999"
+    first_missing = None
+    oldest, oldest_dt, oldest_invalid = None, None, False
     for cat in categories:
         path = GUIDES / f"{cat['slug']}.md"
         if not path.exists():
-            return cat
+            if first_missing is None:
+                first_missing = cat
+            continue
         meta, _ = split_front_matter(path.read_text())
-        updated = str(meta.get("updated", ""))
+        updated = str(meta.get("updated") or "").strip()
         if updated == today:
             return None  # already wrote one today
-        if updated < oldest_date:
-            oldest, oldest_date = cat, updated
-    if oldest and (now - datetime.strptime(oldest_date, "%Y-%m-%d").replace(tzinfo=now.tzinfo)).days >= 14:
+        dt = _parse_ymd(updated)
+        if dt is None:
+            if not oldest_invalid:
+                oldest, oldest_dt, oldest_invalid = cat, None, True
+        elif not oldest_invalid:
+            dt = dt.replace(tzinfo=now.tzinfo)
+            if oldest_dt is None or dt < oldest_dt:
+                oldest, oldest_dt = cat, dt
+    if first_missing is not None:
+        return first_missing
+    if oldest is not None and (oldest_invalid or (oldest_dt is not None and (now - oldest_dt).days >= 14)):
         return oldest
     return None
 
@@ -149,15 +180,17 @@ def write_guide(categories: list[dict], status: dict, ai: AI, now: datetime) -> 
     no_card = [t["name"] for t in tools if t.get("card_required") is False]
     facts = "\n".join(f"- {t['name']}: {t['description']} Free plan: {t['free_tier']}" for t in tools)
     intro = _ai_paragraph(
-        ai, f"Write a 3-4 sentence introduction for a guide called 'Best free {cat['name'].lower()} "
-            f"for developers ({month})'. Explain what these tools are for and what to look at when "
-            f"choosing one. Mention two or three tools by name. Facts:\n{facts}", max_chars=1100) or (
+        ai, f"Write 3-4 direct sentences introducing 'Best free {cat['name'].lower()} for developers ({month})'. "
+            f"State what these tools solve, which free-tier constraints actually bite in practice (card rules, "
+            f"idle pausing, egress, rate/seat limits), and name two or three tools from the facts. "
+            f"No filler intro, em-dashes, or clichés.\nFacts:\n{facts}", max_chars=1100) or (
         f"{cat['description']} This guide lists {len(tools)} options with a free plan, "
         f"re-checked automatically every day so the limits you see are current.")
     tips = _ai_paragraph(
-        ai, f"In 2-3 sentences, give practical advice on choosing between these free "
-            f"{cat['name'].lower()} options, for example which suits hobby projects and which needs a card. "
-            f"Facts:\n{facts}", max_chars=800) or (
+        ai, f"In 2-3 concrete sentences, explain how a developer should choose among these free "
+            f"{cat['name'].lower()} options: highlight card-free vs card-required traps, sleep/pause "
+            f"behavior, and hard usage caps (egress, concurrency, MAU, or build minutes) from the facts. "
+            f"No generic advice, em-dashes, or clichés.\nFacts:\n{facts}", max_chars=800) or (
         "Check whether a card is required, what happens when you hit a limit, and whether idle "
         "projects get paused. Those three details matter more than the headline numbers.")
     body = [intro, "", "## How to choose", tips, ""]
@@ -233,15 +266,34 @@ def compare_slug(a: dict, b: dict) -> str:
     return f"{a['slug']}-vs-{b['slug']}"
 
 
+def _tool_tier(st: dict) -> int:
+    if st.get("verified"):
+        return 0
+    if st.get("checked") or st.get("link") in ("ok", "moved", "blocked"):
+        return 1
+    return 2
+
+
 def compare_candidates(categories: list[dict], status: dict) -> list[tuple[dict, dict, dict]]:
     """Unwritten pairs, round-robin across categories so every category gets comparisons early."""
+    tools_status = status.get("tools", {})
     per_cat = []
     for cat in categories:
-        ok = [t for t in cat["tools"]
-              if not (status["tools"].get(t["slug"], {}).get("flag") or status["tools"].get(t["slug"], {}).get("dead"))][:COMPARE_TOP]
-        pairs = [(cat, a, b) for i, a in enumerate(ok) for b in ok[i + 1:]
-                 if not (COMPARE / f"{compare_slug(a, b)}.md").exists()
-                 and not (COMPARE / f"{compare_slug(b, a)}.md").exists()]
+        eligible = []
+        for idx, t in enumerate(cat["tools"]):
+            st = tools_status.get(t["slug"], {})
+            if st.get("flag") or st.get("link") == "dead":
+                continue
+            eligible.append((_tool_tier(st), idx, t))
+        eligible.sort(key=lambda item: (item[0], item[1]))
+        ok = [(tier, t) for tier, _, t in eligible[:COMPARE_TOP]]
+        pairs_scored = []
+        for i, (ta, a) in enumerate(ok):
+            for tb, b in ok[i + 1:]:
+                if not (COMPARE / f"{compare_slug(a, b)}.md").exists() and not (COMPARE / f"{compare_slug(b, a)}.md").exists():
+                    pairs_scored.append((max(ta, tb), ta + tb, (cat, a, b)))
+        pairs_scored.sort(key=lambda item: (item[0], item[1]))
+        pairs = [item[2] for item in pairs_scored]
         written = len(ok) * (len(ok) - 1) // 2 - len(pairs)
         per_cat.append((written, len(per_cat), pairs))
     per_cat = [pairs for _, _, pairs in sorted(per_cat)]  # least-covered categories first
@@ -281,11 +333,13 @@ def write_compare(categories: list[dict], status: dict, ai: AI, now: datetime, p
         reply, _ = ai.chat(
             WRITER_SYSTEM,
             f"Compare the free plans of {a['name']} and {b['name']} ({cat['name']}). Reply as JSON with keys "
-            f'"summary" (2-3 sentences: how the two free plans differ), "pick_a" (1-2 sentences: who should '
-            f'pick {a["name"]}), "pick_b" (1-2 sentences: who should pick {b["name"]}). Only use numbers that '
-            f"appear in the facts, exactly as written. Every claim must follow from the facts; never contradict them "
-            f"(for example, do not call a service always-on if the facts say it sleeps). If a fact is missing, leave it "
-            f"out instead of guessing.\n\nFacts:\n{facts}",
+            f'"summary" (2-3 concrete sentences on how the two free plans differ on limits, card rules, and '
+            f'gotchas like pausing or egress/concurrency caps), "pick_a" (1-2 sentences: specific developer '
+            f'use case where {a["name"]} fits better), "pick_b" (1-2 sentences: specific developer use case '
+            f'where {b["name"]} fits better). Only use numbers that appear in the facts, exactly as written. '
+            f"Every claim must follow from the facts; never contradict them (for example, do not call a "
+            f"service always-on if the facts say it sleeps). Avoid hype, em-dashes, and clichés. If a fact "
+            f"is missing, leave it out instead of guessing.\n\nFacts:\n{facts}",
             max_tokens=700)
         if not isinstance(reply, dict):
             continue

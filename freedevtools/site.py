@@ -1,13 +1,12 @@
-"""Static website generator: tool pages, category guides, graveyard, changelog, blog, API, RSS, sitemap."""
+"""Static website generator: tool pages, category guides, graveyard, changelog, blog, search index, RSS, sitemap."""
 from __future__ import annotations
 
 import hashlib
 import html
 import json
-import os
 import re
 import shutil
-import urllib.request
+from datetime import date, datetime
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -21,6 +20,102 @@ ASSETS = Path(__file__).parent / "assets"
 e = html.escape
 
 
+def _date_str(value) -> str:
+    if isinstance(value, (date, datetime)):
+        return value.isoformat()[:10]
+    return str(value or "")
+
+
+def _short(value) -> str:
+    s = _date_str(value)
+    if not s:
+        return ""
+    try:
+        return short_date(s)
+    except ValueError:
+        return s
+
+
+def _two_sentences(text: str, limit: int = 210) -> str:
+    cleaned = " ".join(plain(text).split())
+    if not cleaned:
+        return ""
+    parts = re.split(r"(?<=[.!?])\s+", cleaned)
+    out = " ".join(parts[:2]).strip()
+    if len(out) > limit:
+        out = out[: limit - 1].rsplit(" ", 1)[0].rstrip(".,;:") + "…"
+    return out
+
+
+POST_KINDS = {
+    "guide": ("Guide", "green"),
+    "deep-dive": ("Deep dive", "violet"),
+    "weekly": ("Weekly report", "blue"),
+    "report": ("Weekly report", "blue"),
+}
+
+EXPLODE_ART = """<svg class="explode" viewBox="0 0 560 560" fill="none" aria-hidden="true" focusable="false">
+<g class="xl" data-i="3">
+<g transform="matrix(1 .5 -1 .5 230 370)">
+<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
+<rect class="xl-plate" width="150" height="150"/>
+<path class="xl-ln" d="M25 25h100v100H25zM25 58h100M25 91h100M58 25v100M91 25v100"/><rect class="xl-hit" x="58" y="58" width="33" height="33"/>
+</g>
+<path class="xl-lead" d="M310 445h118"/><circle class="xl-node" cx="310" cy="445" r="2.5"/>
+<text class="xl-num" x="436" y="440">04</text><text class="xl-lab" x="436" y="456">ARCHIVE</text><text class="xl-sub" x="436" y="470">public changelog</text>
+</g>
+<g class="xl" data-i="2">
+<g transform="matrix(1 .5 -1 .5 230 260)">
+<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
+<rect class="xl-plate" width="150" height="150"/>
+<rect class="xl-ln" x="24" y="30" width="44" height="90"/><rect class="xl-ln" x="82" y="30" width="44" height="90"/><path class="xl-ln" d="M32 54h28M32 72h28M90 54h28M90 72h16"/><rect class="xl-hit" x="88" y="66" width="32" height="12"/>
+</g>
+<path class="xl-lead" d="M310 335h118"/><circle class="xl-node" cx="310" cy="335" r="2.5"/>
+<text class="xl-num" x="436" y="330">03</text><text class="xl-lab" x="436" y="346">DIFF</text><text class="xl-sub" x="436" y="360">checked twice</text>
+</g>
+<g class="xl" data-i="1">
+<g transform="matrix(1 .5 -1 .5 230 150)">
+<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
+<rect class="xl-plate" width="150" height="150"/>
+<path class="xl-ln" d="M30 40c-12 0-14 18-2 18M54 40c-12 0-14 18-2 18"/><path class="xl-ln" d="M30 86h90M30 104h60"/><rect class="xl-hit" x="26" y="80" width="98" height="12"/>
+</g>
+<path class="xl-lead" d="M310 225h118"/><circle class="xl-node" cx="310" cy="225" r="2.5"/>
+<text class="xl-num" x="436" y="220">02</text><text class="xl-lab" x="436" y="236">QUOTE</text><text class="xl-sub" x="436" y="250">word for word</text>
+</g>
+<g class="xl" data-i="0">
+<g transform="matrix(1 .5 -1 .5 230 40)">
+<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
+<rect class="xl-plate" width="150" height="150"/>
+<path class="xl-ln" d="M18 22h80M18 40h112M18 58h64M18 76h96M18 94h52M18 112h104"/><rect class="xl-hit" x="14" y="52" width="76" height="12"/>
+</g>
+<path class="xl-lead" d="M310 115h118"/><circle class="xl-node" cx="310" cy="115" r="2.5"/>
+<text class="xl-num" x="436" y="110">01</text><text class="xl-lab" x="436" y="126">PRICING PAGE</text><text class="xl-sub" x="436" y="140">official source</text>
+</g>
+<path class="xl-axis" d="M230 20v520"/>
+</svg>"""
+
+# Brand wall: tool slug -> Simple Icons slug ("" = use the favicon). Shown as monochrome marks, colour on hover.
+POPULAR = {"vercel": "vercel", "github-pages": "github", "supabase": "supabase", "cloudflare-workers": "cloudflare",
+           "netlify": "netlify", "mongodb-atlas": "mongodb", "firebase-firestore": "firebase", "render": "render",
+           "google-gemini-api": "googlegemini", "hugging-face-spaces": "huggingface", "mistral-ai": "mistralai",
+           "aws-lambda": "awslambda", "google-cloud-run": "googlecloud", "clerk": "clerk", "auth0": "auth0",
+           "sentry": "sentry", "posthog": "posthog", "grafana-cloud": "grafana", "datadog": "datadog",
+           "new-relic": "newrelic", "figma": "figma", "notion": "notion", "linear": "linear", "slack": "slack",
+           "discord": "discord", "postman": "postman", "github-copilot-free": "githubcopilot", "replit": "replit",
+           "stackblitz": "stackblitz", "codesandbox": "codesandbox", "circleci": "circleci", "gitlab-ci-cd": "gitlab",
+           "cloudinary": "cloudinary", "upstash-redis": "upstash", "redis-cloud": "redis", "mailgun": "mailgun",
+           "brevo": "brevo", "resend": "resend", "tailscale": "tailscale", "ngrok": "ngrok", "deno-deploy": "deno",
+           "algolia": "algolia", "mapbox": "mapbox", "let-s-encrypt": "letsencrypt", "turso": "turso", "trello": "trello",
+           "jira": "jira", "jetbrains-ides-non-commercial": "jetbrains"}
+
+STACK_PRESETS = [
+    ("saas", "Full-Stack SaaS", "0/mo · No card", ["vercel", "neon", "clerk", "resend", "sentry", "posthog"]),
+    ("ai", "AI App (No Card)", "LLM + Vector + Edge", ["cloudflare-pages", "cloudflare-workers", "groq", "supabase", "langfuse-cloud"]),
+    ("edge", "Static + Edge API", "Global edge", ["cloudflare-pages", "cloudflare-workers", "turso", "upstash-redis", "github-actions"]),
+    ("oss", "Open-Source Core", "Self-host friendly", ["github-pages", "pocketbase", "better-auth", "novu", "umami-cloud"]),
+]
+
+
 def _asset_version() -> str:
     h = hashlib.sha1()
     for name in ("style.css", "motion.js"):
@@ -32,167 +127,284 @@ def _asset_version() -> str:
 
 ASSET_VERSION = _asset_version()
 FONTS = ("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400"
-         "&family=JetBrains+Mono:wght@400..600&display=swap")
+         "&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap")
 
 STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
               "link_ok": "Link checked", "pending": "Queued"}
 
-# Well-known names for the "tracking the free plans of" strip (only those present in the catalog are shown).
-# The logo wall: well-known brands first. Logos come from Simple Icons (brand SVGs), falling back to the favicon.
-POPULAR = {"vercel": "vercel", "github-pages": "github", "supabase": "supabase", "cloudflare-workers": "cloudflare",
-           "netlify": "netlify", "mongodb-atlas": "mongodb", "firebase-firestore": "firebase", "render": "render",
-           "google-gemini-api": "googlegemini", "hugging-face-spaces": "huggingface", "mistral-ai": "mistralai",
-           "aws-lambda": "awslambda", "google-cloud-run": "googlecloud", "clerk": "clerk", "auth0": "auth0",
-           "sentry": "sentry", "posthog": "posthog", "grafana-cloud": "grafana", "datadog": "datadog",
-           "new-relic": "newrelic", "figma": "figma", "notion": "notion", "linear": "linear", "slack": "slack",
-           "discord": "discord", "postman": "postman", "github-copilot-free": "githubcopilot", "replit": "replit",
-           "stackblitz": "stackblitz", "codesandbox": "codesandbox", "circleci": "circleci", "gitlab-ci-cd": "gitlab",
-           "cloudinary": "cloudinary", "upstash-redis": "upstash", "redis-cloud": "redis", "mailgun": "mailgun",
-           "brevo": "brevo", "resend": "resend", "tailscale": "tailscale", "ngrok": "ngrok", "snyk": "snyk",
-           "let-s-encrypt": "letsencrypt", "deno-deploy": "deno", "algolia": "algolia", "mapbox": "mapbox",
-           "unsplash-api": "unsplash", "google-colab": "googlecolab", "kaggle-notebooks": "kaggle", "trello": "trello",
-           "jira": "jira", "gitbook": "gitbook", "docusaurus": "docusaurus", "groq": "", "neon": "", "turso": "turso",
-           "pinecone": "", "jetbrains-ides-non-commercial": "jetbrains", "browserstack-open-source": "browserstack"}
+PALETTE = ["blue", "violet", "teal", "amber", "pink", "orange", "sky", "green"]
 
-FEATURED = ["vercel", "supabase", "cloudflare-workers", "neon", "github-actions", "groq", "resend", "sentry",
-            "clerk", "posthog", "figma", "mongodb-atlas"]
+CAT_ICONS = {
+    "static-hosting": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    "app-hosting": '<rect x="3" y="4" width="18" height="7"/><rect x="3" y="13" width="18" height="7"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    "databases": '<ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/>',
+    "auth": '<rect x="4.5" y="10.5" width="15" height="10"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
+    "ai-apis": '<path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
+    "ai-infra": '<rect x="6" y="6" width="12" height="12"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9h3.5M2.5 15h3.5M18 9h3.5M18 15h3.5"/>',
+    "email": '<rect x="3" y="5" width="18" height="14"/><path d="M3.5 7l8.5 6 8.5-6"/>',
+    "storage-cdn": '<path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.3a4.6 4.6 0 0 1-.5 9.2z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/>',
+    "backend-services": '<path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
+    "ci-cd": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5a6 6 0 0 1-6 6H8.5"/>',
+    "monitoring": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
+    "analytics": '<path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6.5"/>',
+    "dev-tools": '<rect x="3" y="4" width="18" height="16"/><path d="M7.5 10l2.5 2-2.5 2M12.5 14.5h4"/>',
+    "testing-quality": '<path d="M9.5 3h5M10.5 3v6l-5.4 9.2L6.8 21h10.4l1.7-2.8L13.5 9V3"/><path d="M7.6 15h8.8"/>',
+    "networking-security": '<path d="M12 21.5s7.5-3.4 7.5-9.5V5.5L12 2.5 4.5 5.5V12c0 6.1 7.5 9.5 7.5 9.5z"/><path d="M9 12l2 2 4-4"/>',
+    "design": '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a3 3 0 0 0 3-3"/>',
+    "docs-collaboration": '<path d="M14 3H7v18h12V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    "apis-data": '<path d="M8 3.5H5v17h3M16 3.5h3v17h-3"/>',
+}
 
 
-def icon(name: str, size: int = 16, stroke: float = 2.2) -> str:
+def cat_icon(slug: str, size: int = 18) -> str:
+    body = CAT_ICONS.get(slug, CAT_ICONS["dev-tools"])
+    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
+            f'stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{body}</svg>')
+
+
+def icon(name: str, size: int = 15, stroke: float = 2.0) -> str:
     paths = {
         "arrow": '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
         "check": '<polyline points="5 12.5 10 17.5 19 7.5"/>',
         "search": '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>',
         "arrow-up-right": '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/>',
         "rss": '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4"/>',
-        "tag": '<path d="M3.6 12.3 12.3 3.6a2 2 0 0 1 1.4-.6H19a2 2 0 0 1 2 2v5.3a2 2 0 0 1-.6 1.4l-8.7 8.7a2 2 0 0 1-2.8 0l-5.3-5.3a2 2 0 0 1 0-2.8z"/><circle cx="16.5" cy="7.5" r="1.4"/>',
-        "tomb": '<path d="M6 21V10a6 6 0 0 1 12 0v11z"/><path d="M4 21h16M12 9v6M9.5 11.5h5"/>',
-        "pulse": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
-        "braces": '<path d="M8 3.5H7a2 2 0 0 0-2 2V10a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4.5a2 2 0 0 0 2 2h1M16 3.5h1a2 2 0 0 1 2 2V10a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4.5a2 2 0 0 1-2 2h-1"/>',
         "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
         "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-        "star": '<polygon points="12 3.5 14.6 9 20.5 9.6 16 13.6 17.3 19.5 12 16.5 6.7 19.5 8 13.6 3.5 9.6 9.4 9"/>',
     }
     return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            f'stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{paths[name]}</svg>')
+            f'stroke-width="{stroke}" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{paths[name]}</svg>')
 
 
-GITHUB_ICON = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 '
-               '3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 '
-               '1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 '
-               '0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 '
-               '3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
-LOGO = ('<svg class="mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0d1512"/>'
-        '<path d="M6.6 15.3 15.3 6.6a2 2 0 0 1 1.4-.6H24a2 2 0 0 1 2 2v7.3a2 2 0 0 1-.6 1.4l-8.7 8.7a2 2 0 0 1-2.8 0l-7.3-7.3a2 2 0 0 1 0-2.8Z" fill="#4ade80"/>'
-        '<circle cx="21.4" cy="10.6" r="1.9" fill="#0d1512"/><path d="m11.4 16.6 3.1 3.1 5.6-5.6" fill="none" stroke="#0d1512" '
-        'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+# Architectural geometric precision mark (0px sharp frame + crosshair + signal indicator)
+LOGO = ('<svg class="mark" viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">'
+        '<rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="1.4"/>'
+        '<path d="M1 7h4M23 7h4M1 21h4M23 21h4M14 1v4M14 23v4" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>'
+        '<path d="M8.5 14.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>'
+        '<rect x="21" y="4" width="3" height="3" fill="var(--signal)"/></svg>')
 
-# Hand-drawn style illustration: the bot reading a plans page, stamping the free plan, and burying the dead ones.
-ART = """<svg class="art" viewBox="0 0 520 430" fill="none" aria-hidden="true" focusable="false">
-<path class="a-blob" d="M50 230C36 130 120 48 250 42s232 60 228 178-96 178-220 172S64 330 50 230z"/>
-<ellipse class="a-shadow" cx="230" cy="398" rx="160" ry="9"/>
-<rect class="a-accent" x="66" y="96" width="310" height="236" rx="18"/>
-<rect class="a-paper a-line" x="50" y="80" width="310" height="236" rx="18"/>
-<path class="a-line" d="M50 118H360"/>
-<circle class="a-ink" cx="74" cy="99" r="4"/><circle class="a-ink" cx="90" cy="99" r="4"/><circle class="a-ink" cx="106" cy="99" r="4"/>
-<rect class="a-line a-thin a-faint" x="134" y="90" width="150" height="18" rx="9"/>
-<rect class="a-free a-line" x="72" y="136" width="128" height="160" rx="12"/>
-<text class="a-text" x="90" y="168">Free</text>
-<text class="a-text a-big" x="88" y="208">$0</text>
-<path class="a-line a-thin" d="M90 232h80M90 252h62M90 272h72"/>
-<rect class="a-scan" x="82" y="224" width="104" height="16" rx="5"/>
-<rect class="a-paper a-line a-dim" x="214" y="136" width="128" height="160" rx="12"/>
-<text class="a-text a-dim" x="232" y="168">Pro</text>
-<text class="a-text a-big a-dim" x="230" y="208">$25</text>
-<path class="a-line a-thin a-faint" d="M232 232h80M232 252h62M232 272h72"/>
-<g class="a-bob"><circle class="a-glass a-line" cx="196" cy="252" r="28"/><path class="a-line a-handle" d="M216 272l24 24"/><path class="a-line a-thin a-shine" d="M182 240a16 16 0 0 1 12-6"/></g>
-<g class="a-pop"><circle class="a-tick-bg" cx="200" cy="138" r="21"/><path class="a-tick" d="M190 138l7 7 13-14"/></g>
-<path class="a-trail" d="M362 154c36-10 54-34 62-62"/>
-<g class="a-bob a-late"><path class="a-paper a-line" d="M404 66l44-18-12 40-10-12-22-10z"/><path class="a-line a-thin" d="M436 88l-4-18"/></g>
-<text class="a-text a-small" x="372" y="40">alert opened</text>
-<path class="a-trail" d="M360 260c46 6 74 28 86 64"/>
-<g class="a-bob a-later"><path class="a-paper a-line" d="M424 364v-42a26 26 0 0 1 52 0v42z"/><text class="a-text a-rip" x="450" y="348" text-anchor="middle">RIP</text></g>
-<path class="a-line" d="M404 366h92"/>
-<g class="a-clock"><circle class="a-paper a-line" cx="104" cy="370" r="24"/><path class="a-line a-hand" d="M104 356v14l9 6"/></g>
-<text class="a-text a-small" x="140" y="376">every hour, all day</text>
-<path class="a-line a-thin a-twinkle" d="M40 74v18M31 83h18"/>
-<path class="a-line a-thin a-twinkle a-late" d="M496 226v16M488 234h16"/>
-<circle class="a-line a-thin" cx="300" cy="40" r="5"/>
-<circle class="a-ink" cx="36" cy="292" r="3.5"/>
+HERO_TOPO = """<svg class="hero-topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+<g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
+<path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200"/>
+<path d="M150 0v520M300 0v520M450 0v520M600 0v520M750 0v520M900 0v520M1050 0v520"/>
+</g>
+<g stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6">
+<path d="M620 40c160 30 240 130 340 160s180-20 240 40"/>
+<path d="M560 120c180 40 260 140 380 155s170-10 260 65"/>
+<path d="M520 220c190 50 280 130 410 130s170 10 270 90"/>
+</g>
+<circle cx="960" cy="200" r="56" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
+<circle cx="960" cy="200" r="110" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="3 5"/>
+<path d="M950 200h20M960 190v20" stroke="var(--signal)" stroke-width="1.4"/>
 </svg>"""
 
-# One colour per category, used sparingly (icon tiles, dots, hover glow). Fixed order, never cycled by rank.
-PALETTE = ["blue", "violet", "teal", "amber", "pink", "orange", "sky", "green"]
-
-CAT_ICONS = {
-    "static-hosting": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
-    "app-hosting": '<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
-    "databases": '<ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8v-13M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/>',
-    "auth": '<rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/>',
-    "ai-apis": '<path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8z"/><path d="M18 14.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>',
-    "ai-infra": '<rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9h3.5M2.5 15h3.5M18 9h3.5M18 15h3.5"/>',
-    "email": '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/>',
-    "storage-cdn": '<path d="M7 18.5a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.3a4.6 4.6 0 0 1-.5 9.2z"/><path d="M12 11v5M9.8 13.8 12 16l2.2-2.2"/>',
-    "backend-services": '<path d="M13 2.5 4.5 13.5h6.5l-1 8 8.5-11h-6.5z"/>',
-    "ci-cd": '<circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="8" r="2.5"/><path d="M6 8.5v7M18 10.5a6 6 0 0 1-6 6H8.5"/>',
-    "monitoring": '<path d="M3 12h4l3-8 4 16 3-8h4"/>',
-    "analytics": '<path d="M4 4v16h16"/><path d="M8.5 16v-4M13 16V8M17.5 16v-6.5"/>',
-    "dev-tools": '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7.5 10l2.5 2-2.5 2M12.5 14.5h4"/>',
-    "testing-quality": '<path d="M9.5 3h5M10.5 3v6l-5.4 9.2A2 2 0 0 0 6.8 21h10.4a2 2 0 0 0 1.7-2.8L13.5 9V3"/><path d="M7.6 15h8.8"/>',
-    "networking-security": '<path d="M12 21.5s7.5-3.4 7.5-9.5V5.5L12 2.5 4.5 5.5V12c0 6.1 7.5 9.5 7.5 9.5z"/><path d="M9 12l2 2 4-4"/>',
-    "design": '<circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h1.5a3 3 0 0 0 3-3"/>',
-    "docs-collaboration": '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
-    "apis-data": '<path d="M8 3.5H7a2 2 0 0 0-2 2V10a2 2 0 0 1-2 2 2 2 0 0 1 2 2v4.5a2 2 0 0 0 2 2h1M16 3.5h1a2 2 0 0 1 2 2V10a2 2 0 0 0 2 2 2 2 0 0 0-2 2v4.5a2 2 0 0 1-2 2h-1"/>',
-}
-
-
-def cat_icon(slug: str, size: int = 20) -> str:
-    body = CAT_ICONS.get(slug, CAT_ICONS["dev-tools"])
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" '
-            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{body}</svg>')
-
-
-# A moonlit graveyard, drawn in the same hand-drawn line style (light strokes on the ink band).
-GRAVE_ART = """<svg class="art g-art" viewBox="0 0 420 250" fill="none" aria-hidden="true" focusable="false">
-<circle class="g-moon" cx="352" cy="52" r="26"/><circle class="g-moon-cut" cx="364" cy="44" r="22"/>
-<path class="g-line g-thin g-twinkle" d="M60 40v14M53 47h14"/><path class="g-line g-thin g-twinkle late" d="M250 26v12M244 32h12"/>
-<circle class="g-dot" cx="300" cy="96" r="2.5"/><circle class="g-dot" cx="120" cy="70" r="2"/>
-<path class="g-hill" d="M0 222c60-30 140-36 210-26s140 4 210-14v68H0z"/>
-<g class="g-sway"><path class="g-stone g-line" d="M70 214v-62a34 34 0 0 1 68 0v62z"/><text class="g-text" x="104" y="176" text-anchor="middle">RIP</text><path class="g-line g-thin" d="M88 192h32M92 202h24"/></g>
-<g class="g-sway late"><path class="g-stone g-line" d="M168 216v-86a42 42 0 0 1 84 0v86z"/><text class="g-text big" x="210" y="152" text-anchor="middle">$0</text><path class="g-line g-thin" d="M188 172h44M192 184h36M196 196h28"/></g>
-<g class="g-sway later"><path class="g-stone g-line" d="M286 216v-52h56v52z"/><path class="g-line" d="M314 150v-26M304 132h20"/><path class="g-line g-thin" d="M298 182h32M302 194h24"/></g>
-<g class="g-ghost"><path class="g-ghost-body g-line" d="M356 150v-34a22 22 0 0 1 44 0v34l-7-6-7 6-7-6-7 6-8-6z"/><circle class="g-eye" cx="371" cy="116" r="2.6"/><circle class="g-eye" cx="385" cy="116" r="2.6"/></g>
-<path class="g-line g-thin" d="M40 218c4-8 6-8 8 0M150 220c4-8 6-8 8 0M262 218c4-8 6-8 8 0M362 214c4-8 6-8 8 0"/>
+# CAD-style schematics for inner pages (dark obsidian & warm stone compatible)
+GRAVE_ART = """<svg viewBox="0 0 420 230" fill="none" aria-hidden="true" focusable="false">
+<path class="d-line" d="M20 180h380M70 40v140M170 40v140M270 40v140M370 40v140" stroke-opacity=".35"/>
+<rect class="d-panel" x="52" y="96" width="84" height="84"/>
+<text class="d-txt-muted" x="94" y="132" text-anchor="middle">SUNSET</text>
+<text class="d-txt-red" x="94" y="152" text-anchor="middle">$0 -> N/A</text>
+<rect class="d-panel" x="158" y="62" width="104" height="118"/>
+<text class="d-txt" x="210" y="102" text-anchor="middle">GRAVEYARD</text>
+<text class="d-txt-red" x="210" y="124" text-anchor="middle">2-DAY DIFF</text>
+<path class="d-red" d="M180 144h60"/>
+<rect class="d-panel" x="284" y="110" width="96" height="70"/>
+<text class="d-txt-sig" x="332" y="142" text-anchor="middle">MIGRATE</text>
+<text class="d-txt-muted" x="332" y="160" text-anchor="middle">ALT INDEX</text>
+<path class="d-line" d="M136 138h22M262 138h22" stroke-dasharray="3 3"/>
 </svg>"""
 
-# "You hear first": a notification card leaves the bot, a star and the feed glow.
-CLOSE_ART = """<svg class="art c-art" viewBox="0 0 440 320" fill="none" aria-hidden="true" focusable="false">
-<path class="a-blob" d="M40 170C30 90 110 30 220 28s210 50 206 150-86 140-200 136S50 250 40 170z"/>
-<rect class="c-card-back" x="96" y="118" width="260" height="78" rx="18" transform="rotate(-5 226 157)"/>
-<g class="a-bob"><rect class="a-paper a-line" x="80" y="100" width="270" height="82" rx="18"/>
-<circle class="c-badge" cx="122" cy="141" r="20"/><path class="c-badge-ico" d="M113 141l6 6 11-12"/>
-<text class="a-text" x="156" y="135">Free plan changed</text><text class="a-text a-small" x="156" y="158">you hear about it first</text></g>
-<g class="a-bob a-late"><rect class="a-paper a-line" x="190" y="214" width="170" height="58" rx="16"/>
-<path class="c-rss a-line" d="M212 255a14 14 0 0 0-14-14M222 255a24 24 0 0 0-24-24"/><circle class="c-rss-dot" cx="200" cy="253" r="3"/>
-<text class="a-text a-small" x="236" y="248">RSS · JSON API</text></g>
-<g class="c-star-g"><path class="c-star a-line" d="M368 34l9.5 19.2 21.2 3.1-15.3 15 3.6 21.1L368 82.4l-19 10 3.6-21.1-15.3-15 21.2-3.1z"/></g>
-<path class="a-trail" d="M350 120c18-14 22-28 18-40"/>
-<path class="a-line a-thin a-twinkle" d="M58 64v16M50 72h16"/><path class="a-line a-thin a-twinkle a-late" d="M410 200v14M403 207h14"/>
-<circle class="a-ink" cx="60" cy="250" r="3.5"/><circle class="a-line a-thin" cx="160" cy="40" r="5"/>
+BLOG_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+<rect class="d-panel" x="14" y="14" width="252" height="152"/>
+<path class="d-line" d="M14 42h252M14 140h252"/>
+<text class="d-txt-muted" x="26" y="32">FIELD NOTES // BENCHMARKS</text>
+<path class="d-ink" d="M32 68h110M32 84h180M32 100h140M32 116h92"/>
+<rect x="200" y="58" width="50" height="58" stroke="var(--signal)" stroke-width="1.2" fill="var(--signal-soft)"/>
+<text class="d-txt-sig" x="225" y="91" text-anchor="middle">$0</text>
+<text class="d-txt-muted" x="26" y="156">EVIDENCE-GROUNDED</text>
+</svg>"""
+
+READS_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+<rect class="d-panel" x="14" y="14" width="252" height="152"/>
+<path class="d-line" d="M140 14v152M14 42h252"/>
+<text class="d-txt-muted" x="26" y="32">GUIDES</text>
+<text class="d-txt-muted" x="152" y="32">COMPARISONS</text>
+<path class="d-ink" d="M28 66h92M28 84h80M28 102h86M154 66h94M154 84h76"/>
+<rect x="154" y="104" width="94" height="38" stroke="var(--signal)" stroke-width="1.2"/>
+<text class="d-txt-sig" x="201" y="127" text-anchor="middle">VERIFIED</text>
+</svg>"""
+
+COMPARE_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+<rect class="d-panel" x="16" y="22" width="102" height="136"/>
+<rect class="d-panel" x="162" y="22" width="102" height="136"/>
+<text class="d-txt" x="30" y="46">PLAN A</text>
+<text class="d-txt" x="176" y="46">PLAN B</text>
+<path class="d-line" d="M30 64h72M30 82h58M30 100h68M176 64h72M176 82h58M176 100h68"/>
+<rect x="122" y="72" width="36" height="36" fill="var(--btn)"/>
+<text x="140" y="94" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--btn-ink)">VS</text>
+</svg>"""
+
+CHANGES_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+<rect class="d-panel" x="14" y="14" width="252" height="152"/>
+<path class="d-line" d="M14 42h252"/>
+<text class="d-txt-muted" x="26" y="32">DIFF STREAM // UTC</text>
+<polyline class="d-sig" points="28,124 68,124 88,82 114,136 138,92 164,112 250,112"/>
+<circle cx="88" cy="82" r="3" class="d-fill-sig"/>
+<circle cx="114" cy="136" r="3" class="d-fill-amb"/>
+<text class="d-txt-sig" x="28" y="152">LIVE PRICING DELTAS</text>
+</svg>"""
+
+GRAVE_HERO_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+<rect class="d-panel" x="14" y="14" width="252" height="152"/>
+<path class="d-line" d="M14 42h252M40 140h200"/>
+<text class="d-txt-red" x="26" y="32">RETIRED TIERS // ARCHIVE</text>
+<rect x="86" y="62" width="108" height="78" stroke="var(--red)" stroke-width="1.3"/>
+<text class="d-txt-red" x="140" y="96" text-anchor="middle">RIP // $0</text>
+<text class="d-txt-muted" x="140" y="116" text-anchor="middle">2-CHECK CONFIRMED</text>
+</svg>"""
+
+ABOUT_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+<rect class="d-panel" x="14" y="14" width="252" height="152"/>
+<path class="d-line" d="M14 42h252M14 78h252M14 114h252"/>
+<text class="d-txt-muted" x="26" y="32">PROTOCOL // 01-04</text>
+<text class="d-txt" x="26" y="64">01 FETCH PRICING URL</text>
+<text class="d-txt-sig" x="26" y="100">02 QUOTE VERBATIM</text>
+<text class="d-txt-amb" x="26" y="136">03 DIFF + 04 ARCHIVE</text>
 </svg>"""
 
 
-def github_stars(repo: str) -> int | None:
-    """Star count for the nav button. Optional: any failure just hides the number."""
-    headers = {"User-Agent": "free-dev-tools", "Accept": "application/vnd.github+json"}
-    if os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-    try:
-        req = urllib.request.Request(f"https://api.github.com/repos/{repo}", headers=headers)
-        with urllib.request.urlopen(req, timeout=6) as resp:
-            return int(json.load(resp).get("stargazers_count"))
-    except Exception:  # noqa: BLE001 - network is optional at build time
-        return None
+def _post_diagram(post: dict) -> str:
+    """Bespoke technical SVG schematic/chart for each editorial article."""
+    slug = post.get("slug", "")
+    if "zero-dollar-saas-stack" in slug:
+        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">STACK TOPOLOGY // $0.00/MO</text>
+<rect class="d-panel" x="22" y="48" width="92" height="36"/><text class="d-txt" x="68" y="70" text-anchor="middle">EDGE / CDN</text>
+<rect class="d-panel" x="134" y="48" width="92" height="36"/><text class="d-txt" x="180" y="70" text-anchor="middle">COMPUTE</text>
+<rect class="d-panel" x="246" y="48" width="92" height="36"/><text class="d-txt-sig" x="292" y="70" text-anchor="middle">AUTH</text>
+<path class="d-line" d="M114 66h20M226 66h20"/>
+<rect class="d-panel" x="22" y="114" width="144" height="44"/><text class="d-txt-sig" x="94" y="140" text-anchor="middle">POSTGRES // 500MB</text>
+<rect class="d-panel" x="194" y="114" width="144" height="44"/><text class="d-txt" x="266" y="140" text-anchor="middle">EMAIL + TELEMETRY</text>
+<path class="d-sig" d="M180 84v15H94v15M180 99h86v15"/>
+<text class="d-txt-sig" x="20" y="212">CARD REQUIRED: NO</text>
+<text class="d-txt-muted" x="340" y="212" text-anchor="end">6 SERVICES</text>
+</svg>"""
+    if "postgres" in slug or "database" in slug:
+        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">STORAGE QUOTA MATRIX // FREE TIER</text>
+<text class="d-txt" x="22" y="64">NEON</text><rect x="108" y="52" width="60" height="16" stroke="var(--line-strong)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="176" y="64">0.5 GB / BRANCHING</text>
+<text class="d-txt" x="22" y="96">SUPABASE</text><rect x="108" y="84" width="60" height="16" stroke="var(--line-strong)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="176" y="96">0.5 GB / 50K MAU</text>
+<text class="d-txt" x="22" y="128">TURSO</text><rect x="108" y="116" width="160" height="16" stroke="var(--signal)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="276" y="128">5.0 GB</text>
+<text class="d-txt" x="22" y="160">COCKROACH</text><rect x="108" y="148" width="190" height="16" stroke="var(--line-strong)"/><text class="d-txt-muted" x="306" y="160">10 GB</text>
+<text class="d-txt-muted" x="20" y="212">METRIC: PERSISTENT DISK</text>
+<text class="d-txt-amb" x="340" y="212" text-anchor="end">SLEEP LIMITS APPLY</text>
+</svg>"""
+    if "llm" in slug:
+        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">INFERENCE ENVELOPE // NO CREDIT CARD</text>
+<path class="d-line" d="M46 48v126h284"/>
+<polyline class="d-sig" points="46,158 102,140 156,110 212,92 268,66 320,58"/>
+<polyline class="d-amb" points="46,166 102,158 156,148 212,138 268,136 320,134" stroke-dasharray="4 3"/>
+<circle cx="268" cy="66" r="3.5" class="d-fill-sig"/>
+<text class="d-txt-sig" x="224" y="60">RPM / RPD QUOTA</text>
+<text class="d-txt-amb" x="210" y="128">TPM CEILING</text>
+<text class="d-txt-sig" x="20" y="212">HARD CAP: $0.00</text>
+<text class="d-txt-muted" x="340" y="212" text-anchor="end">API TIERS</text>
+</svg>"""
+    if "died" in slug or "lock-in" in slug:
+        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">SUNSET FAULT TREE // PORTABILITY</text>
+<rect class="d-panel" x="22" y="54" width="96" height="38"/><text class="d-txt" x="70" y="77" text-anchor="middle">VENDOR FREE</text>
+<rect x="138" y="54" width="92" height="38" stroke="var(--red)" fill="var(--red-soft)"/><text class="d-txt-red" x="184" y="77" text-anchor="middle">DEPRECATED</text>
+<rect x="250" y="54" width="88" height="38" stroke="var(--signal)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="294" y="77" text-anchor="middle">PORTABLE</text>
+<path class="d-red" d="M118 73h20"/>
+<path class="d-sig" d="M230 73h20"/>
+<rect class="d-panel" x="22" y="124" width="316" height="44"/>
+<text class="d-txt-muted" x="36" y="143">MITIGATION LAYER</text>
+<text class="d-txt" x="36" y="159">STANDARD POSTGRES · S3 API · DOCKERFILE</text>
+<text class="d-txt-red" x="20" y="212">ZERO LOCK-IN</text>
+<text class="d-txt-muted" x="340" y="212" text-anchor="end">EXIT PROTOCOL</text>
+</svg>"""
+    if "no-card" in slug or "card-required" in slug:
+        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">BILLING RISK GATE // HARD VS SOFT CAP</text>
+<rect x="22" y="52" width="146" height="114" stroke="var(--signal)" fill="var(--signal-soft)"/>
+<text class="d-txt-sig" x="34" y="76">NO CARD GATE</text>
+<text class="d-txt" x="34" y="104">QUOTA EXHAUSTED</text>
+<text class="d-txt-sig" x="34" y="126">-&gt; 429 / PAUSE</text>
+<text class="d-txt-muted" x="34" y="150">BILL: $0.00 MAX</text>
+<rect x="192" y="52" width="146" height="114" stroke="var(--amber)" fill="var(--amber-soft)"/>
+<text class="d-txt-amb" x="204" y="76">CARD ON FILE</text>
+<text class="d-txt" x="204" y="104">QUOTA EXHAUSTED</text>
+<text class="d-txt-amb" x="204" y="126">-&gt; OVERAGE RATE</text>
+<text class="d-txt-muted" x="204" y="150">BILL: UNBOUNDED</text>
+<text class="d-txt-sig" x="20" y="212">SAFER DEFAULT</text>
+<text class="d-txt-muted" x="340" y="212" text-anchor="end">CARD AUDIT</text>
+</svg>"""
+    if "self-hosted" in slug or "open-source" in slug:
+        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">HOSTED SAAS VS SELF-HOSTED CORE</text>
+<rect class="d-panel" x="22" y="52" width="144" height="114"/>
+<text class="d-txt" x="34" y="76">MANAGED $0</text>
+<path class="d-line" d="M34 92h116M34 112h96M34 132h108"/>
+<text class="d-txt-sig" x="34" y="152">0 OPS / SEAT CAPS</text>
+<rect class="d-panel" x="194" y="52" width="144" height="114"/>
+<text class="d-txt" x="206" y="76">SELF-HOSTED</text>
+<path class="d-line" d="M206 92h116M206 112h96M206 132h108"/>
+<text class="d-txt-amb" x="206" y="152">VPS COST / NO CAPS</text>
+<text class="d-txt-muted" x="20" y="212">TRADE-OFF MATRIX</text>
+<text class="d-txt-muted" x="340" y="212" text-anchor="end">INFRASTRUCTURE</text>
+</svg>"""
+    return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
+<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
+<text class="d-txt-muted" x="20" y="24">VERIFICATION TELEMETRY // LOG</text>
+<rect class="d-panel" x="22" y="50" width="316" height="122"/>
+<path class="d-line" d="M22 80h316M22 110h316M22 140h316"/>
+<text class="d-txt-sig" x="36" y="69">[OK] PRICING SNAPSHOT CAPTURED</text>
+<text class="d-txt" x="36" y="99">[DIFF] QUOTA NUMBERS MATCHED</text>
+<text class="d-txt-amb" x="36" y="129">[WARN] THRESHOLD MONITORED</text>
+<text class="d-txt-muted" x="36" y="159">[SYNC] DAILY CADENCE</text>
+<text class="d-txt-muted" x="20" y="212">AUTOMATED AUDIT</text>
+</svg>"""
+
+
+def _read_diagram(r: dict) -> str:
+    if r.get("post"):
+        return _post_diagram({"slug": r.get("slug", "")})
+    if r.get("vs"):
+        a, b = r["tools"]
+        return (f'<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">'
+                f'<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>'
+                f'<text class="d-txt-muted" x="20" y="24">HEAD-TO-HEAD // FREE TIER</text>'
+                f'<rect class="d-panel" x="22" y="54" width="132" height="114"/>'
+                f'<text class="d-txt" x="34" y="80">{e(a["name"][:14].upper())}</text>'
+                f'<text class="d-txt-sig" x="34" y="112">{"NO CARD" if a.get("card_required") is False else "CARD CHECK"}</text>'
+                f'<rect class="d-panel" x="206" y="54" width="132" height="114"/>'
+                f'<text class="d-txt" x="218" y="80">{e(b["name"][:14].upper())}</text>'
+                f'<text class="d-txt-sig" x="218" y="112">{"NO CARD" if b.get("card_required") is False else "CARD CHECK"}</text>'
+                f'<rect x="164" y="95" width="32" height="32" fill="var(--btn)"/>'
+                f'<text x="180" y="115" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--btn-ink)">VS</text>'
+                f'</svg>')
+    if r.get("grave"):
+        return GRAVE_ART
+    cat_label = (r.get("cat") or "INDEX").replace("-", " ").upper()[:22]
+    count = r.get("count", "")
+    return (f'<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">'
+            f'<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>'
+            f'<text class="d-txt-muted" x="20" y="24">CATEGORY GUIDE // {e(cat_label)}</text>'
+            f'<rect class="d-panel" x="22" y="52" width="316" height="120"/>'
+            f'<path class="d-line" d="M22 86h316M22 120h316M22 154h316"/>'
+            f'<text class="d-txt-sig" x="36" y="73">VERIFIED FREE LIMITS</text>'
+            f'<text class="d-txt" x="36" y="107">SIDE-BY-SIDE QUOTA MATRIX</text>'
+            f'<text class="d-txt-muted" x="36" y="141">NO-CARD FILTERED PICKS</text>'
+            f'<text class="d-txt-muted" x="20" y="212">{e(str(count))} LISTED TOOLS</text>'
+            f'</svg>')
 
 
 class Site:
@@ -207,7 +419,7 @@ class Site:
         self.by_slug = {t["slug"]: t for t in self.tools}
         self.changes = load_changes()
         self.graveyard = load_graveyard()
-        self.pages: list[tuple[str, str]] = []  # (path, lastmod) for the sitemap
+        self.pages: list[tuple[str, str]] = []
         self.now = now_utc()
         self.stats = summary(categories, status)
         self.posts = self._load_posts()
@@ -215,10 +427,9 @@ class Site:
         self.cat_names = {c["slug"]: c["name"] for c in categories}
         self.cat_color = {c["slug"]: PALETTE[i % len(PALETTE)] for i, c in enumerate(categories)}
         checks = cfg["checks"]
-        self.run_every = int(checks.get("every_hours", 6))          # hours between scheduled runs
-        self.run_minute = int(checks.get("cron_minute", 23))        # minute past the hour they start
-        self.checks_per_day = max(1, 24 // (self.run_every * checks["shards"]))  # how often each tool is re-read
-        self.stars = github_stars(cfg["site"]["repo"]) if os.environ.get("FDT_OFFLINE") != "1" else None
+        self.run_every = int(checks.get("every_hours", 6))
+        self.run_minute = int(checks.get("cron_minute", 23))
+        self.checks_per_day = max(1, 24 // (self.run_every * checks["shards"]))
 
     # --- helpers ------------------------------------------------------------------------------
     def href(self, path: str) -> str:
@@ -237,18 +448,26 @@ class Site:
         posts = []
         for path in sorted(BLOG.glob("*.md"), reverse=True) if BLOG.exists() else []:
             meta, body = split_front_matter(path.read_text())
-            posts.append({"slug": path.stem, "title": meta.get("title", path.stem), "date": str(meta.get("date", "")),
-                          "description": meta.get("description", ""), "body": body})
-        return posts
+            d_str = _date_str(meta.get("date"))
+            default_kind = "weekly" if "weekly-report" in path.stem else "guide"
+            kind = str(meta.get("kind") or default_kind).lower()
+            tags = meta.get("tags") or []
+            if not isinstance(tags, list):
+                tags = [str(tags)]
+            posts.append({"slug": path.stem, "title": str(meta.get("title") or path.stem), "date": d_str,
+                          "kind": kind, "tags": [str(t) for t in tags],
+                          "description": str(meta.get("description") or ""), "body": body})
+        return sorted(posts, key=lambda p: p["date"], reverse=True)
 
     def _load_compares(self) -> list[dict]:
         out = []
         for path in sorted(COMPARE.glob("*.md")) if COMPARE.exists() else []:
             meta, body = split_front_matter(path.read_text())
             if meta.get("a") in self.by_slug and meta.get("b") in self.by_slug:
-                out.append({"slug": path.stem, "title": meta.get("title", path.stem), "date": str(meta.get("date", "")),
-                            "description": meta.get("description", ""), "a": meta["a"], "b": meta["b"],
-                            "category": meta.get("category", ""), "body": body})
+                out.append({"slug": path.stem, "title": str(meta.get("title") or path.stem),
+                            "date": _date_str(meta.get("date")),
+                            "description": str(meta.get("description") or ""), "a": meta["a"], "b": meta["b"],
+                            "category": str(meta.get("category") or ""), "body": body})
         return sorted(out, key=lambda c: c["date"], reverse=True)
 
     def guide(self, cat: dict) -> tuple[dict, str]:
@@ -260,12 +479,22 @@ class Site:
         return {"@type": "Person", "name": a["name"], "url": a["url"], "sameAs": a.get("same_as", []),
                 "description": " ".join(a.get("bio", "").split())}
 
+    def brand(self, tool: dict) -> str:
+        """Monochrome brand mark: Simple Icons SVG when known, otherwise the site's favicon."""
+        fav = f"https://www.google.com/s2/favicons?domain={domain(tool['url'])}&amp;sz=128"
+        si = POPULAR.get(tool["slug"])
+        src, kind = (f"https://cdn.simpleicons.org/{si}", "si") if si else (fav, "fav")
+        return (f'<img class="bm {kind}" src="{src}" data-fb="{fav}" alt="" loading="lazy" width="32" height="32" '
+                f'onerror="if(this.dataset.fb&&!this.classList.contains(\'fav\')){{this.classList.replace(\'si\',\'fav\');this.src=this.dataset.fb.replace(/&amp;/g,\'&\')}}else{{this.remove()}}">')
+
     def logo(self, tool: dict, size: str = "") -> str:
-        """Tool logo from its favicon, with the first letter underneath as a fallback."""
         d = domain(tool["url"])
         return (f'<span class="logo {size}" data-l="{e(tool["name"][:1].upper())}" aria-hidden="true">'
                 f'<img src="https://www.google.com/s2/favicons?domain={e(d)}&amp;sz=64" alt="" width="64" height="64" '
                 f'loading="lazy" decoding="async" onerror="this.remove()"></span>')
+
+    def cat_tile(self, slug: str, size: str = "") -> str:
+        return f'<span class="cat-ico {size}" aria-hidden="true">{cat_icon(slug)}</span>'
 
     # --- page shell ---------------------------------------------------------------------------
     def write(self, path: str, body: str, *, title: str, description: str, jsonld: list | None = None,
@@ -281,15 +510,18 @@ class Site:
             self.pages.append((path, (lastmod or self.now.strftime("%Y-%m-%d"))[:10]))
 
     def page_hero(self, title: str, lead: str = "", crumbs: list[tuple[str, str]] | None = None, extra: str = "",
-                  icon_html: str = "", ghost: str = "") -> str:
+                  icon_html: str = "", ghost: str = "", art: str = "") -> str:
         trail = ""
         if crumbs:
             parts = [f'<a href="{self.href(p)}">{e(n)}</a>' for p, n in crumbs]
             trail = f'<p class="crumbs">{" <span>/</span> ".join(parts)}</p>'
-        ghost_html = f'<span class="ghost" aria-hidden="true">{e(ghost)}</span>' if ghost else ""
-        return (f'<section class="hero-wrap wrap"><div class="stage stage-sm">{ghost_html}{trail}'
-                f'<div class="title-row">{icon_html}<h1 class="h1 sm"><span class="line"><span>{title}</span></span></h1></div>'
-                + (f'<p class="lede">{lead}</p>' if lead else "") + extra + "</div></section>")
+        copy_html = (f'{trail}<div class="title-row">{icon_html}<h1 class="h1 sm"><span class="line"><span>{title}</span></span></h1></div>'
+                     + (f'<p class="lede">{lead}</p>' if lead else "") + extra)
+        if art:
+            inner = f'<div class="stage-split"><div class="stage-copy">{copy_html}</div><div class="hero-art ticks">{art}</div></div>'
+        else:
+            inner = copy_html
+        return f'<section class="hero-wrap wrap"><div class="stage-sm ticks">{inner}</div></section>'
 
     def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool, hero: str) -> str:
         site, a = self.cfg["site"], self.author
@@ -298,14 +530,12 @@ class Site:
         ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": self.url + "/",
                "description": site["description"], "inLanguage": site.get("language", "en"),
                "author": self.person(), "publisher": self.person()}] + jsonld
-        nav = [("/#tools", "Tools"), ("/reads/", "Reads"), ("/compare/", "Compare"), ("/graveyard/", "Graveyard"),
-               ("/changes/", "Changes"), ("/about/", "About")]
+        nav = [("/#tools", "Index"), ("/blog/", "Writing"), ("/compare/", "Comparisons"),
+               ("/graveyard/", "Graveyard"), ("/changes/", "Changelog"), ("/about/", "Methodology")]
         nav_html = "".join(f'<a href="{self.href(p)}"{" aria-current=page" if p == path else ""}>{n}</a>' for p, n in nav)
         og = (f'<meta property="og:image" content="{self.abs("/assets/og.png")}">'
               f'<meta name="twitter:image" content="{self.abs("/assets/og.png")}">'
               if (ASSETS / "og.png").exists() else "")
-        stars = f'<span class="stars">{self.stars:,}</span>' if self.stars else ""
-        repo = site["repo"]
         v = ASSET_VERSION
         return f"""<!doctype html>
 <html lang="{site.get('language', 'en')}">
@@ -315,7 +545,7 @@ class Site:
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="author" content="{e(a['name'])}">
-<meta name="theme-color" content="#f7f8f6" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b100e" media="(prefers-color-scheme: dark)"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light">
 {'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'}
 {f'<meta name="google-site-verification" content="{e(verification)}">' if verification else ''}
 <link rel="canonical" href="{canonical}">
@@ -326,7 +556,7 @@ class Site:
 <link rel="preconnect" href="https://www.google.com">
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{self.href('/assets/style.css')}?v={v}">
-<script>(function(d){{try{{var t=localStorage.getItem('theme')}}catch(e){{}}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}})(document.documentElement)</script>
+<script>(function(d){{try{{var t=localStorage.getItem('theme')}}catch(e){{}}d.dataset.theme=t||'dark'}})(document.documentElement)</script>
 <script>(function(d){{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){{d.classList.add('mo-on');setTimeout(function(){{if(!window.__mo)d.classList.add('mo-done')}},3500)}}}})(document.documentElement)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(site['name'])}">
@@ -336,16 +566,19 @@ class Site:
 {og}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@{e(a.get('twitter', 'SaiDixitNaidu'))}">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head>
 <body data-base="{self.base}">
+<div class="scroll-progress" aria-hidden="true"></div>
 <div class="loadbar" aria-hidden="true"></div>
+<div class="arch-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <header class="topbar"><nav class="wrap nav" aria-label="Main">
-<a class="brand" href="{self.href('/')}">{LOGO}<span>Free Dev Tools</span></a>
+<a class="brand" href="{self.href('/')}">{LOGO}<span>FREE DEV TOOLS</span></a>
 <div class="links">{nav_html}</div>
-<button class="nav-search" type="button" data-cmdk aria-label="Search">{icon("search", 16, 2.4)}<span>Search</span><kbd>⌘K</kbd></button>
-<button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme"><span class="i-sun">{icon("sun", 18, 2)}</span><span class="i-moon">{icon("moon", 18, 2)}</span></button>
-<a class="gh" href="https://github.com/{repo}">{GITHUB_ICON}<span class="gh-label">Star</span>{stars}</a>
+<div class="nav-actions">
+<button class="nav-search" type="button" data-cmdk aria-label="Search">{icon("search", 14, 2.2)}<span>Search</span><kbd>⌘K</kbd></button>
+<button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme"><span class="i-sun">{icon("sun", 16, 2)}</span><span class="i-moon">{icon("moon", 16, 2)}</span></button>
+</div>
 </nav></header>
 {hero}
 <main>
@@ -353,18 +586,19 @@ class Site:
 </main>
 <footer class="foot rv"><div class="wrap">
 <div class="foot-grid">
-<div class="foot-brand"><a class="brand" href="{self.href('/')}">{LOGO}<span>Free Dev Tools</span></a>
+<div class="foot-brand"><a class="brand" href="{self.href('/')}">{LOGO}<span>FREE DEV TOOLS</span></a>
+<p class="foot-sub">Independent Free-Tier Intelligence</p>
 <p>{e(site['tagline'])}</p>
-<p class="muted">Built and maintained by <a href="{self.href('/about/')}" rel="author">{e(a['name'])}</a>.</p></div>
-<div><h4>Directory</h4><a href="{self.href('/#tools')}">All tools</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/changes/')}">Changelog</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/reads/')}">Reads</a><a href="{self.href('/blog/')}">Weekly reports</a></div>
-<div><h4>Open data</h4><a href="{self.href('/api/')}">JSON API</a><a href="{self.abs('/feed.xml')}">RSS feed</a><a href="https://github.com/{repo}">Source code</a><a href="https://github.com/{repo}/issues/new?template=suggest-tool.yml">Suggest a tool</a></div>
-<div><h4>Project</h4><a href="{self.href('/about/')}">How it works</a><a href="{e(a['url'])}" rel="me">{e(a['name'])}</a><a href="https://github.com/{repo}/blob/main/LICENSE">License</a></div>
+<p class="muted">Maintained by <a href="{self.href('/about/')}" rel="author">{e(a['name'])}</a>.</p></div>
+<div><h4>Directory</h4><a href="{self.href('/#tools')}">All tools</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/changes/')}">Changelog</a></div>
+<div><h4>Publications</h4><a href="{self.href('/blog/')}">Writing</a><a href="{self.href('/reads/')}">All reads</a><a href="{self.abs('/feed.xml')}">RSS feed</a></div>
+<div><h4>Standards</h4><a href="{self.href('/about/')}">Methodology</a><a href="{e(a['url'])}" rel="me">{e(a['name'])}</a></div>
 </div>
-<div class="fine"><span class="mono"><i class="pulse"></i>Last check {e(stamp(self.stats['last_run']))}</span><span class="mono">Code MIT · Data CC BY 4.0 · Runs on free tiers, $0/month</span></div>
+<div class="fine"><span><i class="pulse"></i>Last verified {e(stamp(self.stats['last_run']))}</span><span>Independent pricing intelligence · 2026</span></div>
 </div></footer>
 <div class="cmdk" id="cmdk" hidden><div class="cmdk-backdrop" data-close></div>
-<div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Search">
-<label class="cmdk-input">{icon("search", 20, 2.2)}<input id="cmdk-q" type="text" placeholder="Search {len(self.tools)} tools, categories and pages…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list"><kbd>esc</kbd></label>
+<div class="cmdk-panel ticks" role="dialog" aria-modal="true" aria-label="Search">
+<label class="cmdk-input">{icon("search", 18, 2)}<input id="cmdk-q" type="text" placeholder="Search {len(self.tools)} tools, writing, comparisons or &quot;no card&quot;…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list"><kbd>esc</kbd></label>
 <ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
 <div class="cmdk-foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
 </div></div>
@@ -380,29 +614,42 @@ class Site:
         text = STATE_TEXT[state]
         if state == "verified" and st.get("verified") and long:
             text = f"Verified {short_date(st['verified'])}"
-        mark = icon("check", 12, 3) if state == "verified" else "<i></i>"
+        mark = icon("check", 11, 2.5) if state == "verified" else "<i></i>"
         return f'<span class="status {state}">{mark}{e(text)}</span>'
 
     def card(self, tool: dict, i: int = 0) -> str:
         st = self.st(tool)
         state = tool_state(st)
         card = tool.get("card_required")
-        search = " ".join([tool["name"], tool["description"], tool["free_tier"], " ".join(tool.get("tags", [])),
-                           self.cat_names.get(tool["category"], "")]).lower()
-        pay = {True: '<span class="tag warn">Card required</span>', False: '<span class="tag">No credit card</span>'}.get(card, "")
+        card_attr = "yes" if card is True else "no" if card is False else "unknown"
+        tags = tool.get("tags") or []
+        search = " ".join([tool["name"], tool["description"], tool["free_tier"], " ".join(tags),
+                           self.cat_names.get(tool["category"], ""),
+                           "no card no credit card" if card is False else ""]).lower()
+        pay = {True: '<span class="c-card is-req"><i></i>Card req.</span>', False: '<span class="c-card is-no"><i></i>No card</span>'}.get(card, "")
         pill = self.status_tag(tool) if state in ("verified", "review", "dead") else ""
-        return (f'<a class="card" style="--i:{min(i, 11)}" href="{self.href("/tool/" + tool["slug"] + "/")}" data-search="{e(search)}" '
-                f'data-card="{"yes" if card else "no"}" data-state="{state}">'
+        tool_href = self.href("/tool/" + tool["slug"] + "/")
+        cat_name = self.cat_names.get(tool["category"], tool["category"])
+        return (f'<article class="card ticks" style="--i:{min(i, 11)}" data-slug="{e(tool["slug"])}" data-name="{e(tool["name"])}" '
+                f'data-cat="{e(tool["category"])}" data-cat-name="{e(cat_name)}" '
+                f'data-tags="{e(",".join(t.lower() for t in tags))}" data-search="{e(search)}" '
+                f'data-card="{card_attr}" data-state="{state}" data-free="{e(tool["free_tier"])}" data-url="{e(tool["url"])}">'
+                f'<a class="c-link" href="{tool_href}">'
                 f'<span class="c-top">{self.logo(tool)}<span class="c-name"><strong>{e(tool["name"])}</strong>'
                 f'<small>{e(domain(tool["url"]))}</small></span>{pill}</span>'
-                f'<span class="c-free">{e(tool["free_tier"])}</span>'
-                f'<span class="c-foot">{pay}<span class="c-go">Details {icon("arrow", 14)}</span></span></a>')
+                f'<span class="c-free">{e(tool["free_tier"])}</span></a>'
+                f'<span class="c-foot">{pay}'
+                f'<span class="c-acts">'
+                f'<button class="c-mini" type="button" data-copy-free title="Copy free tier summary">Copy</button>'
+                f'<button class="c-mini" type="button" data-stack-toggle title="Add to $0 Stack">+ Stack</button>'
+                f'</span>'
+                f'<a class="c-go" href="{tool_href}">Details {icon("arrow", 12)}</a></span></article>')
 
     def grid(self, cat: dict, tools: list[dict] | None = None, heading: str | None = None, link: bool = True) -> str:
         tools = tools if tools is not None else cat["tools"]
-        more = (f'<a class="more" href="{self.href("/category/" + cat["slug"] + "/")}">Best free {e(cat["name"].lower())} {icon("arrow", 14)}</a>'
+        more = (f'<a class="more" href="{self.href("/category/" + cat["slug"] + "/")}">Best free {e(cat["name"].lower())} {icon("arrow", 13)}</a>'
                 if link else "")
-        return (f'<section class="group rv cc-{self.cat_color.get(cat["slug"], "green")}" id="{cat["slug"]}"><div class="group-head">{self.cat_tile(cat["slug"])}<h2>{e(heading or cat["name"])}</h2>'
+        return (f'<section class="group rv" id="{cat["slug"]}"><div class="group-head"><h2>{e(heading or cat["name"])}</h2>'
                 f'<span class="count">{len(tools)}</span>{more}</div>'
                 f'<div class="cards">{"".join(self.card(t, i) for i, t in enumerate(tools))}</div></section>')
 
@@ -417,16 +664,17 @@ class Site:
             elif ev.get("evidence"):
                 detail = f'<small>“{e(ev["evidence"])}”</small>'
             tool = self.by_slug.get(ev["slug"])
+            target = "/graveyard/" if ev["type"] == "removed" or not tool else f"/tool/{ev['slug']}/"
             logo = self.logo(tool, "sm") if tool else ""
-            items.append(f'<li style="--i:{min(len(items), 11)}"><time class="mono">{e(short_date(ev["date"]) or ev["date"])}</time><span class="ev-body">{logo}<span>'
-                         f'<a href="{self.href("/tool/" + ev["slug"] + "/")}">{e(ev["name"])}</a> '
+            d_str = _date_str(ev.get("date"))
+            items.append(f'<li style="--i:{min(len(items), 11)}"><time class="mono">{e(_short(d_str) or d_str)}</time><span class="ev-body">{logo}<span>'
+                         f'<a href="{self.href(target)}">{e(ev["name"])}</a> '
                          f'<span class="ev {ev["type"]}">{EVENT_LABELS[ev["type"]]}</span>{detail}</span></span></li>')
             if limit and len(items) >= limit:
                 break
         return f'<ul class="feed">{"".join(items)}</ul>' if items else ""
 
     def _snapshot_lines(self, slug: str, limit: int = 7) -> list[str]:
-        """Plan-related lines from the latest snapshot of a tool's plans page."""
         path = DATA / "snapshots" / f"{slug}.txt"
         if not path.exists():
             return []
@@ -434,305 +682,405 @@ class Site:
         useful = [ln for ln in lines if re.search(r"\d|free", ln, re.I)]
         return useful[:limit]
 
-    def brand(self, tool: dict) -> str:
-        """A crisp brand mark: Simple Icons SVG when there is one, else the site's favicon, else the initial."""
-        fav = f"https://www.google.com/s2/favicons?domain={domain(tool['url'])}&amp;sz=128"
-        si = POPULAR.get(tool["slug"])
-        src = f"https://cdn.simpleicons.org/{si}" if si else fav
-        return (f'<span class="bmark" data-l="{e(tool["name"][:1].upper())}"><img src="{src}" data-fb="{fav}" alt="" loading="lazy" '
-                f'width="40" height="40" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb.replace(/&amp;/g,\'&\')){{this.src=this.dataset.fb}}else{{this.remove()}}"></span>')
-
     @staticmethod
     def read_time(text: str) -> int:
         return max(2, round(len(text.split()) / 200) + 1)
 
     def reads(self) -> list[dict]:
-        """Everything worth reading, newest first: comparisons, category guides, the Graveyard, weekly reports."""
         out = []
         for c in self.compares:
             a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
-            dek = plain(c["body"]).split(". ")[0].strip().rstrip(".") + "."
+            dek = _two_sentences(c["body"])
             out.append({"kind": "Compare", "title": f"{a['name']} vs {b['name']}: which free plan is better?",
                         "dek": dek, "url": f"/compare/{c['slug']}/", "date": c["date"], "mins": self.read_time(c["body"]),
-                        "color": self.cat_color.get(c["category"], "green"), "tools": [a, b], "vs": True})
+                        "tools": [a, b], "vs": True})
         month = self.now.strftime("%B %Y")
         for cat in self.categories:
             meta, md = self.guide(cat)
             out.append({"kind": "Guide", "title": meta.get("title") or f"Best free {cat['name'].lower()} for developers ({month})",
                         "dek": cat["description"], "url": f"/category/{cat['slug']}/",
-                        "date": str(meta.get("updated") or (self.stats.get("last_run") or "")[:10]),
+                        "date": _date_str(meta.get("updated")) or _date_str(self.stats.get("last_run"))[:10],
                         "mins": self.read_time(md + " ".join(t["free_tier"] for t in cat["tools"])),
-                        "color": self.cat_color[cat["slug"]], "tools": cat["tools"][:3], "cat": cat["slug"]})
+                        "tools": cat["tools"][:3], "cat": cat["slug"], "count": len(cat["tools"])})
         if self.graveyard:
             out.append({"kind": "Story", "title": f"The Free Tier Graveyard: {len(self.graveyard)} free plans that disappeared",
                         "dek": "Heroku, PlanetScale and more: when each free plan ended, why, and what developers moved to.",
-                        "url": "/graveyard/", "date": self.graveyard[0].get("date", ""), "mins": self.read_time(" ".join(g["what_happened"] for g in self.graveyard)),
-                        "color": "ink", "tools": [], "grave": True})
+                        "url": "/graveyard/", "date": _date_str(self.graveyard[0].get("date")),
+                        "mins": self.read_time(" ".join(g["what_happened"] for g in self.graveyard)),
+                        "tools": [], "grave": True})
         for p in self.posts:
-            out.append({"kind": "Report", "title": p["title"], "dek": p["description"], "url": f"/blog/{p['slug']}/",
-                        "date": p["date"], "mins": self.read_time(p["body"]), "color": "blue", "tools": []})
-        rank = {"Compare": 0, "Story": 1, "Report": 1, "Guide": 2}
-        return sorted(out, key=lambda r: (rank[r["kind"]], -int((r["date"] or "0").replace("-", "")[:8] or 0)))
+            pk = p.get("kind", "guide")
+            kind = "Report" if pk in ("weekly", "report") else "Deep dive" if pk == "deep-dive" else "Guide"
+            out.append({"kind": kind, "title": p["title"], "dek": p["description"] or _two_sentences(p["body"]),
+                        "url": f"/blog/{p['slug']}/", "date": p["date"], "mins": self.read_time(p["body"]),
+                        "tools": [], "post": True, "slug": p["slug"]})
+        rank = {"Compare": 0, "Deep dive": 1, "Story": 1, "Report": 2, "Guide": 3}
 
-    def cover(self, r: dict) -> str:
-        """Generated cover art: category colour, big brand marks, a pattern. No stock photos needed."""
-        if r.get("vs"):
-            a, b = r["tools"]
-            art = f'<span class="cv-pair">{self.brand(a)}<i class="cv-vs">vs</i>{self.brand(b)}</span>'
-        elif r.get("grave"):
-            art = f'<span class="cv-rip">RIP</span>'
-        elif r.get("cat"):
-            art = (f'<span class="cv-cat">{cat_icon(r["cat"], 34)}</span>'
-                   f'<span class="cv-stack">{"".join(self.brand(t) for t in r["tools"])}</span>')
-        else:
-            art = f'<span class="cv-cat">{icon("pulse", 34, 2)}</span>'
-        return f'<span class="cover cc-{r["color"]}" aria-hidden="true"><span class="cv-grid"></span>{art}</span>'
+        def sort_key(r):
+            digits = re.sub(r"\D", "", _date_str(r.get("date")))[:8]
+            return (rank.get(r["kind"], 3), -int(digits or "0"))
 
-    def read_card(self, r: dict, big: bool = False, i: int = 0) -> str:
-        when = short_date(r["date"]) if r.get("date") else ""
-        return (f'<a class="read{" big" if big else ""}" style="--i:{i}" href="{self.href(r["url"])}">{self.cover(r)}'
-                f'<span class="read-body"><span class="kicker cc-{r["color"]}">{e(r["kind"])}</span>'
-                f'<span class="read-title">{e(r["title"])}</span><span class="read-dek">{e(r["dek"])}</span>'
-                f'<span class="read-meta mono">{e(when)}{" · " if when else ""}{r["mins"]} min read</span></span></a>')
+        return sorted(out, key=sort_key)
+
+    def _writing_row(self, item: dict, diagram_svg: str, *, extra_attrs: str = "", tags_html: str = "") -> str:
+        when = _short(item.get("date")) or _date_str(item.get("date"))
+        return (f'<article class="writing-row"{extra_attrs}>'
+                f'<a class="diagram-frame ticks" href="{self.href(item["url"])}" tabindex="-1" aria-hidden="true">{diagram_svg}</a>'
+                f'<div class="w-copy">'
+                f'<div class="w-meta"><span class="w-kind">{e(item["kind"])}</span>'
+                f'<span>{e(when)}</span><span>{item["mins"]} min read</span></div>'
+                f'<a class="w-title" href="{self.href(item["url"])}">{e(item["title"])} ↗</a>'
+                f'<p class="w-dek">{e(item["dek"])}</p>'
+                + (f'<div class="w-tags">{tags_html}</div>' if tags_html else "")
+                + '</div></article>')
 
     def reads_page(self) -> None:
         items = self.reads()
-        kinds = [("Compare", "Head to head"), ("Guide", "Guides"), ("Story", "Stories"), ("Report", "Reports")]
+        kinds = [("Compare", "Head-to-Head Comparisons"), ("Deep dive", "Deep Dives"), ("Guide", "Category Guides"),
+                 ("Story", "Archives"), ("Report", "Weekly Reports")]
         secs = []
         for k, label in kinds:
             group = [r for r in items if r["kind"] == k]
             if group:
-                secs.append(f'<section class="reads-sec rv"><div class="sec-head"><h2 class="h3">{label}</h2><span class="mono muted">{len(group)}</span></div>'
-                            f'<div class="read-grid">{"".join(self.read_card(r, i=i) for i, r in enumerate(group))}</div></section>')
-        hero = self.page_hero("Reads", "Comparisons, guides and stories about free developer plans. Short, specific, and kept current.", ghost="Aa")
+                rows = "".join(self._writing_row(r, _read_diagram(r)) for r in group)
+                secs.append(f'<section class="reads-sec rv"><div class="sec-bar"><div><p class="eyebrow">Index // {e(k)}</p>'
+                            f'<h2 class="h3">{e(label)}</h2></div><span class="mono muted">{len(group)}</span></div>'
+                            f'<div class="writing-list">{rows}</div></section>')
+        hero = self.page_hero("Reads &amp; Field Index",
+                              "Comparisons, category guides, and technical breakdowns of developer free plans.",
+                              [("/", "Index")], art=READS_ART)
         self.write("/reads/", "".join(secs), hero=hero, bare=False, title="Reads: free developer plan guides and comparisons",
                    description="Guides and side-by-side comparisons of free developer plans: hosting, databases, auth, AI APIs and more, kept current.")
 
-    # --- pages --------------------------------------------------------------------------------
-    def cat_tile(self, slug: str, size: str = "") -> str:
-        return f'<span class="cat-ico {size} cc-{self.cat_color.get(slug, "green")}" aria-hidden="true">{cat_icon(slug)}</span>'
-
     def timeline(self) -> str:
-        """The Graveyard on a 2022-2026 line: pins alternate above and below so names don't collide."""
-        dated = sorted((g for g in self.graveyard if g.get("date")), key=lambda g: g["date"])
+        dated = sorted(
+            ((g, _date_str(g.get("date"))) for g in self.graveyard if g.get("date")),
+            key=lambda pair: pair[1],
+        )
+        dated = [(g, d_str) for g, d_str in dated if re.match(r"^\d{4}", d_str)]
         if not dated:
             return ""
-        start_year = min(int(g["date"][:4]) for g in dated)
-        end_year = max(int(g["date"][:4]) for g in dated) + 1
+        start_year = min(int(d_str[:4]) for _, d_str in dated)
+        end_year = max(int(d_str[:4]) for _, d_str in dated) + 1
         span = (end_year - start_year) * 12
 
-        def x(date: str) -> float:
-            y, m, d = (int(p) for p in date.split("-"))
+        def x(d_str: str) -> float:
+            parts = d_str.split("-")
+            y = int(parts[0])
+            m = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
+            d = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 1
             return round(((y - start_year) * 12 + (m - 1) + d / 31) / span * 100, 2)
+
         years = "".join(f'<span style="left:{(y - start_year) * 12 / span * 100:.2f}%">{y}</span>' for y in range(start_year, end_year + 1))
         levels = ["up", "down", "up tall", "down tall"]
         pins = "".join(
-            f'<a class="tl-pin {levels[i % 4]}{" edge-r" if x(g["date"]) > 82 else ""}{" edge-l" if x(g["date"]) < 10 else ""}" '
-            f'style="--x:{x(g["date"])}%;--i:{i}" href="{self.href("/graveyard/")}" title="{e(g["what_happened"])}">'
-            f'<span class="tl-tag"><b>{e(g["name"])}</b><time class="mono">{e(short_date(g["date"]))}</time></span>'
+            f'<a class="tl-pin {levels[i % 4]}{" edge-r" if x(d_str) > 82 else ""}{" edge-l" if x(d_str) < 10 else ""}" '
+            f'style="--x:{x(d_str)}%;--i:{i}" href="{self.href("/graveyard/")}" title="{e(g["what_happened"])}">'
+            f'<span class="tl-tag"><b>{e(g["name"])}</b><time class="mono">{e(_short(d_str) or d_str)}</time></span>'
             f'<span class="tl-stem"></span><span class="tl-dot"></span></a>'
-            for i, g in enumerate(dated))
-        return (f'<div class="tl rv" role="img" aria-label="Timeline of removed free tiers, {start_year} to {end_year - 1}">'
+            for i, (g, d_str) in enumerate(dated))
+        return (f'<div class="tl ticks rv" role="img" aria-label="Timeline of removed free tiers, {start_year} to {end_year - 1}">'
                 f'<div class="tl-track"><svg class="tl-line" viewBox="0 0 1000 4" preserveAspectRatio="none"><path d="M0 2H1000" pathLength="1"/></svg>'
                 f'{pins}</div><div class="tl-years mono">{years}</div></div>')
 
+    # --- homepage -----------------------------------------------------------------------------
     def home(self) -> None:
         s = self.stats
-        repo = self.cfg["site"]["repo"]
-        arrow = icon("arrow", 18, 2.5)
+        arrow = icon("arrow", 14, 2)
 
-        # Live log: most recently verified tools first, then most recently checked.
         def key(t):
             st = self.st(t)
             return (bool(st.get("verified")), st.get("verified") or "", st.get("checked") or "")
-        recent = sorted(self.tools, key=key, reverse=True)[:7]
+
+        recent = sorted(self.tools, key=key, reverse=True)[:5]
         log_rows = "".join(
-            f'<a class="log-row" style="--i:{i}" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}'
-            f'<span class="l-name">{e(t["name"])}</span><span class="l-free">{e(t["free_tier"])}</span>'
-            f'{self.status_tag(t)}<time class="l-when mono" datetime="{e(self.st(t).get("verified") or self.st(t).get("checked") or "")}">'
-            f'{e(short_date(self.st(t).get("verified") or self.st(t).get("checked")))}</time></a>'
-            for i, t in enumerate(recent))
+            f'<div class="diff-row"><i></i><b>{e(t["name"])}</b><span>{e(t["free_tier"][:42])}</span>'
+            f'<time class="mono">{e(_short(self.st(t).get("verified") or self.st(t).get("checked")))}</time></div>'
+            for t in recent)
 
-        featured = [self.by_slug[x] for x in FEATURED if x in self.by_slug]
-        wall_tools = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:40]
-        wall = "".join(f'<a class="wall-item" style="--i:{i % 10}" href="{self.href("/tool/" + t["slug"] + "/")}">{self.brand(t)}'
-                       f'<span class="w-name">{e(t["name"])}</span><span class="w-free mono">{"No card" if t.get("card_required") is False else "Free plan"}</span></a>'
-                       for i, t in enumerate(wall_tools))
-        others = [t for t in self.tools if t["slug"] not in POPULAR][:48]
-        others_html = "".join(f'<a class="brandlogo" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}<span>{e(t["name"])}</span></a>' for t in others)
-        reads = self.reads()
-        lead_read = reads[0] if reads else None
-        rest = [r for r in reads if r is not lead_read]
-        mix = ([r for r in rest if r["kind"] == "Compare"][:3] + [r for r in rest if r["kind"] in ("Story", "Report")][:1]
-               + [r for r in rest if r["kind"] == "Guide"][:2])
-        reads_html = ((self.read_card(lead_read, big=True) if lead_read else "")
-                      + f'<div class="read-grid">{"".join(self.read_card(r, i=i) for i, r in enumerate(mix))}</div>')
-        logos = "".join(f'<a class="brandlogo" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}<span>{e(t["name"])}</span></a>'
-                        for t in featured)
-        marquee = f'<div class="marquee" aria-label="Some of the tools tracked"><div class="marquee-track">{logos}{logos.replace("<a ", "<a aria-hidden=true tabindex=-1 ")}</div></div>'
-        floaters = "".join(f'<a class="float f{i + 1}" href="{self.href("/tool/" + t["slug"] + "/")}" tabindex="-1" aria-hidden="true">{self.logo(t, "xl")}</a>'
-                           for i, t in enumerate(featured[:6]))
-
-        # "How it works" visuals use real data from the latest checks.
         demo = next((t for t in self.tools if (self.st(t).get("audit") or {}).get("evidence")), None) \
-            or self.by_slug.get("supabase") or self.tools[0]
-        demo_lines = self._snapshot_lines(demo["slug"]) or [demo["free_tier"]]
-        nums = set(re.findall(r"\d[\d,.]*", demo["free_tier"]))
+            or self.by_slug.get("supabase") or (self.tools[0] if self.tools else None)
+        if demo:
+            demo_lines = self._snapshot_lines(demo["slug"]) or [demo["free_tier"]]
+            nums = set(re.findall(r"\d[\d,.]*", demo["free_tier"]))
 
-        def score(ln):  # lines sharing the listing's numbers (longer numbers count more) make the best demo
-            shared = nums & set(re.findall(r"\d[\d,.]*", ln))
-            return (len(shared), sum(len(n) for n in shared), bool(re.search(r"\d", ln)))
-        quote = (self.st(demo).get("audit") or {}).get("evidence") or max(demo_lines, key=score)
-        page_lines = "".join(f'<li{" class=hit" if ln in quote or quote in ln else ""}>{e(ln)}</li>' for ln in demo_lines)
-        g1 = self.graveyard[0]["name"] if self.graveyard else "A tool"
+            def score(ln):
+                shared = nums & set(re.findall(r"\d[\d,.]*", ln))
+                return (len(shared), sum(len(n) for n in shared), bool(re.search(r"\d", ln)))
+
+            quote = (self.st(demo).get("audit") or {}).get("evidence") or max(demo_lines, key=score)
+            page_lines = "".join(f'<li{" class=hit" if ln in quote or quote in ln else ""}>{e(ln)}</li>' for ln in demo_lines)
+            demo_pricing = demo["pricing_url"].split("//", 1)[-1].rstrip("/")
+            demo_domain = domain(demo["pricing_url"])
+        else:
+            quote = "Free tier tracked daily"
+            page_lines = '<li class="hit">Free tier verified daily</li>'
+            demo_pricing = "example.com/pricing"
+            demo_domain = "example.com"
+
+        g1 = self.graveyard[0]["name"] if self.graveyard else "Deprecated plan"
         latest = self.graveyard[0] if self.graveyard else None
-        announce = (f'<a class="announce" href="{self.href("/graveyard/")}"><span class="badge">Graveyard</span>'
-                    f'<span>{e(latest["name"])} ended its free plan · {e(short_date(latest["date"]))}</span>{icon("arrow", 14)}</a>') if latest else ""
+        announce = (f'<a class="announce" href="{self.href("/graveyard/")}"><span class="badge">GRAVEYARD</span>'
+                    f'<span>{e(latest["name"])} ended its free plan · {e(_short(latest["date"]))}</span>{icon("arrow", 12)}</a>') if latest else ""
 
-        questions = [
-            (f"/tool/{demo['slug']}/", f"Is {demo['name']} still free?", "One page per tool: the free plan, the limits, and the date it was last confirmed.", "Tool pages", "tag", "green"),
-            ("/graveyard/", "Which free tiers died?", "Every free plan that was removed, with the date and what to use instead.", "Graveyard", "tomb", "pink"),
-            ("/changes/", "What changed this week?", "Every free plan we saw grow, shrink or disappear, as it happened.", "Changelog", "pulse", "blue"),
-            ("/api/", "Can I use the data?", "Yes. Free JSON, no key, updated every hour, under CC BY 4.0.", "API", "braces", "violet"),
-        ]
-        qs = "".join(f'<li style="--i:{i}"><a href="{self.href(p)}"><span class="q"><span class="cat-ico cc-{c}">{icon(ic, 20, 2)}</span>{e(q)}</span>'
-                     f'<span class="q-text">{e(t)}</span><span class="q-where">{e(w)} {arrow}</span></a></li>'
-                     for i, (p, q, t, w, ic, c) in enumerate(questions))
+        # Featured Writing rows (top 4 posts)
+        writing_rows = "".join(
+            self._writing_row(
+                {"kind": POST_KINDS.get(p.get("kind", "guide"), ("Guide", "green"))[0],
+                 "title": p["title"],
+                 "dek": p["description"] or _two_sentences(p["body"]),
+                 "url": f"/blog/{p['slug']}/",
+                 "date": p["date"],
+                 "mins": self.read_time(p["body"])},
+                _post_diagram(p),
+                tags_html="".join(f'<span class="tag">{e(t)}</span>' for t in (p.get("tags") or [])[:3]),
+            )
+            for p in self.posts[:4]
+        )
 
-        cat_cards = "".join(
-            f'<a class="cat-card cc-{self.cat_color[c["slug"]]}" style="--i:{i}" href="#{c["slug"]}">{self.cat_tile(c["slug"], "lg")}'
-            f'<span class="cat-name">{e(c["name"])}</span><span class="cat-meta"><span class="stack">'
-            + "".join(self.logo(t, "sm") for t in c["tools"][:3])
-            + f'</span><span class="mono">{len(c["tools"])} tools</span></span><span class="cat-go">{icon("arrow", 16, 2.4)}</span></a>'
-            for i, c in enumerate(self.categories))
+        # Selected comparisons strip (top 4)
+        cmp_cells = "".join(
+            f'<a class="cmp-cell" href="{self.href("/compare/" + c["slug"] + "/")}">'
+            f'<span class="mono">COMPARE // {e(self.cat_names.get(c["category"], c["category"]))}</span>'
+            f'<strong>{e(c["title"])}</strong>'
+            f'<span class="mono">{icon("arrow", 12)} Read breakdown</span></a>'
+            for c in self.compares[:4]
+        )
+
+        # 18 Categories architectural index
+        cat_rows = "".join(
+            f'<div class="cat-row"><span class="cat-num">{i + 1:02d}</span>'
+            f'<div class="cat-info"><a href="{self.href("/category/" + c["slug"] + "/")}"><strong>{e(c["name"])}</strong></a>'
+            f'<p>{e(c["description"])}</p></div>'
+            f'<div class="cat-row-acts"><span class="mono">{len(c["tools"])} tools</span>'
+            f'<a class="cat-jump" href="#{c["slug"]}">Directory ↓</a></div></div>'
+            for i, c in enumerate(self.categories)
+        )
+
+        cat_pills = "".join(
+            f'<a href="#{c["slug"]}" class="cat-pill"><i class="dot"></i><span>{e(c["name"])}</span><span class="mono">{len(c["tools"])}</span></a>'
+            for c in self.categories
+        )
+
+        presets_data = {
+            pid: [
+                {"slug": t["slug"], "name": t["name"], "cat": self.cat_names.get(t["category"], t["category"]),
+                 "free": t["free_tier"], "url": t["url"],
+                 "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown"}
+                for sl in slugs if (t := self.by_slug.get(sl))
+            ]
+            for pid, _, _, slugs in STACK_PRESETS
+        }
+        presets_json = json.dumps(presets_data, ensure_ascii=False).replace("</", "<\\/")
 
         hero = f"""
-<section class="hero-wrap wrap"><div class="stage">
-<span class="ghost" aria-hidden="true">$0</span>
-<div class="floaters">{floaters}</div>
-<div class="hero-center">
-{announce}
-<h1 class="h1"><span class="line"><span>Free dev tools,</span></span><span class="line lead"><span>still free today.</span></span></h1>
-<p class="lede">The free plans of {s['tools']} developer tools, from hosting and databases to AI APIs. Every plan is re-checked
-{self.checks_per_day} times a day against the official pricing page, so what you read here is what you get.</p>
-<div class="cta">
-<button class="go" type="button" data-cmdk>Search {s['tools']} tools <span class="go-tile">{icon("search", 18, 2.5)}</span></button>
-<a class="textlink" href="#reads">Read the guides</a>
+<section class="hero-wrap wrap"><div class="hero-stage ticks">
+{HERO_TOPO}
+<canvas class="hero-globe" data-points="{s['tools']}" data-zoom aria-hidden="true"></canvas>
+<div class="hero-top-bar"><span>INDEX // VERIFIED DAILY</span>{announce or '<span>OFFICIAL PRICING SURFACES</span>'}</div>
+<div class="hero-inner">
+<h1 class="h1 h1-xl"><span class="line"><span data-px="-6">FREE DEV TOOLS,</span></span><span class="line lead"><span data-px="9">VERIFIED DAILY.</span></span></h1>
+<div class="hero-sub-grid">
+<div>
+<p class="lede">{s['tools']} developer tools · {s['no_card']} without a credit card · checked {self.checks_per_day}× daily against official pricing pages.</p>
+<div class="hero-cta-row">
+<button class="cta-btn" type="button" data-cmdk>Search {s['tools']} tools <span>⌘K</span></button>
+<a class="cta-btn ghost" href="#tools">Browse index {arrow}</a>
+<a class="textlink" href="#writing">Field notes ↗</a>
 </div>
-<div class="odo-wrap"><div class="odo" data-value="{s['tools']}" role="img" aria-label="{s['tools']} free plans tracked"></div>
-<p class="odo-cap">free plans tracked and re-checked every {24 // self.checks_per_day} hours</p></div>
 </div>
-<div class="vs"><div class="vs-pill">
-<span class="vs-cell">Free plans verified <b data-count="{s['verified']}">{s['verified']}</b></span>
-<span class="vs-cell">Updated <b class="mono">{e(self._hhmm(s['last_run']))}</b></span>
-<span class="vs-cell is-live"><i class="pulse"></i>Next update in <b id="nextRun" class="mono" data-every="{self.run_every}" data-minute="{self.run_minute}">soon</b></span>
-</div></div>
+<a class="scroll-cue" href="#process">SCROLL TO EXPLORE ↓</a>
+</div>
+</div>
+<div class="hero-strip">
+<div class="hs-cell"><span>Verified plans</span><b data-count="{s['verified']}">{s['verified']}</b></div>
+<div class="hs-cell"><span>No credit card</span><b data-count="{s['no_card']}">{s['no_card']}</b></div>
+<div class="hs-cell"><span>Last check</span><b>{e(self._hhmm(s['last_run']))}</b></div>
+<div class="hs-cell is-live"><span>Next run</span><span class="hs-val"><i class="pulse"></i><b id="nextRun" data-every="{self.run_every}" data-minute="{self.run_minute}">soon</b></span></div>
+</div>
 </div></section>"""
 
+        wall_tools = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:40]
+        wall = "".join(f'<a class="wall-cell" href="{self.href("/tool/" + t["slug"] + "/")}" title="{e(t["name"])}: {e(t["free_tier"][:80])}">'
+                       f'{self.brand(t)}<span class="wall-name">{e(t["name"])}</span></a>' for t in wall_tools)
+        giant = "".join(f'<span class="giant-word" data-step="{i}">{w}</span>' for i, w in enumerate(["FETCH", "QUOTE", "DIFF", "ARCHIVE"]))
         body = f"""
-<section class="wall-sec wrap rv"><div class="sec-intro"><p class="eyebrow">Free plans from the tools you already use</p>
-<h2 class="h2">The big names, and the<br>{s['tools'] - len(wall_tools)} you haven't found yet.</h2></div>
-<div class="wall">{wall}</div>
-<div class="marquee" aria-label="More tools tracked"><div class="marquee-track">{others_html}{others_html.replace("<a ", "<a aria-hidden=true tabindex=-1 ")}</div></div></section>
-
-<section class="reads-home wrap rv" id="reads"><div class="browse-head"><div><p class="eyebrow">Reads</p><h2 class="h2">Read this before<br>you sign up.</h2></div>
-<a class="go" href="{self.href('/reads/')}">All reads <span class="go-tile">{arrow}</span></a></div>
-{reads_html}</section>
-
-<section class="made wrap rv" id="how">
-<div class="made-copy">
-<p class="eyebrow">Why trust it</p>
-<h2 class="h2">Free plans change quietly.<br>We notice.</h2>
-<ul class="made-list">
-<li class="cc-blue">Every listing comes from the tool's official pricing page, re-checked {self.checks_per_day} times a day.</li>
-<li class="cc-violet">Each free plan is backed by a quote from that page. If we can't quote it, we don't claim it.</li>
-<li class="cc-pink">When a free plan disappears, we confirm it on two different days, then tell everyone.</li>
-</ul>
-<a class="textlink" href="{self.href('/about/')}">How we check</a>
-</div>
-<div class="draw">{ART}</div>
+<section class="statement wrap" aria-label="What we do">
+<p class="eyebrow">— Why it exists</p>
+<h2 class="scatter" data-scatter>{s['tools']} free plans. One rule: if we can't quote it from the pricing page, we don't list it.</h2>
 </section>
 
-<section class="band rv"><div class="wrap">
-<div class="band-head"><div><p class="eyebrow">Live</p><h2 class="h2">Checked today, confirmed today.</h2></div>
-<a class="go is-light" href="{self.href('/changes/')}">What changed <span class="go-tile">{arrow}</span></a></div>
-<div class="window">
-<div class="win-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mono win-title">freedevtools / latest checks</span><span class="live mono"><i class="pulse"></i>Live</span></div>
-<div class="win-body">
-<div class="log"><div class="log-head mono"><span>Tool</span><span>Free plan</span><span>Status</span><span>When</span></div>{log_rows}</div>
-<aside class="win-side">
-<div class="kpi"><span>Tools tracked</span><strong data-count="{s['tools']}">{s['tools']}</strong></div>
-<div class="kpi"><span>Verified</span><strong data-count="{s['verified']}">{s['verified']}</strong></div>
-<div class="kpi"><span>No credit card</span><strong data-count="{s['no_card']}">{s['no_card']}</strong></div>
-<div class="kpi"><span>In the graveyard</span><strong data-count="{len(self.graveyard)}">{len(self.graveyard)}</strong></div>
-</aside>
-</div></div>
-<div class="steps">
-<article class="step cc-blue rv"><div class="viz snap"><div class="viz-bar mono">{e(demo['pricing_url'].split('//', 1)[-1].rstrip('/'))}</div><ul class="mono">{page_lines}</ul></div>
-<h3><span class="num">1</span>Straight from the source</h3><p>We read the official pricing page, not reviews or old blog posts.</p></article>
-<article class="step cc-violet rv"><div class="viz quote"><p class="q">“{e(quote)}”</p><p class="found mono">{icon("check", 12, 3)} Found word for word on {e(domain(demo['pricing_url']))}</p></div>
-<h3><span class="num">2</span>Quoted, not guessed</h3><p>Every free plan is backed by the exact words on the pricing page.</p></article>
-<article class="step cc-amber rv"><div class="viz steps-viz mono"><div><i class="s1"></i>Day 1 · free plan not found <span>flagged</span></div><div><i class="s2"></i>Day 2 · checked again <span>confirmed</span></div><div><i class="s3"></i>{e(g1)} · Graveyard <span>public</span></div></div>
-<h3><span class="num">3</span>Confirmed twice</h3><p>A free plan is only marked gone after two checks on different days.</p></article>
+<section class="wall-sec wrap rv" aria-label="Brands tracked">
+<div class="sec-bar"><div><p class="eyebrow">— Tracked daily</p><h2 class="h2">The tools you already use.</h2></div>
+<span class="mono muted">{len(wall_tools)} of {s['tools']} shown</span></div>
+<div class="wall ticks">{wall}</div>
+</section>
+
+<section class="proc-pin" id="process" data-pin data-steps="4"><div class="pin-sticky"><div class="wrap pin-inner">
+<div class="sec-bar">
+<div><p class="eyebrow">Verification Protocol</p><h2 class="h2">Four stages from raw URL to verified listing.</h2></div>
+<a class="textlink" href="{self.href('/about/')}">Full methodology ↗</a>
 </div>
-</div></section>
+<div class="pin-grid"><div class="pin-art"><div class="pin-count mono"><b data-pin-num>01</b><span>/ 04</span></div>{EXPLODE_ART}</div>
+<div class="proc-frame ticks">
+<div class="proc-tabs" role="tablist" aria-label="Verification stages">
+<button type="button" class="proc-tab is-active" role="tab" aria-selected="true" data-proc-tab="01"><span>01 FETCH</span><i class="p-dot"></i></button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" tabindex="-1" data-proc-tab="02"><span>02 QUOTE</span><i class="p-dot"></i></button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" tabindex="-1" data-proc-tab="03"><span>03 DIFF</span><i class="p-dot"></i></button>
+<button type="button" class="proc-tab" role="tab" aria-selected="false" tabindex="-1" data-proc-tab="04"><span>04 ARCHIVE</span><i class="p-dot"></i></button>
+</div>
+<div class="proc-body">
+<div class="proc-info">
+<div>
+<div data-proc-info="01">
+<span class="proc-num">STAGE 01 // RETRIEVAL</span>
+<h3 class="proc-title">Direct pricing-page fetch</h3>
+<p class="proc-desc">Every listing points to the tool's official pricing page. We re-read it {self.checks_per_day} times a day; reviews and third-party summaries never count.</p>
+<div class="proc-spec"><div><span>SOURCE TARGET</span><b>{e(demo_domain)}</b></div><div><span>CADENCE</span><b>{self.checks_per_day}× PER DAY</b></div><div><span>FALLBACK</span><b>RETRY NEXT WINDOW</b></div></div>
+</div>
+<div data-proc-info="02" hidden>
+<span class="proc-num">STAGE 02 // GROUNDING</span>
+<h3 class="proc-title">Verbatim evidence extraction</h3>
+<p class="proc-desc">A free tier is only marked Verified when the exact quota or allowance appears verbatim in the retrieved snapshot. Claims without source text are rejected.</p>
+<div class="proc-spec"><div><span>VERIFICATION RULE</span><b>EXACT QUOTE MATCH</b></div><div><span>CARD AUDIT</span><b>{s['no_card']} NO-CARD</b></div><div><span>VERIFIED COUNT</span><b>{s['verified']} / {s['tools']}</b></div></div>
+</div>
+<div data-proc-info="03" hidden>
+<span class="proc-num">STAGE 03 // ANOMALY GATE</span>
+<h3 class="proc-title">Two-day confirmation protocol</h3>
+<p class="proc-desc">Transient outages and paywall tests happen. When a free tier disappears from a pricing page, it is flagged for review and only retired after two independent checks on separate days agree.</p>
+<div class="proc-spec"><div><span>DAY 1 MISSING</span><b>FLAGGED FOR REVIEW</b></div><div><span>DAY 2 CONFIRMED</span><b>MOVED TO GRAVEYARD</b></div><div><span>FALSE POSITIVES</span><b>AUTO-CLEARED</b></div></div>
+</div>
+<div data-proc-info="04" hidden>
+<span class="proc-num">STAGE 04 // LEDGER</span>
+<h3 class="proc-title">Immutable changelog &amp; archive</h3>
+<p class="proc-desc">Every quota expansion, reduction, or free-tier sunset is recorded in the public changelog and graveyard timeline with timestamps and migration alternatives.</p>
+<div class="proc-spec"><div><span>GRAVEYARD ENTRIES</span><b>{len(self.graveyard)} RETIRED</b></div><div><span>CHANGELOG FEED</span><b>LIVE RSS + HTML</b></div><div><span>SPONSORSHIP</span><b>NONE / $0</b></div></div>
+</div>
+</div>
+<div class="proc-controls">
+<div class="proc-dots" aria-label="Stage selector">
+<button type="button" class="proc-dot is-active" aria-label="Stage 01" aria-pressed="true" data-proc-dot="0"></button>
+<button type="button" class="proc-dot" aria-label="Stage 02" aria-pressed="false" data-proc-dot="1"></button>
+<button type="button" class="proc-dot" aria-label="Stage 03" aria-pressed="false" data-proc-dot="2"></button>
+<button type="button" class="proc-dot" aria-label="Stage 04" aria-pressed="false" data-proc-dot="3"></button>
+</div>
+<div class="c-acts">
+<button type="button" class="c-mini" data-proc-prev>← Prev</button>
+<button type="button" class="c-mini" data-proc-next>Next →</button>
+</div>
+</div>
+</div>
+<div class="proc-stage">
+<div class="proc-stage-bar"><span>CAD // SNAPSHOT TELEMETRY</span><span class="live-tag"><i class="pulse"></i>VERIFIED DATA</span></div>
+<div class="cad-box" data-proc-stage="01">
+<p class="eyebrow">{e(demo_pricing)}</p>
+<ul class="snap-list">{page_lines}</ul>
+</div>
+<div class="cad-box" data-proc-stage="02" hidden>
+<blockquote class="quote-proof">“{e(quote)}”</blockquote>
+<p class="quote-src">{icon("check", 12, 2.5)} Quoted verbatim from {e(demo_domain)}</p>
+</div>
+<div class="cad-box" data-proc-stage="03" hidden>
+<div class="diff-ladder">
+<div class="diff-row"><i class="s1"></i><b>DAY 01 CHECK</b><span>Free tier absent -> FLAGGED</span></div>
+<div class="diff-row"><i class="s2"></i><b>DAY 02 RE-CHECK</b><span>Absence confirmed -> RETIRED</span></div>
+<div class="diff-row"><i class="s3"></i><b>{e(g1.upper())}</b><span>Archived in Graveyard</span></div>
+</div>
+</div>
+<div class="cad-box" data-proc-stage="04" hidden>
+<div class="diff-ladder">{log_rows}</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="giant" aria-hidden="true">{giant}</div>
+</div></div></section>
 
-<section class="browse wrap rv"><div class="browse-head"><div><p class="eyebrow">Browse</p><h2 class="h2">{len(self.categories)} categories, one rule:<br>it has to be free.</h2></div>
-<button class="go" type="button" data-cmdk>Search everything <span class="go-tile"><kbd class="k">⌘K</kbd></span></button></div>
-<div class="cat-grid">{cat_cards}</div></section>
+<section class="arch-sec wrap rv" id="writing">
+<div class="sec-bar">
+<div><p class="eyebrow">Writing &amp; Field Notes</p><h2 class="h2">Engineering benchmarks on $0 infrastructure.</h2></div>
+<div class="c-acts"><a class="textlink" href="{self.href('/blog/')}">All writing ↗</a><a class="textlink" href="{self.href('/reads/')}">All reads ↗</a></div>
+</div>
+<div class="writing-list">{writing_rows}</div>
+</section>
 
-<section class="ask wrap rv"><p class="eyebrow">Ask us anything free</p><h2 class="h2">Four questions, answered every day.</h2><ul class="qs">{qs}</ul></section>
+<section class="arch-sec wrap rv" id="categories">
+<div class="sec-bar">
+<div><p class="eyebrow">Comparisons &amp; Taxonomy</p><h2 class="h2">{len(self.categories)} infrastructure categories.</h2></div>
+<a class="textlink" href="{self.href('/compare/')}">Interactive quick-compare ↗</a>
+</div>
+{f'<div class="cmp-strip ticks">{cmp_cells}</div>' if cmp_cells else ''}
+<div class="cat-index">{cat_rows}</div>
+</section>
 
 <section id="tools" class="dir wrap">
 <aside class="side"><p class="eyebrow">Categories</p><nav aria-label="Categories">
-{''.join(f'<a href="#{c["slug"]}" class="cc-{self.cat_color[c["slug"]]}"><span><i class="dot"></i>{e(c["name"])}</span><span class="mono">{len(c["tools"])}</span></a>' for c in self.categories)}
+{''.join(f'<a href="#{c["slug"]}"><span><i class="dot"></i>{i + 1:02d} {e(c["name"])}</span><span class="mono">{len(c["tools"])}</span></a>' for i, c in enumerate(self.categories))}
 </nav></aside>
 <div class="dir-main">
-<div class="dir-head rv"><p class="eyebrow">The list</p><h2 class="h2">All {s['tools']} free tools.</h2></div>
-<div class="toolbar"><label class="search">{icon("search", 18)}<input id="q" type="search" placeholder="Filter the list: postgres, 10 GB, llm…" aria-label="Filter tools" autocomplete="off"></label>
-<div class="filters" role="group" aria-label="Filters"><label class="toggle"><input type="checkbox" id="f-card"><span>No credit card</span></label><label class="toggle"><input type="checkbox" id="f-verified"><span>Verified</span></label></div></div>
-<p id="count" class="count-line mono" aria-live="polite"></p>
+<div class="dir-head rv"><p class="eyebrow">The Directory</p><h2 class="h2">All {s['tools']} verified free tools.</h2></div>
+<nav class="cat-pills" aria-label="Jump to category">{cat_pills}</nav>
+<section class="stack-box is-collapsed ticks rv" id="stack-builder" aria-label="$0 Stack Builder">
+<div class="stack-bar">
+<div class="stack-title"><span class="badge">$0 Stack</span><span class="stack-count mono" id="stack-count">0 tools · $0/mo</span></div>
+<div class="stack-presets" role="group" aria-label="Starter stack presets">
+{''.join(f'<button type="button" class="s-preset" data-preset="{pid}">{e(pname)}</button>' for pid, pname, _, _ in STACK_PRESETS)}
+</div>
+<button type="button" class="stack-toggle-btn" id="stack-expand" aria-expanded="false" aria-controls="stack-drawer"><span>Open</span><span class="chev" aria-hidden="true">▾</span></button>
+</div>
+<div class="stack-drawer" id="stack-drawer" hidden>
+<div class="stack-slots" id="stack-slots"><span class="stack-empty muted">Pick a preset above or click <b>+ Stack</b> on any tool below to assemble a $0 stack.</span></div>
+<div class="stack-foot">
+<span class="stack-summary mono" id="stack-summary">0 tools selected · $0/mo</span>
+<div class="stack-btns">
+<button type="button" class="c-mini" id="stack-copy" hidden>Copy Markdown</button>
+<button type="button" class="c-mini" id="stack-clear" hidden>Clear</button>
+</div>
+</div>
+</div>
+</section>
+<div class="toolbar"><label class="search">{icon("search", 16)}<input id="q" type="search" placeholder="Filter the list: postgres, 10 GB, llm…" aria-label="Filter tools" autocomplete="off"></label>
+<div class="filters" role="group" aria-label="Filters"><label class="toggle"><input type="checkbox" id="f-card"><span>No credit card</span></label><label class="toggle"><input type="checkbox" id="f-verified"><span>Verified</span></label>
+<label class="sort-wrap"><select id="sort-tools" class="sort-select" aria-label="Sort tools"><option value="recommended">Sort: Recommended</option><option value="name">Sort: Name A–Z</option><option value="verified">Sort: Verified first</option></select></label></div></div>
+<div class="chip-bar" role="group" aria-label="Quick topic filters">
+<button type="button" class="f-chip on" data-topic="all" aria-pressed="true">All</button>
+<button type="button" class="f-chip" data-topic="oss" aria-pressed="false">Open source / Self-host</button>
+<button type="button" class="f-chip" data-topic="ai" aria-pressed="false">AI &amp; LLMs</button>
+<button type="button" class="f-chip" data-topic="hosting" aria-pressed="false">Hosting</button>
+<button type="button" class="f-chip" data-topic="databases" aria-pressed="false">Databases</button>
+<button type="button" class="f-chip" data-topic="auth-email" aria-pressed="false">Auth &amp; Email</button>
+<button type="button" class="f-chip" data-topic="ops" aria-pressed="false">Monitoring &amp; CI</button>
+<button type="button" class="f-clear mono" id="clear-filters" hidden>Clear filters ×</button>
+<span id="count" class="count-line mono" aria-live="polite">{s['tools']} tools</span>
+</div>
 {''.join(self.grid(c) for c in self.categories)}
-<p id="none" class="empty" hidden>No tools match. <a href="https://github.com/{repo}/issues/new?template=suggest-tool.yml">Suggest one →</a></p>
+<p id="none" class="empty" hidden>No tools match the current filters. <button type="button" class="textlink" id="none-reset">Clear filters</button></p>
 </div>
 </section>
 
-<section class="band grave-band rv"><div class="wrap">
+<section class="finale wrap" aria-label="Still free">
+<h2 class="finale-title"><span class="line"><span data-px="-7">STILL FREE.</span></span><span class="line lead"><span data-px="6">STILL CHECKED.</span></span></h2>
+<div class="finale-foot"><p class="lede">New free plans, cuts and shutdowns, the day they happen.</p>
+<div class="hero-cta-row"><a class="cta-btn" href="{self.abs('/feed.xml')}">Follow the feed {arrow}</a><button class="cta-btn ghost" type="button" data-cmdk>Search {s['tools']} tools</button></div></div>
+</section>
+
+<section class="ledger-band rv" id="ledger"><div class="wrap">
 <div class="band-grid">
-<div><p class="eyebrow">The Free Tier Graveyard</p><h2 class="h2">Free plans don't last forever.</h2>
-<p class="band-lede">When a free tier is removed, it moves here with the date, what happened and what to use instead.</p>
-<a class="go is-light" href="{self.href('/graveyard/')}">Visit the Graveyard <span class="go-tile">{arrow}</span></a></div>
-<div class="grave-art">{GRAVE_ART}</div>
+<div><p class="eyebrow">The Free Tier Graveyard</p><h2 class="h2">When $0 plans sunset, we archive the receipt.</h2>
+<p class="band-lede">Every retired free tier is logged with its sunset date, official explanation, and verified free alternatives.</p>
+<div class="hero-cta-row">
+<a class="cta-btn" href="{self.href('/graveyard/')}">Visit the Graveyard {arrow}</a>
+<a class="textlink" href="{self.abs('/feed.xml')}">RSS feed ↗</a>
+</div></div>
+<div class="g-art ticks">{GRAVE_ART}</div>
 </div>
 {self.timeline()}
-<ul class="tombs">{''.join(f'<li style="--i:{i}"><time class="mono">{e(short_date(g["date"]) or g["date"])}</time><strong>{e(g["name"])}</strong><span>{e(g["what_happened"])}</span></li>' for i, g in enumerate(self.graveyard[:4]))}</ul>
-<div class="changes-box"><div class="group-head"><h2>Latest changes</h2><a class="more" href="{self.href('/changes/')}">Full changelog {icon("arrow", 14)}</a></div>
+<ul class="tombs">{''.join(f'<li style="--i:{i}"><time class="mono">{e(_short(g["date"]) or _date_str(g["date"]))}</time><strong>{e(g["name"])}</strong><span>{e(g["what_happened"])}</span></li>' for i, g in enumerate(self.graveyard[:4]))}</ul>
+<div class="changes-box ticks"><div class="group-head"><h2>Latest changelog deltas</h2><a class="more" href="{self.href('/changes/')}">Full changelog {icon("arrow", 13)}</a></div>
 {self.change_list(self.changes[::-1], limit=5) or '<p class="empty">No changes yet. When a free plan changes, it shows up here within hours.</p>'}</div>
 </div></section>
-
-<section class="close wrap rv"><div class="stage stage-close">
-<div class="close-copy">
-<p class="eyebrow">Stay in the loop</p>
-<h2 class="h2">Never get surprised<br>by a bill again.</h2>
-<p class="lede">Follow the feed and hear about every free plan change, every new comparison and every plan that ends.</p>
-<div class="cta"><a class="go" href="{self.abs('/feed.xml')}">Subscribe <span class="go-tile">{icon("rss", 18, 2.2)}</span></a>
-<a class="textlink" href="{self.href('/reads/')}">Browse the reads</a></div>
-</div>
-<div class="close-art">{CLOSE_ART}</div>
-</div></section>
-
-<script>
-(()=>{{const q=document.getElementById('q'),fc=document.getElementById('f-card'),fv=document.getElementById('f-verified'),
-cards=[...document.querySelectorAll('.dir .card')],groups=[...document.querySelectorAll('.dir .group')],count=document.getElementById('count'),
-none=document.getElementById('none'),links=[...document.querySelectorAll('.side a')];
-function run(){{const words=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);let n=0;
-cards.forEach(r=>{{const ok=words.every(w=>r.dataset.search.includes(w))&&(!fc.checked||r.dataset.card==='no')&&(!fv.checked||r.dataset.state==='verified');r.hidden=!ok;if(ok)n++}});
-groups.forEach((g,i)=>{{const vis=cards.filter(r=>!r.hidden&&g.contains(r)).length;g.hidden=!vis;g.classList.add('in');g.querySelector('.count').textContent=vis;if(links[i])links[i].classList.toggle('off',!vis)}});
-const active=words.length||fc.checked||fv.checked;count.textContent=active?n+' matching tools':'';none.hidden=n>0}}
-[q,fc,fv].forEach(x=>x.addEventListener('input',run));
-const io=new IntersectionObserver(es=>es.forEach(en=>{{if(en.isIntersecting){{links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+en.target.id))}}}}),{{rootMargin:'-30% 0px -60% 0px'}});
-groups.forEach(g=>io.observe(g));}})();
-</script>"""
+<script id="stack-presets" type="application/json">{presets_json}</script>"""
         self.write("/", body, hero=hero, bare=True,
                    title=f"{self.cfg['site']['name']}: {s['tools']} free developer tools, verified daily",
                    description=self.cfg["site"]["description"],
@@ -743,9 +1091,14 @@ groups.forEach(g=>io.observe(g));}})();
                                                 for i, t in enumerate(self.tools)]}])
 
     @staticmethod
-    def _hhmm(value: str | None) -> str:
-        dt = parse_iso(value)
-        return dt.strftime("%b %-d, %H:%M UTC") if dt else "not yet"
+    def _hhmm(value: str | date | datetime | None) -> str:
+        if isinstance(value, datetime):
+            dt = value
+        elif isinstance(value, date):
+            return f"{value.strftime('%b')} {value.day}, {value.year}"
+        else:
+            dt = parse_iso(value)
+        return f"{dt.strftime('%b')} {dt.day}, {dt.strftime('%H:%M UTC')}" if dt else "not yet"
 
     def category(self, cat: dict) -> None:
         meta, md = self.guide(cat)
@@ -755,27 +1108,27 @@ groups.forEach(g=>io.observe(g));}})();
         rest_md = ("## " + rest_md) if rest_md else ""
         lead = e(cat["description"])
         intro = self._content_html(intro_md) if intro_md.strip() else ""
-        updated = short_date(meta.get("updated")) or short_date(self.stats["last_run"]) or month
-        hero = self.page_hero(e(title), lead, [("/", "Free Dev Tools"), ("/#tools", "Categories")],
+        updated = _short(meta.get("updated")) or _short(self.stats["last_run"]) or month
+        hero = self.page_hero(e(title), lead, [("/", "Index"), ("/#categories", "Categories")],
                               f'<p class="meta mono">{len(cat["tools"])} tools · free plans re-checked daily · updated {e(updated)}</p>',
-                              ghost=str(len(cat["tools"])))
+                              icon_html=self.cat_tile(cat["slug"], "lg"))
         body = (f'<div class="wrap page">' + (f'<div class="prose panel pad rv">{intro}</div>' if intro else "")
                 + self.grid(cat, link=False, heading="All tools in this category")
                 + (f'<div class="prose panel pad rv">{self._content_html(rest_md)}</div>' if rest_md.strip() else "") + "</div>")
         self.write(f"/category/{cat['slug']}/", body, hero=hero, bare=True, title=f"{title} | Free Dev Tools",
                    description=meta.get("description") or cat["description"],
                    jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
-                            "author": self.person(), "dateModified": str(meta.get("updated") or self.now.date()),
+                            "author": self.person(), "dateModified": _date_str(meta.get("updated")) or str(self.now.date()),
                             "mainEntity": {"@type": "ItemList", "itemListElement": [
                                 {"@type": "ListItem", "position": i + 1, "name": t["name"],
                                  "url": self.abs(f"/tool/{t['slug']}/")} for i, t in enumerate(cat["tools"])]}}],
-                   lastmod=meta.get("updated"))
+                   lastmod=_date_str(meta.get("updated")) or None)
 
     def tool(self, cat: dict, tool: dict) -> None:
         st = self.st(tool)
         state = tool_state(st)
         verified = st.get("verified")
-        month = (parse_iso(verified) or self.now).strftime("%B %Y")
+        month = (parse_iso(_date_str(verified)) or self.now).strftime("%B %Y")
         short = {"verified": "Yes", "review": "Possibly not anymore", "dead": "Unknown"}.get(state, "Yes")
         answer = {
             "verified": f"Yes. {tool['name']} has a free plan: {tool['free_tier']}",
@@ -783,17 +1136,25 @@ groups.forEach(g=>io.observe(g));}})();
             "dead": f"Unknown. {tool['name']}'s website has been unreachable during recent checks. Last listed free plan: {tool['free_tier']}",
         }.get(state, f"Yes, {tool['name']} lists a free plan: {tool['free_tier']}")
         sub = {
-            "verified": f"Confirmed against {tool['name']}'s own plans page on {short_date(verified)}.",
+            "verified": f"Confirmed against {tool['name']}'s own plans page on {_short(verified)}.",
             "review": "Our latest check could not find the free plan on the plans page. A second check on another day decides.",
             "dead": "The website was unreachable in recent checks. This is often temporary.",
-        }.get(state, f"Listed from {tool['name']}'s plans page. Its link was last checked on {short_date(st.get('checked')) or 'the next run'}; a full check of the free plan is scheduled.")
-        card = {True: "Required to sign up", False: "Not needed", None: "Not stated"}[tool.get("card_required")]
+        }.get(state, f"Listed from {tool['name']}'s plans page. Its link was last checked on {_short(st.get('checked')) or 'the next run'}; a full check of the free plan is scheduled.")
+        card_val = tool.get("card_required")
+        card = {True: "Required to sign up", False: "Not needed", None: "Not stated"}[card_val]
         card_long = {True: "Yes, a credit card is required to sign up.", False: "No credit card is needed.",
-                     None: "Not stated."}[tool.get("card_required")]
+                     None: "Not stated."}[card_val]
+        card_attr = "yes" if card_val is True else "no" if card_val is False else "unknown"
+        card_pill = {
+            False: '<span class="card-badge is-free">✓ No credit card required</span>',
+            True: '<span class="card-badge is-req">Credit card required</span>',
+            None: '<span class="card-badge is-unk">Card requirement not stated</span>',
+        }[card_val]
         history = [c for c in self.changes if c.get("slug") == tool["slug"]][::-1]
         alts = [t for t in cat["tools"] if t["slug"] != tool["slug"]][:6]
-        evidence = (st.get("flag") or {}).get("checks", [{}])[-1].get("evidence") or (st.get("audit") or {}).get("evidence")
-        pricing_host = tool["pricing_url"].split("//")[1].rstrip("/")
+        checks_list = (st.get("flag") or {}).get("checks") or []
+        evidence = (checks_list[-1].get("evidence") if checks_list else None) or (st.get("audit") or {}).get("evidence")
+        pricing_host = tool["pricing_url"].split("//", 1)[-1].rstrip("/")
         side_rows = [("Status", self.status_tag(tool, long=True)), ("Credit card", e(card)),
                      ("Last checked", f'<span class="mono">{e(stamp(st.get("checked")))}</span>'),
                      ("Category", f'<a href="{self.href("/category/" + cat["slug"] + "/")}">{e(cat["name"])}</a>')]
@@ -801,31 +1162,39 @@ groups.forEach(g=>io.observe(g));}})();
         tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in tool.get("tags", []))
         title = f"Is {tool['name']} free? Free plan limits ({month})"
         hero = self.page_hero(f"Is {e(tool['name'])} free?", e(tool["description"]),
-                              [("/", "Free Dev Tools"), (f"/category/{cat['slug']}/", cat["name"])],
+                              [("/", "Index"), (f"/category/{cat['slug']}/", cat["name"])],
                               icon_html=self.logo(tool, "lg"))
-        repo = self.cfg["site"]["repo"]
         vs = [c for c in self.compares if tool["slug"] in (c["a"], c["b"])][:8]
         vs_html = (f'<section class="panel pad rv"><div class="group-head"><h2>{e(tool["name"])} compared</h2></div><ul class="link-list">'
                    + "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in vs)
                    + "</ul></section>") if vs else ""
+        tool_needle = f"/tool/{tool['slug']}/"
+        guides_ref = [p for p in self.posts if tool_needle in p["body"]][:4]
+        guides_html = (f'<section class="panel pad rv"><div class="group-head"><h2>Writing mentioning {e(tool["name"])}</h2></div><ul class="link-list">'
+                       + "".join(f'<li><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a></li>' for p in guides_ref)
+                       + "</ul></section>") if guides_ref else ""
         body = f"""<div class="wrap page tool-page">
 <div class="tool-main">
-<section class="answer {state} rv"><p class="verdict">{e(short)}.</p><p class="plan">{e(tool['free_tier'])}</p><p class="sub">{e(sub)}</p>
+<section class="answer ticks {state} rv"><div class="answer-badges">{self.status_tag(tool, long=True)}{card_pill}</div>
+<p class="verdict">{e(short)}.</p><p class="plan">{e(tool['free_tier'])}</p><p class="sub">{e(sub)}</p>
 {f'<figure class="evidence"><blockquote>“{e(evidence)}”</blockquote><figcaption class="mono">Quoted from {e(pricing_host)}</figcaption></figure>' if evidence else ''}</section>
 <section class="panel pad rv"><div class="group-head"><h2>Change history</h2></div>
 {self.change_list(history) or '<p class="empty">No changes recorded since this tool was added. When the free plan changes, it shows up here.</p>'}</section>
 {vs_html}
+{guides_html}
 {self.grid(cat, alts, heading=f"Free alternatives to {tool['name']}", link=False) if alts else ''}
-<p class="note">How we check: we re-read {e(tool['name'])}'s official pricing page several times a day and compare it with this
-listing. A free plan is only shown as confirmed when it is quoted from that page.
-<a href="{self.href('/about/')}">More about how we check →</a></p>
+<p class="note">Methodology: we re-read {e(tool['name'])}'s official pricing page several times a day and compare it against this listing.
+<a href="{self.href('/about/')}">Read how verification works →</a></p>
 </div>
-<aside class="tool-side"><div class="panel pad sticky rv">
-<a class="go block" href="{e(tool['url'])}" rel="nofollow noopener">Visit {e(domain(tool['url']))} <span class="go-tile">{icon("arrow-up-right", 16, 2.5)}</span></a>
-<a class="ghost-btn" href="{e(tool['pricing_url'])}" rel="nofollow noopener">See the plans page</a>
+<aside class="tool-side"><div class="panel pad sticky ticks rv">
+<a class="cta-btn block" href="{e(tool['url'])}" rel="nofollow noopener">Visit {e(domain(tool['url']))} {icon("arrow-up-right", 14, 2.2)}</a>
+<a class="ghost-btn" href="{e(tool['pricing_url'])}" rel="nofollow noopener">See pricing page</a>
+<div class="side-actions">
+<button class="ghost-btn sm" type="button" data-copy-free data-name="{e(tool['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}">Copy free tier</button>
+<button class="ghost-btn sm" type="button" data-stack-toggle data-slug="{e(tool['slug'])}" data-name="{e(tool['name'])}" data-cat-name="{e(cat['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}" data-card="{card_attr}">+ Add to $0 Stack</button>
+</div>
 <dl class="facts">{side}</dl>
 {f'<div class="tags">{tags}</div>' if tags else ''}
-<a class="report" href="https://github.com/{repo}/issues/new?title={e(tool['name'])}%3A%20free%20plan%20changed">Something wrong? Report it</a>
 </div></aside>
 </div>"""
         faq = [{"@type": "Question", "name": f"Is {tool['name']} free?",
@@ -841,11 +1210,10 @@ listing. A free plan is only shown as confirmed when it is quoted from that page
                       {"@type": "ListItem", "position": 2, "name": cat["name"], "item": self.abs(f"/category/{cat['slug']}/")},
                       {"@type": "ListItem", "position": 3, "name": tool["name"], "item": self.abs(f"/tool/{tool['slug']}/")}]}]
         self.write(f"/tool/{tool['slug']}/", body, hero=hero, bare=True, title=f"{title} | Free Dev Tools",
-                   description=f"{answer[:150]}. Verified automatically against {tool['name']}'s plans page.",
-                   jsonld=jsonld, lastmod=(verified or st.get("checked") or "")[:10] or None)
+                   description=f"{answer[:150]}. Verified daily against {tool['name']}'s plans page.",
+                   jsonld=jsonld, lastmod=_date_str(verified or st.get("checked"))[:10] or None)
 
     def compare_pages(self) -> None:
-        """'X vs Y' free plan comparisons: facts table from data, short grounded prose from the writer."""
         cats = {c["slug"]: c for c in self.categories}
         for c in self.compares:
             a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
@@ -862,15 +1230,20 @@ listing. A free plan is only shown as confirmed when it is quoted from that page
                      + "".join(f'<tr><th scope="row">{k}</th><td>{va}</td><td>{vb}</td></tr>' for k, va, vb in rows)
                      + "</tbody></table></div>")
             cat = cats.get(c["category"])
-            crumbs = [("/", "Free Dev Tools"), ("/compare/", "Comparisons")]
-            hero = self.page_hero(f"{e(a['name'])} vs {e(b['name'])}", "Free plans compared, checked against both plans pages.",
+            crumbs = [("/", "Index"), ("/compare/", "Comparisons")]
+            hero = self.page_hero(f"{e(a['name'])} vs {e(b['name'])}", "Free plans compared against both official pricing pages.",
                                   crumbs, icon_html=f'<span class="vs-logos">{self.logo(a, "lg")}{self.logo(b, "lg")}</span>')
             more = [o for o in self.compares if o is not c and ({o["a"], o["b"]} & {c["a"], c["b"]})][:6]
             more_html = "".join(f'<li><a href="{self.href("/compare/" + o["slug"] + "/")}">{e(o["title"])}</a></li>' for o in more)
-            body = (f'<section class="panel pad rv">{table}</section>'
-                    f'<article class="prose panel pad rv">{self._content_html(c["body"])}'
-                    f'<p class="muted small">Written {e(short_date(c["date"]))} from both official pricing pages. Every number was checked '
-                    f'against those pages before publishing, and the table above stays current.</p></article>'
+            article_html, toc_html = self._with_toc(self._content_html(c["body"]))
+            prose_block = (f'<div class="article-shell has-toc">{toc_html}'
+                           f'<article class="prose panel pad rv">{article_html}'
+                           f'<p class="muted small">Written {e(_short(c["date"]))} from both official pricing pages.</p></article></div>'
+                           if toc_html else
+                           f'<article class="prose panel pad rv">{article_html}'
+                           f'<p class="muted small">Written {e(_short(c["date"]))} from both official pricing pages.</p></article>')
+            body = (f'<section class="panel pad ticks rv">{table}</section>'
+                    + prose_block
                     + (f'<section class="panel pad rv"><h2>Related comparisons</h2><ul class="link-list">{more_html}</ul></section>' if more_html else "")
                     + (f'<p class="note"><a href="{self.href("/category/" + cat["slug"] + "/")}">All free {e(cat["name"].lower())} →</a></p>' if cat else ""))
             faq = [{"@type": "Question", "name": f"Is {t['name']} free?",
@@ -881,22 +1254,59 @@ listing. A free plan is only shown as confirmed when it is quoted from that page
                                 "datePublished": c["date"], "author": self.person(),
                                 "mainEntityOfPage": self.abs(f"/compare/{c['slug']}/")},
                                {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}])
+
         groups = []
         for cat in self.categories:
             items = [c for c in self.compares if c["category"] == cat["slug"]]
             if items:
                 lis = "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in items)
-                groups.append(f'<section class="panel pad rv"><div class="group-head">{self.cat_tile(cat["slug"], "sm")}<h2>{e(cat["name"])}</h2></div><ul class="link-list">{lis}</ul></section>')
-        hero = self.page_hero("Free plan comparisons", "Two tools, side by side: limits, credit card and which to pick. "
-                                                       "Every number is checked against both official pricing pages.", ghost="vs")
-        self.write("/compare/", "".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way. New ones are added every day.</p></section>',
+                groups.append(f'<section class="panel pad rv"><div class="group-head"><h2>{e(cat["name"])}</h2></div><ul class="link-list">{lis}</ul></section>')
+        qc_cats = [c for c in self.categories if len(c["tools"]) >= 2]
+        qc_data = {
+            "cats": [
+                {"slug": c["slug"], "name": c["name"],
+                 "tools": [{"slug": t["slug"], "name": t["name"], "free": t["free_tier"],
+                            "domain": domain(t["url"]),
+                            "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown",
+                            "state": tool_state(self.st(t))}
+                           for t in c["tools"]]}
+                for c in qc_cats
+            ],
+            "pairs": {
+                **{f"{c['a']}|{c['b']}": c["slug"] for c in self.compares},
+                **{f"{c['b']}|{c['a']}": c["slug"] for c in self.compares},
+            },
+        }
+        qc_json = json.dumps(qc_data, ensure_ascii=False).replace("</", "<\\/")
+        cat_opts = "".join(f'<option value="{e(c["slug"])}">{e(c["name"])}</option>' for c in qc_cats)
+        first_tools = qc_cats[0]["tools"] if qc_cats else []
+        a_opts = "".join(f'<option value="{e(t["slug"])}"{" selected" if i == 0 else ""}>{e(t["name"])}</option>' for i, t in enumerate(first_tools))
+        b_opts = "".join(f'<option value="{e(t["slug"])}"{" selected" if i == 1 else ""}>{e(t["name"])}</option>' for i, t in enumerate(first_tools))
+        quick_compare = (
+            f'<section class="panel pad quick-compare ticks rv" id="quick-compare" aria-label="Quick compare any two tools">'
+            f'<div class="qc-head"><div><h2>Quick compare</h2>'
+            f'<p class="muted small">Pick any category and two tools to compare free-tier limits side by side.</p></div>'
+            f'<a class="qc-essay" id="qc-essay" href="#" hidden>Read full comparison {icon("arrow", 13)}</a></div>'
+            f'<div class="qc-controls">'
+            f'<select id="qc-cat" class="sort-select" aria-label="Category">{cat_opts}</select>'
+            f'<select id="qc-a" class="sort-select" aria-label="First tool">{a_opts}</select>'
+            f'<span class="qc-vs mono" aria-hidden="true">vs</span>'
+            f'<select id="qc-b" class="sort-select" aria-label="Second tool">{b_opts}</select>'
+            f'</div>'
+            f'<div class="qc-result" id="qc-result"></div>'
+            f'<script id="qc-data" type="application/json">{qc_json}</script>'
+            f'</section>'
+        ) if qc_cats else ""
+        hero = self.page_hero("Comparisons", "Side-by-side evaluations of free-tier limits, billing requirements, and trade-offs.",
+                              [("/", "Index")], art=COMPARE_ART)
+        self.write("/compare/", quick_compare + ("".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way.</p></section>'),
                    hero=hero, title="Free tier comparisons: developer tools side by side",
                    description="Side-by-side comparisons of developer tool free plans (databases, hosting, AI APIs and more), verified against each plans page.")
 
     def changes_page(self) -> None:
-        repo = self.cfg["site"]["repo"]
-        hero = self.page_hero("Changelog", "Every free plan change we have detected, newest first.")
-        body = (f'<section class="panel pad">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section>')
+        hero = self.page_hero("Changelog", "Every free plan delta detected across official pricing pages, newest first.",
+                              [("/", "Index")], art=CHANGES_ART)
+        body = (f'<section class="panel pad ticks">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section>')
         self.write("/changes/", body, hero=hero, title="Free tier changelog: what changed in free developer plans",
                    description="A live log of free plan changes, removals and corrections for developer tools.")
 
@@ -904,101 +1314,143 @@ listing. A free plan is only shown as confirmed when it is quoted from that page
         rows = []
         for g in self.graveyard:
             alts = ", ".join(e(a) for a in g.get("alternatives") or [])
-            src = f'<a href="{e(g["source"])}" rel="nofollow noopener">Source ↗</a>' if g.get("source") else ""
-            rows.append(f'<article class="grave"><time class="mono">{e(short_date(g["date"]) or g["date"])}</time>'
+            src = f'<a href="{e(g["source"])}" rel="nofollow noopener">Official notice ↗</a>' if g.get("source") else ""
+            d_str = _date_str(g.get("date"))
+            rows.append(f'<article class="grave"><time class="mono">{e(_short(d_str) or d_str)}</time>'
                         f'<div><h2>{e(g["name"])}</h2><p class="muted">{e(self.cat_names.get(g.get("category"), g.get("category", "")))}</p>'
                         f'<p>{e(g["what_happened"])} {src}</p>'
                         + (f'<p class="alts"><span class="mono">Use instead</span> {alts}</p>' if alts else "") + "</div></article>")
-        hero = self.page_hero("The Free Tier Graveyard", "Free plans that were removed, cut or shut down, with dates and free "
-                                                         "alternatives. New entries are added automatically after two independent "
-                                                         "checks on different days agree.", ghost="RIP")
-        self.write("/graveyard/", f'<section class="panel">{"".join(rows)}</section>', hero=hero,
+        hero = self.page_hero("The Free Tier Graveyard",
+                              "Free plans that were removed, cut or shut down, archived with sunset dates and free alternatives.",
+                              [("/", "Index")], art=GRAVE_HERO_ART)
+        self.write("/graveyard/", f'<section class="panel ticks">{"".join(rows)}</section>', hero=hero,
                    title="The Free Tier Graveyard: free plans that were removed",
                    description="Every developer free tier that was removed or shut down (Heroku, PlanetScale, GitHub Models and more), with dates and alternatives.")
 
+    def _with_toc(self, html_str: str) -> tuple[str, str]:
+        used: dict[str, int] = {}
+        found: list[tuple[int, str, str]] = []
+
+        def repl(m: re.Match) -> str:
+            lvl = int(m.group(1))
+            inner = m.group(2)
+            txt = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
+            base = re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-") or "section"
+            n = used.get(base, 0) + 1
+            used[base] = n
+            hid = base if n == 1 else f"{base}-{n}"
+            found.append((lvl, hid, txt))
+            return f'<h{lvl} id="{hid}">{inner}</h{lvl}>'
+
+        updated = re.sub(r"<h([234])>(.*?)</h\1>", repl, html_str, flags=re.S)
+        h2s = [item for item in found if item[0] == 2]
+        h3s = [item for item in found if item[0] == 3]
+        toc_items = h2s if len(h2s) >= 2 else h3s if len(h3s) >= 2 else []
+        if len(toc_items) < 2:
+            return updated, ""
+        lis = "".join(f'<li><a href="#{hid}">{e(txt)}</a></li>' for _, hid, txt in toc_items)
+        toc = (f'<aside class="toc-wrap"><nav class="toc ticks" aria-label="On this page">'
+               f'<p class="toc-title mono">On this page</p><ol>{lis}</ol></nav></aside>')
+        return updated, toc
+
     def blog(self) -> None:
-        items = "".join(f'<li><time class="mono">{e(p["date"])}</time><span><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a>'
-                        f'<small>{e(p["description"])}</small></span></li>' for p in self.posts)
-        hero = self.page_hero("Blog", "Weekly reports on what changed in free developer plans.")
-        self.write("/blog/", f'<section class="panel pad"><ul class="feed">{items or "<li class=empty>The first weekly report is on its way.</li>"}</ul></section>',
-                   hero=hero, title="Blog: weekly free developer tools reports", description="Weekly reports on free tier changes.")
+        rows = []
         for p in self.posts:
-            hero = self.page_hero(e(p["title"]), f'{e(short_date(p["date"]))} · by <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>',
-                                  [("/blog/", "Blog")])
-            body = f'<article class="prose panel pad">{self._content_html(p["body"])}</article>'
-            self.write(f"/blog/{p['slug']}/", body, hero=hero, title=f"{p['title']} | Free Dev Tools", description=p["description"],
+            pk = p.get("kind", "guide")
+            label, _ = POST_KINDS.get(pk, ("Guide", "green"))
+            group = "weekly" if pk in ("weekly", "report") else "deep-dive" if pk == "deep-dive" else "guides"
+            mins = self.read_time(p["body"])
+            tags_html = "".join(f'<span class="tag">{e(t)}</span>' for t in (p.get("tags") or [])[:4])
+            rows.append(self._writing_row(
+                {"kind": label, "title": p["title"], "dek": p["description"] or _two_sentences(p["body"]),
+                 "url": f"/blog/{p['slug']}/", "date": p["date"], "mins": mins},
+                _post_diagram(p),
+                extra_attrs=f' data-blog-kind="{group}"',
+                tags_html=tags_html,
+            ))
+        tabs = ('<div class="blog-tabs" role="group" aria-label="Filter writing">'
+                '<button type="button" class="f-chip on" data-blog-filter="all" aria-pressed="true">All</button>'
+                '<button type="button" class="f-chip" data-blog-filter="guides" aria-pressed="false">Guides</button>'
+                '<button type="button" class="f-chip" data-blog-filter="deep-dive" aria-pressed="false">Deep Dives</button>'
+                '<button type="button" class="f-chip" data-blog-filter="weekly" aria-pressed="false">Weekly</button>'
+                '</div>')
+        hero = self.page_hero("Writing",
+                              "Technical benchmarks, $0 stack architectures, database quota audits, and weekly change reports.",
+                              [("/", "Index")], art=BLOG_ART)
+        content = (tabs + f'<div class="writing-list">{"".join(rows)}</div>'
+                   if rows else '<section class="panel pad"><p class="empty">The first guides and weekly reports are on their way.</p></section>')
+        self.write("/blog/", content, hero=hero,
+                   title="Writing: free developer stacks, limits & weekly reports",
+                   description="Practical guides on $0 developer stacks, free database limits, and weekly reports on free-tier changes.")
+        for p in self.posts:
+            pk = p.get("kind", "guide")
+            label, _ = POST_KINDS.get(pk, ("Guide", "green"))
+            mins = self.read_time(p["body"])
+            when = _short(p["date"]) or p["date"]
+            tags_html = "".join(f'<span class="tag">{e(t)}</span>' for t in p.get("tags") or [])
+            extra = f'<div class="post-meta-row"><span class="w-kind mono">{e(label)}</span>' + (f'<div class="tags">{tags_html}</div>' if tags_html else '') + '</div>'
+            hero = self.page_hero(
+                e(p["title"]),
+                f'{e(when)} · {mins} min read · by <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>',
+                [("/", "Index"), ("/blog/", "Writing")],
+                extra=extra,
+            )
+            more_posts = [o for o in self.posts if o["slug"] != p["slug"]][:3]
+            more_html = (f'<section class="panel pad rv"><h2>More from Writing</h2><ul class="link-list">'
+                         + "".join(f'<li><a href="{self.href("/blog/" + o["slug"] + "/")}">{e(o["title"])}</a></li>' for o in more_posts)
+                         + f'</ul><p class="note"><a href="{self.href("/blog/")}">All posts →</a> · <a href="{self.href("/reads/")}">All reads →</a></p></section>') if more_posts else ""
+            article_html, toc_html = self._with_toc(self._content_html(p["body"]))
+            shell_cls = "article-shell has-toc" if toc_html else "article-shell"
+            wrap_cls = "wrap page article-page" if toc_html else "wrap page narrow"
+            body = (f'<div class="{wrap_cls}"><div class="{shell_cls}">{toc_html}'
+                    f'<article class="prose panel pad ticks rv">{article_html}</article></div>{more_html}</div>')
+            self.write(f"/blog/{p['slug']}/", body, hero=hero, bare=True, title=f"{p['title']} | Free Dev Tools",
+                       description=p["description"] or plain(p["body"])[:155],
                        jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
                                 "datePublished": p["date"], "author": self.person(),
-                                "mainEntityOfPage": self.abs(f"/blog/{p['slug']}/")}], lastmod=p["date"])
+                                "mainEntityOfPage": self.abs(f"/blog/{p['slug']}/")}], lastmod=p["date"] or None)
 
     def about(self) -> None:
         a, site = self.author, self.cfg["site"]
         links = "".join(f'<a class="chip" href="{e(u)}" rel="me">{e(u.split("//")[1].split("/")[0].removeprefix("www."))}</a>'
                         for u in a.get("same_as", []))
-        hero = self.page_hero("About Free Dev Tools", e(site["description"]))
-        body = f"""<article class="prose panel pad">
-<h2>Who maintains it</h2>
+        hero = self.page_hero("Methodology &amp; Standards", e(site["description"]), [("/", "Index")], art=ABOUT_ART)
+        body = f"""<article class="prose panel pad ticks">
+<h2>Editorial stewardship</h2>
 <p><strong>{e(a['name'])}</strong>. {e(' '.join(a.get('bio', '').split()))}</p>
-<div class="chips left">{links}</div>
-<h2>How we check</h2>
+<div class="chips">{links}</div>
+<h2>How verification works</h2>
 <ol>
-<li>Every tool's official pricing page is re-read {self.checks_per_day} times a day. We never rely on reviews or old blog posts.</li>
-<li>A free plan is only shown as confirmed when it can be quoted, word for word, from that page.</li>
-<li>When a plan changes, the listing is updated and the change appears in the <a href="{self.href('/changes/')}">changelog</a>.</li>
-<li>A free plan is only marked gone after two checks on different days agree. Then it moves to the <a href="{self.href('/graveyard/')}">Graveyard</a>.</li>
-<li>A site that is slow or blocks automated visits is never marked dead. Only repeated "page not found" errors count.</li>
+<li>Every tool's official pricing page is re-read {self.checks_per_day} times a day. Listings never rely on third-party reviews or stale blog posts.</li>
+<li>A free plan is only marked as verified when the key limit can be quoted, word for word, directly from that official pricing page.</li>
+<li>When a plan changes, the listing is updated and logged in the <a href="{self.href('/changes/')}">changelog</a>.</li>
+<li>A free plan is only retired after two independent checks on different days agree. Then it moves to the <a href="{self.href('/graveyard/')}">Graveyard</a>.</li>
+<li>A site that is slow or temporarily returns an error is never marked dead. Only repeated “page not found” responses across separate days count.</li>
 </ol>
-<h2>What we write</h2>
-<p>Alongside the list we publish <a href="{self.href('/reads/')}">reads</a>: side-by-side comparisons and category guides. Every number in
-them is checked against the official pricing pages before it goes live.</p>
+<h2>What we publish</h2>
+<p>Alongside the directory we publish <a href="{self.href('/blog/')}">writing</a> and <a href="{self.href('/reads/')}">reads</a>: side-by-side comparisons, practical guides, and category breakdowns. Every number is checked against official pricing pages before publication.</p>
 <h2>Independent and free</h2>
-<p>No sponsored listings, no affiliate links, no sign-up. A tool is listed because its free plan is real and useful.</p>
-<h2>Use the data</h2>
-<p>The list is open data under CC BY 4.0, available as <a href="{self.href('/api/')}">JSON</a> and on
-<a href="https://github.com/{site['repo']}">GitHub</a>. Please credit “Free Dev Tools by {e(a['name'])}” with a link.</p>
+<p>No sponsored listings, no affiliate links, no sign-up wall. A tool is listed because its free plan is real and useful.</p>
 </article>"""
-        self.write("/about/", body, hero=hero, title=f"About Free Dev Tools and {a['name']}",
-                   description=f"Free Dev Tools is built and maintained by {a['name']}. How the daily verification works.",
+        self.write("/about/", body, hero=hero, title=f"Methodology & About Free Dev Tools ({a['name']})",
+                   description=f"Free Dev Tools is built and maintained by {a['name']}. How daily pricing verification works.",
                    jsonld=[{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": self.person()}])
 
-    def api(self) -> None:
-        api_dir = OUT / "api"
-        api_dir.mkdir(parents=True, exist_ok=True)
-        tools = []
-        for c in self.categories:
-            for t in c["tools"]:
-                st = self.st(t)
-                tools.append({k: t.get(k) for k in ("slug", "name", "url", "pricing_url", "description", "free_tier",
-                                                     "card_required", "tags", "category")} |
-                             {"status": tool_state(st), "verified_at": st.get("verified"), "checked_at": st.get("checked"),
-                              "page": self.abs(f"/tool/{t['slug']}/")})
-        meta = {"name": self.cfg["site"]["name"], "author": self.author["name"], "license": "CC BY 4.0",
-                "generated_at": self.now.strftime("%Y-%m-%dT%H:%M:%SZ"), "source": f"https://github.com/{self.cfg['site']['repo']}"}
-        (api_dir / "tools.json").write_text(json.dumps({"meta": meta, "tools": tools}, ensure_ascii=False, indent=1))
-        (api_dir / "changes.json").write_text(json.dumps({"meta": meta, "changes": self.changes[::-1][:1000]}, ensure_ascii=False))
-        (api_dir / "graveyard.json").write_text(json.dumps({"meta": meta, "graveyard": self.graveyard}, ensure_ascii=False, indent=1))
-        week = [c for c in self.changes if parse_iso(c.get("time")) and (self.now - parse_iso(c["time"])).days < 7]
+    def search_index(self) -> None:
         index = {"tools": [{"n": t["name"], "u": f"/tool/{t['slug']}/", "d": domain(t["url"]), "c": self.cat_names.get(t["category"], ""),
                             "cc": self.cat_color.get(t["category"], "green"), "f": t["free_tier"][:120],
-                            "v": tool_state(self.st(t)) == "verified", "k": " ".join(t.get("tags", []))} for t in self.tools],
+                            "v": tool_state(self.st(t)) == "verified",
+                            "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown",
+                            "k": " ".join(t.get("tags", []))} for t in self.tools],
                  "cats": [{"n": c["name"], "u": f"/category/{c['slug']}/", "cc": self.cat_color[c["slug"]], "i": cat_icon(c["slug"]),
                            "count": len(c["tools"])} for c in self.categories],
-                 "pages": [{"n": n, "u": u} for n, u in [("Reads", "/reads/"), ("Graveyard", "/graveyard/"), ("Comparisons", "/compare/"), ("Changelog", "/changes/"), ("JSON API", "/api/"),
-                                                          ("About and method", "/about/"), ("Weekly reports", "/blog/")]]}
+                 "posts": [{"n": p["title"], "u": f"/blog/{p['slug']}/", "d": (p["description"] or plain(p["body"]))[:140],
+                            "k": " ".join(p.get("tags", [])), "kind": p.get("kind", "guide"), "date": p["date"]} for p in self.posts],
+                 "compares": [{"n": c["title"], "u": f"/compare/{c['slug']}/", "d": c["description"][:140],
+                               "cc": self.cat_color.get(c["category"], "green")} for c in self.compares],
+                 "pages": [{"n": n, "u": u} for n, u in [("Reads", "/reads/"), ("Graveyard", "/graveyard/"), ("Comparisons", "/compare/"), ("Changelog", "/changes/"),
+                                                          ("Methodology", "/about/"), ("Writing", "/blog/")]]}
         (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
-        (api_dir / "stats.json").write_text(json.dumps({"meta": meta, **self.stats, "graveyard": len(self.graveyard),
-                                                        "changes_7d": len(week)}, indent=1))
-        hero = self.page_hero("JSON API", "Free, no key, static JSON refreshed every hour. License: CC BY 4.0.", ghost="{ }")
-        body = f"""<section class="panel pad prose">
-<ul class="endpoints">
-<li><a href="{self.href('/api/tools.json')}"><code>/api/tools.json</code></a> Every tool with its free plan and verification status</li>
-<li><a href="{self.href('/api/changes.json')}"><code>/api/changes.json</code></a> The latest 1,000 detected changes</li>
-<li><a href="{self.href('/api/graveyard.json')}"><code>/api/graveyard.json</code></a> Removed free tiers</li>
-<li><a href="{self.href('/api/stats.json')}"><code>/api/stats.json</code></a> Summary numbers</li>
-</ul>
-<pre><code>curl {self.abs('/api/stats.json')}</code></pre></section>"""
-        self.write("/api/", body, hero=hero, title="Free Dev Tools JSON API",
-                   description="Free JSON API with every free developer tool and its verification status.")
 
     def feed(self) -> None:
         items = []
@@ -1009,14 +1461,17 @@ them is checked against the official pricing pages before it goes live.</p>
             items.append((c["date"], c["title"], self.abs(f"/compare/{c['slug']}/"), c["description"]))
         for ev in self.changes[::-1][:40]:
             if ev["type"] in ("removed", "reduced", "improved", "flagged", "added"):
-                link = self.abs(f"/tool/{ev['slug']}/")
+                path = "/graveyard/" if ev["type"] == "removed" or ev["slug"] not in self.by_slug else f"/tool/{ev['slug']}/"
+                link = self.abs(path)
                 desc = ev.get("new") or ev.get("evidence") or ""
                 items.append((ev["time"], f"{ev['name']}: {EVENT_LABELS[ev['type']]}", link + f"#{ev['time']}", desc))
         items.sort(key=lambda i: i[0], reverse=True)
 
         def rfc(value):
-            dt = parse_iso(value if "T" in value else value + "T08:00:00Z") or self.now
+            v = _date_str(value)
+            dt = parse_iso(v if "T" in v else (v + "T08:00:00Z" if v else "")) or self.now
             return format_datetime(dt)
+
         xml_items = "".join(f"<item><title>{e(t)}</title><link>{e(l)}</link><guid>{e(l)}</guid>"
                             f"<pubDate>{rfc(d)}</pubDate><description>{e(desc)}</description></item>"
                             for d, t, l, desc in items[:50])
@@ -1031,14 +1486,14 @@ them is checked against the official pricing pages before it goes live.</p>
         (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
                                          f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
         (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {self.abs('/sitemap.xml')}\n")
-        gfile = self.cfg.get("seo", {}).get("google_verification_file")  # e.g. google1234abcd.html from Search Console
+        gfile = self.cfg.get("seo", {}).get("google_verification_file")
         if gfile:
             (OUT / gfile).write_text(f"google-site-verification: {gfile}")
         key = self.cfg.get("seo", {}).get("indexnow_key")
         if key:
             (OUT / f"{key}.txt").write_text(key)
         (OUT / ".nojekyll").write_text("")
-        self.write("/404.html", f'<section class="panel pad"><p>Try the <a href="{self.href("/")}">full list of free tools</a>.</p></section>',
+        self.write("/404.html", f'<section class="panel pad"><p>Try the <a href="{self.href("/")}">full index of free tools</a>.</p></section>',
                    hero=self.page_hero("Page not found"), title="Not found | Free Dev Tools", description="Page not found.",
                    noindex=True)
 
@@ -1059,7 +1514,7 @@ them is checked against the official pricing pages before it goes live.</p>
         self.compare_pages()
         self.reads_page()
         self.about()
-        self.api()
+        self.search_index()
         self.feed()
         self.seo_files()
         return len(self.pages)

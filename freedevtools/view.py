@@ -1,7 +1,7 @@
 """Shared presentation helpers used by both the README and the website."""
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import date, datetime
 
 from .catalog import now_utc, parse_iso
 
@@ -29,16 +29,28 @@ STATE_LABEL = {
 }
 
 
-def short_date(value: str | None) -> str:
-    dt = parse_iso(value) if value and "T" in value else (
-        datetime.strptime(value, "%Y-%m-%d") if value else None)
-    return dt.strftime("%b %-d, %Y") if dt else ""
+def short_date(value: str | date | datetime | None) -> str:
+    if not value:
+        return ""
+    if isinstance(value, (datetime, date)):
+        dt = value
+    elif isinstance(value, str):
+        if "T" in value:
+            dt = parse_iso(value)
+        else:
+            try:
+                dt = datetime.strptime(value, "%Y-%m-%d")
+            except ValueError:
+                dt = None
+    else:
+        dt = None
+    return f"{dt.strftime('%b')} {dt.day}, {dt.year}" if dt else ""
 
 
 def stamp(value: str | None) -> str:
     """Absolute UTC time for static pages (relative times would go stale between builds)."""
     dt = parse_iso(value)
-    return dt.strftime("%b %-d, %Y %H:%M UTC") if dt else "not yet"
+    return f"{dt.strftime('%b')} {dt.day}, {dt.year} {dt.strftime('%H:%M UTC')}" if dt else "not yet"
 
 
 def ago(value: str | None) -> str:

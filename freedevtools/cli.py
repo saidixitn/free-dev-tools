@@ -10,6 +10,7 @@ import urllib.request
 from . import content, readme
 from .ai import AI
 from .catalog import ROOT, load_catalog, load_changes, load_config, load_status, save_status, validate
+from .markdown import split_front_matter
 from .watch import Run
 
 
@@ -33,14 +34,21 @@ def cmd_run(args) -> int:
     ai = AI(cfg["ai"]["max_calls_per_run"], cfg["ai"]["max_calls_per_day"], enabled=not args.no_ai)
     run = Run(categories, status, cfg, ai, dry_run=args.dry_run)
 
-    shards = cfg["checks"]["shards"]
+    shards = max(1, int(cfg["checks"]["shards"]))
     if args.shard == "all":
         shard = None
     elif args.shard == "auto":
-        every = int(cfg["checks"].get("every_hours", 24 // shards))
+        every = max(1, int(cfg["checks"].get("every_hours", max(1, 24 // shards))))
         shard = (run.now.hour // every) % shards  # consecutive runs take consecutive shards
     else:
-        shard = int(args.shard) % shards
+        try:
+            shard = int(args.shard)
+        except ValueError:
+            print(f"✗ Invalid --shard value {args.shard!r}: expected 'auto', 'all', or 0-{shards - 1}", file=sys.stderr)
+            return 2
+        if not 0 <= shard < shards:
+            print(f"✗ Invalid --shard value {shard}: expected 0-{shards - 1}", file=sys.stderr)
+            return 2
     tools = run.select(shard, args.limit)
     providers = [p["name"] for p in ai.configured()] or ["none (template mode)"]
     print(f"▶ Checking {len(tools)} tools (shard {'all' if shard is None else f'{shard + 1}/{shards}'}), "
@@ -53,8 +61,8 @@ def cmd_run(args) -> int:
     if not args.dry_run:
         save_status(status)
     written = [] if args.dry_run else content.run(categories, status, ai, run.now, int(cfg.get("content", {}).get("compares_per_day", 8)))
-    ai.save_usage()
     if not args.dry_run:
+        ai.save_usage()
         readme.write(load_catalog(), status, cfg)
 
     c = run.counts
@@ -73,7 +81,8 @@ def cmd_run(args) -> int:
     if written:
         msg += f", wrote {len(written)} post{'s' if len(written) != 1 else ''}"
     details = [f"- {ev['type']}: {ev['name']}" for ev in events[:20]] + [f"- wrote: {t}" for t in written]
-    (ROOT / ".commit-msg").write_text(msg + "\n\n" + "\n".join(details) + "\n")
+    if not args.dry_run:
+        (ROOT / ".commit-msg").write_text(msg + "\n\n" + "\n".join(details) + "\n")
     return 0
 
 
@@ -96,7 +105,23 @@ def cmd_indexnow(_args) -> int:
         return 0
     url = cfg["site"]["url"].rstrip("/")
     last_run = load_status().get("meta", {}).get("last_run")
-    changed = {f"{url}/tool/{e['slug']}/" for e in load_changes() if e.get("time") == last_run}
+    changed: set[str] = set()
+    if last_run:
+        for ev in load_changes():
+            if ev.get("time") != last_run:
+                continue
+            if ev.get("type") == "removed":
+                changed.add(f"{url}/graveyard/")
+            elif ev.get("slug"):
+                changed.add(f"{url}/tool/{ev['slug']}/")
+        run_date = str(last_run)[:10]
+        for folder, prefix in ((content.COMPARE, "compare"), (content.BLOG, "blog")):
+            if not folder.exists():
+                continue
+            for path in folder.glob("*.md"):
+                meta, _ = split_front_matter(path.read_text())
+                if str(meta.get("date", "")) == run_date:
+                    changed.add(f"{url}/{prefix}/{path.stem}/")
     urls = sorted(changed | {f"{url}/", f"{url}/changes/"})
     host = url.split("/")[2]
     payload = {"host": host, "key": key, "keyLocation": f"{url}/{key}.txt", "urlList": urls}

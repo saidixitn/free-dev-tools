@@ -7,6 +7,7 @@ If nothing is available, callers fall back to templates, so a run never fails be
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import re
@@ -44,7 +45,7 @@ def _request(url: str, key: str | None, payload: dict | None = None, timeout: in
     if key:
         headers["Authorization"] = f"Bearer {key}"
     if "openrouter.ai" in url:
-        headers["HTTP-Referer"] = "https://github.com/saidixitn/free-dev-tools"
+        headers["HTTP-Referer"] = "https://saidixitn.github.io/free-dev-tools"
         headers["X-Title"] = "Free Dev Tools"
     data = json.dumps(payload).encode() if payload is not None else None
     req = urllib.request.Request(url, data=data, headers=headers, method="POST" if data else "GET")
@@ -154,7 +155,7 @@ class AI:
                     chosen.extend(hits[:1])
                     if len(chosen) >= 2:
                         break
-        except (urllib.error.URLError, TimeoutError, ValueError, KeyError) as exc:
+        except (urllib.error.URLError, TimeoutError, ValueError, KeyError, http.client.HTTPException, OSError) as exc:
             self.log.append(f"{name}: model list failed ({exc})")
         self.models[name] = chosen or list(p["fallback"])
         return self.models[name]
@@ -176,11 +177,14 @@ class AI:
             for model in self._models_for(p):
                 if self.remaining() <= 0:
                     return None, None
-                payload = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 1500),
+                is_reasoning = any(k in model.lower() for k in ("gpt-oss", "qwen3", "deepseek-r1", "thinking", "reasoner"))
+                # Reasoning models spend tokens thinking before emitting output; floor at 1500 only for them.
+                effective_max_tokens = max(max_tokens, 1500) if is_reasoning else max_tokens
+                payload = {"model": model, "temperature": 0.2, "max_tokens": effective_max_tokens,
                            "messages": [{"role": "system", "content": system},
                                         {"role": "user", "content": user}]}
                 extras = {}
-                if "gpt-oss" in model or p["name"] == "groq":
+                if is_reasoning or p["name"] == "groq":
                     extras["reasoning_effort"] = "low"  # reasoning models otherwise spend the budget thinking
                 if want_json and p["name"] in ("groq", "gemini", "mistral", "openrouter"):
                     extras["response_format"] = {"type": "json_object"}
@@ -191,15 +195,18 @@ class AI:
                     except urllib.error.HTTPError as exc:
                         if exc.code != 400 or not extras or self.remaining() <= 0:
                             raise
+                        exc.close()
                         self._count(p["name"])  # model rejected an optional parameter: retry plain
                         data = _request(self._base(p) + "/chat/completions", os.environ[p["key_env"]], payload)
                 except urllib.error.HTTPError as exc:
-                    self.log.append(f"{p['name']}/{model}: HTTP {exc.code}")
-                    if exc.code in (401, 402, 403, 429):
+                    with exc:
+                        code = exc.code
+                    self.log.append(f"{p['name']}/{model}: HTTP {code}")
+                    if code in (401, 402, 403, 429):
                         self.exhausted.add(p["name"])
                         break
                     continue
-                except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, OSError) as exc:
+                except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, http.client.HTTPException, OSError) as exc:
                     self.log.append(f"{p['name']}/{model}: {type(exc).__name__}")
                     continue
                 try:

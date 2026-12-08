@@ -68,10 +68,11 @@ def load_catalog() -> list[dict]:
         tools = []
         for raw in doc.get("tools") or []:
             tool = dict(raw)
-            tool["slug"] = slugify(tool.get("name", ""))
+            tool["slug"] = slugify(tool.get("name") or "")
             tool["category"] = cat.get("slug")
-            tool.setdefault("pricing_url", tool.get("url"))
-            tool.setdefault("tags", [])
+            tool["pricing_url"] = tool.get("pricing_url") or tool.get("url")
+            if tool.get("tags") is None:
+                tool["tags"] = []
             tool.setdefault("card_required", None)
             tools.append(tool)
         cat["tools"] = tools
@@ -106,19 +107,31 @@ def validate(categories: list[dict]) -> list[str]:
             for key in REQUIRED:
                 if not tool.get(key):
                     problems.append(f"{label}: missing '{key}'")
+            slug = tool["slug"] if "slug" in tool else slugify(tool.get("name") or "")
+            if not slug:
+                problems.append(f"{label}: name produces an empty slug")
             for key in ("url", "pricing_url"):
-                value = tool.get(key) or ""
-                if value and not value.startswith("https://"):
+                value = tool.get(key)
+                if not value:
+                    if key == "pricing_url":
+                        problems.append(f"{label}: missing 'pricing_url'")
+                elif not isinstance(value, str) or not value.startswith("https://"):
                     problems.append(f"{label}: {key} must start with https://")
             if tool.get("card_required") not in (True, False, None):
                 problems.append(f"{label}: card_required must be true, false or empty")
-            if len(tool.get("description", "")) > 200:
+            tags = tool.get("tags")
+            if tags is not None and (not isinstance(tags, list) or not all(isinstance(t, str) for t in tags)):
+                problems.append(f"{label}: tags must be a list of strings")
+            desc = tool.get("description")
+            if isinstance(desc, str) and len(desc) > 200:
                 problems.append(f"{label}: description is longer than 200 characters")
-            if len(tool.get("free_tier", "")) > 300:
+            ft = tool.get("free_tier")
+            if isinstance(ft, str) and len(ft) > 300:
                 problems.append(f"{label}: free_tier is longer than 300 characters")
-            if tool["slug"] in seen_slugs:
-                problems.append(f"{label}: duplicate tool (also in {seen_slugs[tool['slug']]})")
-            seen_slugs[tool["slug"]] = where
+            if slug:
+                if slug in seen_slugs:
+                    problems.append(f"{label}: duplicate tool (also in {seen_slugs[slug]})")
+                seen_slugs[slug] = where
     return problems
 
 
