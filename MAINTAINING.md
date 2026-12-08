@@ -1,5 +1,7 @@
 # Maintaining Free Dev Tools
 
+For the step-by-step owner checklist with all links, see [SETUP.md](SETUP.md).
+
 The project runs itself. This page covers the one-time setup and the rules that keep it at $0.
 
 ## One-time setup

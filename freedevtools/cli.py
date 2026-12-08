@@ -114,7 +114,24 @@ def cmd_submit(_args) -> int:
     return main()
 
 
+def load_dotenv() -> None:
+    """Read KEY=value lines from .env for local runs. Real environment variables win."""
+    import os
+    path = ROOT / ".env"
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        value = value.strip().strip('"').strip("'")
+        if value and key.strip() not in os.environ:
+            os.environ[key.strip()] = value
+
+
 def main(argv: list[str] | None = None) -> int:
+    load_dotenv()
     parser = argparse.ArgumentParser(prog="freedevtools", description="Free Dev Tools: verify, write, build.")
     sub = parser.add_subparsers(dest="command", required=True)
     run = sub.add_parser("run", help="check links and free plans, write content, update README")

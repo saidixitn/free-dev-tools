@@ -4,3 +4,4 @@ __pycache__/
 site/
 .commit-msg
 .DS_Store
+.env
