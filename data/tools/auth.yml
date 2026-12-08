@@ -8,7 +8,7 @@ tools:
   url: "https://clerk.com"
   pricing_url: "https://clerk.com/pricing"
   description: Drop-in authentication and user management with prebuilt UI components.
-  free_tier: Free for first 50,000 monthly retained users and 100 monthly retained orgs
+  free_tier: Free plan with a large monthly active user allowance, social logins and prebuilt components.
   card_required: false
   tags:
   - react

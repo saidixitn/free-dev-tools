@@ -35,7 +35,7 @@ tools:
   url: "https://ably.com"
   pricing_url: "https://ably.com/pricing"
   description: Realtime pub/sub messaging, presence and chat infrastructure.
-  free_tier: Free plan offering $0 with 1K monthly active users (MAUs) and community & email support (best effort).
+  free_tier: Free plan with millions of messages per month and a concurrent connection limit.
   card_required: false
   tags:
   - websockets
@@ -91,7 +91,7 @@ tools:
   url: "https://www.algolia.com"
   pricing_url: "https://www.algolia.com/pricing"
   description: Hosted search and discovery API.
-  free_tier: "Build for free: 10,000 search requests/month, 5,000 recommendation requests/month, 5,000 crawls/month, and 1 GB index size limit."
+  free_tier: "Build plan: 10,000 search requests and up to 1 million records per month."
   card_required: false
   tags:
   - search

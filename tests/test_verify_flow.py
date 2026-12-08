@@ -63,7 +63,7 @@ class VerifyFlowTests(unittest.TestCase):
     def test_correction_before_verification_is_a_data_fix(self):
         run, tool = make_run([("groq", {"verdict": "outdated", "direction": "worse",
                                         "evidence": "Limit of 2 active projects.", "confidence": 0.9,
-                                        "free_tier": "2 active projects with a 500 MB database and 50,000 monthly active users."})])
+                                        "free_tier": "2 active projects with a 500 MB database and 50,000 monthly active users; perfect for passion projects and simple apps."}), ("gemini", {"supported": True, "evidence": "500 MB database size"})])
         run.verify([self.fetched(tool)])
         self.assertEqual([e["type"] for e in run.events], ["corrected"])
         self.assertTrue(run.status["tools"]["supabase"].get("verified"))
@@ -73,10 +73,43 @@ class VerifyFlowTests(unittest.TestCase):
                                          "audit": {"time": "2026-01-01T00:00:00Z"}}}, "meta": {}}
         run, tool = make_run([("groq", {"verdict": "outdated", "direction": "worse",
                                         "evidence": "Limit of 2 active projects.", "confidence": 0.9,
-                                        "free_tier": "2 active projects with a 500 MB database and 50,000 monthly active users."})],
+                                        "free_tier": "2 active projects with a 500 MB database and 50,000 monthly active users; perfect for passion projects and simple apps."}), ("gemini", {"supported": True, "evidence": "500 MB database size"})],
                              status)
         run.verify([self.fetched(tool, changed=True)])
         self.assertEqual([e["type"] for e in run.events], ["reduced"])
+
+    def _outdated(self, free_tier, evidence="Limit of 2 active projects."):
+        return ("groq", {"verdict": "outdated", "direction": "worse", "evidence": evidence, "confidence": 0.9,
+                         "free_tier": free_tier})
+
+    def test_correction_with_invented_number_is_rejected(self):
+        run, tool = make_run([self._outdated("3 active projects with a 500 MB database and 50,000 monthly active users; "
+                                             "perfect for passion projects and simple apps.")])
+        run.verify([self.fetched(tool)])
+        self.assertEqual(run.events, [])
+        self.assertEqual(run.status["tools"]["supabase"]["audit"]["rejected"], "number not on page")
+
+    def test_correction_that_drops_detail_is_rejected(self):
+        run, tool = make_run([self._outdated("Free plan for passion projects.")])
+        run.verify([self.fetched(tool)])
+        self.assertEqual(run.events, [])
+        self.assertIn(run.status["tools"]["supabase"]["audit"]["rejected"], ("length", "lost detail"))
+
+    def test_correction_needs_second_opinion(self):
+        run, tool = make_run([self._outdated("2 active projects with a 500 MB database and 50,000 monthly active users; "
+                                             "perfect for passion projects and simple apps."),
+                              ("gemini", {"supported": False, "evidence": "Pro $25/month", "problem": "paid plan"})])
+        run.verify([self.fetched(tool)])
+        self.assertEqual(run.events, [])
+        self.assertEqual(run.status["tools"]["supabase"]["audit"]["rejected"], "second opinion disagreed")
+        self.assertEqual(run.ai.seen_avoid[1], {"groq"})
+
+    def test_open_source_tools_are_not_flagged(self):
+        run, tool = make_run([("groq", {"verdict": "no_free_tier", "evidence": "Pro $25/month", "confidence": 0.95})])
+        tool["free_tier"] = "Open source (MIT) and free to self-host."
+        run.verify([self.fetched(tool)])
+        self.assertNotIn("flag", run.status["tools"]["supabase"])
+        self.assertEqual(run.events, [])
 
     def test_removal_needs_two_days(self):
         no_plan = {"verdict": "no_free_tier", "evidence": "Pro $25/month", "confidence": 0.9}

@@ -35,7 +35,7 @@ tools:
   url: "https://www.chromatic.com"
   pricing_url: "https://www.chromatic.com/pricing"
   description: Visual testing and review for Storybook from the Storybook team.
-  free_tier: Free plan with unlimited projects and users
+  free_tier: Free plan with 5,000 snapshots per month.
   card_required: false
   tags:
   - visual-testing

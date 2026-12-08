@@ -36,7 +36,7 @@ PROVIDERS = [
 ]
 
 BAD_MODEL_WORDS = ("tts", "image", "audio", "live", "embedding", "vision", "guard", "whisper", "native-audio",
-                   "computer-use", "robotics")
+                   "computer-use", "robotics", "omni", "nano-banana")
 
 
 def _request(url: str, key: str | None, payload: dict | None = None, timeout: int = TIMEOUT) -> dict:
@@ -176,12 +176,23 @@ class AI:
             for model in self._models_for(p):
                 if self.remaining() <= 0:
                     return None, None
-                payload = {"model": model, "temperature": 0.2, "max_tokens": max_tokens,
+                payload = {"model": model, "temperature": 0.2, "max_tokens": max(max_tokens, 1500),
                            "messages": [{"role": "system", "content": system},
                                         {"role": "user", "content": user}]}
+                extras = {}
+                if "gpt-oss" in model or p["name"] == "groq":
+                    extras["reasoning_effort"] = "low"  # reasoning models otherwise spend the budget thinking
+                if want_json and p["name"] in ("groq", "gemini", "mistral", "openrouter"):
+                    extras["response_format"] = {"type": "json_object"}
                 self._count(p["name"])
                 try:
-                    data = _request(self._base(p) + "/chat/completions", os.environ[p["key_env"]], payload)
+                    try:
+                        data = _request(self._base(p) + "/chat/completions", os.environ[p["key_env"]], payload | extras)
+                    except urllib.error.HTTPError as exc:
+                        if exc.code != 400 or not extras or self.remaining() <= 0:
+                            raise
+                        self._count(p["name"])  # model rejected an optional parameter: retry plain
+                        data = _request(self._base(p) + "/chat/completions", os.environ[p["key_env"]], payload)
                 except urllib.error.HTTPError as exc:
                     self.log.append(f"{p['name']}/{model}: HTTP {exc.code}")
                     if exc.code in (401, 402, 403, 429):
