@@ -786,3 +786,47 @@
   });
   window.addEventListener('pageshow', () => bar && bar.classList.remove('go'));
 })();
+
+/* Oui Will-style layer: intro once per session, header hide/solid, live clocks, media reveal */
+(() => {
+  const d = document.documentElement;
+  try { if (sessionStorage.getItem('ow-seen')) d.classList.add('ow-seen'); else sessionStorage.setItem('ow-seen', '1'); } catch (e) {}
+  const bar = document.querySelector('.topbar');
+  if (bar) {
+    let last = 0;
+    const onScroll = () => {
+      const y = scrollY;
+      bar.classList.toggle('ow-hide', y > 120 && y > last);
+      bar.classList.toggle('ow-solid', y > innerHeight * .8);
+      last = y;
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  }
+  const clocks = [...document.querySelectorAll('.ow-clock')];
+  if (clocks.length) {
+    const set = (c, h, m, sec) => {
+      c.querySelector('.h').style.transform = `rotate(${(h % 12) * 30 + m * .5}deg)`;
+      c.querySelector('.m').style.transform = `rotate(${m * 6 + sec * .1}deg)`;
+      c.querySelector('.s').style.transform = `rotate(${sec * 6}deg)`;
+    };
+    const tick = () => {
+      const n = new Date();
+      clocks.forEach(c => {
+        if (c.dataset.clock === 'next') {
+          const min = +c.dataset.minute || 0;
+          let left = (min - n.getUTCMinutes() + 60) % 60 * 60 - n.getUTCSeconds();
+          if (left <= 0) left += 3600;
+          const mm = Math.floor(left / 60), ss = left % 60;
+          set(c, 0, mm, ss);
+          c.querySelector('[data-next]').textContent = `in ${mm}:${String(ss).padStart(2, '0')}`;
+        } else set(c, n.getUTCHours(), n.getUTCMinutes(), n.getUTCSeconds());
+      });
+    };
+    tick(); setInterval(tick, 1000);
+  }
+  const works = document.querySelectorAll('.ow-work');
+  if (works.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 });
+    works.forEach(w => io.observe(w));
+  }
+})();

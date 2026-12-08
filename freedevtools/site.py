@@ -126,7 +126,7 @@ def _asset_version() -> str:
 
 
 ASSET_VERSION = _asset_version()
-FONTS = ("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400"
+FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Instrument+Serif&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400"
          "&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap")
 
 STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
@@ -556,7 +556,7 @@ class Site:
 <link rel="preconnect" href="https://www.google.com">
 <link rel="stylesheet" href="{FONTS}">
 <link rel="stylesheet" href="{self.href('/assets/style.css')}?v={v}">
-<script>(function(d){{try{{var t=localStorage.getItem('theme')}}catch(e){{}}d.dataset.theme=t||'dark'}})(document.documentElement)</script>
+<script>(function(d){{try{{var t=localStorage.getItem('theme')}}catch(e){{}}d.dataset.theme=t||'light'}})(document.documentElement)</script>
 <script>(function(d){{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){{d.classList.add('mo-on');setTimeout(function(){{if(!window.__mo)d.classList.add('mo-done')}},3500)}}}})(document.documentElement)</script>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(site['name'])}">
@@ -568,7 +568,7 @@ class Site:
 <meta name="twitter:creator" content="@{e(a.get('twitter', 'SaiDixitNaidu'))}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
 </head>
-<body data-base="{self.base}">
+<body data-base="{self.base}"{' class="is-home"' if path == "/" else ""}>
 <div class="scroll-progress" aria-hidden="true"></div>
 <div class="loadbar" aria-hidden="true"></div>
 <div class="arch-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
@@ -584,17 +584,14 @@ class Site:
 <main>
 {body}
 </main>
-<footer class="foot rv"><div class="wrap">
-<div class="foot-grid">
-<div class="foot-brand"><a class="brand" href="{self.href('/')}">{LOGO}<span>FREE DEV TOOLS</span></a>
-<p class="foot-sub">Independent Free-Tier Intelligence</p>
-<p>{e(site['tagline'])}</p>
-<p class="muted">Maintained by <a href="{self.href('/about/')}" rel="author">{e(a['name'])}</a>.</p></div>
-<div><h4>Directory</h4><a href="{self.href('/#tools')}">All tools</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/changes/')}">Changelog</a></div>
-<div><h4>Publications</h4><a href="{self.href('/blog/')}">Writing</a><a href="{self.href('/reads/')}">All reads</a><a href="{self.abs('/feed.xml')}">RSS feed</a></div>
-<div><h4>Standards</h4><a href="{self.href('/about/')}">Methodology</a><a href="{e(a['url'])}" rel="me">{e(a['name'])}</a></div>
-</div>
-<div class="fine"><span><i class="pulse"></i>Last verified {e(stamp(self.stats['last_run']))}</span><span>Independent pricing intelligence · 2026</span></div>
+<footer class="ow-foot"><div class="ow-wrap">
+<div class="ow-clocks"><h2 class="ow-foot-h">Clocks</h2>
+<div class="ow-clock-col"><p>Now</p><p class="muted">Coordinated Universal Time</p><div class="ow-clock" data-clock="now"><i class="h"></i><i class="m"></i><i class="s"></i><b>UTC</b></div></div>
+<div class="ow-clock-col"><p>Next check</p><p class="muted">Every hour at :{self.run_minute:02d}</p><div class="ow-clock" data-clock="next" data-minute="{self.run_minute}"><i class="h"></i><i class="m"></i><i class="s"></i><b data-next>--</b></div></div></div>
+<div class="ow-foot-mid"><p class="ow-foot-tag">Every free developer plan<br><span>worth knowing, checked daily.</span></p>
+<nav><a href="{self.href('/#tools')}">Tools</a><a href="{self.href('/compare/')}">Compare</a><a href="{self.href('/reads/')}">Reads</a><a href="{self.href('/graveyard/')}">Graveyard</a></nav>
+<nav><a href="{self.href('/changes/')}">Changelog ↗</a><a href="{self.abs('/feed.xml')}">RSS ↗</a><a href="{self.href('/about/')}">About ↗</a><a href="{e(a['url'])}" rel="me">{e(a['name'])} ↗</a></nav></div>
+<div class="ow-foot-fine"><span>Last checked {e(stamp(self.stats['last_run']))}</span><span>Independent. No sponsored listings.</span></div>
 </div></footer>
 <div class="cmdk" id="cmdk" hidden><div class="cmdk-backdrop" data-close></div>
 <div class="cmdk-panel ticks" role="dialog" aria-modal="true" aria-label="Search">
@@ -873,145 +870,56 @@ class Site:
         }
         presets_json = json.dumps(presets_data, ensure_ascii=False).replace("</", "<\\/")
 
+        pastel = ["#e3b89a", "#a9bfd4", "#b9cfae", "#cbb8df", "#e6cc92", "#a8cccc", "#e0aeae", "#c9c9c1"]
+        sel = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:7]
+
+        def tags(t):
+            st_ = tool_state(self.st(t))
+            out = [self.cat_names.get(t["category"], "").split(",")[0].split("&")[0].strip()]
+            out.append("No card" if t.get("card_required") is False else "Card" if t.get("card_required") else "Free plan")
+            if st_ == "verified":
+                out.append("Verified")
+            return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
+
+        work = "".join(
+            f'<a class="ow-work{" wide" if i == 6 else ""} rv" href="{self.href("/tool/" + t["slug"] + "/")}">'
+            f'<div class="ow-media" style="--bg:{pastel[i % len(pastel)]}"><div class="ow-media-in">{self.brand(t)}'
+            f'<p class="ow-media-cap">{e(t["free_tier"][:90])}</p></div></div>'
+            f'<div class="ow-work-meta"><h3>{e(t["name"])}</h3><div class="ow-tags">{tags(t)}</div></div></a>'
+            for i, t in enumerate(sel))
+        intro_cards = "".join(f'<div class="ow-fly" style="--i:{i};--bg:{pastel[i % len(pastel)]};--x:{x}vw;--y:{y}vh">{self.brand(t)}</div>'
+                              for i, (t, x, y) in enumerate(zip(sel, [-30, 4, 26, -14, 18, -4, 30], [-6, -18, 4, 14, -10, 10, 16])))
+        rd = self.reads()
+        more = "".join(
+            f'<a class="ow-row rv" href="{self.href(r["url"])}"><span class="ow-row-kind">{e(r["kind"])}</span>'
+            f'<span class="ow-row-title">{e(r["title"])}</span><span class="ow-row-date">{e(_short(r["date"]) if r.get("date") else "")}</span>'
+            f'<span class="ow-row-go">↗</span></a>' for r in rd[:10])
+
         hero = f"""
-<section class="hero-wrap wrap"><div class="hero-stage ticks">
-{HERO_TOPO}
-<canvas class="hero-globe" data-points="{s['tools']}" data-zoom aria-hidden="true"></canvas>
-<div class="hero-top-bar"><span>INDEX // VERIFIED DAILY</span>{announce or '<span>OFFICIAL PRICING SURFACES</span>'}</div>
-<div class="hero-inner">
-<h1 class="h1 h1-xl"><span class="line"><span data-px="-6">FREE DEV TOOLS,</span></span><span class="line lead"><span data-px="9">VERIFIED DAILY.</span></span></h1>
-<div class="hero-sub-grid">
-<div>
-<p class="lede">{s['tools']} developer tools · {s['no_card']} without a credit card · checked {self.checks_per_day}× daily against official pricing pages.</p>
-<div class="hero-cta-row">
-<button class="cta-btn" type="button" data-cmdk>Search {s['tools']} tools <span>⌘K</span></button>
-<a class="cta-btn ghost" href="#tools">Browse index {arrow}</a>
-<a class="textlink" href="#writing">Field notes ↗</a>
-</div>
-</div>
-<a class="scroll-cue" href="#process">SCROLL TO EXPLORE ↓</a>
-</div>
-</div>
-<div class="hero-strip">
-<div class="hs-cell"><span>Verified plans</span><b data-count="{s['verified']}">{s['verified']}</b></div>
-<div class="hs-cell"><span>No credit card</span><b data-count="{s['no_card']}">{s['no_card']}</b></div>
-<div class="hs-cell"><span>Last check</span><b>{e(self._hhmm(s['last_run']))}</b></div>
-<div class="hs-cell is-live"><span>Next run</span><span class="hs-val"><i class="pulse"></i><b id="nextRun" data-every="{self.run_every}" data-minute="{self.run_minute}">soon</b></span></div>
-</div>
+<div class="ow-intro" aria-hidden="true">{intro_cards}</div>
+<section class="ow-hero"><div class="ow-hero-media">
+<canvas class="hero-globe" data-points="{s['tools']}" aria-hidden="true"></canvas>
+<h1 class="ow-hero-title"><span class="ow-l"><span>Every free developer plan</span></span><span class="ow-l"><span>worth knowing, checked daily.</span></span></h1>
+<div class="ow-hero-foot"><span>{s['tools']} tools · {s['no_card']} without a card</span><button type="button" data-cmdk>Search the list ⌘K</button></div>
 </div></section>"""
 
-        wall_tools = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:40]
-        wall = "".join(f'<a class="wall-cell" href="{self.href("/tool/" + t["slug"] + "/")}" title="{e(t["name"])}: {e(t["free_tier"][:80])}">'
-                       f'{self.brand(t)}<span class="wall-name">{e(t["name"])}</span></a>' for t in wall_tools)
-        giant = "".join(f'<span class="giant-word" data-step="{i}">{w}</span>' for i, w in enumerate(["FETCH", "QUOTE", "DIFF", "ARCHIVE"]))
         body = f"""
-<section class="statement wrap" aria-label="What we do">
-<p class="eyebrow">— Why it exists</p>
-<h2 class="scatter" data-scatter>{s['tools']} free plans. One rule: if we can't quote it from the pricing page, we don't list it.</h2>
+<section class="ow-about ow-wrap">
+<p class="ow-label">About</p>
+<div class="ow-about-text rv">
+<p>We track the free plans of {s['tools']} developer tools, from hosting and databases to AI APIs, and re-check every one against its official pricing page {self.checks_per_day} times a day.</p>
+<p class="muted">{s['verified']} plans are confirmed word for word. {len(self.graveyard)} free plans have ended so far, and each one is in the Graveyard with what to use instead.</p>
+</div></section>
+
+<section class="ow-sel ow-wrap">
+<div class="ow-sec-head"><h2 class="ow-serif">Selected Tools</h2><a href="#tools">View all ↗</a></div>
+<div class="ow-grid">{work}</div>
 </section>
 
-<section class="wall-sec wrap rv" aria-label="Brands tracked">
-<div class="sec-bar"><div><p class="eyebrow">— Tracked daily</p><h2 class="h2">The tools you already use.</h2></div>
-<span class="mono muted">{len(wall_tools)} of {s['tools']} shown</span></div>
-<div class="wall ticks">{wall}</div>
-</section>
-
-<section class="proc-pin" id="process" data-pin data-steps="4"><div class="pin-sticky"><div class="wrap pin-inner">
-<div class="sec-bar">
-<div><p class="eyebrow">Verification Protocol</p><h2 class="h2">Four stages from raw URL to verified listing.</h2></div>
-<a class="textlink" href="{self.href('/about/')}">Full methodology ↗</a>
-</div>
-<div class="pin-grid"><div class="pin-art"><div class="pin-count mono"><b data-pin-num>01</b><span>/ 04</span></div>{EXPLODE_ART}</div>
-<div class="proc-frame ticks">
-<div class="proc-tabs" role="tablist" aria-label="Verification stages">
-<button type="button" class="proc-tab is-active" role="tab" aria-selected="true" data-proc-tab="01"><span>01 FETCH</span><i class="p-dot"></i></button>
-<button type="button" class="proc-tab" role="tab" aria-selected="false" tabindex="-1" data-proc-tab="02"><span>02 QUOTE</span><i class="p-dot"></i></button>
-<button type="button" class="proc-tab" role="tab" aria-selected="false" tabindex="-1" data-proc-tab="03"><span>03 DIFF</span><i class="p-dot"></i></button>
-<button type="button" class="proc-tab" role="tab" aria-selected="false" tabindex="-1" data-proc-tab="04"><span>04 ARCHIVE</span><i class="p-dot"></i></button>
-</div>
-<div class="proc-body">
-<div class="proc-info">
-<div>
-<div data-proc-info="01">
-<span class="proc-num">STAGE 01 // RETRIEVAL</span>
-<h3 class="proc-title">Direct pricing-page fetch</h3>
-<p class="proc-desc">Every listing points to the tool's official pricing page. We re-read it {self.checks_per_day} times a day; reviews and third-party summaries never count.</p>
-<div class="proc-spec"><div><span>SOURCE TARGET</span><b>{e(demo_domain)}</b></div><div><span>CADENCE</span><b>{self.checks_per_day}× PER DAY</b></div><div><span>FALLBACK</span><b>RETRY NEXT WINDOW</b></div></div>
-</div>
-<div data-proc-info="02" hidden>
-<span class="proc-num">STAGE 02 // GROUNDING</span>
-<h3 class="proc-title">Verbatim evidence extraction</h3>
-<p class="proc-desc">A free tier is only marked Verified when the exact quota or allowance appears verbatim in the retrieved snapshot. Claims without source text are rejected.</p>
-<div class="proc-spec"><div><span>VERIFICATION RULE</span><b>EXACT QUOTE MATCH</b></div><div><span>CARD AUDIT</span><b>{s['no_card']} NO-CARD</b></div><div><span>VERIFIED COUNT</span><b>{s['verified']} / {s['tools']}</b></div></div>
-</div>
-<div data-proc-info="03" hidden>
-<span class="proc-num">STAGE 03 // ANOMALY GATE</span>
-<h3 class="proc-title">Two-day confirmation protocol</h3>
-<p class="proc-desc">Transient outages and paywall tests happen. When a free tier disappears from a pricing page, it is flagged for review and only retired after two independent checks on separate days agree.</p>
-<div class="proc-spec"><div><span>DAY 1 MISSING</span><b>FLAGGED FOR REVIEW</b></div><div><span>DAY 2 CONFIRMED</span><b>MOVED TO GRAVEYARD</b></div><div><span>FALSE POSITIVES</span><b>AUTO-CLEARED</b></div></div>
-</div>
-<div data-proc-info="04" hidden>
-<span class="proc-num">STAGE 04 // LEDGER</span>
-<h3 class="proc-title">Immutable changelog &amp; archive</h3>
-<p class="proc-desc">Every quota expansion, reduction, or free-tier sunset is recorded in the public changelog and graveyard timeline with timestamps and migration alternatives.</p>
-<div class="proc-spec"><div><span>GRAVEYARD ENTRIES</span><b>{len(self.graveyard)} RETIRED</b></div><div><span>CHANGELOG FEED</span><b>LIVE RSS + HTML</b></div><div><span>SPONSORSHIP</span><b>NONE / $0</b></div></div>
-</div>
-</div>
-<div class="proc-controls">
-<div class="proc-dots" aria-label="Stage selector">
-<button type="button" class="proc-dot is-active" aria-label="Stage 01" aria-pressed="true" data-proc-dot="0"></button>
-<button type="button" class="proc-dot" aria-label="Stage 02" aria-pressed="false" data-proc-dot="1"></button>
-<button type="button" class="proc-dot" aria-label="Stage 03" aria-pressed="false" data-proc-dot="2"></button>
-<button type="button" class="proc-dot" aria-label="Stage 04" aria-pressed="false" data-proc-dot="3"></button>
-</div>
-<div class="c-acts">
-<button type="button" class="c-mini" data-proc-prev>← Prev</button>
-<button type="button" class="c-mini" data-proc-next>Next →</button>
-</div>
-</div>
-</div>
-<div class="proc-stage">
-<div class="proc-stage-bar"><span>CAD // SNAPSHOT TELEMETRY</span><span class="live-tag"><i class="pulse"></i>VERIFIED DATA</span></div>
-<div class="cad-box" data-proc-stage="01">
-<p class="eyebrow">{e(demo_pricing)}</p>
-<ul class="snap-list">{page_lines}</ul>
-</div>
-<div class="cad-box" data-proc-stage="02" hidden>
-<blockquote class="quote-proof">“{e(quote)}”</blockquote>
-<p class="quote-src">{icon("check", 12, 2.5)} Quoted verbatim from {e(demo_domain)}</p>
-</div>
-<div class="cad-box" data-proc-stage="03" hidden>
-<div class="diff-ladder">
-<div class="diff-row"><i class="s1"></i><b>DAY 01 CHECK</b><span>Free tier absent -> FLAGGED</span></div>
-<div class="diff-row"><i class="s2"></i><b>DAY 02 RE-CHECK</b><span>Absence confirmed -> RETIRED</span></div>
-<div class="diff-row"><i class="s3"></i><b>{e(g1.upper())}</b><span>Archived in Graveyard</span></div>
-</div>
-</div>
-<div class="cad-box" data-proc-stage="04" hidden>
-<div class="diff-ladder">{log_rows}</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-<div class="giant" aria-hidden="true">{giant}</div>
-</div></div></section>
-
-<section class="arch-sec wrap rv" id="writing">
-<div class="sec-bar">
-<div><p class="eyebrow">Writing &amp; Field Notes</p><h2 class="h2">Engineering benchmarks on $0 infrastructure.</h2></div>
-<div class="c-acts"><a class="textlink" href="{self.href('/blog/')}">All writing ↗</a><a class="textlink" href="{self.href('/reads/')}">All reads ↗</a></div>
-</div>
-<div class="writing-list">{writing_rows}</div>
-</section>
-
-<section class="arch-sec wrap rv" id="categories">
-<div class="sec-bar">
-<div><p class="eyebrow">Comparisons &amp; Taxonomy</p><h2 class="h2">{len(self.categories)} infrastructure categories.</h2></div>
-<a class="textlink" href="{self.href('/compare/')}">Interactive quick-compare ↗</a>
-</div>
-{f'<div class="cmp-strip ticks">{cmp_cells}</div>' if cmp_cells else ''}
-<div class="cat-index">{cat_rows}</div>
+<section class="ow-more ow-wrap">
+<h2 class="ow-serif ow-center">More Reads<sup>({len(rd):02d})</sup></h2>
+<div class="ow-rows">{more}</div>
+<p class="ow-center"><a class="ow-pill" href="{self.href('/reads/')}">All reads ↗</a></p>
 </section>
 
 <section id="tools" class="dir wrap">
@@ -1059,27 +967,6 @@ class Site:
 </div>
 </section>
 
-<section class="finale wrap" aria-label="Still free">
-<h2 class="finale-title"><span class="line"><span data-px="-7">STILL FREE.</span></span><span class="line lead"><span data-px="6">STILL CHECKED.</span></span></h2>
-<div class="finale-foot"><p class="lede">New free plans, cuts and shutdowns, the day they happen.</p>
-<div class="hero-cta-row"><a class="cta-btn" href="{self.abs('/feed.xml')}">Follow the feed {arrow}</a><button class="cta-btn ghost" type="button" data-cmdk>Search {s['tools']} tools</button></div></div>
-</section>
-
-<section class="ledger-band rv" id="ledger"><div class="wrap">
-<div class="band-grid">
-<div><p class="eyebrow">The Free Tier Graveyard</p><h2 class="h2">When $0 plans sunset, we archive the receipt.</h2>
-<p class="band-lede">Every retired free tier is logged with its sunset date, official explanation, and verified free alternatives.</p>
-<div class="hero-cta-row">
-<a class="cta-btn" href="{self.href('/graveyard/')}">Visit the Graveyard {arrow}</a>
-<a class="textlink" href="{self.abs('/feed.xml')}">RSS feed ↗</a>
-</div></div>
-<div class="g-art ticks">{GRAVE_ART}</div>
-</div>
-{self.timeline()}
-<ul class="tombs">{''.join(f'<li style="--i:{i}"><time class="mono">{e(_short(g["date"]) or _date_str(g["date"]))}</time><strong>{e(g["name"])}</strong><span>{e(g["what_happened"])}</span></li>' for i, g in enumerate(self.graveyard[:4]))}</ul>
-<div class="changes-box ticks"><div class="group-head"><h2>Latest changelog deltas</h2><a class="more" href="{self.href('/changes/')}">Full changelog {icon("arrow", 13)}</a></div>
-{self.change_list(self.changes[::-1], limit=5) or '<p class="empty">No changes yet. When a free plan changes, it shows up here within hours.</p>'}</div>
-</div></section>
 <script id="stack-presets" type="application/json">{presets_json}</script>"""
         self.write("/", body, hero=hero, bare=True,
                    title=f"{self.cfg['site']['name']}: {s['tools']} free developer tools, verified daily",
