@@ -1,0 +1,28 @@
+# Redis Cloud | https://redis.io/pricing/ | checked 2026-12-08T15:56:16Z
+Session managementFast, persistent storage for sessions
+From one agent to many: Building memory that scales
+saw over a billion API requests per month with Redis. See how
+Token optimizationAll the AI without all the cost
+Dev HubAll the tools to build
+Events
+Virtual & live eventsCome say hello
+Learn how to BuildVisit our dev hub
+Scale agent & agentic systems Everything you need to be successful RAGUnderstand how Redis powers RAGSemantic searchRight answers, right nowMLLeverage your features, fastToken optimizationAll the AI without all the costAI cost optimizationControl AI costs without compromise
+Redis CloudThe nitty grittyWelcome to the communityJoin the largest open source community in cacheDev HubAll the tools to build
+Find the right fit for your business and start building fast apps fast.
+Free
+30 MB single DB
+$0.007/hour
+Total $5/monthGet Essentials
+250 MB-100 GB RAM & SSD, single DB
+First $200 free
+$0.014/hour
+Minimum $200 /monthGo Pro
+Unlimited RAM, multiple DBs
+Change planEssentialsProFree
+EssentialsFrom $0.007/hour
+FreeFrom $0/hour
+ProFrom $0.014/hour
+Included in price, limited
+Vector databaseFeature FormSemantic cacheCachingNoSQL databaseLeaderboardsData deduplicationMessagingAuthentication token storageFast data ingestRedis SearchAll solutions
+CommunityEvents & Webinars

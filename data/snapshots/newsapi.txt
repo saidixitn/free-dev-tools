@@ -1,0 +1,24 @@
+# NewsAPI | https://newsapi.org/pricing | checked 2026-12-08T15:56:16Z
+Free for development, options if you're commercial
+totally free,
+For development and testing of all project types.
+Articles have a 24 hour delay
+100 requests per day help
+No extra requests available help
+$449
+per month,
+billed monthly
+$1749
+For production and published commercial projects.
+For larger projects that require exceptional resources.
+250,000 requests per month included
+2,000,000 requests per month included
+$0.0018 per extra request help
+$0.0009 per extra request help
+Email support help
+Priority email support help
+For enterprise projects that require premium data or bespoke solutions.
+Unlimited requests
+What is a request?
+Any single HTTP request to any of our endpoints counts as a single request. The parameters or modifiers you provide, or the number of results you get back, do not affect your request count.
+What happens if I exceed my monthly quota?

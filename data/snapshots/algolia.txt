@@ -1,0 +1,51 @@
+# Algolia | https://www.algolia.com/pricing | checked 2026-12-08T15:56:16Z
+Build conversational solutions with retrieval augmented generation (RAG).
+Webinars & Events
+Powering the world’s best AI experiences – start for free, grow seamlessly and upgrade anytime
+Custom search requests and records
+Pay as you go
+Start for free
+10K search requests /month included then $1.75 per additional 1K search requests
+100K records included then $0.40 per additional 1K records
+10K search requests /month included then $0.50 per additional 1K search requests
+Free
+Build for free
+Get started building your best search experiences ever with access to some of our features to start for free
+No credit card required
+10K search requests/month
+5K recommendation requests/month
+5K crawls/month
+Search Requests
+Monthly search requests
+$0 / month
+Get started building your best search experiences ever with access to some of our features to start for free.
+No credit card required.
+Your selected usage exceeds the limits of our free plan. Get started with a monthly plan instead.
+Request pricing
+Infrastructure & Plan Limits
+Tune and test your search, measure and improve outcomes. Launch new experiments in minutes. Learn more.
+5,000 per month
+10,000 requests/mo included then $0.60 per additional 1K requests
+Try for free.
+Events analytics (Insights API) with 90-day retention
+Capture insights events via Segment and Google Tag Manager
+A fast, low-code and easy way to crawl your data and index in Algolia. Simplify the data ingestion process and eliminate the need to build and maintain indexing pipeline.
+10,000/mo then $0.80 per additional 1K Crawls/mo
+Index Size Limit
+1 GB
+Optional onboarding and foundation plans to help make your project successful. Learn more.
+What is a search request?
+A search request is a group of one or more search operations sent in a single exchange. Search operations are triggered when a search is performed. In autocomplete and search-as-you-type implementations, a new search request is performed on every keystroke.
+Who is the Algolia Free plan intended for?
+What is included in the free tier of Algolia Grow and Grow Plus?
+10,000 Search Requests
+10,000 Recommend Requests
+10,000 Crawls per month
+1 free Guide
+You’ll only be billed for usage which exceeds each product’s free tier, and only if you choose to use them.
+Both plans include Algolia's powerful keyword search engine. Grow Plus includes access to AI capabilities including Ranking, Advanced Personalization, Collections and increased limits on Rules to improve results and drive engagement.
+It will depend on your use case, the size of your index, the number of queries per month you expect, whether you need AI, and other factors.
+Grow is a great choice for a production-ready project that only needs keyword search capabilities.
+Grow Plus offers enhanced AI capabilities and limits.
+Grow and Grow Plus plans are billed monthly with no contract required. Elevate plan requires an annual contract, contact us to learn more.
+Learn more about the Algolia Startup program and our free offer for open source and non-profit projects.

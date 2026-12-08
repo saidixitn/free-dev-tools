@@ -1,0 +1,92 @@
+# CircleCI | https://circleci.com/pricing/ | checked 2026-12-08T15:56:16Z
+Build images
+Build optimization
+Events
+Feature requests
+CircleCI vs Buildkite
+The most flexible usage-based CI/CD anywhere
+Free
+All our premium features. For free.
+No credit card required.
+/month
+6,000 build minutes
+Number of build minutes when using a small Docker resource class
+Up to 5 active users/month
+$15
+Option to purchase bulk credits at a discount.
+Build your plan
+30,000 credits included free
+5 active users
+Add additional users for $15/month.
+included free
+Enterprise-level power. Built for unlimited scale.
+CircleCI runs on credits
+Choose the credit plan that’s right for your team.
+Build
+Spend credits on seats, resources, and more.
+Automatic refills keep your team building.
+Credits
+Credits are used to pay for your team’s usage based on number of active users, machine type and size, and premium features.
+30,000 free credits/month
+30,000 credits
+30,000 free credits/month + $15 for every additional 25,000 credits.
+/month included
+Any user who commits code changes on a project building on CircleCI.
+5 active users included
+25,000 credits per month for each additional user.
+The network transfer limit applies to self-hosted runners only, when restoring caches and workspaces.
+1 GB included
+5 GB included
+50 GB included
+Storage
+2 GB included
+200 GB included
+Unlimited
+1,000 test atoms/month
+10,000 test atoms/month
+100,000 test atoms/month
+The maximum number of tasks that can run at once across all your self-hosted runners. CircleCI doesn’t charge per build minute on self-hosted runners.
+Usage for IP ranges is billed at 450 credits/GB per job.
+What are credits?
+Credits are the currency of CircleCI. Credits are purchased up-front and are used to pay for CircleCI platform usage in real time. Platform usage consists of:
+Monthly active users - By using credits to pay for monthly active users, your organization is never restricted to a static number of active users each month.
+Compute time - Each resource type on CircleCI has an associated credits-per-minute price. Your credits are used in real time whenever your organization is actively using a compute resource on CircleCI.
+Add-on features - Some features of CircleCI have additional credit costs associated with them. These costs may be represented in credits per use or in credits per minute.
+Additional network & storage use - network and storage utilization beyond the plan-specified thresholds is charged at 420 credits per GB.
+Do credits expire?
+Credits on the Free plan expire after a month and do not roll over.
+The Performance plan includes the 30,000 credits available to the Free plan; these expire and do not roll over month-to-month.
+Performance plan users may purchase additional credits at $15 for every 25,000 credits. Any paid credits roll over month to month, and expire after a year.
+Unused credits will be forfeited if the account subscription is canceled.
+How do CircleCI credits translate to build minutes?
+Example: 30,000 credits at a rate of 10 credits per min (using Linux Medium) is 3,000 minutes.
+An admin for your CircleCI account can sign up for a paid plan using using a credit card, log into the CircleCI application, and go to Settings → Plan Overview.
+In the M2M (or default) option, credits are purchased on a monthly cycle. You can set up a monthly amount to be billed at the start of your billing cycle.
+Credits are purchased in blocks of 25,000. At the beginning of each billing month (based on your purchase date), you are charged for your credits and those credits are added to your account.
+When you use up all your credits, then credits automatically refill to a level of 25% of your monthly amount, with a minimum refill amount of 25,000 credits.
+If your monthly credit purchase is 200,000 credits, you will automatically be refilled 50,000 credits when you run out of credits.
+In the Prepaid Billing option, credits can be purchased at a discount based on credit volume. When credits run out, the account is reloaded based on your usage.
+Bulk purchases can be made starting at 1 million credits for $600. Discounts start when you purchase 5 million credits for $3,000.
+To purchase discounted credits in bulk, visit the Plan Overview Page in your CircleCI account, and select the Prepaid Billing option.
+Please note that all paid credits are valid up to 12 months from the time of purchase, regardless of the purchase option. Updates to payments can be made in the billing portal, and also in the applications Plan Overview page.
+What if I am building open-source?
+CircleCI offers free access to compute time and resources for organizations on our Free plan. Open source projects can access up to 400,000 credits per month (equivalent to 80,000 build minutes) to use on Linux, Arm, and Docker.
+Open source Windows and macOS builds or private repositories can use the 30,000 credits offered in our free plan.
+If you are building a bigger open source project and would like the flexibility of our new plans, let us know how we can help you!
+Learn more about building open source projects with CircleCI.
+Self-hosted runner concurrency is the amount of runner tasks that can be run at the same time. This applies to both machine and container runner. For example, CircleCI customers on the Free plan have 5 concurrent tasks that can be used for machine and container runner.
+Runner compute doesn’t use credits. CircleCI doesn’t charge per build minute on self-hosted runners.
+Jobs on runners can still use storage and network. Restoring caches and workspaces to a runner counts as network egress, and saving caches, workspaces, test results and artifacts counts as storage. Usage above your plan’s monthly allowance is billed at 420 credits per GB.
+Self-hosted runner concurrency depends on your plan. Free runs up to 5 tasks at once, Performance up to 20, and Scale has no limit. Your organization needs at least one credit to use runners.
+Self-hosted runners can incur network egress cost (at a rate of 420 credits per GB) if usage exceeds the network allowance included in your plan. CircleCI does not charge per build minute on self-hosted runners.
+Learn more about how to calculate and adjust network and storage usage
+Activities that utilize storage include saving caches and workspaces in jobs, uploading test results, and building artifacts.
+Both network and storage beyond the monthly thresholds are charged at 420 credits per GB ($0.252/GB).
+The IP ranges feature costs 450 credits per GB of data used by jobs with the feature enabled.
+Test running, static test splitting, test analytics, and manually rerunning failed tests are free on every plan.
+Each plan includes a free monthly threshold: 1,000 test atoms on Free, 10,000 on Performance, and 100,000 on Scale. Beyond that, usage costs 3,000 credits per 100,000 test atoms.
+build faster today
+Start for free
+Build for free
+Using credits
+To opt out, email us at privacy@circleci.com

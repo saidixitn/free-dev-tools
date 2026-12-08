@@ -1,0 +1,266 @@
+# Better Stack | https://betterstack.com/pricing | checked 2026-12-08T15:56:16Z
+Communicate downtime & build trust
+Try Better Stack today risk‑free with our 60‑day guarantee for most products (Incident management, headless observability with logs, metrics, traces, errors, RUM, session replay, error tracking, monitoring, and status pages). Free for personal use.
+Monthly
+Get ~2 months free
+Build iOS and macOS apps
+Servers are billed hourly up to a monthly cap
+1 GB
+20 GB
+$6.05/mo
+$0.0104/hr
+$6.98/mo
+$0.0115/hr
+2 GB
+40 GB
+$12.09/mo
+$0.0206/hr
+$13.49/mo
+$0.0229/hr
+4 GB
+80 GB
+$24.18/mo
+$0.0416/hr
+$26.97/mo
+$0.0463/hr
+8 GB
+160 GB
+$48.83/mo
+$0.0841/hr
+$53.94/mo
+$0.0934/hr
+12 GB
+240 GB
+$73.47/mo
+$0.1273/hr
+$81.84/mo
+$0.1415/hr
+16 GB
+320 GB
+$99.05/mo
+$0.1714/hr
+$109.74/mo
+$0.1905/hr
+32 GB
+640 GB
+$199.49/mo
+$0.3462/hr
+$221.81/mo
+$0.3847/hr
+IPv4 address costs $2.50/month paid annually$3.00/month paid monthly, IPv6 is free. Ingress and intra-data center traffic is free. Egress is pooled. First 5,000 GB egress is free, then $0.005/GB in the US or $0.004/GB in EU.
+Focus on building the application logic and leave the database scaling, tuning, maintenance, and backup to us. Priced per replica.
+Replicas are billed hourly up to a monthly cap
+64 GB
+$53.23/mo
+$0.0925/hr
+128 GB
+$107.52/mo
+$0.1867/hr
+192 GB
+$309.91/mo
+$0.5381/hr
+256 GB
+$613.62/mo
+$1.0654/hr
+512 GB
+$1,214.96/mo
+$2.1094/hr
+768 GB
+$1,804.22/mo
+$3.1324/hr
+1,024 GB
+$2,381.57/mo
+$4.1347/hr
+1,536 GB
+$4,715.51/mo
+$8.1867/hr
+5 TB per month includedpooled across servers
+$0.005 per GB
+$0.004 per GB
+$3.00 per month$2.50 per monthbilled monthlybilled annually
+$4.00 per month$3.33 per month
+Free
+$1.00 per month$0.83 per month
+$5.00 per serverper month
+Load balancers are billed hourly up to a monthly cap
+$53.48/mo
+$0.0929/hr
+$107.73/mo
+$0.1871/hr
+$310.00/mo
+$0.5382/hr
+$613.80/mo
+$1.0657/hr
+$1,215.20/mo
+$2.1098/hr
+$0.10 per GBper month
+$0.05 per GBper month
+Object storage cache
+Object storage caches are billed hourly up to a monthly cap
+100 GB
+$15.50/mo
+$0.0270/hr
+500 GB
+$77.50/mo
+$0.1346/hr
+1,000 GB
+$155.00/mo
+$0.2691/hr
+Free observability for personal projects
+per month
+Start for free
+100,000 exceptions per month
+3 GB logs retained for 3 days
+3 GB traces retained for 3 days
+30 GB metrics
+3 GB web events retained for 3 days
+ResponderAccess to incident management, on-call, monitoring, and status pages with unlimited phone call and SMS alerts included
+$34 per license per month$29 per license per month
+Unlimited phone call alerts
+Unlimited SMS alerts
+iOS & Android appsVideo: iOS & Android apps, 2 minutes
+Incident timelineVideo: Incident timeline, 5 minutes
+Unlimited SMS
+On-call calendar & schedulingVideo: On-call calendar & scheduling, 4 minutes
+Smart incident mergingVideo: Smart incident merging, 5 minutes
+Slack incident managementVideo: Slack incident management, 10 minutes
+Advanced incident escalationsVideo: Advanced incident escalations, 9 minutes
+Reporting & analyticsVideo: Reporting & analytics, 2 minutes
+Call routingVideo: Call routing, 4 minutes
+Unlimited incident history
+Terraform providerVideo: Terraform provider, 2 minutes
+$9 per responder licenseper month
+/incident commandVideo: /incident command, 10 minutes
+Manage on-call schedulesVideo: Manage on-call schedules, 4 minutes
+Shareable dashboardsVideo: Shareable dashboards, 4 minutes
+Incident management in SlackVideo: Incident management in Slack, 10 minutes
+Advanced incident workflowsVideo: Advanced incident workflows, 6 minutes
+Track MTTA, MTTR and moreVideo: Track MTTA, MTTR and more, 2 minutes
+Quick status page updatesVideo: Quick status page updates, 4 minutes
+$250 per month$208 per month
+USA, CA, EU & UKVideo: USA, CA, EU & UK, 3 minutes
+Welcome messageVideo: Welcome message, 3 minutes
+Allow-listing phone numbersVideo: Allow-listing phone numbers, 3 minutes
+Available in 50+ languagesVideo: Available in 50+ languages, 3 minutes
+Slack-native AI SRE agent that investigates incidents using your logs, metrics, traces, errors, and web events.
+Create GitHub pull requests
+$30$25
+per month billed yearly
+$120$100
+$250$210
+340 GB
+$500$420
+700 GB
+$45$38
+$180$150
+$375$315
+$750$630
+$105$88
+$420$350
+$875$735
+$1,750$1,470
+3 GB per month retained for 3 days
+$0.15 per GB$0.10 per GB$0.35 per GBapprox. million events
+$0.08 per GB per month$0.05 per GB per month$0.18 per GB per month
+$0.001 per GB scanned
+$0.04 per GB
+Schema-less storage
+Anomaly detection alertsVideo: Anomaly detection alerts, 3 minutes
+Real-time live tailVideo: Real-time live tail, 3 minutes
+Incident management built-inVideo: Incident management built-in, 5 minutes
+Drag & drop query builderVideo: Drag & drop query builder, 5 minutes
+One-click filter by contextVideo: One-click filter by context, 3 minutes
+Integrated on-callVideo: Integrated on-call, 4 minutes
+Query logs with SQLVideo: Query logs with SQL, 7 minutes
+Transform logs with VRLVideo: Transform logs with VRL, 3 minutes
+Embed charts into status pageVideo: Embed charts into status page, 4 minutes
+Convert logs to metricsVideo: Convert logs to metrics, 5 minutes
+Spending alerts & limits
+MCP serverVideo: MCP server, 7 minutes
+TerraformVideo: Terraform, 2 minutes
+30 GB
+$0.75 per GB per month$0.50 per GB per month$1.75 per GB per monthapprox. 1,000 time series
+Query metrics with SQLVideo: Query metrics with SQL, 7 minutes
+$0.000075 per exception$0.000050 per exception$0.000175 per exceptionapprox. 6x cheaper than Sentry
+Incident management built-inVideo: Incident management built-in, 3 minutes
+Slack integrationVideo: Slack integration, 10 minutes
+Jira integrationVideo: Jira integration, 2 minutes
+MS Teams integrationVideo: MS Teams integration, 7 minutes
+See how your users interact with your product. Watch at 2x speed, skip pauses, view correlated errors, traces, logs, and events.
+$0.00225 per session replay$0.00150 per session replay$0.00525 per session replayup to 2x cheaper than PostHog
+Web events
+At 1/10 of the cost of PostHog or Amplitude. Auto-capture user events, explore funnels, track web vitals, and Chrome RAM usage.
+Extracted metricsApprox. 10% of web events are stored as metrics to power fast dashboards at scale. Configurable.
+Auto-capture events
+Query events with SQLVideo: Query events with SQL, 7 minutes
+$25 per month$21 per month
+HTTP(s) keyword checksVideo: HTTP(s) keyword checks, 2 minutes
+Uptime SLA reportingVideo: Uptime SLA reporting, 2 minutes
+TLD expiration monitoringVideo: TLD expiration monitoring, 4 minutes
+Traceroute & MTR diagnosisVideo: Traceroute & MTR diagnosis, 5 minutes
+Maintenance windowsVideo: Maintenance windows, 5 minutes
+Status pagesVideo: Status pages, 3 minutes
+100 Playwright minutesMinimum billable Playwright execution length is 30 seconds
+Interactive SnapshotsVideo: Interactive Snapshots, 3 minutes
+Generate with CodegenVideo: Generate with Codegen, 3 minutes
+Inspect Playwright artifactsVideo: Inspect Playwright artifacts, 3 minutes
+$20 per month$17 per month
+Up to 1 second check resolutionVideo: Up to 1 second check resolution, 2 minutes
+Configurable grace periodVideo: Configurable grace period, 2 minutes
+Get a branded status.yourdomain.com and build credibility with customers. Monitoring and incident management is fully-integrated.
+$15 per month$12 per month
+$15 per page per month$12 per page per month
+$250 per page per month$208 per page per month
+$50 per page per month$42 per page per month
+$40 per month
+Custom sub-domainVideo: Custom sub-domain, 4 minutes
+Embeddable image badgeVideo: Embeddable image badge, 2 minutes
+Embeddable system statusVideo: Embeddable system status, 2 minutes
+Embedded charts & metricsVideo: Embedded charts & metrics, 4 minutes
+Public status subscriptionsVideo: Public status subscriptions, 2 minutes
+Send e-mails from your domainVideo: Send e-mails from your domain, 2 minutes
+Customizable designVideo: Customizable design, 2 minutes
+Maintenance noticesVideo: Maintenance notices, 4 minutes
+Custom CSSVideo: Custom CSS, 2 minutes
+Custom JavaScriptVideo: Custom JavaScript, 2 minutes
+includedIncluded if spending >$1k/month
+$5,000 per month
+$10,000 per monthIncluded if you spent more than $1m
+$5 per member per month$4 per member per month
+Historical uptime SLAVideo: Historical uptime SLA, 2 minutes
+MTTA, MTTR and other KPIsVideo: MTTA, MTTR and other KPIs, 2 minutes
+Incident cause synthesisVideo: Incident cause synthesis, 2 minutes
+SLA & SLI indicatorsVideo: SLA & SLI indicators, 2 minutes
+$5 per user per month
+All users are team members by default and are free. A responder is any user that has access to Incidents features on top of Telemetry and is billed extra, including responders, admins, team leads, or custom roles.
+Playwright minutes
+Number of minutes
+< 1k minutes / month
+< 5k minutes / month
+< 10k minutes / month
+< 50k minutes / month
+< 100k minutes / month
+< 500k minutes / month
+< 1M minutes / month
+more than 1M minutes / month
+Monthly volume
+< 300 GB / month
+< 500 GB / month
+< 1 TB / month
+< 3 TB / month
+< 5 TB / month
+< 10 TB / month
+< 30 TB / month
+< 50 TB / month
+< 100 TB / month
+more than 100 TB / month
+Number of events
+< 1M events / month
+< 10M events / month
+< 50M events / month
+< 100M events / month
+< 500M events / month
+< 1B events / month
+1B+ events / month
+Request quote
+Infrastructure for software builders

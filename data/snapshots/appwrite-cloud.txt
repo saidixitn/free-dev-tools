@@ -1,0 +1,45 @@
+# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-08T15:56:16Z
+Build, deploy, secure, and observe your app from one platform, all under one subscription.
+Build
+Choose serverless or dedicated compute for each database. Pay for usage when traffic is variable, or pick a fixed monthly tier when you need reserved resources and predictable costs.
+Monthly compute
+$0 fixed fee
+From $10/mo per database
+Storage
+Project storage rates
+$10 of compute credits for database usage included every month. Serverless read/write quotas and overage rates are in Compare plans.
+Starter
+1 GB
+$10/mo
+2 GB
+$20/mo
+4 GB
+$49/mo
+8 GB
+$85/mo
+16 GB
+$160/mo
+32 GB
+$299/mo
+$425/mo
+64 GB
+$699/mo
+$999/mo
+128 GB
+$1,699/mo
+$2,399/mo
+256 GB
+$4,099/mo
+Discover our plans and find the one that fits your project's needs.
+Common questions about plans, billing, and usage limits.
+Appwrite currently supports credit and debit card payments. We are actively working on adding support for more methods. Please contact us in case this is an issue for you.
+What happens if I reach a resource limit in my Pro plan?
+What happens if I reach a resource limit in my Free plan?
+Your project will freeze, and Appwrite Console will continue running in read-only mode. You need to upgrade to Pro, remove resources that exceed their limit, or wait for the next billing cycle, which resets usage limits. Learn more in our docs.
+Why does Appwrite ask for payment verification for up to $150?
+Founders ship auth, data, files, functions, and hosting from one Appwrite project. See how on the Startups page.
+How much does an Appwrite Zero project cost?
+How are code review credits counted?
+I have a Free plan account. How do I upgrade to a paid plan?
+How can I apply credits to my organization?
+Go to the Appwrite Console and select the organization you wish to view. Here, you will find a usage tab with an overview of all your project's usage stats.

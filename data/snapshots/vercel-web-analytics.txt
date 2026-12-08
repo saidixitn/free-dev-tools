@@ -1,0 +1,54 @@
+# Vercel Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | checked 2026-12-08T15:56:16Z
+Build
+Build with AI
+Storage
+Build AI apps
+Token Pass
+Projects
+Builds
+Limits
+Project Configuration
+Build Output API
+Limits and Pricing
+Custom Events
+Hobby
+What happens when you reach the maximum number of events?
+Is usage shared across projects?
+Vercel prices Web Analytics by the number of collected events across all projects in your team.
+Included Events
+50,000 events / month included
+Additional Events
+$0.03 per 1K events
+Included Projects
+Unlimited
+Properties on Custom Events
+Hobby teams can't purchase additional events. Once you reach the monthly limit, collection pauses until the next billing cycle or until you upgrade to Pro.
+On every billing cycle, Hobby teams receive the included event allowance listed above.
+Vercel charges Pro teams for collected events based on usage, subject to the Pro monthly usage credit.
+If your team is on the Hobby plan, we will pause the collection, as you cannot be charged for extra events.
+Pro teams can also purchase the Web Analytics Plus add-on for an additional $10/month per team, which grants access to more features and an extended reporting window.
+Events
+The number of page views and custom events tracked
+Web Analytics are free for Hobby users within the usage limits detailed above.
+Vercel will send you notifications as you are nearing your usage limits.
+However, once you exceed the limits, a three day grace period will start before Vercel will stop capturing events.
+Wait 7 days before Vercel will start collecting events again
+Upgrade to Pro to capture more events, send custom events, and access an extended reporting window.
+You can sign up for Pro and start a trial using the button below.
+Experience Vercel Pro for free
+Unlock the full potential of Vercel Pro during your 14-day trial with $20 in credits. Benefit from Pro features like team collaboration and enhanced analytics.
+Start your free Pro trial
+If you're expecting large number of page views, make sure to deploy your project to a Vercel Team on the Pro plan.
+For Teams on a Pro trial, the trial will end after 14 days.
+Note that while you will not be charged during the time of the trial, once the
+trial ends, you will be charged for the events collected during the trial
+You will be charged $0.03 per 1K events. These numbers are based on a per-billing cycle basis. Vercel will send you notifications when you get closer to spending your included credit.
+Pro teams can set up Spend Management to get notified or to automatically take action, such as using a webhook or pausing your projects when your usage hits a set spend amount.
+Analytics data is not collected while your project is paused, but becomes accessible again once you upgrade to Pro.
+Teams on the Pro plan can optionally extend usage and capabilities through the Web Analytics Plus add-on for an additional $10/month per team.
+When enabled, all projects within the team have access to additional features.
+Hobby teams won't be billed beyond their allocation. Instead, collection will be paused after the 3 days grace period.
+Yes, events are shared across all projects under the same Vercel account in Web Analytics.
+This means that the events collected by each project count towards the total event limit for your account.
+Keep in mind that if you have high-traffic websites or multiple projects with heavy event usage, you may need to upgrade to a higher-tier plan to accommodate your needs.
+Build and deploy

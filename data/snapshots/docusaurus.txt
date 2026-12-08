@@ -1,0 +1,19 @@
+# Docusaurus | https://github.com/facebook/docusaurus | checked 2026-12-08T15:56:16Z
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+Build
+Build with Copilot
+Events & webinars
+Pull requests197 (197)
+Projects
+.oxfmtrc.website.build.json
+project-words.txt
+Docusaurus is a project for building, deploying, and maintaining open source project websites easily.
+Docusaurus is built in a way so that it can get running in as little time as possible. We've built Docusaurus to handle the website build process so you can focus on your project.
+We've released Docusaurus because it helps us better scale and supports the many OSS projects at Meta. We hope that other organizations can benefit from the project. We are thankful for any contributions from the community.
+Meta has adopted a Code of Conduct that we expect project participants to adhere to. Please read the full text so that you can understand what actions will and will not be tolerated.
+Read our contributing guide to learn about our development process, how to propose bugfixes and improvements, and how to build and test your changes to Docusaurus.
+This project exists thanks to all the people who contribute. [Contribute].
+Support this project by becoming a sponsor. Your logo will show up here with a link to your website. Become a sponsor
+BrowserStack supports us with free access for open source.
+Sponsor this project

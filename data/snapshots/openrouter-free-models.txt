@@ -1,0 +1,160 @@
+# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-08T15:56:16Z
+How do I use the best free models in OpenRouter?How do I get started using decision models like Jev?
+Limits
+Debugging Requests
+Credits
+Checking your limits
+Credit limits
+Budget limits
+Rate limits
+Mid-stream rate limits
+Credit Limits and Rate Limits
+Making additional accounts or API keys will not affect your rate limits, as we govern capacity globally. We do however have different rate limits for different models, so you can share the load that way if you do run into issues.
+OpenRouter enforces three kinds of limits:
+Limit type
+How much you can spend (account balance, per-key credit caps, and the in-flight spending budget)
+GET /api/v1/key → limit_remaining; error.metadata.limit_source on the error response
+Spend caps an org admin configured: guardrail budgets, workspace budgets, and the key’s own limit once it is spent
+How many requests you can make (free-model request caps, key-management caps, per-IP burst limits, and DDoS protection)
+X-RateLimit-* headers on free-model and key-management errors
+To check the rate limit or credits left on an API key, make a GET request to https://openrouter.ai/api/v1/key.
+import requests
+response = requests.get(
+req, _ := http.NewRequest("GET", "https://openrouter.ai/api/v1/key", nil)
+req.Header.Set("Authorization", "Bearer "+os.Getenv("OPENROUTER_API_KEY"))
+resp, err := http.DefaultClient.Do(req)
+H "Authorization: Bearer $OPENROUTER_API_KEY"
+limit: 500,
+limit_reset: "weekly",
+limit_remaining: 406.54343450199997,
+include_byok_in_limit: false,
+scope: "key_limit",
+limit_usd: 500,
+usage_daily: 93.456565498,
+usage_monthly: 420.006262049,
+byok_usage_daily: 0,
+byok_usage_monthly: 0,
+is_free_tier: false,
+free_model_daily_requests: {
+limit: 1000,
+// One budget that applies to requests made with the key (see Budget limits below)
+scope: 'workspace_default_member' | 'workspace_default_key' | 'member' | 'api_key' | 'workspace' | 'key_limit';
+limit_usd: number;
+spend_usd: number; // Spend counted against the limit in the current window
+remaining_usd: number; // limit_usd - spend_usd; zero or negative blocks requests
+reset_interval: 'daily' | 'weekly' | 'monthly' | null; // null never resets
+limit: number | null; // Credit limit for the key, or null if unlimited
+limit_reset: string | null; // Type of limit reset for the key, or null if never resets
+limit_remaining: number | null; // Remaining credits for the key, or null if unlimited
+include_byok_in_limit: boolean; // Whether to include external BYOK usage in the credit limit
+effective_budget: Budget | null; // The budget that blocks requests first, or null if none
+usage: number; // Number of credits used (all time)
+usage_daily: number; // Number of credits used (current UTC day)
+usage_monthly: number; // ... (current UTC month)
+byok_usage_daily: number;
+byok_usage_monthly: number;
+is_free_tier: boolean; // Whether the user has paid for credits before
+used: number; // Free-model requests recorded so far in the current UTC day
+limit: number; // Free-model requests allowed per UTC day (see the free usage limits below)
+remaining: number; // Free-model requests left in the current UTC day
+// rate_limit: { ... } // A deprecated object in the response, safe to ignore
+One budget that applies to requests made with the key (see Budget limits below)
+scope: Literal["workspace_default_member", "workspace_default_key", "member", "api_key", "workspace", "key_limit"]
+limit_usd: float
+spend_usd: float # Spend counted against the limit in the current window
+remaining_usd: float # limit_usd - spend_usd; zero or negative blocks requests
+reset_interval: Literal["daily", "weekly", "monthly"] | None # None never resets
+class FreeModelDailyRequests(TypedDict):
+used: int # Free-model requests recorded so far in the current UTC day
+limit: int # Free-model requests allowed per UTC day (see the free usage limits below)
+remaining: int # Free-model requests left in the current UTC day
+limit: float | None # Credit limit for the key, or None if unlimited
+limit_reset: str | None # Type of limit reset for the key, or None if never resets
+limit_remaining: float | None # Remaining credits for the key, or None if unlimited
+include_byok_in_limit: bool # Whether to include external BYOK usage in the credit limit
+effective_budget: Budget | None # The budget that blocks requests first, or None if none
+usage: float # Number of credits used (all time)
+usage_daily: float # Number of credits used (current UTC day)
+usage_monthly: float # ... (current UTC month)
+byok_usage_daily: float
+byok_usage_monthly: float
+is_free_tier: bool # Whether the user has paid for credits before
+free_model_daily_requests: FreeModelDailyRequests
+rate_limit: { ... } # A deprecated object in the response, safe to ignore
+Scope string `json:"scope"` // workspace_default_member | workspace_default_key | member | api_key | workspace | key_limit
+LimitUSD float64 `json:"limit_usd"`
+SpendUSD float64 `json:"spend_usd"` // Spend counted against the limit in the current window
+RemainingUSD float64 `json:"remaining_usd"` // limit_usd - spend_usd; zero or negative blocks requests
+ResetInterval *string `json:"reset_interval"` // daily | weekly | monthly, or nil if it never resets
+Limit *float64 `json:"limit"` // Credit limit for the key, or nil if unlimited
+LimitReset *string `json:"limit_reset"` // Type of limit reset for the key, or nil if never resets
+LimitRemaining *float64 `json:"limit_remaining"` // Remaining credits for the key, or nil if unlimited
+IncludeBYOKInLimit bool `json:"include_byok_in_limit"` // Whether to include external BYOK usage in the credit limit
+EffectiveBudget *Budget `json:"effective_budget"` // The budget that blocks requests first, or nil if none
+Usage float64 `json:"usage"` // Number of credits used (all time)
+UsageDaily float64 `json:"usage_daily"` // Number of credits used (current UTC day)
+UsageMonthly float64 `json:"usage_monthly"` // ... (current UTC month)
+BYOKUsageDaily float64 `json:"byok_usage_daily"`
+BYOKUsageMonthly float64 `json:"byok_usage_monthly"`
+IsFreeTier bool `json:"is_free_tier"` // Whether the user has paid for credits before
+FreeModelDailyRequests struct {
+Used int `json:"used"` // Free-model requests recorded so far in the current UTC day
+Limit int `json:"limit"` // Free-model requests allowed per UTC day (see the free usage limits below)
+Remaining int `json:"remaining"` // Free-model requests left in the current UTC day
+} `json:"free_model_daily_requests"`
+response=$(curl -s https://openrouter.ai/api/v1/key \
+H "Authorization: Bearer $OPENROUTER_API_KEY")
+echo "$response" | jq '.data | {
+"label": .label, limit, limit_reset, limit_remaining, include_byok_in_limit,
+usage, usage_daily, usage_weekly, usage_monthly,
+byok_usage, byok_usage_daily, byok_usage_weekly, byok_usage_monthly,
+is_free_tier, free_model_daily_requests
+Credit limits govern how much you can spend. They come from three places:
+Account balance, your available credits across the account. If your account has a negative credit balance, you may see 402 errors, including for free models. Adding credits to put your balance above zero allows you to use those models again.
+Per-key credit limits, an optional spending cap configured on an individual API key. The limit, limit_reset, and limit_remaining fields in the GET /api/v1/key response above describe this cap and how much of it remains.
+In-flight spending budget, a cap on the estimated cost of the paid requests you have running or recently completed, relative to your balance. See In-flight spending budget below.
+"reason": "weight_exceeds_budget" with "limit_source": "openrouter_credits": this single request’s estimated cost is larger than your whole budget, so retrying will not help. Lower max_tokens or the prompt size, or add credits.
+Every 402 whose metadata carries limit_source also carries remedy_hint, a one-line human-readable next step for that source. It is meant for people reading logs; branch on limit_source, not on the hint text.
+"message": "This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.",
+"limit_source": "openrouter_in_flight_budget",
+"remedy_hint": "Retry after your in-flight requests settle (see the Retry-After header). Adding credits at https://openrouter.ai/settings/credits raises your in-flight budget, up to a capped ceiling."
+Add credits to bring your account balance above zero, or to raise your in-flight spending budget.
+Check per-key limits. If limit_remaining on the key is exhausted, raise the key’s credit limit or wait for it to reset (see limit_reset).
+Reduce the request size (fewer input tokens, a lower max_tokens, or fewer/lower-resolution images) so its estimated cost fits your balance and in-flight budget.
+Monitor proactively. Call GET /api/v1/key as shown above to track limit_remaining and usage before requests start failing.
+Budget limits are spend caps an org admin configures. They come from three places, and OpenRouter checks them in this order on every paid request, so the first one that is spent is the one that blocks:
+Guardrail budgets: a limit_usd with a reset_interval on the workspace default guardrail (checked against the member’s combined spend, then against the key’s own spend), on the guardrail assigned to the member, and on the guardrail assigned to the API key. See Guardrails.
+The key’s own limit: the limit field above, once its window is spent.
+Spend windows are UTC: a daily budget resets at , a weekly one on Monday , a monthly one on the first of the month . A lifetime workspace budget never resets.
+"limit": null,
+"limit_remaining": null,
+"limit_usd": 100,
+"limit_usd": 50,
+A request that a budget blocks fails with 403 before it reaches a provider. The message names the budget and ends with the figures, and error.metadata carries them as fields:
+"message": "Org member budget limit exceeded (weekly limit). Contact your org admin. $52.00 of $50.00 used; resets 2026-10-12T00: .000Z.",
+"limit_source": "openrouter_guardrail_budget",
+limit_source is openrouter_guardrail_budget for a guardrail budget, openrouter_workspace_budget for a workspace budget, and openrouter_key_limit for the key’s own limit.
+resets_at is the ISO 8601 UTC instant the window rolls over, or null for a lifetime workspace budget. Retrying before it will fail the same way; there is no Retry-After header because the wait is usually hours or days.
+Rate limits govern how many requests you can make. There are a few rate limits that apply to certain types of requests, regardless of account status:
+Free usage limits: If you’re using a free model variant (with an ID ending in :free), the following limits apply:
+Credits purchased (all time)
+Requests per minute
+Requests per day
+Key-management limits: Creating, updating, and deleting API keys with a management key count toward a daily limit for your account or organization. The limit is 10,000 requests per day by default, and it resets at .
+POST /api/v1/keys, PATCH /api/v1/keys/{hash} (including disabling a key), and DELETE /api/v1/keys/{hash} all count toward the same limit. A request counts even if it then fails, for example with a 404 for an unknown key.
+Reading keys, usage, or credits doesn’t count toward it.
+When you reach the limit, requests fail with 429 until the reset. The X-RateLimit-Reset header gives the reset time in milliseconds since the Unix epoch.
+If you create a short-lived key for each job, set expires_at when you create it instead of deleting it afterward. This halves the requests that count toward the limit.
+If your workload needs a higher limit, contact support.
+Per-IP burst limits: These endpoints also limit how many requests each client IP address can make per minute:
+Current key and credits: GET /api/v1/key and GET /api/v1/credits
+DDoS protection: Cloudflare’s DDoS protection will block requests that dramatically exceed reasonable usage.
+Requests rejected with 429 fail with a standard error response:
+"message": "Rate limit exceeded",
+"error_type": "rate_limit_exceeded"
+OpenRouter, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, or DDoS protection).
+Retry with exponential backoff. Rate limits are transient; wait and retry rather than immediately re-sending. Honor the Retry-After header when present.
+On free variants, purchase at least 10 credits to raise your daily limit, or switch to the paid variant of the model, which has no platform-level request cap.
+For provider-side limits, add fallback models or relax provider routing preferences so more providers are eligible to serve the request.
+If a rate limit is hit after streaming has started, the error arrives as an SSE event with finish_reason: "error" instead of an HTTP 429, since the 200 status was already sent:
+data: {"id":"cmpl-abc123","object":"chat.completion.chunk","created":1234567890,"model":"openai/gpt-4o","provider":"openai","error":{"code":429,"message":"Rate limit exceeded"},"choices":[{"index":0,"delta":{"content":""},"finish_reason":"error"}]}

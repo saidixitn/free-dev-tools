@@ -1,0 +1,98 @@
+# ngrok | https://ngrok.com/pricing | checked 2026-12-08T15:56:16Z
+Build & test
+MiniMax M4, GLM-5.4, and Qwen4 are in AI Gateway, from $0.06 per 1M tokens
+Start self-serve in minutes, or talk with us for contracts, compliance, and scale.
+Free
+Get it online fast and free
+$5 of one-time included usage
+No additional usage beyond credit
+Up to 20k HTTP/S requests
+Start for free
+Hobbyist
+$10 of monthly included usage
+5GB data transfer included (more w/ credit)
+100k HTTP/S reqs included (more w/ credit)
+Save $24 with annual billing
+$10
+monthly
+Get Hobbyist
+Unlimited Usage
+$20 of monthly included usage
+Additional usage billed monthly
+Unlimited online endpoints
+Unlimited data transfer (5GB included)
+Unlimited HTTP/S requests (100k included)
+Unlimited team members (3 included)
+$20
+monthly+ additional usage
+Start building
+Usage credits?
+Usage credit is an amount that can be spent to use ngrok services.
+What can usage credits be applied to?
+Active endpoint hours
+Requests to HTTP/S endpoints
+What happens when I run out of usage credit on Hobbyist?
+Your endpoints will stop working until the end of your billing cycle when your usage credit resets.
+What happens when I run out of usage credit on Pay-as-you-go?
+Does unused usage credit roll over?
+No. Usage credit resets at the start of each billing cycle.
+How does the one-time free trial credit work?
+It can only be spent while you’re on the Free plan.
+Yes, on contracts starting at $10,000 per year. Below that, self-serve with a credit card is faster for everyone—including you.
+Yes. We regularly sign MSAs and DPAs. For HIPAA, you don’t need a contract: on Pay-as-you-go, turn on the HIPAA Compliance add-on and sign the BAA yourself in the dashboard (+50% on usage-based charges).
+Yes. Committed-use contracts come with volume discounts on data transfer, requests, and traffic policy units. The more you push through us, the cheaper each byte gets.
+Unlimited
+Development endpoint hours
+Public endpoints started with your development domain do not accrue endpoint hours.
+Hours run by the clock, like to , not as a rolling 60 minutes from your first request. An hour counts as active when traffic reaches your ngrok CLI, SDK, or Kubernetes Operator. Traffic blocked by Traffic Policy doesn’t count.
+$0.02 per hour
+TCP with credit card verification
+Your development domain is specific to your account, and does not incur usage charges. You can use anything for free on your sandbox domain within your account’s limits.
+Use any custom domain name that you already own with ngrok. Available on Pay-as-you-go and up, not on Free or Hobbyist. You only pay for hours when the domain is actively receiving traffic.
+$0.01 per active hour
+Randomly assigned TCP addresses are supported with credit card verification
+1 GB
+5 GB
+then $0.10 per GB
+The maximum number of HTTP/s requests a client can make to an account’s endpoints in a month.
+then $1 per 100k
+then $2 per 100k
+Rate limits
+HTTP Requests
+The maximum number of HTTP requests across all endpoints per minute.
+$0.27 per domain per active hour
+This is a combination of the actions and variables applied to a request. WAF, mTLS, and more are included in TPUs.
+$0.10 per 100k
+3 monthly active users
+5 monthly active users
+then $1 each
+This is the number of hours we retain your traffic data in traffic inspector.
+24 hours retention
+72 hours retention
+$0.25 per 2k events
+$900 per month per region
+$0.068 per endpoint hour
+then $5 per user
+Service users are accounts for automated systems that programmatically interact with your ngrok accounts either by connecting the ngrok CLI, an SDK, or the Kubernetes Operator, or by making requests to the API.
+$10 per user/month
+$15 per user/month
+Restrict which email domains can join your account and automatically claim users who sign up with your domain.
+Authtoken ACLs
+Authtoken ACLs restrict what endpoints the ngrok CLI, an SDK, or the Kubernetes Operator can create when using that authtoken.
+Email support and best-effort response times. Learn more about support
+Email support with an 8 business hour SLA and prioritized ticket handling.
+$200 per month
+or $2,400 per year
++$200 per month
+or +$2,400 per year
+Page an on-call engineer for urgent incidents, with a 1 hour response SLA, 24×7. Requires Dedicated On-Call.
++$1,000 per month
+or +$12,000 per year
+applies to all usage-based charges
+Is ngrok free?
+Yes. The Free plan costs $0 and comes with a $5 one-time usage credit, 3 online endpoints, and a development domain. TCP endpoints also need a verified credit card, and ngrok doesn't charge it.
+What counts as an active endpoint hour?
+An hour in which traffic reaches your ngrok CLI, SDK, or Kubernetes Operator. Hours run by the clock, like to , not a rolling 60 minutes from the first request. Traffic that Traffic Policy blocks doesn't count.
+Yes, on Pay-as-you-go and up, for $0.01 per active hour. Hobbyist includes 10 ngrok-branded domains instead.
+Free and Hobbyist have one user. Pay-as-you-go includes 3 users, then $5 per user. Service users for automation are unlimited and don't count as users.
+Build & testDeploy & runDeliver & connectHost a Minecraft server

@@ -1,0 +1,232 @@
+# Mailtrap | https://mailtrap.io/pricing/ | checked 2026-12-08T15:56:16Z
+Email tools menu
+Email Live SendingRESTful API and SMTP for reliable email sending.
+Email SandboxInspect and debug emails in staging, dev & QA environments.
+Email MarketingCreate, schedule, and send email marketing campaigns.
+Email for AgentsRun product workflows based on incoming emails.
+Email API
+Bulk Email
+Inbound Email
+Email Templates
+Email Template Builder
+Email Analytics
+Email Sandbox for AI Agents
+Email Live SendingSend transactional emails.
+Email SandboxTest your emails.
+Email MarketingSend promo campaigns.
+AgentsTools for agents to send emails.
+Agent InboxInbound email for AI agents.
+SkillsBuilt-in email capabilities for AI agents.
+Email Templates API
+BlogThe best content about emails.
+AcademyVideo tutorials on every email aspect.
+Live Sending APITransactional and bulk email.
+Sandbox APITest emails in staging.
+Email Templates APIManage hosted templates.
+Email Live Sending
+Send transactional emails
+Email Sandbox
+Test your emails
+Email Marketing
+How many emails do you plan to send?
+4,000 emails
+Billed monthly
+Free
+$0 per month
+3 days of email logs
+150 emails/day
+Start for Free →
+Not enough for 4,000 emails
+$15 $12 $15
+per month
+10,000 emails
+$144 billed annually
+$20 $16 $20
+50,000 emails
+$192 billed annually
+$30 $24 $30
+100,000 emails
+$288 billed annually
+5 days of email logs
+$85 $68 $85
+$816 billed annually
+$200 $160 $200
+250,000 emails
+$1,920 billed annually
+$300 $240 $300
+500,000 emails
+$2,880 billed annually
+$450 $360 $450
+750,000 emails
+$4,320 billed annually
+15 days of email logs
+$750 $600 $750
+1,500,000 emails
+$7,200 billed annually
+$1,250 $1,000 $1,250
+2,500,000 emails
+$12,000 billed annually
+Unlimited emails
+30 days of email logs
+Delivery, bounce and spam complaint stats, open tracking, breakdowns by mailbox provider and email category, webhooks for email events
+Unlimited user seats
+/month
+Start for Free
+$15
+$12
+$20
+$16
+$30
+$24
+$85
+$68
+$200
+$160
+$300
+$240
+$450
+$360
+$750
+$600
+$1,250
+$1,000
+Emails/day
+Unlimited
+Email limit per day. Shares quota between sending and receiving.
+Emails/month
+Email limit per month. Shares quota between sending and receiving.
+Extra emails (cost per 1,000)
+$0.88
+$0.55
+The cost of additional 1,000 emails over your monthly limit. Overages are capped. For sending significantly above your limit, upgrading is highly recommended.
+Send emails via API or SMTP. Email API allows developers to send via API or our SDKs.
+Receive emails directly in your app using dedicated inbound addresses, real-time webhooks, and full API access.
+Email log retention (days)
+The number of days Mailtrap stores detailed email logs and event history so you can search, filter, and analyze.
+Email body retention (days)
+The number of days Mailtrap stores email bodies of sent emails.
+Email templates allow you to design, edit, and host HTML/text templates on Mailtrap and reference them via API.
+Available on Request
+Preview how your HTML emails render across 100+ mobile, desktop, and web email client configurations before sending. Request Add-On
+Specify recipients who will automatically receive copies of emails sent from a specific domain.
+Send bulk emails via a separate stream, SMTP or API.
+Use API to send emails, manage users, domains, contacts and email templates.
+Tools and libraries for integrating Email API/SMTP into your project.
+Max email size
+Maximum allowed email size including attachments.
+Gradual increase of email sending volume to build a positive sender reputation for new IP addresses.
+Email throttling
+Limit the number of emails sent per hour to safeguard your deliverability.
+Import suppression lists or add recipients manually. There’s also an option to revert suppressed email addresses.
+Count of unique email opens.
+Count of unique clicks on a link in an email.
+One dashboard to get statistics for all sent emails. Get key delivery metrics like unique open rates, unique click rates, bounces, etc.
+Email performance insights and statistics for separate mailbox providers.
+Set API keys permissions and see which key was used in Email API/SMTP Logs to send each email.
+Whitelist your IP addresses so Mailtrap would accept emails only from them, reducing your risks.
+Content-free logging
+Exclude email content from email logs to comply with security and other policies.
+Email
+Email & Live chat
+Standard support covers 20 hours on weekdays, with round-the-clock assistance available on premium plans.
+Get one-on-one consultations with Mailtrap’s email deliverability expert.
+Expert migration assistance for free, for senders exceeding a volume of 200K monthly emails, tailored to your business needs.
+How many emails do you plan to test?
+50 test emails
+10 emails per sandbox
+– No sandbox email address
+Not enough for 50 test emails
+$17 $14 $17
+500 test emails
+$168 billed annually
+50 emails per sandbox
+100 forwarded emails/mo
+$42 $34 $42
+5,000 test emails
+$408 billed annually
+200 emails per sandbox
+$123 $99 $123
+50,000 test emails
+$1,188 billed annually
+2,000 forwarded emails/mo
+$498 $399 $498
+Unlimited test emails
+$4,788 billed annually
+Unlimited users
+Email inspection
+$17
+$14
+$42
+$34
+$123
+$99
+$498
+$399
+Limits
+The maximum number of emails you can test with Mailtrap and get in all your sandboxes.
+Separate folders to capture your test messages from different environments (dev, QA, staging). Every sandbox is created inside a Project, which can be shared with other users.
+Sandbox email address
+The dedicated email address for each of your sandboxes, to send messages from other email accounts or right from your application during the testing process.
+Max emails per sandbox
+The total number of emails you can keep in each of your sandboxes at once. When the limit is reached, Mailtrap uses the FIFO model for an automatic sandbox clean-up.
+Sending limits per 10 seconds
+The number of emails you can send to each of your sandboxes every 10 seconds.
+The detailed information about SMTP transactions and email headers. Bcc’ed email addresses are displayed in a separate field.
+Forwarded emails per month
+The maximum number of emails that can be sent to whitelisted recipients with both Manual Forwarding and Auto Forwarding Rules.
+The number of email addresses you can whitelist for manual forwarding.
+Mailtrap API allows developers to run integrational or load tests and receive messages or email lists via API to make sure the sending works correctly.
+Email size
+The maximum allowed size of each email message including attachments, in megabytes (1MB = 1024 KB).
+1,500 emails
+$29 $23 $29
+$278 billed annually
+30,000 emails
+75,000 emails
+$59 $47 $59
+$566 billed annually
+$109 $87 $109
+$1,046 billed annually
+$214 $171 $214
+$2,054 billed annually
+$499 $399 $499
+$4,790 billed annually
+125,000 emails
+1,250,000 emails
+1.25M+ emails
+Unlimited domains
+Campaign scheduling, automated flows and re-engagement emails
+$29
+$23
+$59
+$47
+$109
+$87
+$214
+$171
+$499
+Total number of email addresses in your contact list.
+Email sending limit per month.
+Options for scheduling email campaigns up to two weeks in advance.
+Pre-designed email layouts that can be reused, uploaded, or customized from scratch.
+Email builder for customized email templates with a drag-and-drop design approach.
+Interface for writing and modifying HTML and CSS in email templates.
+Organize contacts in different email lists for sending targeted campaigns.
+Custom contact fields for sending personalized emails.
+Set up automated workflows and actions based on predefined triggers or events.
+Tools and libraries for integrating Mailtrap into your project.
+What’s the difference between Email Live Sending and Email Sandbox products?
+What’s the difference between Email Live Sending and Email Marketing products?
+Email Live Sending allows you to send both transactional and bulk emails via SMTP or API integrations. Email Marketing is designed to build, schedule, and manage campaigns directly through the Mailtrap interface and contact list manager.
+What happens if I hit the limits of my Email Live Sending plan?
+On paid plans, sending doesn’t stop. Emails over your monthly limit are billed as extra emails, at your plan’s cost per 1,000 (see “Extra emails” in the comparison table).
+On the Free plan, sending stops at the monthly limit and you’ll receive the SMTP error “535 5.7.0 Monthly messages limit reached”. To keep sending, upgrade to a paid plan or wait until the limit resets at the start of the next billing period.
+Yes, Mailtrap’s deliverability and tech experts provide dedicated migration support for senders with volumes exceeding 200K, with a strategy tailored to their business needs. For smaller-scale senders, we offer free migration guides to facilitate a smooth transition.
+Do I need to buy Email Live Sending, Email Marketing and Email Sandbox separately?
+Yes, Email Live Sending, Email Marketing and Email Sandbox are sold separately, all offering a free plan and multiple paid options.
+Does Email Live Sending have a free plan?
+Yes. The Email Live Sending free plan includes 4,000 emails per month for free, no credit card required.
+Need help migrating to Mailtrap? Maybe you have a special request or just want to learn more about the platform? Hit the button below and talk to our deliverability expert.
+Send transactional, bulk, and marketing emails with Mailtrap.
+Mailtrap vs HubSpot Transactional Emails
+Free tools

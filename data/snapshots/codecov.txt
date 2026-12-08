@@ -1,0 +1,25 @@
+# Codecov | https://about.codecov.io/pricing/ | checked 2026-12-08T15:56:16Z
+Get Started For Free
+Try Codecov for Free
+Free
+Unlimited
+Project Coverage
+Email
+$5 per user/month
+$12 per user/month
+Try for Free
+$4 per user/month
+Developer – this plan is best for open-source projects and offers unlimited uploads or for single-user teams with small private repos and up to 250 coverage uploads per month.
+Team – this plan is best for small-sized teams of up to 10 users and 2500 coverage uploads per month.
+Pro – this plan is best for any-sized team and includes all basic features and premium features like flags, carry forward flags, components, and project coverage.
+A “user” is anyone who authors a pull request or merge request on a private repo with Codecov coverage, or accesses advanced features on Codecov.io for a private repo.
+Can I trial Codecov before subscribing to a plan
+Yes, you can try all the features of the Pro plan free for 14 days.
+If you have more than 10 activated users on Codecov you will not see the Team plan. The Team plan is limited to 10 or less users.
+What's the difference between patch coverage and project coverage?
+Patch Coverage – Shows the code coverage on each pull request. The Team Plan shows Patch ONLY coverage.
+Project Coverage – Shows the code coverage on each pull request for your entire project. You can see code coverage trends over time in the sunburst chart.
+Codecov does not store source code. Codecov will only retrieve source code from your repository for two functions: upon user request and for static analysis. Read more in our Security Docs.
+Some CI build processes only have one coverage upload per commit, but some may have more than one upload, depending on things like if you are parallelizing your CI build and using Codecov to merge the reports and/or using Codecov’s Flags feature.
+As an example, this commit from an open source project has 8 uploads (though, because this repo is open source, these uploads wouldn’t count against the monthly allotment of Private Repo Uploads).
+Direct SSO support is limited to dedicated enterprise cloud implementations.

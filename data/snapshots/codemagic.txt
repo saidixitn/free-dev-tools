@@ -1,0 +1,78 @@
+# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-08T15:56:16Z
+Pay as you go
+Only pay for what you use, billed monthly.
+Mac mini M2 minutes $0.095/minute
+Mac mini M4 minutes $0.114/minute
+Linux X2 and Windows minutes $0.045/minute
+Additional concurrency $49/concurrency
+App preview $0.095/minute
+$3,990 $5,400 $9,000 / year
+Perfect for established teams who prefer unlimited usage and fixed costs.
+Mac mini M2 minutes Mac mini M4 minutes Mac Studio M4 Max minutes
+Linux X2 minutes Linux X4 minutes Linux X4 minutes
+Windows minutes
+Concurrent builds 3
+Additional concurrency $1,500/concurrency $1,800/concurrency $3,000/concurrency
+Concurrency price above baseline $50/concurrency $60/concurrency
+Concurrency price below baseline $150/concurrency $180/concurrency
+OTA updates for React Native and Capacitor apps with unlimited releases, storage, and bandwidth.
+First 100K MAU Free
+Each additional 100K MAU $99/month
+Free trial
+Storage
+Bandwidth
+Invoicing From 1M MAU
+Monthly Active Users
+Monthly
+$891 / month
+$9,622 / year
+Single-user plan with unlimited number of applications and 500 free build minutes refilled every month.
+Unlimited applications
+500 free macOS M2 minutes / month
+Max 1 parallel build
+Starting from $24,000 / year
+Custom regions & dedicated servers available on request
+Visual Cross-platform App builder
+Free
+$0 / month
+$3,990 / year
+$24,000 / year
+Unlimited
+Default build machines
+Included number of parallel builds
+Included build minutes
+500 minutes refilled monthly, then standard rates apply
+Build history & artifact storage
+Additional parallel builds
+$49 / concurrency / month
+$1,500 / concurrency / year
+Build duration limit
+Cache storage
+3GB per build
+10GB per build
+Build minutes rates
+$0.045 / minute
+first 500 / month - $0, then $0.095 / minute
+$0.095 / minute
+$0.114 / minute
+Available on request
+Unlimited minutes
+for $3,000 / year
+Credit cards
+The audit report is available on request
+Yes. We offer free accounts for teachers, students and non-profits.
+There is no minimum contract — cancel at any time and pay for used minutes only without any penalty. If you prepaid for a year, your subscription will be canceled at the end of the billing period.
+Patch provides a managed and hosted OTA service. We handle infrastructure, scaling, uptime, updates, and security, so your team can focus on building features.
+We handle 1B+ API calls per month and reach 300M+ monthly active users, backed by robust monitoring, redundancy, and production-grade infrastructure.
+How can we know our apps’ monthly active users (MAU)?
+You can use your existing app analytics tools (e.g., Firebase, Amplitude, Segment) and look for the 30-day active users metric to track monthly active users.
+For Android apps, you can also view monthly active users directly in your Google Play Developer Console.
+Do we have to pay for egress traffic and data storage costs?
+No. Egress traffic and data storage are included in Patch pricing.
+There are no hidden infrastructure or bandwidth fees.
+Is a free tier available?
+Yes. If you have under 100K monthly active users you can use our managed hosted Patch service for free.
+Is there a free trial?
+Yes. You can start a free trial to evaluate Patch before committing.
+For the free trial or custom plans, get in touch with our Sales team.
+Start building now

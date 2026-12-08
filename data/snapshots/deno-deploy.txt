@@ -1,0 +1,62 @@
+# Deno Deploy | https://deno.com/deploy/pricing | checked 2026-12-08T15:56:16Z
+Easy serverless hosting for your JavaScript projects
+Enterprise support for runtime projects
+Whether you're shipping a hobby project or an international SaaS platform, Deno Deploy has a plan to fit your needs.
+Free
+$0/month
+For personal use and smaller projects
+Start free
+$20/month
+Builder
+$200/month
+Start Building
+Requests/month
+Allowed inbound HTTP requests to your deployments per month
+(then $2/M)
+Egress Bandwidth
+Monthly limit on data egress across all your deployments. Inbound request data does not count against this number.
+20GiB
+200GiB
+(then $0.20/GiB)
+2,000GiB
+Unlimited
+Assign all requests to subdomains to a particular deployment
+You're only billed for CPU while your app is actively running code. CPU isn't consumed while your app is waiting for incoming requests or blocked on network I/O.
+(then $0.10/hr)
+150 GiB-hr
+750 GiB-hr
+(then $0.025/GiB-hr)
+7,500 GiB-hr
+Revision storage
+Storage used by your app's deployment revisions - each revision's built image and its assets. Older revisions are automatically removed according to your retention settings.
+10 GiB
+50 GiB
+(then $0.08/GiB-mo)
+500 GiB
+Concurrent builds
+Number of builds that can run at the same time within your organization
+Builds per hour
+KV storage
+1 GiB
+5 GiB
+(then $0.75/GiB)
+KV read units/mo (4KiB)
+(then $1/M)
+KV write units/mo (1KiB)
+(then $2.50/M)
+Requests, CPU, memory, network and KV usage per app, with this much history in the dashboard and the API.
+Email support
+Email support SLA
+$0 /month
+Requests/month:
+Egress Bandwidth:
+Revision storage:
+Concurrent builds:
+Builds per hour:
+KV storage:
+KV read units/mo (4KiB):
+KV write units/mo (1KiB):
+Email support:
+Email support SLA:
+$20 /month
+$200 /month

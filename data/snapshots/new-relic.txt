@@ -1,0 +1,69 @@
+# New Relic | https://newrelic.com/pricing | checked 2026-12-08T15:56:16Z
+100 GB of free data ingest/month
+Unlimited free basic users
+Get Started Free
+Request Pricing
+Free
+Sign up for free access with our perpetual free tier and 100 GB/month of data ingest included.
+100 GB data ingest i
+Unlimited basic
+One free full platform user
+No credit card required
+Start for Free
+Limited to 5 full platform users
+Unlimited full platform users.
+2-hour critical initial support response SLA
+Data Plus eligibility i
+FedRAMP Moderate and HIPAA eligibility with Data Plus
+1-hour critical initial support response SLA
+Usage-based pricing for full-stack, Intelligent Observability.
+100 GB of free data ingest per month and $0.40/GB ingested beyond.
+Three user types: basic (free), core, and full platform. Prices vary by edition. Access to the platform is based on user type.
+Access 50+ capabilities, 800+ integrations, and unlimited hosts at no additional cost. For Advanced Compute, use Feature Control Manager to toggle capabilities ON or OFF and control exactly what you spend.
+DATA COSTS (MONTHLY)
+100 GB free i
+$0.40/GB
+beyond free 100 GB
+limit
+$0.60/GB
+and HIPAA eligibility) i
+USER COSTS (MONTHLY)i VIEW PERMISSIONS
+$49/user
+One free user
+$10/first user
+$99/additional user
+$349/user
+$418.80/user
+(for monthly pay as you go) i
+COMPUTE COSTS (MONTHLY) i
+Is New Relic free to use?
+New Relic has the most generous free tier in the industry, so you get the same cloud-based observability used by the best software teams in the world.
+Our free tier includes (per month):
+Unlimited basic users with access to data ingest, querying, dashboards, and alerts.
+100 GB data ingest
+Default logs obfuscation (automatically masks known credit-card and Social-Security-number patterns in logs).
+Start now—no credit card required.
+These models are widely regarded as superior to legacy host-based pricing. With New Relic, unlimited hosts, agents, containers, devices, AWS Fargate tasks, cloud functions, and more are included at no additional cost.
+View The Best Pricing and Billing Models for Observability white paper to learn more about host-based pricing versus usage-based pricing. View a full-stack observability cost comparison of our user-based pricing with that of host-based pricing.
+Unlimited free basic users can access custom dashboards, queries, alerts, and instrumentation. The basic user type is ideal for product managers, engineers, and executives who only need shared performance dashboards or alert-status visibility.
+Choose between the New Relic original data option ($0.40/GB beyond the 100 GB free each month) and the Data Plus option ($0.60/GB beyond the 100 GB free each month). You can also choose to store data in the European Union (EU) data center for an additional $0.05/GB per month.
+Up to 90-day extended data retention over default levels: Instead of paying individual premiums for the data indexing and retention of each data source, you can choose which data is stored longer in New Relic without increasing your monthly costs per data type.
+FedRAMP Moderate and HIPAA eligibility: With the New Relic Data Plus option, Enterprise edition customers can request additional security configurations to help with FedRAMP and HIPAA compliance, which is especially helpful if you’re in a highly-regulated sector.
+Enhanced streaming and historical-data export: Easily export New Relic data to external destinations for historical analysis and modeling, long-term storage, and integration with other data analytics platforms.
+You pay as low as $10 for your first full user (Standard edition) and any usage beyond your free benefits (100 GB ingested, 10,000 synthetic monitors). View more details of plans offered and upgrade today.
+How is my monthly bill calculated?
+You can also store data in the EU data center for an additional $0.05/GB per month. Additional synthetics checks beyond the amount included in your edition are available at $0.005 per check.
+At any point, you can use tools to query, track, and alert on your monthly billing-related usage in the New Relic platform.
+Yes. New Relic has an Observability for Good program for nonprofits, and New Relic for Startups helps early-stage startups build and scale their next great idea.
+Get started today for free
+Scale AI with visibility into performance and token usage
+Keep websites fast, reliable, and error-free
+Transparent usage-based pricing. No hidden fees.
+100GB/month free
+Unlimited Basic Users
+100 GB Ingest Free
+Unlimited Full Platform Users
+Events & On-Demand
+Events & Webinars
+Free courses to learn New Relic
+New Relic Free Tier

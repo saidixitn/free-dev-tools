@@ -1,0 +1,90 @@
+# Sentry | https://sentry.io/pricing/ | checked 2026-12-08T15:56:16Z
+Events
+MonthlyAnnually
+Free
+For solo devs working on small projects
+Alerts and notifications via email
+start trial
+$29/mo
+Unlimited users
+Additional events
+$89/mo
+Unlimited custom dashboards
+Unlimited metric alerts with anomaly detection
+Each paid plan includes a baseline volume per telemetry type. Going over that amount is fine; Sentry charges for extra volume at the rates below. The free Developer plan does not allow additional volume beyond the included amount.
+From $0.000363 / error
+From $0.0000020 / span
+From $0.0037500 / replay
+5 GB
+From $0.50 / GB
+1 GB
+From $0.3125 / GB
+From $1.00 / monitor
+From $0.78 / monitor
+0 hours
+From $0.0315 / hour
+From $0.25 / hour
+Unlimited projects
+Email support
+Unlimited
+Limited
+Estimate your monthly cost
+Payment FrequencyAnnualMonthly
+Plan Base$26.00/mo
+50K/mo included
+50K$0.00
+$0.0003625
+$0.0002188
+$0.0001875
+$0.0001625
+$0.00015
+5M/mo included
+5M$0.00
+$0.000002
+$0.0000018
+50/mo included
+50$0.00
+$0.00375
+$0.003563
+$0.003206
+$0.002886
+$0.002453
+Log events ingested into Sentry for search and analysis.
+5 GB/mo included
+5 GB$0.00
+5 GB50 TB
+Price per GB
+5 GB+
+$0.5
+File attachments associated with error events.
+1 GB/mo included
+1 GB$0.00
+1 GB1 TB
+1 GB+
+$0.3125
+1/mo included
+1$0.00
+$0.78
+0 hr/mo included
+0 hr$0.00
+Price per hours
+0 hours+
+$0.0315
+$0.25
+New credit-based pricing for Seer is coming December 8.
+Estimated monthly cost
+$26.00/mo
+Annual total: $312.00/yr
+Team Plan$26.00
+Errors$0.00
+Spans$0.00
+Replays$0.00
+Logs$0.00
+App Metrics$0.00
+Attachments$0.00
+Cron Monitors$0.00
+Uptime Monitors$0.00
+Cont. profile hrs$0.00
+UI profile hrs$0.00
+Total$26.00/mo
+Try for free

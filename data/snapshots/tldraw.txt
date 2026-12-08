@@ -1,0 +1,12 @@
+# tldraw | https://tldraw.dev | checked 2026-12-08T15:56:16Z
+Build infinite canvas apps in React with the tldraw SDK
+orBuild with a starter kit
+Discover how teams are building with the tldraw SDK. Visit the full showcase
+Manage state and observe changes with a high-performance signals library and record store. React to changes with events and side effects.
+Starter kits
+Get up and running with our premade starter kits. See all
+Multiplayer starter kit
+Workflow starter kit
+Chat starter kit
+Frustrated with third-party tools, Mobbin used tldraw to build custom visual content management software.
+Build vs Buy

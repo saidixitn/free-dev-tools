@@ -1,0 +1,128 @@
+# GitLab CI/CD | https://about.gitlab.com/pricing/ | checked 2026-12-08T15:56:16Z
+To search repositories and projects, login to gitlab.com.
+Higher agent accuracy, lower token cost
+Events
+Request a demoGet free trialSign in
+Get free trial
+GitLab Orbit is generally available. Increase agent accuracy and lower token costRead the announcement
+FreePremiumUltimate
+Free
+For individuals working on personal projects and open source contributions
+$ 0
+per user/month,
+No credit card required
+AI features can be accessed via the purchase of GitLab Credits add-on.
+400 compute minutes per top-level group per month
+10 GiB adjustable storage per project
+GitLab Credits
+Compute Minutes
+Storage
+$ 29
+Buy PremiumTry for free
+$8 included GitLab Credits per user/month to access AI features.
+Everything from Free, plus:
+Unlimited licensed users
+10,000 compute minutes per top-level group per month
+Team Project Management
+Add AI code review, secure secrets storage, and SDLC context that helps agents get answers right the first time.
+Contact usTry for free
+$16 included GitLab Credits per user/month to access AI features.
+Unlimited guest users
+50,000 compute minutes per top-level group per month
+Bring your own storage and runners
+Enhance your plan with features like AI code review, secure secrets storage, and more.
+Included GitLab credits are a promotional offer available for a limited time. See details and promo terms.
+50,000 compute minutes per month
+Compute minutes per top-level group per month
+Storage per project
+10 GiB
+500 GiB
+Merge Request Guardrails
+Add-on GitLab Credits
+Included GitLab Credits
+8 credits/user/month
+16 credits/user/month
+GitLab Credits spend caps & visibility
+Project Management
+Wiki based project documentation
+Limited
+Group & Project Audit Events
+Enterprise Agile Planning Seats
+Only $15/user
+One annual commitment for seats and GitLab Credits
+GitLab Credits are the currency that powers a growing set of usage-based features, from AI-powered pipeline fixes to secure secret storage, helping you ship faster and keep your workflow secure.
+Purchased credits are shared across your team
+per GitLab Credit Billing varies by plan
+Buy GitLab CreditsTry for free
+Billing depends on your plan and commitment. Learn more about credits and usage billing.
+What credits unlock
+$10
+per 1,000 minutes, one time payment
+For teams whose CI/CD pipelines regularly run out of included minutes and need more runtime to ship without slowdowns.
+per month for 10GiB of storage, billed annually
+More space for large repos, LFS files, and build artifacts when your group namespace hits its limit.
+$15
+per user/month
+Gives PMs and non-technical stakeholders a seat at the table inside GitLab, without needing a full developer license.
+$12,000
+Higher GitLab.com rate limits for groups that run heavy API, automation, or AI workloads.
+For GitLab.com. Premium and Ultimate rate limits are planned to take effect in January 2027 and won't be enforced until Advanced Capacity is available to buy. See GitLab.com rate limits.
+50,000 requests per minute and 500,000 requests per hour for your top-level group
+Daily overage for occasional spikes, from $100 a day
+Enterprise Capacity Pack for sustained need above these limits, priced by our sales team
+Selecting a section scrolls to that section within the FAQ block.License and SubscriptionPayments and PricingFeatures and BenefitsGitLab.comSelf-ManagedDedicatedUser LimitsCompute minutesStorage LimitsAdvanced CapacityUsage PricingGitLab FlexGitLab Orbit
+If you choose not to renew your GitLab subscription, your key will no longer work and GitLab Enterprise Edition will not be functional anymore. You will be able to downgrade to GitLab Community Edition, which is free to use.
+Can I import my projects from another provider?
+Yes. You can import your projects from most of the existing providers, including GitHub and Bitbucket. See our documentation for all your import options.
+Do you have special pricing for open source projects, educational institutions, or startups?
+Yes! We provide free Ultimate licenses, along with 50K compute minutes/month, to qualifying open source projects, educational institutions, and startups. Find out more by visiting our GitLab for Open Source, GitLab for Education, and GitLab for Startups program pages.
+What are the differences between Free, Premium, and Ultimate plans?
+For Self-Managed customers to use GitLab Duo Agent Platform, the minimum supported version is 18.8. For Self-Managed users to trial GitLab Ultimate and Duo Agent Platform with GitLab Credits, the minimum supported version is 18.9.
+User Limits
+What is the 5-user limit on the GitLab.com Free tier?
+What are compute minutes?
+Compute minutes are the units used during the execution time for your pipelines on our shared runners. Execution on your own runners will not use your compute minutes and is unlimited.
+What happens if I use all of my compute minutes?
+If you use all of your compute minutes, you can manage your compute minutes usage, purchase additional compute minutes, or upgrade your account to Premium or Ultimate. Your own runners can still be used even if you reach your limits.
+Do the compute minutes apply to all runners?
+No. We will only restrict for GitLab.com only. If you have a specific runner setup for your projects, there is no limit to your build time on GitLab.com.
+Do the compute minutes increase depending on the number of users in the group, or the number of users in the subscription?
+Why do I need to enter credit/debit card details for free compute minutes?
+Storage Limits
+What are the current GitLab.com storage limits?
+What does the purchased storage cover?
+Purchased storage applies to Git repository size and LFS usage. It does not apply to other storage types, such as the container registry.
+What are the per-project storage limits on GitLab.com?
+Advanced Capacity is coming soon and is not yet available to buy. Advanced Capacity raises the GitLab.com rate limits for a top-level group on a Premium or Ultimate plan. It comes in three forms:
+Overage, which covers occasional spikes for a fixed daily price.
+The Enterprise Capacity Pack, for sustained need above the Advanced Capacity Pack. Our sales team works out its limits and price with you.
+What counts as a request?
+What happens when my group reaches its limit?
+With overage off, requests above the limit receive an HTTP 429 Too Many Requests response. The Retry-After header tells you how long to wait before you try again. Nothing is queued, and you aren't charged.
+With overage on, your group can keep going above its limit, up to the band you authorize. You pay that day's overage price.
+Overage has three bands, priced at $100, $500, and $1,500 a day. You authorize one band, and your group can't go past it. New and renewing subscriptions start on the $100 band.
+The $100 band gives the same capacity as the Advanced Capacity Pack. If your group uses it on more than 120 days a year, the Pack costs less.
+Advanced Capacity is sold through our sales team. Premium and Ultimate rate limits are planned to take effect in January 2027 and won't be enforced until Advanced Capacity is available to buy. To discuss it now, contact sales.
+How can I purchase GitLab Credits?
+GitLab Credits can be acquired in three ways:
+Monthly commitment pool: Purchase a shared pool of credits for your organization to draw from. The more credits you commit to, the better pricing you receive. These credits refresh monthly.
+Which Free namespaces can purchase a monthly commitment of GitLab Credits?
+GitLab.com Free top-level group namespaces and Self-Managed Free EE instances can purchase and share a pool of credits. Personal namespaces cannot purchase monthly commitments.
+Can I share credits across my organization?
+Credit sharing depends on how the credits were acquired:
+Included credits are allocated on a per-user basis and cannot be shared between users.
+Monthly commitment pool credits are shared across your entire organization. This pool creates an efficient way for teams to access GitLab Duo Agent Platform capabilities based on actual usage rather than seat assignments.
+Can I purchase GitLab Flex with a credit card?
+Reserved: seats and GitLab Credits you commit to in advance for a given month. The full reserved amount is locked at the start of each month and is use-it-or-lose-it. Your Flex discount applies.
+On-demand: any usage above your reserved amounts. GitLab Credits are billed at list rate ($1/credit); seats are billed at the same discounted rate as your reserved seats.
+Can I limit how much on-demand usage I accrue?
+Yes. You can set usage caps that limit on-demand usage for each capability, and adjust them month to month alongside your reservation. Usage notifications alert you as you approach your limits.
+Do unused reserved GitLab Credits or seats carry over to the next month?
+No. Reserved GitLab Credits and seats are use-it-or-lose-it and expire at the end of each month.
+What are query packs, GitLab Credits, and graph capacity?
+Queries are sold in query packs, which form one shared pool for your organization. Query packs are paid in GitLab Credits reserved for Orbit. Each subscription also includes graph capacity, the storage for your organization's Orbit graph.
+Can I use my existing GitLab Credits or GitLab Flex commitment for Orbit?
+No. Orbit query packs are paid in GitLab Credits reserved for Orbit, purchased separately, and can sit alongside your GitLab Flex agreement.
+Start building faster today
+Get your free trial Contact sales
+Git is a trademark of Software Freedom Conservancy and our use of 'GitLab' is under license

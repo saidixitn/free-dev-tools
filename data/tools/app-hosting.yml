@@ -1,0 +1,132 @@
+category:
+  slug: app-hosting
+  name: Backend, Serverless & App Hosting
+  emoji: 🚀
+  description: Run APIs, backends, containers and serverless functions without paying, from edge functions to always-free VMs.
+tools:
+- name: Cloudflare Workers
+  url: "https://workers.cloudflare.com"
+  pricing_url: "https://developers.cloudflare.com/workers/platform/pricing/"
+  description: Serverless JavaScript/TypeScript, Python and WebAssembly running on Cloudflare's edge network.
+  free_tier: 100,000 requests per day and 10 ms CPU time per invocation.
+  card_required: false
+  tags:
+  - edge
+  - serverless
+  - javascript
+- name: Render
+  url: "https://render.com"
+  pricing_url: "https://render.com/pricing"
+  description: Cloud platform for web services, workers, cron jobs and databases with Git deploys.
+  free_tier: Free web services that spin down after 15 minutes of inactivity, with 750 instance hours per month.
+  card_required: false
+  tags:
+  - web-services
+  - docker
+  - paas
+- name: Koyeb
+  url: "https://www.koyeb.com"
+  pricing_url: "https://www.koyeb.com/pricing"
+  description: Serverless platform for deploying apps, APIs and containers globally.
+  free_tier: One free web service (512 MB RAM, 0.1 vCPU) and one free Postgres database, scaling to zero when idle.
+  card_required: false
+  tags:
+  - containers
+  - paas
+- name: Deno Deploy
+  url: "https://deno.com/deploy"
+  pricing_url: "https://deno.com/deploy/pricing"
+  description: Globally distributed serverless platform for JavaScript and TypeScript with built-in KV.
+  free_tier: "Free plan: 1M requests and 100 GB egress per month."
+  card_required: false
+  tags:
+  - deno
+  - typescript
+  - edge
+- name: Google Cloud Run
+  url: "https://cloud.google.com/run"
+  pricing_url: "https://cloud.google.com/run/pricing"
+  description: Fully managed container platform that scales to zero, billed per request.
+  free_tier: "Always free: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month."
+  card_required: true
+  tags:
+  - containers
+  - google-cloud
+  - serverless
+- name: AWS Lambda
+  url: "https://aws.amazon.com/lambda/"
+  pricing_url: "https://aws.amazon.com/lambda/pricing/"
+  description: Amazon's event-driven serverless compute service.
+  free_tier: "Always free: 1 million requests and 400,000 GB-seconds of compute per month."
+  card_required: true
+  tags:
+  - aws
+  - serverless
+- name: Azure Functions
+  url: "https://azure.microsoft.com/products/functions"
+  pricing_url: "https://azure.microsoft.com/pricing/details/functions/"
+  description: Microsoft's event-driven serverless compute platform.
+  free_tier: "Consumption plan grant: 1 million executions and 400,000 GB-s per month."
+  card_required: true
+  tags:
+  - azure
+  - serverless
+- name: Oracle Cloud Always Free
+  url: "https://www.oracle.com/cloud/free/"
+  pricing_url: "https://www.oracle.com/cloud/free/"
+  description: Always-free cloud VMs, including Arm-based Ampere instances, block storage and databases.
+  free_tier: "Always free: Arm Ampere A1 compute up to 4 OCPUs and 24 GB RAM, 2 AMD micro VMs, 200 GB block storage."
+  card_required: true
+  tags:
+  - vm
+  - arm
+  - iaas
+- name: Google Compute Engine Free Tier
+  url: "https://cloud.google.com/free"
+  pricing_url: "https://cloud.google.com/free/docs/free-cloud-features"
+  description: Google Cloud's always-free micro VM and other free-tier products.
+  free_tier: One e2-micro VM per month in select US regions, 30 GB standard disk, 1 GB egress to most regions.
+  card_required: true
+  tags:
+  - vm
+  - google-cloud
+- name: PythonAnywhere
+  url: "https://www.pythonanywhere.com"
+  pricing_url: "https://www.pythonanywhere.com/pricing/"
+  description: Host, run and code Python in the cloud, including Django and Flask web apps.
+  free_tier: "Beginner account: one web app on a pythonanywhere.com subdomain, 512 MB storage, limited outbound internet."
+  card_required: false
+  tags:
+  - python
+  - flask
+  - django
+- name: Hugging Face Spaces
+  url: "https://huggingface.co/spaces"
+  pricing_url: "https://huggingface.co/pricing"
+  description: Host ML demos and apps with Gradio, Streamlit, Docker or static HTML.
+  free_tier: Free CPU Basic hardware (2 vCPU, 16 GB RAM); Spaces sleep after inactivity.
+  card_required: false
+  tags:
+  - ml
+  - gradio
+  - streamlit
+  - docker
+- name: Val Town
+  url: "https://www.val.town"
+  pricing_url: "https://www.val.town/pricing"
+  description: Write and deploy small TypeScript functions, HTTP endpoints, cron jobs and email handlers in the browser.
+  free_tier: Free plan with HTTP vals, cron jobs and email, with daily run limits.
+  card_required: false
+  tags:
+  - typescript
+  - cron
+  - scripts
+- name: Netlify Functions
+  url: "https://www.netlify.com/platform/core/functions/"
+  pricing_url: "https://www.netlify.com/pricing/"
+  description: Serverless functions deployed alongside your Netlify site.
+  free_tier: Included in the Netlify Free plan's monthly credit allowance.
+  card_required: false
+  tags:
+  - serverless
+  - jamstack

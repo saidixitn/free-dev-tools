@@ -1,0 +1,24 @@
+# REST Countries | https://restcountries.com | checked 2026-12-08T15:56:16Z
+memberships, capitals and (much) more. Updated hourly
+Daily requests
+based on >1m requests
+Try a real request
+// Fires a real request against the demo API key.
+Run this request →
+"currencies": [{ "code": "CAD", "name": "Canadian dollar", "symbol": "$" }],
+Yearly requests
+Sample Requests
+Find every country that uses a given currency, handy for building price lists or grouping markets by the money they share.
+Stack filters and field selection in one request, narrowing to a region and a bloc while trimming the payload at the same time.
+Limit Response
+Cap how many countries come back in a single call, useful for previews, autocomplete menus, or quick sanity checks while building.
+Page through the full list with limit and offset, pulling the dataset down in steady, predictable chunks your client can render.
+The same bearer token works across all of them, and a single plan covers your combined usage rather than metering each one separately.
+Names, ISO codes, currencies, languages, capitals, borders, flags and timezones for 250+ countries, at 90+ fields a record, refreshed every 4 hours.
+Email Intelligence API
+One lookup on an address returns the operator handling its mail, its SPF and DMARC posture, and flags for free, disposable and role-based addresses.
+Synced from official sources every 4 hours. Names, leaders, memberships, and statistical fields land in the API the same day they update upstream.
+Free Flag CDN
+Free Favicon CDN
+Credits
+[email protected]

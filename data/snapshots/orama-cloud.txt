@@ -1,0 +1,80 @@
+# Orama Cloud | https://orama.com/pricing | checked 2026-12-08T15:56:16Z
+$625 per week
+Every way to run Lake, as lake.live sells it. Backups are included in every offer, and usage beyond the included credit is billed at the published price list below.
+Usage-based
+No monthly fee
+$1,000 a month
+Includes $400 of usage credit each month (40% of the fee).
+Your own domain, white-labelled (available on request)
+$5,000 a month
+Includes $2,000 of usage credit each month (40% of the fee).
+From $10,000 a month
+Includes at least $4,000 of usage credit each month (40% of the fee).
+In a shared region there is no plan to choose and no monthly fee: each kind of usage has one rate, and your bill is what you used at that rate. The other offers include usage credit each month, and usage beyond it is billed at these rates.
+CPUThe vCPUs each of your workloads is scheduled with: engines, services, apps, builds, and runs.
+$0.0015per vCPU-minute
+$0.00017per GiB-minute
+$0.0108per GPU-minute
+$0.0215per GPU-minute
+$0.03875per GPU-minute
+$0.07875per GPU-minute
+$0.00025per GiB-minute
+StorageRepositories, container images, datasets, transcripts, and drive files, averaged over the month.
+$0.04per GiB-month
+$0.05per GiB
+$0.0072per minute
+$2.00per million calls
+$0.01per thousand predictions
+Model tokens: GPT-5.5 inputTokens sent to GPT-5.5 through Lake's model gateway.
+$6.50per million tokens
+Model tokens: GPT-5.5 outputTokens GPT-5.5 returns through Lake's model gateway.
+$39.00per million tokens
+Model tokens: GPT-5 inputTokens sent to GPT-5 through Lake's model gateway.
+$1.625per million tokens
+Model tokens: GPT-5 outputTokens GPT-5 returns through Lake's model gateway.
+$13.00per million tokens
+Model tokens: GPT-4o inputTokens sent to GPT-4o through Lake's model gateway.
+$3.25per million tokens
+Model tokens: GPT-4o outputTokens GPT-4o returns through Lake's model gateway.
+Model tokens: text-embedding-3-small inputText sent to the text-embedding-3-small embedding model through Lake's model gateway.
+$0.026per million tokens
+Model tokens: text-embedding-3-small outputOutput tokens of the embedding model; an embedding normally reports none.
+$0.20per GiB-month
+Rates are in US dollars. Model tokens are priced per model, input and output apart.
+Usage is added up across all of your account's workspaces. Storage is the average of the month's daily readings.
+What a 31-day month in a shared region costs at the rates above, for three sizes of usage, before any model tokens, which are priced per model. Your bill is what you use; these are examples, not quotes.
+A workspace engine of 1 vCPU and 2 GiB and a database of 0.5 vCPU and 1 GiB, all month; 30 build hours; 40 GiB stored, 120 GiB of transfer, 200 minutes of speech, 3 million calls, 200,000 predictions, and 30 GiB-months of volumes.
+$101.79
+$23.07
+Storage
+$1.60
+$6.00
+$1.44
+$2.00
+$147.90
+Workloads of 6 vCPU and 16 GiB all month; 120 build hours; an app on one L4 GPU (24 GiB) with 4 vCPU and 16 GiB for 100 hours; 300 GiB stored, 800 GiB of transfer, 1,500 minutes of speech, 25 million calls, 3 million predictions, and 250 GiB-months of volumes.
+$443.16
+$138.96
+$64.80
+$36.00
+$12.00
+$40.00
+$10.80
+$50.00
+$30.00
+$875.72
+Workloads of 24 vCPU and 96 GiB all month; 600 build hours; a training job on one H100 GPU (80 GiB) with 16 vCPU and 128 GiB for 200 hours; 3 TiB stored, 4 TiB of transfer, 10,000 minutes of speech, 200 million calls, 50 million predictions, and 2,000 GiB-months of volumes.
+$1,922.04
+$995.76
+$945.00
+$240.00
+$122.88
+$204.80
+$72.00
+$400.00
+$500.00
+$5,802.48
+How Metis Worksthree minutes
+Eleven things: CPU, RAM, GPU, GPU memory, storage, transfer, speech to text, API and MCP calls, predictions, model tokens, and volumes. The table above says what each one counts.
+Is there a monthly fee?
+Yes, with a private warehouse, a dedicated cluster, or on-prem: Lake can run on your own domain, white-labelled. It is available on request, and we set it up with you. The shared regions run on lake.live.

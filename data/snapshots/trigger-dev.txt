@@ -1,0 +1,60 @@
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-08T15:56:16Z
+Build and deploy invincible AI agents.
+See what we're building next.
+Building an AI agent that warns API customers about breaking changes
+Build an AI onboarding agent with Clerk and Trigger.dev
+Build AI agents
+Begin for free, invite your team, and scale without limits.
+Free
+$0/month
+No credit card required
+$5 / month free credits
+Unlimited tasks
+Hobby
+$10/month
+$10 / month credits included
+$500/month · Request a BAA
+$50/month
+$50 / month credits included
+Then $10/month per 50
+Then $20/month per seat
+Then $10/month per branch
+Then $10/month per dashboard
+Then $10/month per 1,000
+Request a BAA
+Per hour
+GB RAM
+$0.0000169
+$0.0000338
+$0.0000675
+$0.0000850
+$0.0001700
+$0.0003400
+$0.0006800
+$0.000025
+($0.25 per 10,000 runs)
+Runs have no maximum duration. You set a default maxDuration for your project and can override it per task or per run, or set it to timeout.None to let a run execute indefinitely.
+A 10s task that does 100 runs per day on the small-1x machine:
+1 run = (10s × $0.0000338) + $0.000025 = $0.000363
+1 day = 100 × $0.000363 = $0.0363
+1 month = $0.0363 × 30 = $1.09
+Are there rate limits?
+Yes. All plans are limited to 1,500 API requests per minute, and you can request a higher limit on paid plans. If you need to trigger many tasks at once, use batchTrigger() to fit up to 1,000 tasks in a single API call. See the full limits docs .
+Yes. Concurrency is limited on our Free plan but you can increase your concurrency limit by upgrading to a paid plan. If your tasks require more than the Pro plan limit (200), you can purchase bundles of 50 for $10 per month.
+Do tasks waiting to execute count towards my concurrency limit?
+Yes. Tasks have no timeouts and survive crashes via durable execution, so agent runs can last minutes or hours without you managing infrastructure. Works with the Vercel AI SDK and any LLM provider, and you can stream responses and tool calls to your frontend with Realtime.
+Can I build complex tasks?
+Yes. There’s no limit to the complexity of tasks you can create. Tasks are created in code so you can write conditional, looping, branching or time delayed logic using normal async code.
+A simple task triggering using APIs will take about 5 minutes to create.
+Yes. You can use any API either by using their SDK or through web requests using fetch or your preferred alternative.
+Yes. Trigger.dev is open source using the Apache 2.0 license. We are committed to open source software and working with our community to build a great product.
+What happens when I use up my monthly credits?
+The Free plan includes $5 of compute credits every month and 20 concurrent runs. Once those credits are used, you'll need to upgrade to keep running tasks. On paid plans, your tasks keep running and compute past your included credits is billed at our compute usage rates .
+Can I set spend limits or billing alerts?
+Yes. Configure billing alerts in your dashboard's organization settings. Standard alerts fire at 75%, 90%, 100%, 200%, and 500% of your monthly budget, and spike alerts catch runaway usage at up to 100x. See the billing alerts docs .
+Yes. A signed Business Associate Agreement is available as a $500/month add-on, so you can run tasks that process Protected Health Information on Trigger.dev Cloud. Request a BAA .
+Yes. Trigger.dev supports running Python scripts from inside your TypeScript tasks using our Python build extension . It handles installing Python and your dependencies during the build, then you call into Python from a task at runtime.
+Start building for free, or talk to our team.
+Get started for free
+Building with AI
+Feature requests

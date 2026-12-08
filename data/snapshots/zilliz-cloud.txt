@@ -1,0 +1,39 @@
+# Zilliz Cloud | https://zilliz.com/pricing | checked 2026-12-08T15:56:16Z
+Get Started Free
+Free TierUnleash Your Imagination with the Power of Managed Milvus.
+Events
+46.8kBook a DemoLog InGet Started Free
+Free
+Starting point for learning and personal projects.
+Start for Free
+5 GB storage
+per month included
+From $0 /month (Serverless)
+From $126/month (Dedicated)
+Start 30-day Free Trial
+From $197 /month (Dedicated)
+HIPAA-eligible with enhanced data privacy features
+On-demand query jobs and system-managed index builds
+Dedicated clusters offer diverse types tailored to fit your use cases. A CU (compute unit) is a measure of computational resources for data processing. Each cluster type offers different combination of CPU, memory, and storage.
+From $63
+From $16
+Tiered-storage
+From $5
+Try Free
+From free and serverless cluster
+Data masking/tokenization
+Organization and project management
+Up to 100 projects
+Organization and project RBAC
+Business hours
+4 hours
+1 hour
+Email/Ticket portal
+A compute unit (CU) is a group of hardware resources for serving your indexes and search requests. You can simply consider a CU as a fully-managed physical node for deploying search service.
+Opt for the Tiered-storage cluster if you need to handle ultra-large-scale, cost-sensitive workloads.
+Tiered-storage: Supports up to 40 million 768-dimensional vectors.
+When you commit to an annual plan, you can get additional credits based on your usage.
+How can I request a new cloud region?
+To request a new cloud service provider region for Zilliz Cloud, please fill out the form.
+Open-Source Projects
+LF AI, LF AI & data, Milvus, and associated open-source project names are trademarks of the Linux Foundation.

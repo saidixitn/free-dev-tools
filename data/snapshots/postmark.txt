@@ -1,0 +1,74 @@
+# Postmark | https://postmarkapp.com/pricing | checked 2026-12-08T15:56:16Z
+Teach your AI coding agent how to send email with Postmark Skills
+Email API
+Transactional Email
+Email Delivery
+Email Templates
+Inbound Email
+Side Projects
+Email Guides
+Email Comic
+Start free trial
+No Credit Card Required
+How many emails do you send and receive each month?
+10,000 emails
+Free
+$0.00/mo
+Test your integration with 100 emails/month
+100 emails/month.
+Side projects with low volume
+$15.00/mo
+10,000 emails/month.
+Extra emails @ $1.80 / 1,000
+Unlimited emails/day
+$16.50/mo
+Extra emails @ $1.30 / 1,000
+Inbound email processing
+$18.00/mo
+Extra emails @ $1.20 / 1,000
+Unlimited Custom sending domains
+What's your company email address?
+We'll never use this email for marketing purposes.
+Who is your current email service provider?
+MessageBird Email (Formerly SparkPost)
+What is your anticipated monthly volume?
+Less than 1.5 million/month
+Between 1.5 – 10 million/month
+More than 10 million/month
+Get started risk-free, for free
+Everyone starts on our free Developer plan, which includes 100 emails every month. And it never expires or runs out.
+Bulk Email API
+Daily email limit
+Unlimited
+Responsive email templates
+Email template editor & import tool
+Email Open and Link tracking
+Unlimited users
+Starts at $50/month
+Our fully managed dedicated IPs are available to customers sending 300,000 emails per month or more.
+Starts at $5/month
+Customize how long Postmark will store activity data and message content for your emails. Statistics are always kept indefinitely.
+Starts at $14/month
+Fix authentication issues that prevent your email from reaching the inbox and see who’s sending using your domain with DMARC Digests.
+All the tools you need to make managing your emails a breeze
+Take the pain out of handling inbound email. Postmark turns inbound email into a handy JSON object and posts it to a web hook URL.
+Responsive templates for sending transactional emails, including welcome messages, password resets, and more.
+Reliable link tracking so you can monitor and improve your emails.
+other email service providers
+I was shocked to see Postmark open rates were an 11% improvement over SES in our test. Needless to say we started sending all of our transactional email through Postmark.
+We’re really happy we decided to use Postmark for ITV’s British Soap Awards. We only count votes from verified email addresses and Postmark’s excellent delivery has lead to our highest verification percentage ever. We'll definitely use Postmark again!
+Postmark blows every other transactional email product out of the water.
+Do you offer a free trial?
+All new accounts start off on our free developer plan with 100 emails per month. Use it for however long you need, it doesn’t expire.
+What happens if I go over my plan’s monthly email limit?
+Extra emails on our paid plans are calculated at the end of your billing cycle and included with your plan cost for the upcoming month.
+Do you have a tier smaller than 10,000 emails/month?
+We do not offer a tier between 100 emails/month (our free developer plan) and 10,000 emails/month.
+Can I send bulk marketing email through Postmark?
+Do unused emails roll over into the next month?
+No. If you are under your email limit at the end of a billing period, the unused emails do not roll over to the next billing period.
+Yes! If you’ve launched your product, are charging for it, and haven’t taken outside investment, contact our support team and we’ll give you $75 account credit to help with your email costs.
+Join thousands of businesses that already trust their email delivery to Postmark.
+Try Postmark Free
+Email Experts
+Email Marketing

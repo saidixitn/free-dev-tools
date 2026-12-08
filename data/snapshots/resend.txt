@@ -1,0 +1,70 @@
+# Resend | https://resend.com/pricing | checked 2026-12-08T15:56:16Z
+Start for free and scale as you grow.
+Domains - $20 / mo
+Dedicated IPs - $30 / mo
+Request dedicated IP
+Single Sign-On - $150 / mo
+Free
+Daily limit
+No limit
+Inbound emails
+Schedule emails
+React Email
+$1 / inbox
+Inbox emails
+Webhook events
+All events
+AI credits
+AI credits / mo
+No, we only provide monthly plans.
+We accept all major credit cards.
+Is there a free trial available?
+No, but we provide a free-forever plan.
+What happens if I send more emails than my plan allows?
+What is the difference between transactional and marketing emails?
+What does "unlimited broadcast sending" mean?
+For marketing plans, the focus is on maintaining a relationship with your contacts. Therefore marketing plans are not limited by the number of emails you can send, but only by the number of contacts you have. Broadcasts can only be sent to existing contacts.
+Do broadcast emails count against the transactional email limits?
+No. Broadcast emails sent through the /broadcasts API or through the Broadcasts interface in the dashboard do not count against your transactional email limits. Only emails sent through the /emails API count towards your transactional email limits.
+How are inbound emails counted?
+Each received email counts towards your transactional emails quota.
+Every plan includes 3 inboxes. On paid plans with pay-as-you-go enabled, each additional inbox is billed at $1 per month. Inboxes do not come with a separate email allowance: every email sent or received through an inbox counts towards your transactional emails quota.
+Does upgrading my plan raise the API rate limit?
+Can I send my newsletter through the /emails API instead of Broadcasts?
+Is open and click tracking included on the Free plan?
+Yes. Open and click tracking is a per-domain setting available on every plan, including Free. The "Marketing analytics" feature on the pricing page is the separate analytics dashboard for your broadcasts, not tracking.
+Is there a plan between Free and Pro?
+No. The plans are Free, Pro, Scale, and Enterprise. If you occasionally need more than your plan includes, pay-as-you-go lets a paid plan keep sending past its monthly quota at the plan's overage rate. It's an option on paid plans, not a plan of its own.
+"Our team loves Resend. It makes email sending so easy and reliable. After we switched to Dedicated IPs, our deliverability improved tremendously and we don't hear complaints about emails landing on spam anymore."
+"As a developer I love the approach that the Resend team is taking. Its so refreshing. They are also extremely user-centric and helpful in terms of getting you up and running, sending beautiful emails that deliver."
+"Our partnership with Resend has been a great experience. They've made sure we can focus on what we do best—building our product and growing our business."
+"Switching over to Resend from SendGrid marked a significant improvement in our email management. We started with a small test - waitlist emails for our iOS and Windows apps. Within 30 minutes, we were done."
+"The simplicity and reliability of Resend allowed our engineers to focus on building features rather than troubleshooting email infrastructure."
+"We're a small team with a lot on our plates. Email infrastructure is something we don't want to think about, and with Resend we don't have to."
+"The flexibility of Resend is what we value most. It allows us to quickly adapt and refine our email communications as our products evolve."
+"Resend is email with simpler APIs, better webhooks, and best-in-class debugging."
+Start sending in minutes
+Resend delivers mission-critical emails for some
+Sign up for free
+Events
+Transactional emailsMarketing emails
+FreeRecommended
+$0 / mo
+3,000 emails / mo
+100 emails a day
+$20 / mo
+50,000 emails / mo
+Extra emails: $0.90 / 1,000
+All Free features
+No daily email limit
+100 AI credits / mo
+$90 / mo
+100,000 emails / mo
+500 AI credits / mo
+Enterprise rate limits
+Emails
+Continue sending and receiving emails beyond your quota. Resend automatically charges your plan's overage rate for each additional bucket of 1,000 emails. Available to paid subscriptions.
+Automations · $0.0015 / run
+Start with 10,000 Automation Runs for free, and scale as you need. Resend automatically charges for each run beyond the free limit. Available to paid subscriptions.
+Inboxes · $1 / inbox
+Start with 3 inboxes for free, and scale as you need. With pay-as-you-go enabled, Resend charges for each additional inbox per month. Inbox emails use your transactional quota. Available to paid subscriptions.

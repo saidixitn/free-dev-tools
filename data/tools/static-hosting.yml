@@ -1,0 +1,102 @@
+category:
+  slug: static-hosting
+  name: Frontend & Static Hosting
+  emoji: 🌐
+  description: Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a CDN and Git-based deploys.
+tools:
+- name: Vercel
+  url: "https://vercel.com"
+  pricing_url: "https://vercel.com/pricing"
+  description: Frontend cloud from the makers of Next.js with Git deploys, preview URLs and serverless functions.
+  free_tier: "Hobby plan for personal, non-commercial projects: 100 GB fast data transfer, 1M edge requests and 1M function invocations per month."
+  card_required: false
+  tags:
+  - nextjs
+  - serverless
+  - previews
+- name: Netlify
+  url: "https://www.netlify.com"
+  pricing_url: "https://www.netlify.com/pricing/"
+  description: Git-based hosting for static sites and frontend apps with functions, forms and deploy previews.
+  free_tier: Free plan with a monthly credit allowance covering bandwidth, builds, functions and form submissions; sites pause when credits run out.
+  card_required: false
+  tags:
+  - jamstack
+  - functions
+  - forms
+- name: Cloudflare Pages
+  url: "https://pages.cloudflare.com"
+  pricing_url: "https://www.cloudflare.com/plans/developer-platform/"
+  description: Static and full-stack hosting on Cloudflare's global network, integrated with Workers.
+  free_tier: Unlimited sites, unlimited static requests and bandwidth, 500 builds per month.
+  card_required: false
+  tags:
+  - cdn
+  - edge
+  - unlimited-bandwidth
+- name: GitHub Pages
+  url: "https://pages.github.com"
+  pricing_url: "https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits"
+  description: Free static hosting straight from a GitHub repository, with custom domains and HTTPS.
+  free_tier: "Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month."
+  card_required: false
+  tags:
+  - static
+  - github
+  - docs
+- name: GitLab Pages
+  url: "https://docs.gitlab.com/user/project/pages/"
+  pricing_url: "https://about.gitlab.com/pricing/"
+  description: Static site hosting built into GitLab, deployed from GitLab CI.
+  free_tier: "Included in GitLab Free: static sites from any project with custom domains and HTTPS."
+  card_required: false
+  tags:
+  - static
+  - gitlab
+- name: Firebase Hosting
+  url: "https://firebase.google.com/products/hosting"
+  pricing_url: "https://firebase.google.com/pricing"
+  description: Google's fast static and dynamic web hosting with a global CDN and one-command deploys.
+  free_tier: "Spark plan: 10 GB storage and 360 MB/day data transfer."
+  card_required: false
+  tags:
+  - google
+  - cdn
+  - spa
+- name: Render Static Sites
+  url: "https://render.com/docs/static-sites"
+  pricing_url: "https://render.com/pricing"
+  description: Static site hosting on Render with a global CDN, pull request previews and custom domains.
+  free_tier: Static sites are free, with a monthly bandwidth allowance included on the Hobby workspace.
+  card_required: false
+  tags:
+  - static
+  - cdn
+- name: Azure Static Web Apps
+  url: "https://azure.microsoft.com/products/app-service/static"
+  pricing_url: "https://azure.microsoft.com/pricing/details/app-service/static/"
+  description: Microsoft's static hosting with integrated serverless APIs and GitHub/Azure DevOps deploys.
+  free_tier: "Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size."
+  card_required: false
+  tags:
+  - azure
+  - static
+  - functions
+- name: Surge
+  url: "https://surge.sh"
+  pricing_url: "https://surge.sh/pricing"
+  description: Publish static web projects from the command line in one step.
+  free_tier: "Free: unlimited publishing with custom domains and basic SSL on surge.sh subdomains."
+  card_required: false
+  tags:
+  - cli
+  - static
+- name: Neocities
+  url: "https://neocities.org"
+  pricing_url: "https://neocities.org/supporter"
+  description: Free static web hosting with a community focus and an in-browser editor.
+  free_tier: "Free: 1 GB storage and 200 GB bandwidth per month."
+  card_required: false
+  tags:
+  - static
+  - personal-site

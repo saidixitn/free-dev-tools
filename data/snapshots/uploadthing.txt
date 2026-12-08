@@ -1,0 +1,16 @@
+# UploadThing | https://uploadthing.com/pricing | checked 2026-12-08T15:56:16Z
+Get Started for FreeDocumentation →
+Your Auth. Our Bandwidth.
+.middleware(async ({ req }) => {
+const user = await auth(req);
+$0/month
+2GB of storage
+Unlimited uploads and downloads
+Storage shared between all apps
+For those with teams or more than 2 gigs of files. $10/mo
+$10/month
+100GB of storage
+Usage based pricing, starting at $25/mo for 250GB of included storage
+$25/month
+250GB of included storage
+$0.08 per GB over 250GB

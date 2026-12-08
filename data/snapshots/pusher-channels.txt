@@ -1,0 +1,24 @@
+# Pusher Channels | https://pusher.com/channels/pricing/ | checked 2026-12-08T15:56:16Z
+Build scalable realtime features
+Explore our tutorials to build apps with Pusher products
+Easy pricing with our pre-built limits. Take control of your spending and upgrade your plan fast from the admin dashboard.
+Free
+Messages per day
+$49/month
+$99/month
+$299/month
+$499/month
+$699/month
+$899/month
+$1,199/month
+10 million connections? 100 billion messages? The sky is the limit with our enterprise plan.
+Email Support
+Support Hours
+Target 24 Hours
+From $3,000/month
+Target 1 Hours
+What happens if I exceed the limits of my plan?
+We’ll shoot you an email when you’re close to your plan’s limits. We know that unexpected spikes happen, so there's plenty of headroom in our plans to keep your apps protected.
+Start building with Pusher
+Sign up for freeContact sales
+Pusher Limited is a company registered in England and Wales (No. 07489873) whose registered office is at MessageBird UK Limited, 3 More London Riverside, 4th Floor, London, United Kingdom, SE1 2AQ.

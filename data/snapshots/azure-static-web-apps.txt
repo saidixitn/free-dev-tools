@@ -1,0 +1,43 @@
+# Azure Static Web Apps | https://azure.microsoft.com/pricing/details/app-service/static/ | checked 2026-12-08T15:56:16Z
+Azure Container Storage
+Free Azure services
+Events and Webinars
+Request a pricing quote
+Try Azure for free
+Free account
+United States – Dollar ($) USD
+Australia – Dollar ($) AUD
+Brazil – Real (R$) BRL
+Canada – Dollar ($) CAD
+Euro Zone – Euro (€) EUR
+India – Rupee (₹) INR
+New Zealand – Dollar ($) NZD
+Taiwan – Dollar (NT$) TWD
+United Kingdom – Pound (£) GBP
+US government entities are eligible to purchase Azure Government services from a licensing solution provider with no upfront financial commitment, or directly through a pay-as-you-go online subscription.
+Important—The price in R$ is merely a reference; this is an international transaction and the final price is subject to exchange rates and the inclusion of IOF taxes. An eNF will not be issued.
+Azure Static Web Apps allows you to develop modern full-stack web apps quickly and easily with a static front-end and dynamic back end powered by serverless APIs. Azure Static Web Apps offers cost-effective pricing from hobby to production apps.
+Get started today with the Free plan which provides free web hosting, SSL certificate, and custom domain to provide branded customizations to your app. Using Azure Functions you can add highly scalable serverless API's to your app with 1 million free executions.
+The Standard plan is for production workloads with options for additional bandwidth overage with support for multiple applications and domains. Standard plans are billed on a per hour basis.
+Free
+(For hobbies/personal projects)
+$-/app/month
+Included Bandwidth
+100 GB per subscription
+Bandwidth Overage
+$- per GB per subscription
+Storage (Included Qty. / Max Size per Deployment)
+0.50 GB / 0.25 GB/app
+2.00 GB / 0.50 GB/app
+Free during public preview
+Monthly price estimates are based on 730 hours of usage per month.
+Get a walkthrough of Azure pricing. Understand pricing for your cloud solution, learn about cost optimization and request a custom proposal.
+Estimate your expected monthly costs for using any combination of Azure products.
+Free tier is intended for hobby/personal usage and does not come with SLA. It is suitable for those looking to explore Azure Static Web Apps. Standard tier is intended for general purpose production workloads and comes with SLA.
+What are the limits for each plan?
+Our limits can be found using the documentation linked here.
+I have a free plan, how do I upgrade to a standard plan?
+In the free plan if your site exceeds the 100 GB quota, we will not be able to serve your site. Standard apps that exceed the 100 GB standard quota will be billed at overage rates.
+Is the standard plan charged in increments of whole hours?
+Azure Static Web Apps is billed on a per second basis and metered hourly, in fractional hours calculated based on the number of seconds of usage incurred.
+Get free cloud services and a $200 credit to explore Azure for 30 days.

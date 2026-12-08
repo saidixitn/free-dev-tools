@@ -1,0 +1,62 @@
+# UptimeRobot | https://uptimerobot.com/pricing/ | checked 2026-12-08T15:56:16Z
+Get started free
+Free tools
+AnnualMonthly
+False alert prevention on every plan, Free included. When a check times out or returns an error, other data centers in the same region, including one on a different provider, check it again before we alert you. How we prevent false alerts
+$10$9/month
+Good for freelancers and small sites.
+Everything in Free, plus
+$41$35/month
+3 seats included
+$77$65/month
+5 seats included
+Unlimited status pages
+Free
+$0/month
+Good for personal and commercial projects. No credit card required!
+Notify seats unavailable
+No login seats available
+Starts at$108/y
+$420/y
+Starts at$780/y
+5 minutes
+Port monitoringAllows you to monitor specific port, e.g. port for email service on your servers.
+Heartbeat monitoringUseful for recurring background job monitoring. You send requests to UptimeRobot and we check if they arrive on time.
+Email, SMS, Voice call, Email2SMSThese personal notification channels are available to all team members.
+Monthly email reportsGet uptime reports emailed to you every month.
+Recurring and prolonging notificationsSet threshold (alert when down for 'x' minutes) and recurrence (alert every 'y' minutes) parameters.
+Unlimited
+Notify-only seats includedAlert your customers or other team members, without giving them access to your dashboard. Each seat includes email, sms and voice call alert contact.
+Login seats includedYou can invite all your team members to access your monitors, keep them notified and manage incidents.
+3, add for $15/19 / mo.
+5, add for $15/19 / mo.
+Straightforward to use and setup. Alerting is also great and beneficial for both free and premium users. The app is very user friendly and no need to click through different screens to view the status. Offers also available during free trial.
+UptimeRobot doesn't store credit card data. All payments are handled entirely on Stripe's infrastructure, which holds PCI Service Provider Level 1 certification, the highest level of the Payment Card Industry Data Security Standard.
+Can I buy SMS or voice call credits separately?
+Yes. Both free and paid users can buy SMS or voice call credits separately. They're one-time purchases, not recurring add-ons. For SMS and voice call credit package pricing, click here.
+UptimeRobot accepts major credit and debit cards (Visa, Maestro, MasterCard, Discover, Diners Club, American Express) as well as wire transfers. PayPal is no longer available for new subscriptions. Card payments are processed through Stripe.
+UptimeRobot offers a 14-day money-back guarantee for new subscriptions and upgrades. To request a refund, contact support within 14 days of the payment. You can cancel at any time to stop future renewals.
+How do login seats and notify seats differ?
+Login seats are for people who need to access the dashboard and manage monitors, alerts, or incidents. Notify seats are for people who only need to receive alerts, which keeps access tighter while still getting the right updates to the right team members.
+What's the difference between the Free and Solo plans?
+SMS / voice call credit prices.
+10 credits
+$3.00/one-time
+100 credits
+$15.00/one-time
+200 credits
+$25.00/one-time
+500 credits
+$55.00/one-time
+1000 credits
+$100.00/one-time
+SMS and voice call credits are added to the account only once (they don't renew with your plan).
+Additional messages/call credits can be purchased anytime.
+TIP: If paying by credit card, you can enable your credits to automatically refill before running out.
+Note: Confirmation SMS for adding/changing alert contact will also consume credit(s).
+SMS credit consumption per country
+Credit consumption
+Voice call credit consumption per country
+Purchase credits
+Free tools.
+Email

@@ -1,0 +1,102 @@
+category:
+  slug: email
+  name: Email Sending & Inbound
+  emoji: 📧
+  description: Send transactional email, receive inbound mail and forward custom-domain addresses for free.
+tools:
+- name: Resend
+  url: "https://resend.com"
+  pricing_url: "https://resend.com/pricing"
+  description: Email API for developers with React Email support.
+  free_tier: 3,000 emails per month with a 100 emails per day limit, one custom domain.
+  card_required: false
+  tags:
+  - transactional
+  - api
+  - react-email
+- name: Brevo
+  url: "https://www.brevo.com"
+  pricing_url: "https://www.brevo.com/pricing/"
+  description: Email marketing and transactional email platform (formerly Sendinblue).
+  free_tier: "Free plan: 300 emails per day."
+  card_required: false
+  tags:
+  - transactional
+  - marketing
+  - smtp
+- name: Mailgun
+  url: "https://www.mailgun.com"
+  pricing_url: "https://www.mailgun.com/pricing/"
+  description: Email API service for sending, receiving and tracking email.
+  free_tier: "Free plan: 100 emails per day with one custom sending domain."
+  card_required: false
+  tags:
+  - transactional
+  - api
+  - smtp
+- name: Postmark
+  url: "https://postmarkapp.com"
+  pricing_url: "https://postmarkapp.com/pricing"
+  description: Transactional email service focused on fast delivery.
+  free_tier: "Developer plan: 100 emails per month, free forever."
+  card_required: false
+  tags:
+  - transactional
+  - deliverability
+- name: Amazon SES
+  url: "https://aws.amazon.com/ses/"
+  pricing_url: "https://aws.amazon.com/ses/pricing/"
+  description: Amazon's scalable, low-cost email sending service.
+  free_tier: Free tier allowance of outbound messages per month for the first 12 months for new AWS customers.
+  card_required: true
+  tags:
+  - aws
+  - transactional
+  - bulk
+- name: MailerSend
+  url: "https://www.mailersend.com"
+  pricing_url: "https://www.mailersend.com/pricing"
+  description: Transactional email and SMS API from the MailerLite team.
+  free_tier: Free plan with a monthly email allowance and one domain.
+  card_required: false
+  tags:
+  - transactional
+  - api
+- name: Mailtrap
+  url: "https://mailtrap.io"
+  pricing_url: "https://mailtrap.io/pricing/"
+  description: Email testing sandbox and email sending platform.
+  free_tier: Free sandbox for testing emails and a free sending plan with a monthly email allowance.
+  card_required: false
+  tags:
+  - testing
+  - sandbox
+  - transactional
+- name: Cloudflare Email Routing
+  url: "https://www.cloudflare.com/developer-platform/products/email-routing/"
+  pricing_url: "https://developers.cloudflare.com/email-routing/"
+  description: Forward emails sent to your custom domain to any inbox, and process them with Workers.
+  free_tier: "Free for domains on Cloudflare: custom addresses, catch-all and routing to verified inboxes."
+  card_required: false
+  tags:
+  - forwarding
+  - custom-domain
+- name: ImprovMX
+  url: "https://improvmx.com"
+  pricing_url: "https://improvmx.com/pricing"
+  description: Email forwarding for custom domains without hosting a mailbox.
+  free_tier: "Free plan: email forwarding for one domain with up to 25 aliases."
+  card_required: false
+  tags:
+  - forwarding
+  - custom-domain
+- name: Loops
+  url: "https://loops.so"
+  pricing_url: "https://loops.so/pricing"
+  description: "Email platform for SaaS: marketing, transactional and lifecycle emails."
+  free_tier: Free plan for up to 1,000 contacts and 4,000 sends per month.
+  card_required: false
+  tags:
+  - saas
+  - marketing
+  - transactional

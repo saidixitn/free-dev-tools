@@ -1,0 +1,61 @@
+# Trello | https://trello.com/pricing | checked 2026-12-08T15:56:16Z
+Capture every vital detail from emails, Slack, and more directly into your Trello Inbox.
+Trello makes it easy for your team to get work done. No matter the project, workflow, or type of team, Trello can help keep things organized. It’s simple – sign-up, create a board, and you’re off! Productivity awaits.
+Use Trello’s management boards and roadmap features to simplify complex projects and processes.
+Ship more code, faster, and give your developers the freedom to be more agile with Trello.
+Empower your design teams by using Trello to streamline creative requests and promote more fluid cross-team collaboration.
+Save hours when you give teams a well-designed hub to find information easily and quickly.
+Use case: Project management
+Keep projects organized, deadlines on track, and teammates aligned with Trello.
+Best for teams up to 100 that need to track multiple projects and visualize work in a variety of ways.
+Everything your enterprise teams and admins need to manage projects.
+Free plan
+Our easy to follow workflow guide will take you from project set-up to Trello expert in no time.
+Enjoy our free Trello webinars and become a productivity professional.
+The sky's the limit in what you can deliver to Trello users in your Power-Up!
+Get Trello for freeLog in
+Free
+$0USD
+Free for up to 10 collaborators per Workspace
+Included in Free:
+Unlimited cards
+Quickly capture to-dos from email and Slack
+Unlimited Power-Ups per board
+Unlimited storage (10MB/file)
+250 Workspace command runs per month
+Unlimited activity log
+$5USD
+Per user/month if billed annually ($6 billed monthly)
+Get more stuff done with AI features, unlimited boards, card mirroring, and more automation.
+Everything in Free, plus:
+Unlimited boards
+Quickly capture to-dos from email, and Slack — powered by AI
+Unlimited storage (250MB/file)
+1,000 Workspace command runs per month
+$10USD
+Per user/month if billed annually ($12.50 billed monthly)
+Unlimited Workspace command runs
+$17.50USD
+Per user/month - billed annually ($210.00 annual price per user)
+Unlimited Workspaces
+Free SSO and user provisioning with Atlassian Guard
+Instantly capture to-dos, notes, and messages, from email and Slack.
+Instantly capture to-dos, notes, and messages from email and Slack using AI.
+View your scheduled cards on a calendar and synchronize events from your favorite tools.
+Drag and drop cards on a calendar to block any available time. Sync with more events in your favorite tools.
+Unlimited activity logs
+Unlimited power-ups
+Unlimited Workspace collaborators
+Break down projects into byte-sized tasks and get granular by assigning members and due dates to individual tasks.
+Plan your project, stay on top of every sprint, and see how all of the moving parts fit together over time with Timeline.
+Calendar displays start dates, due dates, and advanced checklist items so you can see what lies ahead for your project and stay on top of today’s to-dos.
+See your projects and tasks across Workspaces and boards in a spreadsheet-style list that can be sorted and filtered to drill down to exactly the cards you need to see.
+Workspace calendar displays items with start dates and due dates across your projects and boards, so you can see what lies ahead for all your teamwork.
+Premium and Enterprise teams can use Board Collections to easily group boards together whether by Workspace, department, or major project.
+Observers are a Premium security setting that limit a user’s actions within a board.
+Unlimited command runs
+Atlassian Guard is a separate subscription that your company can enable across all your Atlassian products and starts at $4/month/user.
++Does Trello offer a Premium free trial?
+We sure do. All users can enroll their Workspace in a free trial of Trello Premium. With that trial your Workspace will get access to create unlimited Trello boards, automate as much as you’d like, take advantage of Timeline, Dashboard, and other new views, and much more!
+You can purchase a monthly or annual Trello Standard or Premium subscription with any major credit card. We offer more options for Enterprise customers, if you’re interested in learning more about Trello Enterprise contact our sales team.
+Atlassian Guard is a separate subscription that your company can enable across all your Atlassian products and starts at $4/month/user. Trello is an Atlassian product.

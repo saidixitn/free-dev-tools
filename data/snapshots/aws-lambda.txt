@@ -1,0 +1,260 @@
+# AWS Lambda | https://aws.amazon.com/lambda/pricing/ | checked 2026-12-08T15:56:16Z
+Build & Deploy AI Agents
+Sign up free, connect your coding agent, and start building
+Storage
+Get production-ready AI that automates, builds, creates, decides, and engages at scale
+The trusted platform to run inference and build agents at scale
+AWS Free Tier
+Get free, hands-on experience with AWS products and services
+Build and validate your AWS cloud skills and technical expertise
+Builder Center
+Learn, build, and connect with builders in the AWS community
+Events and webinars
+Get started for free
+Request a pricing quote
+AWS Lambda is a serverless compute service that charges you only for what you use. Lambda Event Functions are priced per request and execution duration. Lambda MicroVMs are priced per instance-second. Lambda Web Functions are priced per requests and active CPU time.
+Asynchronous Event (including events from S3, SNS, EventBridge, StepFunctions, Cloudwatch Logs): You are charged for 1 request per each asynchronous Event for first 256 KB. Individual event size beyond 256 KB is charged 1 additional request for each 64 KB of chunk upto 1 MB.
+1. Request charges: $0.20 per million requests
+Note that Lambda Managed Instances functions will not be paying separately for the execution duration of each request unlike Lambda (default) compute type functions.
+Monthly charges
+Request charges
+Monthly requests: 100M requests
+Request price: $0.20 per million requests
+Monthly request charges: 100M / 1M × $0.20 = $20
+EC2 on-demand price: $0.1632 per hour (US East N. Virginia)
+With 3-year Compute Savings Plan discount (72%): $0.0457 per hour
+Estimated instance hours needed: ~2,000 hours/month (based on workload pattern and multi-concurrency)
+Monthly EC2 instance charges: 2,000 × $0.0457 = $91.40
+Management fee per hour: $0.1632 × 0.15 = $0.02448 per hour
+Monthly management fee: 2,000 × $0.02448 = $48.96
+Total monthly charges
+Total charges = Request charges + EC2 instance charges + Management fee charges
+Total charges = $20 + $91.40 + $48.96 = $160.36
+Note: Examples are based on price in US East (N. Virginia). All executions start at the beginning of the month and all steps succeed on first attempt without retries to simplify the calculations.
+Monthly Compute Charges
+Total compute (GB-s)
+32,000,000 × 1GB = 32,000,000 GB-s
+32,000,000 - 400,000 free tier = 31,600,000 GB-s
+31,600,000 × $0.0000133334 = $421.34
+Monthly Request Charges
+Total requests
+2 invocations (initial + after wait) × 1,000,000 = 2,000,000 requests
+Billable requests
+2,000,000 - 1M free tier = 1,000,000
+Request cost
+1M × $0.20/M = $0.20
+Monthly Durable Functions Charges
+4M × $8.00/M = $32.00
+104GB × $0.25/GB = $26.00
+Storage (running incl. 7 day wait)
+104GB × (7/30) = 24.27 GB-month
+Storage (retained 14 days)
+104GB × (14/30) = 48.53 GB-month
+(24.27 + 48.53) GB-month × $0.15/GB-month = $10.92
+$421.34 + $0.20 + $32.00 + $26.00 + $10.92 = $490.46
+Per month, your function executes 10M times.
+Monthly request charges: 10M * $0.2/M = $2.
+Per month, your function executes 10M times with an average duration of 2s. Your function's configured memory is 1024 MB.
+Monthly compute duration (seconds): 10M * 2s = 20M seconds
+Monthly compute (GB-s): 20M seconds * 1024 MB / 1024 MB = 20M GB-s
+Monthly compute charges: 20M * $0.0000166667 = $333.34
+Per month, on average, your function serves 1K unique tenants. Each tenant invokes the function 10K times with an average of 200 execution environments created per tenant (i.e. average cold-start rate of 2% for each tenant).
+Monthly execution environments created for 1K tenants: 200 * 1K = 200K
+Monthly tenant isolation charges: 200K * $0.000167 * 1024 MB / 1024MB = $33.4
+Total charges = Request charges + Compute charges + Tenant isolation charges
+Total charges = $2 + $333.34 + $33.4 = $368.74
+Lambda Ephemeral Storage Pricing
+For simplicity, let’s assume your application processes three million requests per month. The average function execution duration is 120 ms. You have configured your function with 1536 MB of memory, on an x86 based processor. Your charges would be calculated as follows:
+The monthly compute price is $0.0000166667 per GB-s and the free tier provides 400,000 GB-s.
+Total compute (GB-s) = 360,000 * 1536MB/1024 MB = 540,000 GB-s
+Total compute – Free tier compute = monthly billable compute GB- s
+540,000 GB-s – 400,000 free tier GB-s = 140,000 GB-s
+Monthly compute charges = 140,000 * $0.0000166667 = $2.33
+The monthly request price is $0.20 per one million requests and the free tier provides 1 million requests per month.
+Total requests – Free tier requests = monthly billable requests
+3 million requests – 1 million free tier requests = 2 million monthly billable requests
+Monthly request charges = 2M * $0.2/M = $0.40
+Total charges = Compute charges + Request charges = $2.33 + $0.40 = $2.73 per month
+Assume the ML model is packaged along with the function and is 512 MB in size. For inference, you’veconfigured your function with 1 GB of memory, and function execution takes two seconds to complete on average on an x86 based processor.
+Monthly request charges:
+Per month, the vehicles will emit 10,000 * 24 * 31 = 7,440,000 messages which will be processed by the Lambda function.
+Monthly request charges → 7.44M * $0.20/million = $1.488 ~= $1.49
+Monthly compute charges:
+Per month, the functions will be executed once per message for two seconds.
+Monthly compute duration (seconds) → 7.44 million * 2 seconds = 14.88 million seconds
+Monthly compute (GB-s) → 14.88M seconds * 1024 MB/1024 MB = 14.88 GB-s
+Monthly compute charges → 14.88M GB-s * $0.0000166667 = $248.00
+Total monthly charges:
+Monthly total charges = Request charges + Compute charges = $1.49 + $248.00 = $249.49
+Let’s assume your functions running the inference model receive six million requests per month. The average function execution duration is 280 ms. You configure your function with 4096 MB of memory on an x86 based processor.
+You also configure your function to use 2048 MB of ephemeral storage.
+Total compute (GB-s) = 1,680,000 * 4096 MB/1024 MB = 6,720,000 GB-s
+Total compute – AWS Free Tier compute = Monthly billable compute GB- s
+6,720,000 GB-s – 400,000 free tier GB-s = 6,320,000 GB-s
+Monthly compute charges = 6,320,000 * $0.0000166667 = $105.33
+The monthly request price is $0.20 per one million requests and the free tier provides one million requests per month.
+6 million requests – 1 million free tier requests = 5 million monthly billable requests
+Monthly request charges = 5 million * $0.2/million = $1
+Monthly ephemeral storage charges:
+The monthly ephemeral storage price is $0.0000000309 for every GB-second and Lambda provides 512 MB of storage at no additional cost.
+Total billable ephemeral storage = 2048 MB – 512 MB = 1536 MB
+Total ephemeral storage (GB-s) = 1,680,000 * 1536 MB/1024 MB = 2,520,000 GB-s
+Monthly ephemeral storage charges = 2,520,000 * $0.0000000309 = $0.08
+Total charges = Compute charges + Request charges = $105.33 + $1 + $0.08 = $106.41 per month
+The Lambda free tier does not apply to functions enabling Provisioned Concurrency. If you enable Provisioned Concurrency for your function and execute it, you will be charged for Requests and Duration based on the price below.
+For simplicity, let’s assume your application processes three million requests per month. The
+average function execution duration is 120 ms. You have configured your function with 1536 MB of memory on an x86 based processor.
+During these eight hours, your functions received 500,000 requests. The average function
+execution duration while Provisioned Concurrency is enabled is 100 ms. During the rest of the month, your application receives the additional 2.5 million requests, and your functions execute in response to them without Provisioned Concurrency enabled.
+The Provisioned Concurrency price is $0.0000041667 per GB-s
+Total period of time for which Provisioned Concurrency is enabled (seconds): 8 hours * 3,600 seconds = 28,800 seconds
+Total concurrency configured (GB): 100 * 1536MB/1024MB = 150 GB
+Total Provisioned Concurrency amount (GB-s): 150 GB * 28,800 seconds =4,320,000 GB-s
+Provisioned Concurrency charges: 4.32M GB-s * $0.0000041667 = $18
+Request charges:
+The monthly request price is $0.20 per 1 million requests and the free tier provides 1M requests per month.
+3,000,000 requests – 1M free tier requests = 2,000,000 Monthly billable requests
+Monthly request charges = 2 * $0.20 = $0.40
+The compute price is $0.0000097222 per GB-s
+Total compute (GB-s) = 50,000 seconds * 1536 MB / 1024 MB = 75,000 GB-s.
+Total compute charges = 75,000 GB-s * $0.0000097222 = $0.73
+Total compute (GB-s) = 300,000 * 1536 MB / 1024 MB = 450,000 GB-s
+450,000 GB-s – 400,000 free tier GB-s = 50,000 GB-s
+Monthly compute charges = 50,000 * $0.0000166667 = $0.83
+Total charges = Provisioned Concurrency charges + Request charges + Compute charges while Provisioned Concurrency is enabled + Compute charges while Provisioned Concurrency is disabled
+Total charges = $18 + $0.40 + $0.73 + $0.83 = $19.96
+The Provisioned Concurrency price is $0.0000041667 per GB-s.
+Total period of time for which Provisioned Concurrency is enabled (seconds) = 24 hours * 3,600 seconds = 86,400 seconds
+Total concurrency configured (GB): 7 * 4096 MB / 1024 MB = 28 GB
+Total Provisioned Concurrency amount (GB-s) = 28 GB * 86,400 seconds = 2,419,200 GB-s
+Provisioned Concurrency charges = 2,419,200 GB-s * $0.0000041667 = $10.08
+The compute price is $0.0000097222 per GB-s.
+Total compute (GB-s) = 560,000 seconds * 4096 MB / 1024 MB = 2,240,000 GB-s.
+Total compute charges = 2,240,000 GB-s * $0.0000097222 = $21.78
+The monthly request price is $0.20 per 1 million requests
+Total charges = Provisioned Concurrency charges + Compute charges while Provisioned Concurrency is enabled + Request charges = $10.08 + $21.78 + $0.40 = $32.26
+Monthly request charges: 7.44M * $0.20/million = $1.49
+Per month, your function will be executed once per message for two seconds.
+Monthly compute duration (seconds): 7.44 million * 2 seconds = 14.88 million seconds
+Monthly compute (GB-s): 14.88M seconds * 1024 MB/1024 MB = 14.88M GB-s
+Monthly compute charges: 14.88M GB-s * $0.0000166667 = $248.00
+Total time period over which function version is active (seconds): 24 hours * 31 days * 3600 seconds = 2,678,400 seconds
+Allocated function memory: 1024MB/1024MB -> 1 GB
+Total SnapStart Cache used: 1 GB * 2,678,400 s -> 2,678,400 GB-S
+SnapStart Cache charges: 2.68 million GB-s * $0.0000015046 = $4.03
+Number of requests using SnapStart Restore: 1% of 7.44M = 74,400
+Total SnapStart Restore used: 74,400 * 1 GB = 74,400 GB
+SnapStart Restore charges: 74,400 GB * $0.0001397998 = $10.4
+Total SnapStart charges: $4.03 + $10.4 = $14.43
+Total charges = Request charges + Compute charges + SnapStart charges
+Total charges = $1.49 + $248.00 + $14.43 = $263.92
+Total compute (GB-s) = 1,500,000 * 1536MB/1024 MB = 2,250,000 GB-s
+Total compute – Free tier compute = monthly billable compute GB-s
+2,250,000 GB-s – 400,000 free tier GB-s = 1,850,000 GB-s
+Monthly compute charges = 1,850,000 * $0.0000166667 = $30.83
+The monthly request price is $0.20 per one million requests and the free tier provides 1 million request per month.
+The monthly bytes streamed price is $0.008 per GB streamed and the free tier provides 100 GB per month. The first 6 MB streamed per request are also free.
+Free bytes streamed (GB) = 2 million requests * 100 KB = 190.7 GB
+Since 100 KB < 6 MB per request, the 190.7 GB streamed are free.
+Chargeable bytes streamed (GB) = 1 million requests * (7 MB – 6 MB) = 976.56 GB
+Monthly bytes streamed charges = 976.56 GB * $0.008 = $7.81
+Total charges = Compute charges + Request charges + Bytes Streamed charges = $30.83 + $0.40 + $7.81 = $39.04 per month
+SQS ESM: An EPU supports one event poller, each providing up to 1 MB/s throughput. Each SQS ESM requires a minimum of 2 event pollers.
+The monthly compute price is $0.0000166667 per GB-s and the free tier provides 400,000 GB-s
+Total compute (GB-s) = 60,000,000 * 1024MB/1024 = 60,000,000 GB-s
+60,000,000 GB-s – 400,000 free tier GB-s = 59,600,000 GB-s
+Monthly compute charges = 59,600,000 * $0.0000166667 = $993.3
+The monthly request price is $0.20 per 1 million requests.
+Monthly request charges = 60M requests * $0.20 = $12.00
+Monthly Provisioned Mode for ESM charges
+EPU charges = 800 EPU-hours * $0.185 = $148
+Monthly Provisioned Mode for ESM charges = $148
+Total charges = Compute charges + Request charges + Provisioned Mode for ESM charges
+Total charges = $993.3 + $12 + $148 = $1,153.3
+The monthly compute price is $0.0000166667 per GB-s
+Total compute (GB-s) = 30,000,000 * 1024MB/1024 = 30,000,000 GB-s
+Total compute = monthly billable compute GB-s * $0.0000166667
+Monthly compute charges = 30,000,000 * $0.0000166667 = $500
+Monthly request charges = 30M requests * $0.20 = $6
+Monthly Provisioned Mode for SQS ESM charges
+The EPU price is $0.00925 per EPU-hour
+EPU charges = 8000 EPU-hours * $0.00925 = $74
+Monthly Provisioned Mode for ESM charges = $74
+Total charges = $500 + $6 + $74 = $580
+Total compute (GB-s) = 6,000,000 * 1024MB/1024 = 6,000,000 GB-s
+Total compute (GB-s) for all 10 ESMs = 6,000,000 GB-s * 10 = 60,000,000 GB-s
+Monthly compute charges = 60,000,000 * $0.0000166667 = $1,000
+Total monthly requests for all 100 ESMs = 1 million * 30 days * 10 ESMs = 300M requests
+Monthly request charges = 300M requests * $0.20 = $60.00
+EPU-hours price is $0.185/hour and supports 10 event pollers per EPU.
+Total events pollers per hour = 1 event poller * 10 ESMs = 10 event pollers
+Total EPUs per month = 1 EPU * 720 hours per month = 720 EPU-hours
+EPU charges = 720 EPU-hours * $0.185 = $133.2
+Monthly Provisioned Mode for ESM charges = $133.2
+Total charges = $1,000 + $60 + $133.2 = $1,193.2 per month for 10 ESMs
+Monthly costs per ESM = $1,193.2 / 10 = $119.3 per month per ESM
+You may incur additional charges if your Lambda function utilizes other AWS services or transfers data. For example, if your Lambda function reads and writes data to or from Amazon S3, you will be billed for the read/write requests and the data stored in Amazon S3.
+The monthly compute price is $0.00000625125 per 128MB-second
+Monthly compute charges = 100,000 * $0.00000625125 = $0.63
+The monthly request price is $0.60 per 1 million requests..
+Monthly request charges = 10M * $0.6/M = $6.00
+Total charges = Compute charges + Request charges = $0.63 + $6.00 = $6.63 per month
+AWS Lambda MicroVMs pricing is based on the compute resources you use, snapshot read/write operations and storage, and data transfer at standard AWS rates.
+MicroVM Image storage has a 1-week minimum retention period.
+​​​All examples below are based on pricing in US East (N. Virginia), using ARM (Graviton) architecture. For each GB of memory configured, Lambda MicroVMs allocates vCPU in a 2:1 ratio (e.g., configuring 8 GB memory allocates 4 vCPU).​​
+​​Peak usage seconds: 100 developers × 20 days × 2.5 hours × 25% = 4.5M seconds​
+vCPU: 4.5M seconds × 4 vCPU × $0.0000276944/vCPU-second = $498.50
+Memory: 4.5M seconds × 8 GB memory × $0.0000036667/GB-second = $132.00
+Total: $630.50​
+vCPU: 13.5M seconds × 1 vCPU × $0.0000276944/vCPU-second = $373.87
+Memory: 13.5M seconds × 2 GB memory × $0.0000036667/GB-second = $99.00
+Total: $472.88​
+​​Monthly compute charges: $630.50 + $472.88 = $1,103.38​
+Monthly snapshot charges
+Monthly suspend/resume cycles: 100 developers × 20 days × 6 cycles = 12,000 cycles​
+​​Snapshot write (suspend) charges: 12,000 cycles × 2 GB × $0.0038/GB = $91.20​
+​​Snapshot read (resume) charges: 12,000 cycles × 2 GB × $0.00155/GB = $37.20​
+Monthly launches: 100 developers × 1 launch per day × 20 days = 2,000 launches
+Snapshot read (launch) charges: 2,000 launches × 2 GB × $0.00155/GB = $6.20
+Total monthly snapshot read/write charges: $91.20 + $37.20 + $6.20 = $134.60
+​​Snapshot storage:​
+MicroVM image storage charges: 5 images × 2 GB × $0.08/GB-month = $0.80
+Suspended MicroVM charges: 100 developers × 2 GB × (5.5 idle-hrs/day × 20 days / 720 hrs) × $0.08/GB-month = $2.44
+Monthly snapshot storage charges: $3.24
+​​Total charges = Compute charges + Snapshot read/write charges + Snapshot storage charges = $1,103.38 + $134.60 + $3.24 = $1,241.22​
+​​Monthly cost per developer: $1,241.22 / 100 = $12.41​
+vCPU: 600K seconds × 16 vCPU × $0.0000276944/vCPU-second = $265.87
+Memory: 600K seconds × 32 GB memory × $0.0000036667/GB-second = $70.40
+Total: $336.27
+vCPU: 5.4M seconds × 4 vCPU × $0.0000276944/vCPU-second = $598.20
+Memory: 5.4M seconds × 8 GB memory × $0.0000036667/GB-second = $158.40
+Total: $756.60​
+​​Monthly compute charges: $336.27 + $756.60 = $1,092.87​
+Monthly launches: 10,000 jobs × 1 launch each = 10,000 launches
+Snapshot read (launch) charges: 10,000 launches × 2 GB × $0.00155/GB = $31​
+Total monthly snapshot read/write charges: $31​
+MicroVM image storage charges: 1 image × 2 GB × $0.08/GB-month = $0.16​
+Monthly snapshot storage charges: $0.16
+​​​​​Total charges = Compute charges + Snapshot read/write charges + Snapshot storage charges = $1,092.87 + $31 + $0.16 = $1,124.03​​
+Cost per job: $1,124.03 / 10,000 = $0.112​
+Lambda Web Functions are priced based on the number of requests served, active CPU time, consumed memory, and standard AWS data transfer.
+Requests
+You are charged for the total number of requests to your functions across all sources.
+The active vCPU price is $0.0000276944 per vCPU-second and the memory price is $0.0000036667 per GB-second.
+Active vCPU: 15,000,000 × 0.040 s = 600,000 vCPU-seconds × $0.0000276944 = $16.62.
+Memory: 0.49 GB × 2,592,000 s = 1,270,080 GB-seconds × $0.0000036667 = $4.66.
+Requests: 15,000,000 × $0.30 per million = $4.50.
+Total charges = Compute charges + Request charges = ($16.62 + $4.66) + $4.50 = $25.78
+Active vCPU: 10,000,000 × 0.050 s = 500,000 vCPU-seconds × $0.0000276944 = $13.85.
+Memory: 0.29 GB × 2,592,000 s = 751,680 GB-seconds × $0.0000036667 = $2.76.
+Requests: 10,000,000 × $0.30 per million = $3.00.
+Total charges = Compute charges + Request charges = ($13.85 + $2.76) + $3.00 = $19.61
+Active vCPU: 100,000,000 × 0.012 s = 1,200,000 vCPU-seconds × $0.0000276944 = $33.23
+Memory: 0.14 GB × 2,592,000 s = 362,880 GB-seconds × $0.0000036667 = $1.33
+Requests: 100,000,000 × $0.30 per million = $30.00
+Total charges = Compute charges + Request charges = ($33.23 + $1.33) + $30.00 = $64.56
+Active vCPU: 5,000,000 × 0.200 s = 1,000,000 vCPU-seconds × $0.0000276944 = $27.69.
+Memory: 0.50 GB × 2,592,000 s = 1,296,000 GB-seconds × $0.0000036667 = $4.75.
+Requests: 5,000,000 × $0.30 per million = $1.50.
+Total charges = Compute charges + Request charges = ($27.69 + $4.75) + $1.50 = $33.94
+Easily calculate your monthly costs with AWS

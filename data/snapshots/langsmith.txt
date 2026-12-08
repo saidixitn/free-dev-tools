@@ -1,0 +1,64 @@
+# LangSmith | https://www.langchain.com/pricing | checked 2026-12-08T15:56:16Z
+Build long-running agents for complex tasks
+Build agents with low-level control
+Free courses on building agents
+Podcast on building agents
+Recorded sessions from Interrupt events
+Connect with other agent builders
+Events
+Find events online and near you
+How to Build a Knowledge Factory
+Expert guidance for building and scaling agents
+$0 / seat per month
+then pay as you go
+Start for free
+1 seat
+For teams building and deploying agents.
+$39 / seat per month
+Add unlimited seats
+Custom seats and workspaces
+We offer discounted rates and credits for VC-backed startups. Get up to $10,000 in credits.
+Estimate your monthly usage
+LangChain Standard Units. $1.00 / LSU
+Monthly total
+$49/ mo
+Start building with LangSmith, talk with our team, or share this estimate with the people you work with.
+$0 / seat
+$39 / seat
+Pricing and list details per metric by plan. Use the usage calculator above to estimate your monthly bill.
+Maximum of 1 seat (free)
+Add unlimited seats $39 per seat/month
+Pay as you go thereafter ⓘ
+See hourly trace ingestion and trace event limits here.
+Runtime Memory · 0.0090 LSU / GiB-hr
+Database Memory · 0.025 LSU / GiB-hr
+Limited to 10 Sandboxes.
+Memory · 0.01845 LSU / GiB-hr
+Storage · 0.000123 LSU / GiB-hr
+Includes 8 LSU of Sandbox usage / mo for free.
+Pay-as-you-go model usage via Gateway Credits. ⓘ
+Request access to data protection controls here.
+Unlimited agents
+Create agents for daily tasks using everyday language, not code
+Rate limiting controls
+View Gateway events in LangSmith traces
+Use models with Gateway Credits
+Email Support
+Monthly, self-serve
+Our Developer plan is a great choice for personal projects. You will have 1 free seat with access to LangSmith (5k base traces/month included).
+Yes! We offer a Startup Plan for LangSmith, designed for early-stage companies building agentic applications. You’ll get discounted rates and generous free trace allotments to build with confidence from day one.
+For the Developer or Plus Plan, seats are billed monthly on the 1st or pro-rated if added mid-month (no credit for removed seats); traces are billed monthly in arrears for your usage. Enterprise plans are invoiced annually upfront.
+What is a seat?
+A seat is a distinct user inside your organization. We consider the total number of users (including invited users) to determine the number of seats to bill.
+LangChain Standard Units ("LSUs") are the standard unit of measure for usage consumption across all LangSmith products and features. The number of LSUs consumed depends on each product's metering rate and usage. 1 LSU = $1.
+What is a trace? Can it contain multiple events?
+A trace represents a single execution of your application—whether it’s an agent, evaluator, or playground session. It can include many individual steps, such as LLM calls and other tracked events. Here's an example of a single trace.
+Tuned Evaluators are only billed when a Tuned Evaluator runs successfully. Skipped and failed evaluations are not billed. You control when Tuned Evaluators run in your tracing projects. See the docs.
+Does LangSmith Agent Server include any free usage?
+Plus plans include 1 free small serverless agent server. If you spin up additional serverless or dedicated agent servers, you’ll be charged on usage (resource time).
+Yes. Every Fleet run is automatically traced in LangSmith. These traces are attributed to the user’s account and count toward usage-based billing under the customer’s LangSmith plan.
+Engine is metered in LSUs (LangChain Standard Units), which are consumed during each Engine run. 1 LSU costs $1.
+Engine is scheduled to run once every 6 hours.
+Plus plans: LSUs are an additional charge on top of your monthly license fee and any other product usage.
+Enterprise plans: LSUs are charged against your committed LangChain credits.
+Start building

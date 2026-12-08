@@ -1,0 +1,86 @@
+# Modal | https://modal.com/pricing | checked 2026-12-08T15:56:16Z
+Blog Changelog Startup Credits Partners Slack Community
+About Careers Events
+Per hourPer second
+Nvidia B300 $0.002497 0.002497 / sec
+Nvidia B200 $0.002081 0.002081 / sec
+Nvidia H200 SXM $0.001386 0.001386 / sec
+Nvidia H100 SXM5 $0.001192 0.001192 / sec
+Nvidia RTX PRO 6000 $0.000942 0.000942 / sec
+Nvidia A100, 80 GB $0.000747 0.000747 / sec
+Nvidia A100, 40 GB $0.000608 0.000608 / sec
+Nvidia L40S $0.000553 0.000553 / sec
+Nvidia A10 $0.000275 0.000275 / sec
+Nvidia L4 $0.000206 0.000206 / sec
+Nvidia T4 $0.000150 0.000150 / sec
+CPU $0.0000131 0.0000131 / core / sec
+Memory $0.00000222 0.00000222 / GiB / sec
+Volumes $0.09 0.09 / GiB / mo
+includes 1 TiB / mo free
+Network Egress $0.04 0.04 / GiB
+/ 1M tokens
+Prompt:$3.00 Cached prompt:$0.30 Completion:$15.00per 1M tokens. Try model
+Prompt:$2.00 Cached prompt:$0.20 Completion:$10.00per 1M tokens. Try model
+Prompt:$2.00 Cached prompt:$0.25 Completion:$6.00per 1M tokens. Try model
+Prompt:$1.20 Cached prompt:$0.27 Completion:$5.00per 1M tokens. Try model
+Prompt:$1.40 Cached prompt:$0.26 Completion:$4.40per 1M tokens. Try model
+Prompt:$1.25 Cached prompt:$0.15 Completion:$4.25per 1M tokens. Try model
+Prompt:$0.50 Cached prompt:$0.01 Completion:$2.00per 1M tokens. Try model
+Prompt:$0.375 Cached prompt:$0.0075 Completion:$1.50per 1M tokens. Try model
+Prompt:$0.45 Cached prompt:$0.09 Completion:$1.50per 1M tokens. Try model
+Prompt:$0.30 Cached prompt:$0.03 Completion:$1.20per 1M tokens. Try model
+Prompt:$0.25 Cached prompt:$0.005 Completion:$1.00per 1M tokens. Try model
+Prompt:$0.30 Cached prompt:$0.03 Completion:$1.00per 1M tokens. Try model
+Prompt:$0.15 Cached prompt:$0.03 Completion:$0.50per 1M tokens. Try model
+Prompt:$0.06 Cached prompt:$0.003 Completion:$0.36per 1M tokens. Try model
+Starter
+$0 + compute / month
+$30 / month free credits
+3 workspace seats included
+Scheduled and Web Functions (limited)
+1 TiB / month free network egress
+Get started with $30 / month free credit Get started
+$250 + compute / month
+$100 / month free credits
+Unlimited seats
+Unlimited Scheduled Functions
+10 TiB / month free network egress
+100 TiB / month free network egress
+Credit grants for startups
+Early-stage startups can get free compute credits on Modal.
+Credit grants for academics
+Graduate students, labs, and researchers can get up to $10k free compute credits on Modal
+Per hour Per second
+$0.00003942 0.00003942 / core / sec
+$0.00000667 0.00000667 / GiB / sec
+down for you based on request volume. For spiky or unpredictable
+$5,400
+75 GPUs × 24 hrs × $3 / GPU-hr
+$4,740
+Avg 50 GPUs × 24 hrs × $3.95 / GPU-hr
+Compare Starter, Team, and Enterprise plans
+Starter: $0 + compute / month
+Team: $250 + compute / month
+Number of seats
+Unlimited
+Credits and variable costs
+$30 / month
+$100 / month
+You'll be charged based on whichever is higher: the amount you request or the amount you actually use. Each container has a minimum request of 128 MiB of memory and 0.125 CPU cores, which you can increase if you need more resources.
+You schedule a job to run once a day for an hour. The job uses 50% of one CPU core and 256 MiB of memory.
+This job will cost $0.02365/day for the CPU, and $0.00200/day for the memory, adding up to $0.02565/day, or $0.77 over 30 days.
+You run stable diffusion on an A10G GPU. This will run for about 1.5 seconds to generate each image, while using 4 GiB RAM and 1 CPU.
+This will cost approximately $0.000412/image in GPU charges, $0.000020/image in CPU charges, and $0.000013/image in memory charges, adding up to $0.000446/image in total charges, i.e., $0.446 per 1,000 images.
+Do I need to purchase credits?
+Workspaces receive a free allotment of compute per month, but usage on the Starter and Team plans is pay-as-you-go and does not require pre-purchasing compute or tokens. If you want to limit your monthly spend, you can set a Workspace budget.
+Can I add more than three team members on the starter plan?
+The starter plan allows up to three users in a workspace. Upgrading to the team plan unlocks an unlimited number of seats.
+Can I use my AWS, GCP, or Azure credits on Modal?
+Included usage applies to compute: Functions and Sandboxes, billed by the second for CPU, memory, and GPU time. Volumes include up to 1 TiB free.
+It does not apply to Model APIs, which are billed per token rather than per second. Token usage is always billed, starting from your first request. To cap out-of-pocket charges, see spend limits.
+I'm on the Starter plan. Why am I being charged?
+Starter has no monthly fee and includes $30 of compute (GPUs, CPUs, Memory) per month. You're billed when you exceed that, or when you use something the included compute doesn't cover.
+Free usage of Model APIs is not part of the Starter plan. Tokens are billed from your first request, so they will appear on your invoice even if you haven't used your full $30 of included compute. This took effect .
+Ship your first app in minutes
+$30 / month free compute
+Events

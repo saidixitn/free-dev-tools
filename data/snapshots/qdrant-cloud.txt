@@ -1,0 +1,25 @@
+# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-08T15:56:16Z
+Build
+Events
+Start Free
+Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
+Free Tier
+Free forever
+0.5 vCPU / 1GB RAM/ 4 GB Disk.
+Free Cloud Inference With Selected Models
+Usage-based pricing
+Free Tokens for Paid Inference Models
+Run managed Qdrant clusters on your own infrastructure using your compute, network and storage.
+Only free and external models
+Free
+On Request
+Helpdesk Hours
+10h/day (Business Hours)
+4h (Business Hours)
+Email / Ticket Portal
+What Happens if I Exceed Free Tier Limits?
+If your data size growth exceeds the Free Tier limits (1GB RAM and 4GB disk), you can easily upgrade to a Standard Tier and scale up your cluster.
+Qdrant Cloud pricing is based on resource usage, if you have a bigger cluster, you pay for more. The free tier includes 1GB RAM and 4GB disk storage, upgrading will get you a dedicated cluster.
+How Do I Choose Between Free Tier and Standard Tier?
+The Free Tier is ideal for testing, and prototypes being limited to 1GB RAM and 4GB disk without high availability. Choose the Standard Tier for workloads that require dedicated clusters, higher availability, and advanced features.
+Start Building for Free

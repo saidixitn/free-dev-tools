@@ -1,0 +1,49 @@
+# OpenWeather | https://openweathermap.org/price | checked 2026-12-08T15:56:16Z
+Weather APIs for what you build next
+Subscribe for free
+Automatic subscriptions to weather data: One Call: 1,000 free API calls daily, then pay per call · Fixed-price monthly API subscriptions · Individually priced datasets and services · Free weather data for students
+1,000 free API calls daily · Pay per additional call · No fixed monthly fee
+Pay as you go · No fixed monthly fee
+1,000 API calls free every day
+US$0.0015 / £0.0012 per additional API call
+One subscription gives you access to all APIs within the One Call family. Pay only when you exceed your daily free allowance.
+Hourly Weather Timeline API
+Historical weather since 1979 and forecasts up to 48 hours ahead.
+Minute-by-minute precipitation forecasts for the next hour.
+Daily Weather Timeline API
+Weather forecasts at 15-minute intervals for the next 48 hours.
+API Packages with Fixed Monthly Pricing
+Automatic subscriptions to the vast collection of weather APIs with a fixed monthly price and very generous limits.
+ODbL licence · Commercial use permitted · Attribution required · Help Desk support · 10 million to 3 billion API calls per month · No overage fees
+Fixed monthly prices, generous call allowances and a choice of weather datasets.
+Monthly price
+$ 40
+$ 180
+$ 470
+$ 1,200
+Limits (calls per minute / calls per month)
+600 calls per minute / 10,000,000 calls per month
+3,000 calls per minute / 100,000,000 calls per month
+30,000 calls per minute / 1,000,000,000 calls per month
+100,000 calls per minute / 3,000,000,000 calls per month
+$ 0.000004
+$ 0.0000018
+$ 0.00000047
+$ 0.0000004
+Daily forecasts
+Hourly forecast
+Hourly historical weather data worldwide since January 1979
+$10 / location
+$45 / location
+$32 / location
+$250 / month
+$565 / month
+$545 / month
+Global weather map tiles with hourly resolution
+Free Weather API access
+Free for everyone
+60 API calls/minute, 1,000,000 calls/month
+3-hour Forecast (5 days)
+Free for students
+Hourly Forecast (4 days)
+Daily Forecast (16 days)

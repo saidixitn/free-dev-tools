@@ -1,0 +1,62 @@
+# Descope | https://www.descope.com/pricing | checked 2026-12-08T15:56:16Z
+Start for free and scale as you go. Scroll down for detailed plan comparisons.
+Free Forever
+For hobbyists, tinkerers, and solo builders.
+No overages. Upgrade required to exceed limits.
+7,500 Monthly active users (MAUs)
+10 Monthly active tenants
+2,000 Monthly active consents (MACs)
+2,000 Monthly active tokens (MATKs)
+Starts at $249 /mo
+Billed annually. Usage-based overages apply (see detailed pricing below).
+10,000 Monthly active users (MAUs)
+35 Monthly active tenants
+5,000 Monthly active consents (MACs)
+5,000 Monthly active tokens (MATKs)
+Everything in Free Forever, plus:
+Web and email support
+Starts at $799 /mo
+25,000 Monthly active users (MAUs)
+100 Monthly active tenants
+Unlimited Federated apps (SAML / OIDC)
+10,000 Monthly active consents (MACs)
+10,000 Monthly active tokens (MATKs)
+Unlimited test users
+Unlimited anonymous users
+Enjoy custom pricing, tiered discounting, and unlimited access to test users and access tokens.
+Are you part of an early-stage startup? Apply for our Hello World Startup Plan to get Descope's Pro Tier free of charge for one year.
+Free
+Base monthly price
+$249
+$799
+Additional MAU fee
+$0.05
+$50
+Unlimited (SAML / OIDC)
+Unlimited
+$2 per 1000 exchanges
+$0.01
+Email Magic Links
+Email OTP
+Up to 100 per month
+Email delivery with Descope
+Up to 1,000 per day
+Up to 10,000 per day
+Email delivery with your connector
+Up to 3 Projects
+Up to 10 Projects
+What is a monthly active user (MAU)?
+A monthly active user is any user of your application that engages with Descope’s platform by signing up or signing in over a 1-month time period. There are no extra charges for multiple sign-ins or increased activity per user.
+An M2M exchange is any token exchange using machine-to-machine flows, including:
+client_credentials access token exchanges
+oauth_token_exchange flows
+What is a monthly active consent (MAC)?
+What is a monthly active token (MATK)?
+A Monthly Active Token (MAT) is counted per user/tenant × outbound app/connection when a token is used at least once in a month. Here are a few scenarios to illustrate:
+Do I move to the Pro tier if I hit either the MAU, tenant, or SSO connection limit on Free Forever?
+You must move to the Pro tier if your app hits any of the limits–more than 7500 MAUs, 10 tenants, or 3 SSO connections.
+If I go over the MAU, tenant, or SSO connection counts included in my paid plan, how will I be charged for overages?
+You will be charged an overage fee for each additional 500 MAUs at the specified overage rate per your plan. If your overage MAU cost is $.05, then you will be charged an additional $25 on top of your base plan price.
+What happens if I exceed the number of SMS / voice call deliveries per month when using Descope connectors?
+If you exceed 100 SMS and voice call deliveries per month while using Descope connectors, end users will not be able to sign up or sign in using text messages or voice calls.
+We will send you notification emails when your Project is approaching the monthly limit and when your Project has exceeded the limit. For more questions, please reach out to support@descope[.]com.

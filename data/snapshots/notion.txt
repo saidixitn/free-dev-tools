@@ -1,0 +1,78 @@
+# Notion | https://www.notion.com/pricing | checked 2026-12-08T15:56:16Z
+New: Agent can build forms. See what’s new
+Request a demo
+Request a demoLog inLog in
+Pay monthly
+Free
+$0per seat / month
+For individuals to organize personal projects and life.
+$10per seat / month
+Limited storage
+Trial AI capabilities like generating docs, or autofilling databases
+Trial of Notion AI
+Organize hundreds or thousands of items in one place, like projects or tasks
+Everything in Free, and:
+A per file size limit may apply to any file that you upload to a Notion page or database.
+$20per seat / month
+Collaborate in Notion databases without giving access to the entire database. Limit access to rows where the collaborator is assigned.
+Verify ownership of an email domain to access advanced security features including single-sign on.
+Extend Notion with custom code to build agent tools, sync external data, and trigger Notion workflows from anywhere
+Per seat. Used for work where Notion picks the model, like Notion Agent on Auto.
+1,500 Standard credits / month
+Per seat. Used for work where you pick the model, plus Custom Agents you own.
+500 Select credits / month
+Establish ownership of your company domain and take actions on workspaces that belong to your verified domain (request ownership transfer, delete, claim)
+Custom credit amounts
+Notion Credits
+Admins can purchase Notion credits for their workspaces to cover additional AI usage. Learn more→
+Free$0 per seat/monthSign up
+Plus$10 per seat/monthGet started
+Business$20 per seat/monthGet started
+Block storage
+Limited
+On the Free plan, you can upload images, videos and file attachments up to 5 MB each. Upgrade to a paid plan to upload files up to 5 GB each.
+Up to 5 MB
+Up to 5 GB
+Total file storage space used by your workspace including blocks, files, images and videos.
+File storage
+512 MB
+256 GB
++ 5 GB / added seat
+512 GB
++ 10 GB / added seat
+External guest limit
+Standard Credits
+Limited Trial
+1500 per seat/month
+Select Credits
+500 per seat/month
+Build bespoke integrations to connect your Notion workspace to internal tools and workflows.
+Advanced MCP tools that give you more capability (cross database analysis, calendar scheduling, meeting notes and Enterprise Search) and higher rate limits for accessing Notion.
+Set a homepage, customize your Site’s favicon and share preview, build a custom header bar, and set light or dark mode.
+Connect a custom domain to your Site and remove Notion branding for $8/month/domain paid annually, or $10/month per domain paid monthly.
+Workspace members can send guest invite requests to their workspace owners for review when guests are disabled in the workspace.
+Guest invite requests
+We follow our standard data protection practices to keep your data encrypted and private. Notion AI will not use your data to train our models unless you opt in to a request to share your data.
+We currently accept all major credit and debit card brands.
+A block is any single piece of content you add to your page, like a paragraph of text, a to-do item, an image, a code block, an embedded file, etc. Think of your page as being made up of these building blocks. Learn more about blocks here →
+What happens when I go over the block storage limit on a Free Plan?
+If you’re using a Free Plan workspace, you’ll be able to add a limited number of blocks before you have to upgrade.
+When you reach the limit, you can still read, edit, and organize existing content blocks as usual, but you won’t be able to add new content blocks.
+How do AI credits work?
+Every Business and Enterprise seat comes with two types of monthly credits for each seat:
+Standard credits cover work where Notion picks the model with “Auto”: Notion Agent, Database Autofill, and AI features like writing and translation
+Select credits cover work where you pick the model, and Custom Agents you own
+Admins can buy Notion credits for the workspace and can be used for shared Custom Agents, Workers, high credit consumption models, and anything beyond the included credits.
+The Plus Plan (with a 1-member limit) is free for students and educators. Compared to the Free Plan, you’ll be able to add more guests, have access to more version history, and upload larger files.
+Just sign up with your school email address and you’ll immediately gain access to these features. Thousands of school email domains are eligible, not just .edu!
+Basic page analytics (Free and Plus Plans): Includes a list of page viewers as well as a chart displaying views over time.
+Guests are free of charge – but they can only access individual pages they are invited to. In other words, guests won’t be able to see all the team pages under the Teamspaces section in the left sidebar.
+For every member you delete from your workspace, you will open up 1 available paid seat. This means you have the option to exchange members in your workspace without paying any additional costs, as long as your total billable seat count remains the same.
+Each time your billing period starts (monthly or annual), your count of paid seats will be synchronized so it exactly matches the amount of members present in your workspace.
+How are paid seats counted?
+What happens if my payment fails? Like if my credit card expires?
+Your account email will be notified after each failed payment. Payments may be retried up to 8 times within the next month.
+After this, if the payment did not succeed, your workspace will get restricted to limited-access for a period of time before being downgraded to the Free plan.
+If you believe you've made a mistake signing up for a paid Notion subscription online or in-app, you can request a refund. Message support for more help with this.
+We'll be happy to refund you the full amount (not pro-rated) if you downgrade your subscription within three days of signing up for monthly billing, or within 30 days of signing up for annual billing.
+To request a refund, please contact us inside the app or email [email protected]. If you live in a region with a mandatory refund policy, please let us know and we'll be happy to assist you.

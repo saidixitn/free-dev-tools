@@ -1,0 +1,126 @@
+# Kinde | https://kinde.com/pricing/ | checked 2026-12-08T15:56:16Z
+Starter kits
+Start without an SDK Request other SDK
+Start for free
+Start for free, then pay as you grow
+Free MAU when you use billing.2
+Free
+Perfect for hobbyists and personal projects. No setup fees, monthly fees, or hidden fees.
+$0 forever
+10,500 monthly active users (MAU)No credit card required
+What’s included in Free:
+Email, SMS and social login
+MAU is free 2
+$25 USD per month
+10,500 MAU free
+Start building now
+Everything in Free, and:
+Uncapped MAU
+Uncapped M2M tokens
+Unlimited webhooks
+Unlimited custom roles and permissions
+Unlimited feature flags
+Unlimited custom properties
+Advanced features to help you grow your business without limits.
+$75 USD per month
+Free enterprise SSO
+6% MAU discount
+$250 USD per month
+13% MAU discount
+Monthly prices shown above are indicative and will vary monthly based on actual usage
+Free plan
+$25
+$75
+$250
+Monthly active users (MAU)
+10,500 included free
+$0.0175 per extra MAU
+($0 for billed users)2
+$0.0163 per extra MAU
+$0.0151 per extra MAU
+Dashboard seats
+Unlimited
+Monthly active organizations (MAO)
+5 included free
+50 included free
+$0.50 per extra MAO
+$0.47 per extra MAO
+$0.43 per extra MAO
+(e.g. monthly base subscription price)
+Plans can include unlimited features, either unmetered (for gating) or metered (with per-unit or tiered pricing).
+(e.g. API calls, storage, etc.)
+Receive programmatic notifications for billing events like payment, plan change, or cancellation.
+Email (with password)
+Email (passwordless)
+BYO provider to remove limit
+$7c per SMS or BYO provider
+$65 per extra directory
+M2M tokens
+2,000 included free
+5,000 included free $0.001 per extra token
+5,000 included free $0.0009 per extra token
+5,000 included free $0.0008 per extra token
+Include feature flag values in tokens
+Token lifetime customization
+M2M token generation workflow
+Run your own JavaScript code at token generation time.
+included free
+$0.001 per extra creation
+$0.00001 per extra verification
+Custom session tokens
+MFA via email
+Email workflow (standard notifications)
+Refresh tokens
+Token customization (custom claims)
+1 hour
+Custom email provider
+Customize email content and sender
+Custom email sender per org
+$2.50 per unit
+Team member seats
+Sign in to Kinde with MFA (On request)
+$5 per extra environment
+$4 per extra environment
+$3 per extra environment
+Flags in access token
+Email support
+Free Pro Plus Scale
+Monthly active users (MAU) Users on paid subscriptions are not counted
+Monthly active organizations (MAO) Organizations containing a single active user are not counted
+Fixed charges (e.g. monthly base subscription price)
+Feature-based entitlements Plans can include unlimited features, either unmetered (for gating) or metered (with per-unit or tiered pricing).
+Metered usage pricing (unit/tiered) (e.g. API calls, storage, etc.)
+Billing webhooks Receive programmatic notifications for billing events like payment, plan change, or cancellation.
+Phone (passwordless) BYO provider to remove limit
+Feature flags Include feature flag values in tokens
+M2M token generation workflow Run your own JavaScript code at token generation time.
+MFA via SMS BYO provider to remove limit
+Monthly Active Organizations (MAO) Organizations containing a single active user are not billed.
+Start building on Free now
+No credit card required
+Volume discounts on MAU, organizations, enterprise connections and M2M connections
+Unlimited environments
+All Kinde plans come with free in-product and email support, as well as access to our Slack and Discord communities.
+Can be added to any Kinde plan for $750 USD per month
+Priority email support
+1 business hour P1 response time
+3 business hour P2 response time
+50% value of Availability level credits
+1 hour (24/7) P1 response time 1
+1 business hour P2 response time 1
+Availability level credits
+Business hours are Monday to Friday: 8am-5pm UTC +10 and Monday to Friday: 8am-5pm UTC
+You only pay for what you need. Every plan includes a free tier of 10,500 monthly active users (MAU), with paid features and usage billed as you scale.
+Do paid customers count toward my MAU limit?
+No, users on your paid subscription plans do not count toward your MAU allowance. You’re never charged twice for the same user.
+Is the Free plan really free?
+Yes, our Free plan gives you 10,500 monthly active users at no cost, and does not require a credit card to get started.
+We accept all major credit cards, and offer invoicing for larger plans and enterprise customers.
+How is billing handled for usage above plan limits?
+If you exceed your included limits, overages are billed automatically at transparent, published rates.
+Kinde has full support for machine-to-machine tokens (M2M) as well as extensive support for OAuth 2.1.
+Kinde’s billing module lets you create and manage subscription plans, usage-based pricing, and customer invoices—all in one place, fully integrated with authentication and feature flags.
+Does Kinde billing support usage-based and feature-based pricing?
+No, Kinde only charges for active users. Inactive and test users do not count toward your billable usage.
+2. We don't double-dip. You don't pay MAU for any customer you charge more than USD $4/month using Kinde
+Request a feature

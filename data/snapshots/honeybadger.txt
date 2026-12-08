@@ -1,0 +1,69 @@
+# Honeybadger | https://www.honeybadger.io/plans/ | checked 2026-12-08T15:56:16Z
+Log in Start free trial
+$0 /mo
+Free forever
+Everything you need to monitor your web apps — for free, forever. Built for solo developers working on side projects or serious production apps.
+Sign up for free
+$26 /mo
+$312/yr
+$286/yr
+Higher usage thresholds, unlimited users, and collaboration features for small businesses and engineering teams within larger companies.
+Start free trial
+$80 /mo
+$960/yr
+$880/yr
+Start with everything you need to monitor production. Our free Developer plan is great for new apps, side projects, and developers working solo.
+5,000 errors/mo
+50K errors/mo
+50 MB/day
+100 MB/day
+Build confidence with a public status page that shows your live service status, incident history, and more.
+Built for developers working individually or together. Add unlimited users and collaboration features as your engineering team grows.
+How many people can work on your projects together.
+Unlimited
+Projects
+Organize users into teams for better access control and collaboration across projects.
+Essential integrations like GitHub, Slack, and email notifications to streamline your workflow.
+Unlimited email support
+Get priority response times and dedicated attention from our team for critical issues via phone and email.
+Add custom context data (such as user_id or user_email) to your errors for correlation and debugging.
+Custom per-project rate limits
+Set a custom rate limit for each project. This helps manage the amount of traffic that counts towards your total error limit.
+Configure alerts based on error frequency. E.g., you can choose to only send Slack notifications when errors happen more than 10 times in an hour.
+Get alerted when a project's total error volume deviates from the baseline. Honeybadger learns each project's normal hourly error volume and notifies you automatically when the current rate is statistically unusual.
+Custom per-project retention limits
+Set a custom data retention limit for each project to ensure sensitive data is deleted within a shorter period than your plan's default retention period.
+Create alarms for queries and metrics that will alert you when Honeybadger detects anomalies. Your alarm limit grows with your Logging & Performance plan: from 2 to 30 alarms on Team and from 10 to 100 on Business.
+Archive Insights stream events to your own S3-compatible bucket for long-term retention and downstream analytics.
+Retention, dashboards, and alarms increase with the selected Logging & Performance plan. See the pricing calculator below for the limits at each tier.
+Monitor cron jobs and services by having them check in with Honeybadger. Basic check-ins report within an interval, like "at least once every hour."
+5 minutes
+2 minutes
+Email subscriptions
+Let visitors subscribe by email so they get your incident and maintenance updates in their inbox.
+Honeybadger starts free for individual developers, while Team plans start at
+$26/month and scale with usage. Estimate your cost with our
+Error Tracking 50K errors/month 100K errors/month 300K errors/month 500K errors/month 1M errors/month 3M errors/month 5M errors/month 10M errors/month 30M errors/month 50M errors/month
+Monthly error tracking reports.
+Logging & Performance 100 MB/day ingest 500 MB/day ingest 1 GB/day ingest 2 GB/day ingest 4 GB/day ingest 8 GB/day ingest 12 GB/day ingest 20 GB/day ingest 50 GB/day ingest
+Daily Honeybadger Insights ingest. Retention, alarms, and dashboards
+$26 / month
++$0 / month # 50K errors/month included
++$0 / month # 100 MB/day ingest included
++$0 / month # 5 uptime monitors included
++$0 / month # 1 status page included
+$286 when paid annually
+$80
+$80 / month
+$880 when paid annually
+Honeybadger's Business plan includes unlimited users, projects, and
+What happens when my trial ends?
+Does the free plan include logging?
+Yes! All plans start with 50MB/day of Honeybadger Insights data. You can upgrade to our paid add-on to send more.
+Yes, especially when you can use Honeybadger for free, forever. Application monitoring can save individual developers hours of debugging by helping them find, diagnose, and fix production issues faster.
+Plus, Honeybadger delivers error tracking, logging, performance monitoring, uptime monitoring, and status pages, so you can consolidate all your monitoring into a single free platform.
+Application monitoring helps engineering teams spend less time investigating production problems and more time building software.
+No problem. We have larger plans available, and we can customize our pricing to meet your needs. Just shoot us an email, let us know what you need and we'll make it work.
+How does the limit work?
+Quotas for Insights work a little differently. The quota is daily, not monthly, and we don't stop processing data when you exceed your quota. Instead, you will be prompted to upgrade your account if you consistently exceed your quota.
+We allow for bursts of error traffic without any throttling. We don't routinely throttle (aside from doing so to enforce the limits), but if your project's traffic is sufficient to impact the service we offer to other customers, we will throttle your project on a temporary basis.

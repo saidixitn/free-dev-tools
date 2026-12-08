@@ -1,0 +1,29 @@
+# Open-Meteo | https://open-meteo.com/en/pricing | checked 2026-12-08T15:56:16Z
+normalised to hourly resolution.
+free tier — only the domain and key parameter differ.
+Use the free tier for evaluation and prototyping. For custom volume requirements or
+Plans are priced on a monthly call budget, not per individual request. Standard: 1M
+calls/month. Professional: 5M calls/month. Enterprise: 50M+ calls/month.
+Payments via credit card, Apple Pay, Google Pay, SOFORT, or SEPA — processed through Stripe.
+Fixed monthly price — no per-call overages or surprise charges. Upgrade or downgrade at any
+Free / Open-Access
+Minutely Limit
+✅ Unlimited
+Hourly Limit
+⚠️ 5.000 calls / hour
+Daily Limit
+Monthly Limit
+What happens if I exceed my monthly call volume?
+Email alerts are sent at 80%, 90%, and 100% of your monthly budget. A usage dashboard is
+A usage statistics portal is under development. Until it is available, monthly limits
+What sets apart the free API from the customer API?
+The free API is for non-commercial use, rate-limited to 10,000 calls/day, and carries no
+uptime guarantee. The customer API runs on dedicated servers, has no daily rate limit, and
+The customer endpoint is customer-api.open-meteo.com; requests include &apikey=abc123. All parameters and response formats are otherwise identical
+to the free API.
+Typically, one API call corresponds to one HTTP API request. However, if you select 200
+calls can increase. Requests for data covering more than 10 weather variables or extending
+a request for 2 weeks of data with 15 weather variables will be calculated as 1.5 API
+A request with the parameters selected below will cost 1.0 API
+Open-Meteo relies on open data that is licenced under Attribution 4.0 International (CC BY 4.0). This licence mandates giving appropriate credit and indicating any modifications made
+API Plans Email us

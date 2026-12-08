@@ -1,0 +1,32 @@
+# Ably | https://ably.com/pricing | checked 2026-12-08T15:56:16Z
+LoginStart free
+How many monthly active users (MAUs)?
+1K monthly active users. Free: $0. Pro: $29. Business: $349. Enterprise: Let’s talk
+Free
+Start building for free.
+$0$00123456789
+Free for everyone
+Start for free
+Community & email support (best effort)
+$29$2012345678990123456789
+<1 business day email support SLA
+$349$301234567894012345678990123456789
+<4 business hours service impaired SLA
+Serious workloads without limits.
+<1 business hour email support SLA
+<15 minutes critical support SLA
+MAU not the right fit?
+Maybe you’re connecting devices rather than people, you run events just once a year, or you have both active and passive users. Tell us how your product works and we'll build a price around it.
+From $29 / month
+From $349 / month
+Storage and retention
+Unlimited
+Email / ticketing
+<1 business hour
+<4 business hours
+<15 minutes
+Scheduled on-call engineer (pre-booked during planned events)
+The plan you choose never limits which products or features you can use.
+What is classed as an MAU?
+What happens if I go over my MAU subscription?
+Do you have any limits on packages?

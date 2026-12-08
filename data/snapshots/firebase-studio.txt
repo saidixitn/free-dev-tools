@@ -1,0 +1,45 @@
+# Firebase Studio | https://firebase.google.com/docs/studio | checked 2026-12-08T15:56:16Z
+Build
+Go to Build
+Build Products
+Cloud Storage
+Existing Cloud project
+Manage Firebase projects
+Firebase projects
+Learn about project infrastructure, config files, API keys, service accounts, and installation IDs.
+Project access (IAM)
+Build and ship full-stack AI-infused apps right from your browser.
+Build AI-powered apps
+Build genAI features and securely access Gemini models directly from your mobile & web apps.
+Define granular, server-enforced rules to protect your database and storage data.
+Databases & Storage
+Build and scale your apps using a fully-managed PostgreSQL relational database service.
+Storage
+Run backend code in response to events without provisioning or managing a server.
+Engage your active users with targeted, contextual messages within your app.
+Firebase Studio sunset and project migration
+Get started with an existing project
+Firebase Studio pricing, quotas, and limits
+Connect to a Firebase project
+Build an app with the Gemini API
+Project IDX is now part of Firebase Studio
+Limits & specifications
+Restrict requests to authenticated users
+Rate limits & quota
+Count tokens
+Include large files in requests with Cloud Storage
+Run server-side scripts before & after requests
+Rapidly prototype, build, and ship full-stack AI-infused
+that helps you build and ship production-quality full-stack AI
+Project IDX with specialized
+Import projects from source control, local archive, or Figma
+generate code from a Figma design and import it with the Builder.io Figma plugin.
+Quick project setup with built-in templates and samples
+project and runs a full
+app previews, and IDE configuration—and share the project and
+Cloud Firestore, Cloud Storage, Firebase App Hosting, and
+you can import existing repositories or start new projects, and use extensions
+This flexibility lets you iterate quickly and build apps that meet your
+Note: The App Prototyping agent can help you build web apps with Next.js.
+Pricing, quotas, and limits
+Learn more at Firebase Studio pricing, quotas, and limits.

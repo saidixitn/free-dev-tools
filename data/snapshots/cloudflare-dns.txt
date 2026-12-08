@@ -1,0 +1,141 @@
+# Cloudflare DNS | https://www.cloudflare.com/plans/ | checked 2026-12-08T15:56:16Z
+Start building
+Network & CDNSASE / Zero TrustCompute & Storage
+Free
+For personal or hobby projects that aren't business-critical.
+/month
+$20
+/mo billed annually, or $25/mo billed monthly
+$200
+/mo billed annually, or $250/mo billed monthly
+Free Managed Ruleset
+Free—
+Uptime Service Credits
+/user/month
+Organizations building toward full-featured SASE or workspace security.
+User Limit
+No limit
+Free50 users
+Pay-as-you-goNo limit
+ContractNo limit
+FreeCommunity forums + Discord
+Up to 24 hours
+Up to 6 months; Logpush to SIEM/cloud storage
+FreeUp to 24 hours
+ContractUp to 6 months; Logpush to SIEM/cloud storage
+ComputeStorage & DataMediaAIObservabilityOther Services
+Requests
+$0.30 / million requests
+10 ms / request
+$0.02 / million CPU ms
+25 GiB-hrs included
+$0.0000025 / GiB-second
+$0.000020 / vCPU-second
+200 GB-hrs included
+$0.00000007 / GB-second
+1 TB included
+$0.025 / GB
+$0.02 / script
+100,000 requests / day
+$0.15 / million requests
+13,000 GB-s / day
+$12.50 / million GB-s
+$0.001 / million rows
+$1.00 / million rows
+5 GB
+$0.20 / GB-month
+Read Request Units (KV Storage Backend)
+$0.20 / million rows
+Write Request Units (KV Storage Backend)
+Delete Request Units (KV Storage Backend)
+Stored Data (KV Storage Backend)
+1 GB
+Browser Hours
+$0.09 / hour
+$2.00 / browser
+Storage
+$0.002 / Dynamic Worker
+Object storage without egress fees
+Standard Storage
+10 GB-month
+$0.015 / GB-month
+$4.50 / million requests
+$0.36 / million requests
+Infrequent Access Storage
+$0.01 / GB-month
+$9.00 / million requests
+$0.90 / million requests
+$0.01 / GB
+Lightning-fast key-value storage
+$0.50 / GB-month
+Read Requests
+$0.50 / million requests
+Write, Delete, List requests
+$5.00 / million requests
+5 GB (total)
+$0.75 / GB-month
+10,000 operations/day included
+$0.40 / million operations
+$0.25 / million data points
+$1.00 / million read queries
+Ingest, catalog, and query data with monthly included usage.
+Unlimited
+50 GB / month
+$0.04 / GB
+50 GB / month shared across sinks
+$0.03 / GB
+$0.06 / GB
+$9 / million operations
+10 GB / month
+$0.005 / GB
+$2 / million objects
+$0.0025 / GB
+R2 storage and operations are billed separately. Sink delivery is billed by uncompressed data sent to each destination. Basin SQL is $2.50 / TB with a 10 MB minimum billable scan per query. Compaction charges apply only when enabled.
+1,000 GB / month
+$0.05 / GB
+$0.002 / minute
+$0.0005 / minute
+$0.010 / minute
+$0.003 / minute
+$0.50 / thousand
+$5.00 / hundred thousand
+$1.00 / hundred thousand
+Minutes Stored
+$5.00 / thousand minutes
+Minutes Delivered
+$1.00 / thousand minutes
+$0.01 / million
+$0.05 / hundred million
+$0.011 / thousand neurons
+Events
+$0.60 / million events
+$0.05 / million requests
+Workers Builds
+Build Workers at scale
+Build Minutes
+$0.005 / minute
+$5.00 / million events
+Prices listed are for monthly billing. Discounts are available for annual upfront commitments.
+Starting at $5/moActivate
+Video storage, encoding, and playback. Pro and Business plans get 100 free minutes of video stored and 10,000 minutes of delivery.
+$5/mo (Free plan);
+Persistent object storage for cache, eliminates egress costs while saving your origin servers from unnecessary requests.
+Usage-basedActivate
+$1/GB ingested;
+first 10 GB freeActivate
+$10/moActivate
+$0.099/1k requestsActivate
+Starting at $7.85Register
+Free to tryGet started
+ShopifyIntercomDoorDashDiscordZendeskLovablenpmSiteGPTLiveblocksLeaguedSeatedPeopleShopifyIntercomDoorDashDiscord
+Artifacts Git-native versioned storage
+R2 Egress-free storage
+KV Ultra-fast key-value storage
+Agents Build stateful AI agents
+Email Security Phishing protection
+Rate Limiting Abuse prevention
+Build without boundaries
+Join thousands of developers who've eliminated infrastructure complexity and deployed globally with Cloudflare. Start building for free — no credit card required.
+Start building for free View docs
+Project Galileo Athenian Project Cloudflare for Campaigns Project Fairshot Impact
+App innovation report Cloudflare Radar Case studies Status Support Events Blog

@@ -1,0 +1,124 @@
+# Netlify Functions | https://www.netlify.com/pricing/ | checked 2026-12-08T15:56:16Z
+Netlify Unwrapped is live: ship a holiday app and compete for $10K in prizes. Join the hackathon
+Build with AI
+Start building
+Build
+Events
+Start free.
+Free
+Free forever.
+Build and deploy free forever.
+$0 / forever
+Unlimited deploy previews
+Built-in database, storage, and AI
+Billed monthly.
+Top up your credits as needed.
+$9See pricing in your dashboard / month
+Everything in Free, plus:
+Prevents exposed keys and secrets
+Pick your level of credits.
+$20See pricing in your dashboard / month with
+unlimited members
+Pro includes unlimited members.
+Monthly usage
+15 credits each
+Compute (Functions, Agent Runners, Database) 5 GB-hours
+10 credits per GB-hour
+Server compute 0 GB-hours
+3 credits per GB-hour
+Bandwidth 1 GB
+20 credits per GB
+Web requests 100k
+2 credits per 10k requests
+AI inference $1
+180 credits per $1 of model usage
+Credits a month
+Included credits
+Credit packs (0 × $5)
+$9 a month
+Choose Free
+One credit pool covers deploys, compute, bandwidth, and requests, so you don’t have to watch multiple cost meters.
+Free to Personal
+Get more credits, a longer memory, and priority support for your personal projects.
+Bring the team together with unlimited members, shared environments, and more concurrency.
+Category FreePersonalProEnterprise
+Plan to compare Free Personal Pro Enterprise
+Get Free Get Personal Get Pro Contact sales Collapse all
+Usage credits
+Usage credits: what changes
+Included credits per month
+Includes usage credits for production deploys, compute, form submissions, bandwidth, and web requests.
+300 credit limit
+1,000 credits included
+Starting with 3,000 credits per month, choose a Pro tier up to 20,000 credits per month.
+Add-on credits
+Additional credits are available when you enable auto recharge (disabled by default).
+$5 / 500 additional credits
+$10 / 1,500 additional credits
+Build & deploy
+Build & deploy: what changes
+Concurrent builds
+Run more than one build at the same time so that new commits to a project are built even if existing builds aren’t yet finished.
+(then $40 each)
+How many agent runs your team can have active at the same time, across all of your projects.
+Automatically provision and connect a Postgres database to your project with Netlify Database, which natively integrates with AI agents.
+Run your app’s backend as a long-lived Node.js server that keeps state between requests and holds WebSocket connections open. Each plan sets, per server, how many instances run at once, the memory of each instance, and how long a request can run (Early Access limits).
+1 GB, 30-min requests
+Up to 4 GB, 2-hour requests
+Cloud-hosted development environment for instant changes without rebuilds.
+(then $15 each)
+Limit environment variable usage per feature (builds, functions, or post processing). Set team-level variables with project-level overrides available.
+Increase execution limits, increase memory, or set a custom AWS region.
+Priority build environment
+5x faster processing power (10vCPUs), 6x more memory (36GB), and 4x higher concurrency than the standard build environment.
+Build & deploy: on every plan
+Add powerful capabilities to every build. Click to install from a catalog of community extensions or create your own.
+Branch and pull request previews
+Deploy a live preview of your site, enable reviewers to leave high-quality, visual feedback, and sync feedback to the pull request and productivity tools.
+Improve developer productivity with streamlined integrations, gain the flexibility you need to build a composable architecture that scales, and accelerate your time-to-market.
+Once a build is uploaded for your website or web app, the changes in the build are instantly pushed to our global CDN and go live immediately.
+Near real-time visibility into your project's production performance and resource usage. Monitor requests, bandwidth, runtime behavior, functions, and Edge Functions to understand how your web project operates in production, fix errors, and optimize web performance.
+Monitor your project’s performance directly from our servers and understand visitor traffic and behavior with user-centric Web Vitals.
+Project labels
+Organize project across the team with custom labels
+Limited to 1 free member, with free & unlimited Git Contributors on public repos.
+$9/monthSee pricing in your dashboard for 1 member, with free & unlimited Git Contributors on public repos.
+$20/monthSee pricing in your dashboard for unlimited members,
+with free & unlimited Git Contributors on all repos.
+Unlimited
+Project-level access control
+24-hour history
+Rate limiting
+Maintain control over your traffic with customizable rate limiting rules that automatically detect and manage excessive requests, ensuring reliable performance and protection against denial of service attempts.
+Limited
+Create and authenticate users on your project, without requiring them to be users of another service.
+Includes custom emails, email templates, audit logs
+Password-protected projects
+Set granular access to your site, or to specific pages. We use JSON Web Tokens (JWT), roles, and redirect rules to grant access to those sections. And it all happens at the CDN level.
+Deploy with confidence on Netlify's SOC 2 certified platform, providing independently audited security controls for your build processes, deployments, and hosting infrastructure.
+Fortified bandwidth
+Enhanced performance and comprehensive security with Rate Limiting, Traffic Rules, DDoS protection and Managed Rulesets
+Email technical support
+Netlify’s free plan FAQs
+Can I set a hard spending limit and have it shut off?
+The free plan is always free, with hard monthly limits that cannot be exceeded or incur any costs. Paid plans have spend control using the auto recharge setting for credits, which automatically refills your credit balance in small increments based on your plan.
+Are new projects public as soon as I deploy?
+No. On new credit-based pricing accounts, every new project starts private by default. You can build, review, and refine your work without making it public, then publish it when you’re ready.
+Netlify credits FAQs
+How do credits work for bandwidth, compute, AI inference, web requests, and production deploys?
+Each metered feature consumes a certain number of credits based on how much your projects use.
+Learn more about how each feature or meter is measured using credits in our How credits work docs.
+What happens when a project reaches its credit limit?
+You can re-enable your sites at any time by upgrading your plan. Your projects will automatically resume normal operation after upgrading.
+How do the Pro plan monthly credit tiers work?
+You can enable auto recharge for projects on your team, which ensures they stay active and can receive web requests, and more.
+Learn more about how you can buy more credits when you run out in smaller batches with auto recharge.
+If you have a Free or Personal plan, you cannot add any additional team member seats.
+As of April 14th, credit-based Pro plans no longer charge for any seat. With any plan, you can add unlimited free Reviewer roles to your team to give people a Netlify login that they can use to review your team’s web projects and share feedback.
+Can I pay with PayPal, wire transfer, crypto, or any method other than credit card?
+Netlify only accepts credit cards unless you have a Netlify Enterprise plan, in which case we do accept payment via ACH or wire transfer.
+Do you offer discounts for open source projects?
+Of course. Our Netlify Open Source plan includes generous monthly credits, free production deploys, and unlimited team members for qualifying projects.
+Describe what you want to build
+Build a portfolio site for my photography
+Build now

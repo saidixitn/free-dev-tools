@@ -1,0 +1,109 @@
+# Inngest | https://www.inngest.com/pricing | checked 2026-12-08T15:56:16Z
+Sign inStart free
+AI Workflows & AgentsBuild AI agents with Inngest
+Webhooks & EventsInngest events from any source, reliably
+AboutLearn more about InngestBlogExplore Inngest guides and docs.Event ScheduleStay updated on events & workshopsChangelogSee what’s new in InngestSupportGet help from the Inngest team
+Build
+Open SourceExplore our open source projectsDocumentationRead the Inngest documentation
+How engineering teams are building, breaking, and scaling AI in production.
+Free
+Generous monthly limits to prove it before production. No credit card required.
+$0/mo
+No credit card required
+Start Free
+5 seats
+50k executions
+Unlimited serverless workers
+Events
+500k events ingested
+500 MB span data ingested
+24 hour trace history
+$99/mo
+15 seats
+1M executions + add-on
+5M+ events ingested
+24 hour max duration
+For growing teams that need higher limits, and greater cost efficiency as they scale.
+$499/mo
+30 seats
+10M executions + add-on
+50M+ events ingested
+Custom seats
+Custom executions
+Custom events ingested
+“Inngest completely transformed how Otto (by Cohere) handles AI orchestration. What would have taken us a month on other providers we evaluated took us only a couple hours.”
+ResourcePer secondPer hour
+$0.000011$0.0396
+$0.000003$0.0108
+Show machine sizes1–16 vCPU · 1–128 GB RAM
+Hourly cost by vCPU count and memory per vCPU
+1× RAM (1 GB per vCPU)
+2× RAM (2 GB per vCPU)
+4× RAM (4 GB per vCPU)
+8× RAM (8 GB per vCPU)
+1 GB$0.0504/hr
+2 GB$0.0612/hr
+4 GB$0.0828/hr
+8 GB$0.1260/hr
+2 GB$0.1008/hr
+4 GB$0.1224/hr
+8 GB$0.1656/hr
+16 GB$0.2520/hr
+4 GB$0.2016/hr
+8 GB$0.2448/hr
+16 GB$0.3312/hr
+32 GB$0.5040/hr
+8 GB$0.4032/hr
+16 GB$0.4896/hr
+32 GB$0.6624/hr
+64 GB$1.0080/hr
+16 GB$0.8064/hr
+32 GB$0.9792/hr
+64 GB$1.3248/hr
+128 GB$2.0160/hr
+vCPUs are available in powers of two: 1, 2, 4, 8, or 16. Each vCPU can be paired with 1, 2, 4, or 8 GB of RAM (e.g. 2 vCPU with 2, 4, 8, or 16 GB). Usage is billed per second; hourly rates are shown for reference.
+Function invocations per month.
+step.run() calls per run. Executions = runs × (steps + 1).
+Evaluation scores ingested per month.
+Maximum events queued awaiting execution.
+Seats
+seats5
+executions50k
+$99 /mo
+$499 /mo
+Executions
+50k /mo included
+1m/mo includedthen $50 per 1m
+10m/mo includedthen $25 per 1m
+100 includedthen $25 per 25
+15then $10/seat
+30then $10/seat
+Unlimited
+500k/mo included
+5m/mo includedthen $0.5 per 1m
+50m/mo included
+Maximum events queued awaiting execution
+Number of events in a single batch
+5 minutes
+250k per day
+1m per day
+5m per day
+30 minutes
+15 minutes
+24 hours
+500 MB included
+50K includedthen $1.50 per 1K
+$300
+Saved a month of work in4 hours
+An execution is metered per function run and per step inside that run. A function with 5 step.run() calls uses 6 executions total — 1 for the run, 5 for the steps. If you're estimating usage, count steps, not just runs.
+How many executions does a typical workflow use?
+What happens when I exceed my plan's included executions?
+On Pro, overage is metered at tiered rates that decrease as volume grows (from $0.000050 down to $0.000015 per execution, based on current published rates). On Free, there's no metered overage — execution pauses once you hit the free quota, and you'll need to upgrade to resume.
+Which limits are most likely to affect me?
+Core execution, concurrency, seats, and workers are part of your plan's base allowance and overage rates. Advanced observability and HIPAA compliance are separate paid add-ons, not included in the base Pro, Business, or Enterprise price.
+Yes. You can upgrade from Free to Pro or Business at any time, and switch to Enterprise once you need custom scale, SAML, or dedicated support. Plan changes take effect immediately and prorate the current billing cycle.
+Email us at support@inngest.com or open a support ticket from the dashboard. Pro and Enterprise customers get faster SLAs on billing and account questions.
+Start for free in under two minutes
+No credit card required.
+Start BuildingTalk to Sales
+Webhooks & Events

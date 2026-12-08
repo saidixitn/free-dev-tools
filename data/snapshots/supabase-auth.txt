@@ -1,0 +1,153 @@
+# Supabase Auth | https://supabase.com/pricing | checked 2026-12-08T15:56:16Z
+Sign inStart your project
+Storage
+Serverless storage for any media
+Synchronize and broadcast events
+Start building for free, collaborate with your team, then scale to millions of users
+Free
+Perfect for passion projects & simple websites.
+Start for Free
+Free projects are paused after 1 week of inactivity.
+Limit of 2 active projects.
+Unlimited API requests
+50,000 monthly active users
+500 MB database size
+Shared CPU • 500 MB RAM
+5 GB egress
+5 GB cached egress
+1 GB file storage
+$25
+First project included.
+Additional from $10/mo.See how pricing scales
+Everything in the Free Plan, plus:
+100,000 monthly active users
+then $0.00325 per MAU
+8 GB disk size per project
+then $0.125 per GB
+250 GB egress
+then $0.09 per GB
+250 GB cached egress
+then $0.03 per GB
+100 GB file storage
+then $0.0213 per GB
+Email support
+Daily backups stored for 7 days
+additional $60 per drain, per project
+$599
+Project-scoped and read-only access
+Priority email support & SLAs
+Daily backups stored for 14 days
+Choose a plan, add projects, and see your total cost
+$25/month
+100K monthly active users
+250 GB bandwidth
+Daily backups (7 day retention)
+Paid plans include $10/mo in compute credits, enough to cover one Micro instance.
+2. Configure compute for your projects
+Add projects and adjust compute to estimate your monthly cost.
+Monthly estimate:
+Plan subscription$25
+Total Compute$1010
+Compute Credits−$10
+TotalAbout this estimate$2525
+Project 1
+$1010
+1 GB RAM / Shared compute / Connections: Direct 60, Pooler 200
+Add Project
+Starts from $10/month
+64 vCPUs and 256 GB RAM
+First instance free on paid plans
+$10
+1 GB
+$15
+2 GB
+$60
+4 GB
+$110
+8 GB
+$210
+16 GB
+$410
+32 GB
+$960
+64 GB
+$1,870
+128 GB
+$2,800
+192 GB
+$3,730
+256 GB
+Every project on the Supabase Platform comes with its own dedicated Postgres instance. Select the compute size that fits your needs.
+Compute instances are billed hourly and you can scale up or down at any time. Paid Plans come with $10/month in compute credits to cover one Micro instance or offset the cost of any other instance.
+Read more on usage-based billing for compute or Compute Add-ons.
+Scale database storage up to 60 TB and 80,000 IOPS.
+64 TB
+8 GB included
+then $0.024 per IOPS
+125 MB/s included
+then $0.095 per MB/s
+60 TB
+$0.195 per GB
+$0.119 per IOPS
+Fine-tune your project
+Go beyond your Plan limits and level up your Supabase experience
+Flat fee $10/month
+Use your own domain for your Supabase project to present a branded experience to your users.
+Starts from $100/month
+/month
+Perfect for hobby projects and experiments
+Included in free
+500 MB database size per project included
+Not included in free
+5 GB included
+Unlimited
+Remove Supabase branding from emails
+24 hours
+Custom Access Token (JWT), Send custom email/SMS
+1 GB included
+50 MB
+Messages Per Month
+Invocations
+100 GB included
+Email Support SLA
+$0/ month
+$25/ month
+$599/ month
+8 GB disk size per project includedthen $0.125 per GB
+$100 per month per 7 days retention
+$100 per month per 7 days retention, >28 days retention available
+$0.01344 per branch, per hour
+250 GB includedthen $0.09 per GB
+$0.053 per pipeline per hour$3.00 per GB processed during ongoing replication$0.60 per GB processed during initial sync
+100,000 includedthen $0.00325 per MAU
+$75 per month for first projectthen $10 per month per additional projects
+50 includedthen $0.015 per MAU
+StorageAbout Storage
+100 GB includedthen $0.0213 per GB
+250 GB includedthen $0.03 per GB
+500 GB
+100 origin images includedthen $5 per 1000 origin images
+500 includedthen $10 per 1000
+Messages Per MonthAbout Messages Per Month
+5 Million includedthen $2.50 per Million
+3 MB
+InvocationsAbout Invocations
+2 Million includedthen $2 per 1 Million
+20 GB includedthen $0.50 per GB
+$60 per drain per month+ $0.20 per million events+ $0.09 per GB egress
+Owner, Admin, Developer, Read-only, Predefined project scoped roles
+Custom project scoped roles
+$10 per domain per month per project add on
+1, additional $10/domain/monthAbout Custom Domains on the enterprise plan
+Yes. Spend caps are on by default on the Pro Plan. You can turn spend caps off for usage beyond the Plan limits to pay as you grow.
+Our Pro Plan is charged up front, and billed on a monthly basis. Additional usage costs are also billed at the end of the month.
+The organization is allocated credits for unused time during the billing month. Those credits can be used for other projects.
+What if I need one project for development and one for production?
+You can create two projects, one for development and one for production — the Free Plan includes two free projects. You can also use Branching, available on the Pro Plan and above, to run a separate development environment off your production project.
+Can I self-host Supabase for free?
+Can I pause a free project?
+Yes, you can pause a project at any time. Our Free Plan gives you 2 free projects, but you can have as many paused projects as you want. Just pause and unpause them as needed.
+Build in a weekend, scale to millions
+Start your projectRequest a demo
+AI Builders
+Events & Webinars

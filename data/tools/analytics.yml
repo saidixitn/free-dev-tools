@@ -1,0 +1,87 @@
+category:
+  slug: analytics
+  name: Analytics & Product Insights
+  emoji: 📊
+  description: Web analytics, product analytics, heatmaps and session recordings with free plans.
+tools:
+- name: PostHog
+  url: "https://posthog.com"
+  pricing_url: "https://posthog.com/pricing"
+  description: Open-source product analytics, session replay, feature flags and experiments.
+  free_tier: "Free every month: 1 million analytics events, 5,000 session recordings and 1 million feature flag requests."
+  card_required: false
+  tags:
+  - product-analytics
+  - replay
+  - feature-flags
+- name: Cloudflare Web Analytics
+  url: "https://www.cloudflare.com/web-analytics/"
+  pricing_url: "https://www.cloudflare.com/web-analytics/"
+  description: Privacy-first web analytics without cookies.
+  free_tier: Free for any website, no Cloudflare proxy required.
+  card_required: false
+  tags:
+  - privacy
+  - web-analytics
+- name: Microsoft Clarity
+  url: "https://clarity.microsoft.com"
+  pricing_url: "https://clarity.microsoft.com"
+  description: Heatmaps, session recordings and behavior insights.
+  free_tier: Completely free with no traffic limits.
+  card_required: false
+  tags:
+  - heatmaps
+  - session-recording
+- name: Google Analytics
+  url: "https://marketingplatform.google.com/about/analytics/"
+  pricing_url: "https://marketingplatform.google.com/about/analytics/compare/"
+  description: Google's web and app analytics platform (GA4).
+  free_tier: Free standard version of Google Analytics 4.
+  card_required: false
+  tags:
+  - web-analytics
+  - google
+- name: Umami Cloud
+  url: "https://umami.is"
+  pricing_url: "https://umami.is/pricing"
+  description: Simple, privacy-focused, open-source web analytics.
+  free_tier: Free hobby plan with a monthly event allowance and a few websites; self-hosting is free.
+  card_required: false
+  tags:
+  - privacy
+  - open-source
+- name: Mixpanel
+  url: "https://mixpanel.com"
+  pricing_url: "https://mixpanel.com/pricing/"
+  description: Product analytics for funnels, retention and user behavior.
+  free_tier: Free plan with up to 1 million monthly events.
+  card_required: false
+  tags:
+  - product-analytics
+  - funnels
+- name: Amplitude
+  url: "https://amplitude.com"
+  pricing_url: "https://amplitude.com/pricing"
+  description: Digital analytics platform for product and growth teams.
+  free_tier: Starter plan free with a monthly tracked user allowance.
+  card_required: false
+  tags:
+  - product-analytics
+- name: Vercel Web Analytics
+  url: "https://vercel.com/analytics"
+  pricing_url: "https://vercel.com/docs/analytics/limits-and-pricing"
+  description: Privacy-friendly analytics for sites deployed on Vercel.
+  free_tier: Hobby plan includes a monthly allowance of analytics events.
+  card_required: false
+  tags:
+  - vercel
+  - web-analytics
+- name: GoatCounter
+  url: "https://www.goatcounter.com"
+  pricing_url: "https://www.goatcounter.com/help/pricing"
+  description: Lightweight, open-source web analytics without tracking personal data.
+  free_tier: Free for non-commercial use with a reasonable monthly pageview allowance.
+  card_required: false
+  tags:
+  - privacy
+  - open-source

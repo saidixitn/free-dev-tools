@@ -1,0 +1,95 @@
+category:
+  slug: storage-cdn
+  name: Storage, Media & CDN
+  emoji: 📦
+  description: Object storage, image and video optimization, file uploads and CDNs with free allowances.
+tools:
+- name: Cloudflare R2
+  url: "https://www.cloudflare.com/developer-platform/products/r2/"
+  pricing_url: "https://developers.cloudflare.com/r2/pricing/"
+  description: S3-compatible object storage with zero egress fees.
+  free_tier: 10 GB-month storage, 1 million Class A and 10 million Class B operations per month, no egress fees.
+  card_required: true
+  tags:
+  - s3
+  - object-storage
+  - zero-egress
+- name: Backblaze B2
+  url: "https://www.backblaze.com/cloud-storage"
+  pricing_url: "https://www.backblaze.com/cloud-storage/pricing"
+  description: Low-cost S3-compatible cloud object storage.
+  free_tier: First 10 GB of storage free.
+  card_required: false
+  tags:
+  - s3
+  - object-storage
+  - backups
+- name: Cloudinary
+  url: "https://cloudinary.com"
+  pricing_url: "https://cloudinary.com/pricing"
+  description: Image and video management with on-the-fly transformations and a CDN.
+  free_tier: Free plan with 25 monthly credits shared across storage, bandwidth and transformations.
+  card_required: false
+  tags:
+  - images
+  - video
+  - transformations
+- name: ImageKit
+  url: "https://imagekit.io"
+  pricing_url: "https://imagekit.io/plans"
+  description: Real-time image and video optimization, transformation and digital asset management.
+  free_tier: Free plan with 20 GB bandwidth per month and media storage.
+  card_required: false
+  tags:
+  - images
+  - video
+  - cdn
+- name: UploadThing
+  url: "https://uploadthing.com"
+  pricing_url: "https://uploadthing.com/pricing"
+  description: File uploads for full-stack TypeScript apps.
+  free_tier: Free plan with 2 GB of storage.
+  card_required: false
+  tags:
+  - uploads
+  - typescript
+  - nextjs
+- name: Uploadcare
+  url: "https://uploadcare.com"
+  pricing_url: "https://uploadcare.com/pricing/"
+  description: File uploading, processing and CDN delivery platform.
+  free_tier: Free plan with monthly upload, storage and traffic allowances.
+  card_required: false
+  tags:
+  - uploads
+  - images
+  - cdn
+- name: jsDelivr
+  url: "https://www.jsdelivr.com"
+  pricing_url: "https://www.jsdelivr.com/terms"
+  description: Free open-source CDN for npm packages and GitHub repositories.
+  free_tier: Completely free, with no bandwidth limits for open-source files from npm and GitHub.
+  card_required: false
+  tags:
+  - cdn
+  - npm
+  - open-source
+- name: Cloudflare CDN
+  url: "https://www.cloudflare.com/application-services/products/cdn/"
+  pricing_url: "https://www.cloudflare.com/plans/"
+  description: Global CDN, DNS and DDoS protection in front of any website.
+  free_tier: "Free plan: unmetered CDN bandwidth, universal SSL and DDoS protection."
+  card_required: false
+  tags:
+  - cdn
+  - ddos
+  - ssl
+- name: Supabase Storage
+  url: "https://supabase.com/storage"
+  pricing_url: "https://supabase.com/pricing"
+  description: S3-compatible file storage with image transformations and Postgres-based access rules.
+  free_tier: "Included in the Supabase free plan: 1 GB file storage."
+  card_required: false
+  tags:
+  - object-storage
+  - postgres

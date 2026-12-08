@@ -1,0 +1,59 @@
+# GitHub Copilot Free | https://github.com/features/copilot/plans | checked 2026-12-08T15:56:16Z
+CopilotAI coding agent for tasks, projects, and automated work
+Build & Ship
+Build
+Build with Copilot
+Events & webinars
+Free
+$0USD
+2,000 completions per month
+No credit card required. Verified students have access to the GitHub Copilot Student plan. Learn more
+$10USDper user / month
+Everything in Free and:
+Unlimited code completion and next edit suggestions
+$15 monthly total credits for Pro
+$39USDper user / month
+$70 monthly total credits for Pro+
+$100USDper user / month
+$200 monthly total credits for Max
+$10 per month
+$39 per month
+$100 per month
+GitHub AI Credits
+Total GitHub AI Credits
+Credits used when interacting with Copilot features. Agent mode, code review, Copilot in the cloud, Copilot CLI, and Copilot app consume GitHub AI Credits. Free plan supports CLI and agent mode. Learn more
+Free plan
+Limited chat and agent usage
+$15 per month
+$70 per month
+$200 per month
+Base credits
+$5 per month
+$31 per month
+Included AI credits are shared org-wide with admin controls for spending.
+Purchase additional GitHub AI Credits
+Assign work to Copilot and it creates a pull request
+Pull request reviews in GitHub
+Assign work to Copilot to research, plan, and write code — with or without a pull request
+Start and track issues from third-party project management tools
+Substantial, well-scoped coding tasks, such as fixing a complex bug or making a change across several files, when additional model calls may be worth the extra time and AI credits.
+Agent mode, code review, coding agent, Copilot CLI, and Copilot Chat use AI Credits, with usage varying by model. Model options may vary by feature. Learn more about AI Credits
+2,000 per month
+Unlimited
+The issues and pull requests you already use to track work.
+A change can start as an issue, be picked up by an agent, return as a pull request, get reviewed for quality and security, and be merged. You and Copilot work on it in the same place, with the same context, instead of moving code into separate tools and back again.
+What are GitHub AI Credits?
+GitHub AI Credits are how you pay for AI usage in GitHub Copilot. Every plan includes a monthly allowance: 1 AI credit = $0.01 USD.
+You use credits when you chat with Copilot and work with agents. Code completions and next edit suggestions don't use credits. They remain unlimited with every paid plan.
+How many credits an interaction uses depends on the model you choose and the complexity of the task. A quick question to a lightweight model costs a fraction of a credit. A longer agent session on a frontier model across many files costs more.
+What are the differences between the Free, Pro, Pro+, Max, Business, and Enterprise plans?
+GitHub Copilot has multiple offerings for organizations and individual developers. Key differences between the plans include total GitHub AI Credits and available models. To see more information and a comparison chart between plans, please see our plans & pricing page.
+What happens when I hit my usage limit?
+When you've used your monthly allowance, you have a few options:
+Keep working with paid usage. Set a dollar budget for additional usage and Copilot continues without interruption. Credits draw down at $0.01 each, so a $10 budget covers 1,000 credits.
+Switch to a less expensive model. Lightweight models use fewer credits per interaction and stretch your remaining allowance further.
+On GitHub Copilot Business and GitHub Copilot Enterprise, admins set usage limits and decide whether additional paid usage is allowed. If it isn't, Copilot pauses until the next cycle.
+What is included in GitHub Copilot Free?
+GitHub Copilot Free users are limited to 2,000 completions and access to entry level models per month. If you're on the Free plan, you can upgrade to Pro through your Copilot settings page or directly on the Copilot marketing page.
+How does GitHub use the Copilot data from Individual (Free/Pro/Pro+) Subscribers?
+For details on GitHub's data processing activities as a controller, particularly for Copilot Free, Copilot Pro, and Copilot Pro customers, refer to the GitHub Terms of Service and the GitHub Privacy Statement.

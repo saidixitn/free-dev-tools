@@ -1,0 +1,37 @@
+# Umami Cloud | https://umami.is/pricing | checked 2026-12-08T15:56:16Z
+Hobby
+$0/ month
+Up to 100K events per month
+$20/ month
+Try 14-day free trial
+Everything in Hobby, plus:
+1 million events per month included
+$0.00003 per additional event
+Email support
+$200/ month
+10 million events per month included
+$0.00002 per additional event
+Unlimited websites
+Unlimited team members
+Email and chat support
+Events (included)
+Additional events
+$0.00003 per event
+$0.00002 per event
+$0.005 per replay
+Unlimited
+Custom events
+Realtime events
+Email reports
+Can I use Umami for free?
+Yes. The Hobby plan is free for up to 100K events per month. You can also self-host Umami for free.
+What happens if I exceed my event limit?
+On Pro and Business, additional events are billed at your plan's per-event rate. Data collection continues unless you reach a budget you've set. On Hobby, data collection pauses until next month or until you upgrade.
+Can I set a spending limit?
+Yes. On Pro and Business, you can set a monthly budget. If your estimated cost goes over it, data collection pauses until the next billing period, or until you raise or remove the budget.
+No. Your included events are shared across all your websites. Pro includes up to 20 websites and 10 team members, and Business has no limit on either.
+How does the free trial work?
+Umami Cloud's free trial will last for 14 days from the purchase date. The trial gives you full access to all features in that plan. At the end of the trial, you will be billed the regular amount. You can cancel your trial at any time within the trial period for no cost.
+Pro and Business are billed monthly and you can cancel at any time. Annual billing is available on Enterprise contracts. If you upgraded to a paid plan via a trial, your first invoice will arrive after your trial period ends.
+Often, yes. We review each request individually, so send us a few details about your organization and we'll let you know what we can offer. Contact sales
+Get started for free

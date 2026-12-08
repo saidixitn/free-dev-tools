@@ -1,0 +1,104 @@
+# Pinecone | https://www.pinecone.io/pricing/ | checked 2026-12-08T15:56:16Z
+ContactLog inStart for free
+Start free, scale effortlessly
+Pinecone runs on fully managed infrastructure that scales with you. Start building today with product and support plans tailored to your needs.
+Starter
+Builder
+Start for free
+Free
+Promo: Twice the included embedding tokens through
+Example Starter workloads
+$20/month flat
+Everything in Starter
+Increased usage limits
+Multiple projects and users
+Includes Free support
+Start free trial
+$50/month min. usageYou'll be charged a minimum of $50/month. Once your usage exceeds this amount, you'll pay as you go.
+3 week trial includes $300 credits
+Everything in Builder
+Import from object storage
+Get startedRequest trial
+$500/month min. usageYou'll be charged a minimum of $500/month. Once your usage exceeds this amount, you'll pay as you go.
+What you can build on the Starter plan
+Starter plan gives you:
+~ 44K recommendations per day
+~ 2K product updates per day
+~ 15k searches per day
+~ 660 article updates per day
+~ 130K category-scoped chats per day
+~ 3K messages indexed per day
+Document indexes (the Documents API) and vector indexes are billed the same way, on four meters: storage, reads, writes, and egress. Rates and plan limits are in the plan comparison table below.
+Storage
+Measured in GB across all your records. In a document index, record size counts every field in the schema, including vectors and text, plus metadata and the record ID.
+An upsert uses 1 write unit per KB of the request, with a minimum of 5 per request. An upsert or update that replaces an existing record also counts that record's size. Batching records into fewer requests avoids paying the minimum on each one.
+Measured in GB of data returned to you by reads such as query, fetch, list, and search. Every plan includes a monthly allowance. Writes, index stats, and index management are not counted.
+On Standard and Enterprise, pay as you go above the monthly minimum, or commit to a level of usage for bigger discounts and support.
+Usage-based pricing
+Standard has a $50 monthly minimum. Enterprise has $500. Your usage counts toward the minimum. Anything over it is billed pay-as-you-go.
+Usage limits, features, and rates for each plan.
+10 per project
+20 per project
+200 per project
+Up to 2 GB
+Up to 10 GB
+Unlimited
+$0.33/GB/mo
+Up to 2M/mo
+Up to 5M/mo
+$4-$4.50 per million (varies by cloud and region)
+$6-$6.75 per million (varies by cloud and region)
+Up to 1M/mo
+$16-$18 per million (varies by cloud and region)
+$24-$27 per million (varies by cloud and region)
+Up to 1GB/mo
+Up to 10GB/mo
+$0.10/GB
+100GB/mo included
+$0.25 per GB
+$0.10/GB/mo
+$0.15 per GB
+File Limit
+1GB Storage included
+3GB Storage included
+$3/GB/mo
+Input Tokens
+500k/mo included
+2M/mo included
+$8 per million
+Output Tokens
+300k/mo included
+1M/mo included
+$15 per million
+Context Processed Tokens
+$5 per million
+Evaluation Processed Tokens
+Evaluation Output Tokens
+1,000/mo included
+10k/mo included
+$0.0005/ingestion unit
+$0.001/ingestion unit for multi-modal
+400 tokens/~300 words per ingestion unit
+10M tokens/mo included
+$0.20/M tokens
+5M tokens/mo included
+$0.13-$0.143/M tokens (varies by processing location)
+$0.02-$0.022/M tokens (varies by processing location)
+$0.16/M tokens
+$0.08/M tokens
+500 requests/mo included
+1,000 requests/mo included
+$2/1k requests
+$2/1k rerank units
+Projects
+Free support included
+$190/mo
+The same way as vectors. Document indexes use the same storage, read, write, and egress rates as vector indexes. Storage counts every field in the document's schema, including vectors and text, plus metadata and the record ID.
+No. A full-text search is billed in read units like any query: 1 read unit per GB of the namespace searched, with a minimum of 0.25. Full-text search is available on every plan, including Starter.
+What does the Standard plan's $50 minimum mean?
+Standard bills at least $50 a month. Your usage counts toward that amount. Anything above it is billed at the pay-as-you-go rates. Starter and Builder organizations can try Standard for 3 weeks with $300 in credits.
+What happens when I reach the Starter or Builder limits?
+How do I estimate my monthly cost?
+Start building knowledgeable AI today
+Create your first index for free, then pay as you go when you're ready to scale.
+Start building

@@ -1,0 +1,253 @@
+# Google Compute Engine Free Tier | https://cloud.google.com/free/docs/free-cloud-features | checked 2026-12-08T15:56:16Z
+Cloud Storage
+Storage
+Google Cloud Free Program
+Start free
+Free Google Cloud features and trial offer
+Signing up for the Google Cloud Free Trial
+is the best way to explore and evaluate Google Cloud for free.
+The Free Trial gets you a $300 Welcome credit to
+won't be billed. During the Free Trial, you also get access to the
+Google Cloud Free Tier,
+which gives you free usage of select products up to specified monthly limits,
+product-specific free trials.
+covered by the Free Trial program,
+You keep any remaining credit and continue to have access to the
+Free Tier.
+You'll only be billed for usage that exceeds your remaining credit or for
+usage on products that aren't part of the Free Trial program.
+products for free when you stay within their
+Free Tier monthly usage limits,
+You will only be billed for usage that exceeds those limits.
+Get started for free
+Start your proof of concept with $300 in free credit
+Get free usage of 20+ popular products, including Compute Engine and AI APIs.
+View free product offers
+Keep exploring with 20+ always-free products.
+Access 20+ free products for common use cases, including AI APIs, VMs, data warehouses,
+Google Cloud Free Trial
+The Google Cloud Free Trial is a
+during your Free Trial. Access to products may be limited to
+Signing up for the Free Trial creates a
+Free Trial billing account that is preloaded with
+$300 in free Welcome credit which is valid
+Free Tier products,
+up to monthly usage limits.
+You can spend your $300 credit on
+products and services covered by the Free Trial,
+Free Tier limits.
+during your Free Trial to prevent loss of service and access to
+resources when the Free Trial ends. Although upgrading to a
+Paid billing account ends your Free Trial, you keep any unused
+credit until it expires 90 days from
+the Free Trial signup, and you continue to have
+access to the Free Tier.
+you will be billed for usage not covered by the $300 credit
+or the Free Tier.
+$300 in free credit, then your Free Trial billing account
+will be closed and all of its associated projects and resources will be
+Who's eligible
+You're eligible for the Free Trial when both of the following
+You haven't previously signed up for the Free Trial.
+What to expect at Free Trial signup
+During the sign up, you must provide a credit card or other payment method
+that is valid for the period of the Free Trial.
+payment method are verified, your Free Trial period starts.
+To create your Free Trial account.
+credit cards are accepted, see
+authorization request to validate your payment information.
+The authorization request is a temporary hold, it isn't an actual charge:
+from Google, with a value between $0.00 and $1.00 USD. Your bank might
+Not an actual charge: The authorization request is a hold, not an
+During the Free Trial
+You use your Free Trial account to explore Google Cloud.
+The Free Trial account provides the following:
+$300 in Welcome credit to spend on products and services
+covered by the Free Trial program.
+Google Cloud Free Tier.
+The $300 credit can't be used for the following
+The $300 credit can't pay for Gemini
+services if you sign up for a free trial or upgrade to a paid
+The $300 credit can't pay for
+Gemini API Free tier, or sign up for a
+You can't access or use the $300 credit for a
+Free trial account,
+Request a quota increase. For an overview of
+Free Trial.
+to mine cryptocurrency during your Free Trial. For a list
+Free Trial Terms and Conditions.
+A Google Cloud project
+named "My First Project". This project contains the
+that you create. The email address that you provided during the
+Free Trial signup is the ID that has
+administrator-level access to this project.
+A Free Trial billing account
+usage costs your project generates. The $300 credit
+pays for those usage costs and you aren't billed. The email
+address you provided during the Free Trial signup is the ID
+Your remaining credit and days are available on a
+for the profile. The email address you provided during the
+Free Trial signup is the ID of the
+When the Free Trial ends
+Your Free Trial ends when (1) you manually upgrade to a
+Paid billing account or (2) your Free Trial billing account closes.
+that were restricted during the Free Trial,
+$300 Welcome credit use continues: Your remaining
+credit is
+available for use on products and services covered by the Free Trial,
+that exceeds your remaining credit, the
+Free Tier limits,
+or usage on products that aren't part of the Free Trial.
+before your Free Trial billing account auto-closes,
+the Free Trial continue to run without interruption.
+Your Free Trial billing account auto-closes if you spend the
+$300 credit or 90 days pass from
+Free Trial billing account is closed: Billing is
+disabled on your project and your Free Trial account enters a
+during the grace period, then your Free Trial resources are
+Free Trial billing account has been canceled or suspended.
+Resources are stopped: All resources you created during the trial
+If your Free Trial ends because 90 days pass
+or $300 credit is exhausted, then your
+Free Trial account enters a 30-day grace period:
+Otherwise, your Free Trial resources are
+Close your Free Trial billing account
+You can close your Free Trial billing account and end your
+Free Trial. For more information, see
+To use features that aren't included in the Free Trial
+or to keep the resources you create during the Free Trial, upgrade
+your Free Trial; you will be billed for usage not covered by
+your $300 Welcome credit or for usage on products that aren't
+part of the Free Trial.
+you have a Free Trial billing account.
+Administrator for the Free Trial billing account.
+Google Cloud Free Tier
+The Google Cloud Free Tier gives you free usage of
+specified monthly limits.
+Google Cloud Free Tier. If you are new to Google Cloud, then you can
+sign up for a Free Trial
+to get a billing account and access to the Free Tier.
+Free Tier program when you stay within the
+specified monthly
+usage limits:
+If you have a Paid billing account and go beyond those limits, then
+If you have a Free Trial billing account and go beyond those limits, then
+your $300 Welcome credit pays for the overage.
+You are also limited to $300 worth of usage.
+You're eligible when both of the following are true:
+Paid billing account or Free Trial billing account,
+Free Tier usage limits
+Use of the Free Tier
+To use products that have a Free Tier, you need a
+Although the Free Tier lets you use certain Google Cloud
+products at no charge, there are monthly usage limits that are calculated per
+The Free Tier has no end date, but Google
+eliminating usage limits, with 30 days' advance notice.
+The following table details the usage limits for Google Cloud products
+that are part of the Free Tier. If a product isn't listed, then
+Free Tier offerings.
+Free Tier benefits for App Engine are applicable only to usage within the Standard Environment:
+28 hours per day of
+9 hours per day of
+1 GB of outbound data transfer per day.
+integration executions.
+Up to 20 GiB of data processed per month.
+0.5 GB of storage per month.
+1 TiB of querying per month.
+10 GiB of storage per month.
+Cloud Build
+2,500 build-minutes per month for
+Cloud Build pricing.
+100 free active key versions per month.
+10,000 free cryptographic operations per month.
+The monthly free usage only applies to key versions created using
+First 50 GiB of log data per project per month.
+5,000 units per month.
+Limits for request-based billing:
+2 million requests per month.
+360,000 GB-seconds of memory, 180,000 vCPU-seconds of compute time.
+1 GB of outbound data transfer from North America per month.
+To learn about the Free Tier usage limits for other billing configurations,
+2 million invocations per month (includes both background and HTTP invocations).
+400,000 GB-seconds, 200,000 GHz-seconds of compute time.
+5 GB of outbound data transfer per month.
+Free access to Cloud Shell, including 5 GB of persistent disk storage.
+50 GB of storage per month.
+50 GB of outbound data transfer per month.
+5 GB-months of regional storage (US regions only) per month, which corresponds to the
+storage of 5 GB of data for a period of 1 month.
+5,000 Class A Operations per month.
+50,000 Class B Operations per month.
+100 GB of outbound data transfer from North America to all region
+destinations (excluding China and Australia) per month.
+The Free Tier benefits for Cloud Storage apply only to usage
+Cloud Storage pricing.
+1,000 units per month.
+VM instance per month in one
+30 GB-months standard persistent disk.
+1 GB of outbound data transfer from North America to all region
+Your Free Tier e2-micro
+instance limit is by time, not by instance. Each month, eligible use of all of your e2-micro instances is free until you have used a number of hours equal to the total hours in the current month. Usage calculations are combined across the supported
+GPUs and TPUs are not included in the Free Tier offer. You
+Free Tier benefits for Datastream apply exclusively to streams
+100 GiB of change data capture (CDC) per month, per billing account.
+1 GiB of storage per project.
+50,000 reads, 20,000 writes, and 20,000 deletes per day per project.
+10 GiB per month of outbound data transfer.
+One free Autopilot or zonal Standard cluster per month.
+The Free Tier credit applies to the cluster charge only. This credit
+10 GiB of messages per month.
+10,000 assessments per month.
+6 active secret versions per month.
+10,000 access operations per month.
+3 secret rotation notifications per month.
+60 minutes per minute per month per account for the Speech-to-Text V1 API.
+60 minutes per minute per month per account
+100,000 uris.search calls per month.
+This Free Tier usage is also available when you have a negotiated
+5,000 internal steps per month.
+2,000 external HTTP calls per month.
+5,000 resource evaluations per month.
+Product-specific free trials
+To use product-specific free trials, you need a
+Create a 90-day Spanner free trial instance
+with 10 GB of storage at no cost.
+Create a 30-day AlloyDB for PostgreSQL free trial
+cluster with an 8 vCPU basic instance and 1 TB of storage capacity.
+Create a 30-day Looker trial instance with all
+Create a 30-day Cloud SQL free trial instance
+Other free offers you may be interested in
+Provides a Free Usage Cap for many services.
+Provides a free tier for many Gemini models.
+How can I track my costs and remaining credit?
+Can I pause or extend my Free Trial?
+Do unused Free Tier limits roll over to the next month?
+I need to troubleshoot my Free Trial.
+To determine whether you have a Free Trial billing account,
+Free trial account indicates that your account isn't
+Free Trial program coverage limitations and to the
+The Free credit pane displays your remaining credit and days
+Free Trial ends, your
+Free Trial billing account might be suspended.
+usage costs and credit.
+appear in the Usage cost column. Usage of any credit,
+Free Tier limits and the Free Trial,
+$33.75
+$0.00
+$55.80
+$120.40
+If you have a Free Trial billing account, then you aren't billed.
+To learn how to determine if you have a Free Trial billing account, see
+Limit your usage of each product to the
+Shut down resources in your projects. Follow the
+projects linked to your Cloud Billing account.
+A Free Trial ended because the $300
+Welcome credit was exhausted or 90 days elapsed.
+No. The Free Trial period can't be paused or extended.
+No. Free Tier limits aren't credit; they don't accumulate or
+I need to troubleshoot my Free Trial
+Google Cloud Free Trial Troubleshooter
+helps you find answers to questions about the Free Trial.
+To build your skills on Google Cloud, join the
+Builders Hub
+Events

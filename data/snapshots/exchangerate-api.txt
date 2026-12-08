@@ -1,0 +1,39 @@
+# ExchangeRate-API | https://www.exchangerate-api.com/#pricing | checked 2026-12-08T15:56:16Z
+Get Free Key
+Get Free Key!
+No credit card details required for Free plan!
+(& More Than 100 000 Developers Enjoy Our Free Currency API!)
+Just 2 lines of code in any programming language that supports HTTP requests.
+Easy to parse and easy to read. JSON responses for hassle-free integration.
+We still have customers using the original API endpoints that we launched with in 2010 - that's nearly 15 years of a specific GET request quietly working without a breaking change!
+Pro is only $10 p/m!Start a 2 Week Free Trial →
+Our users make hundreds of millions of API requests each month.
+What can I say... keep up the good work! The exchange rate API is dead simple and your service has been extremely reliable since day one (really amazing considering it's a free service).
+We are really very happy to use the Exchange Rates API. The data which you are provided is always correct and reliable. We appreciate the service you are providing free of cost, which really helps us.
+Your free ‘once a day’ update is essential to help make our site look and feel professional.
+🏆 Get Your Free API Key →
+We have a number of customers using our forex API to feed spreadsheet models and scripts that process the data for academic projects, personal research etc.
+Signing up to our currency converter API is quick and easy. Choose a paid plan for the benefits or a free plan to get started. Your API key will be active & enabled after email confirmation.
+2. Make a GET request
+Monthly Billing
+Pay yearly to get 2 months free!
+per month
+Updates Every 5 Minutes
+125k API Requests p/m
+Priority Email Support
+No CC Req. Free Trial!
+Updates Every 60 MinutesGet the latest exchange rates much more often than free users.
+30k API Requests p/m30 000 HTTP Requests Per Month. Your dashboard shows when quota is refreshed.
+Email SupportOur support team is standing by to assist with any questions.
+Try Pro Free Trial
+Free
+Updates Once Per Day
+1.5K API Requests p/m
+Email Support
+Start Free
+Yes! We offer prompt and helpful email support to all customers on a paid plan.
+Get a 2 month discount for paying per year on any plan! This means $100 p/a for Pro, $300 p/a for Business and $700 p/a for Volume. Just choose yearly payments when setting up billing.
+All major credit cards and Paypal. We use the popular secure payment processor Paddle to handle our billing - we won't have access to your card details. Paddle supports VAT invoicing for 45+ countries including the EU.
+Updated data is available on the hour, every hour for users on paid plans. Our free exchange rate data is updated once every 24 hours. Each currency rate API response served shows a datestamp and the unix time of the most recent data update.
+How do request quotas work?
+Since then our service has responded to many billions of requests sent by tens of thousands of developers.

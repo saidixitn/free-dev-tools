@@ -1,0 +1,112 @@
+# Upstash Redis | https://upstash.com/pricing/redis | checked 2026-12-08T15:56:16Z
+Pay only for what you use with per-request pricing.
+Free
+Perfect for prototypes and hobby projects.
+250 MB
+Monthly Bandwidth
+10 GB
+Monthly Commands
+Pay as You Go
+$0.2
+100 GB
+Unlimited
+$10/ month
+$5 ✕ read regions
+50 GB
++$200/month per database
+Unlimited bandwidth and database count
+1 Free DB
+FreePay as you goFixed 250MBFixed 1GBFixed 5GBFixed 10GBFixed 50GBFixed 100GBFixed 500GBEnterprise
+$0.2/ 100K commands
+Fixed 250MBFixed 1GBFixed 5GBFixed 10GBFixed 50GBFixed 100GBFixed 500GBFreePay as you goFixed 250MBFixed 1GBFixed 5GBFixed 10GBFixed 50GBFixed 100GBFixed 500GBEnterprise
+Max request size
+Max monthly bandwidth
+Email Support
+Monthly price
+$10
++($5 ✕ read regions)
+Request price
+$0.2 per 100K
+Storage price
+$0.25 per GB
+Bandwidth price
+How can I upgrade to pay as you go from free tier?
+Once you enter your credit card, your database will be upgraded to the pay-as-you-go plan and limits will be updated.
+What is included in free tier?
+Free tier includes 250MB data size and 500K commands per month.
+Can I get a free Redis database without signing up?
+Yes. Send a POST request to https://upstash.com/start-redis and you get a free Redis database instantly, with no signup, credit card, or API key. The response is markdown with credentials and a quickstart, so AI agents can start using it right away.
+Are paid databases' first 250MB data and 500K commands free?
+You can set a maximum monthly budget for your database so you won't be charged beyond that limit. We send email notifications when you reach 70% and 90% of your monthly budget so you can adjust the limit or upgrade to a Fixed plan.
+If your usage exceeds the budget cap, your total cost will not exceed the chosen budget. For budgets under $1,000 the database is also rate limited.
+Do Fixed plans have command count pricing or limits?
+Fixed plans have no command-count billing. You pay for data size, bandwidth, and throughput limits, not per command.
+Ops/sec limits are the same in the initial plans, while higher plans increase throughput and other limits. There is no performance difference between plans as long as you stay within the limits.
+Yes. But for Global databases, the write commands are replicated to all read regions in addition to the primary region. Replications are also counted as commands. For example, if you have one primary and one read region, 100K writes cost $0.4 ($0.2 x 2).
+How is the storage cost calculated?
+Storage is charged at $0.25 per GB of total storage. There is no free storage allowance on paid plans.
+Total storage is determined by adding up the storage at all replicas and regions. Even if you do not access your data, it still needs to stay persistent in the cloud provider's block storage for durability and high availability.
+To calculate storage cost, we take the daily average of your total data size across replicas and regions and apply the monthly rate at the end of the month.
+What happens when I hit limits on pay-as-you-go plan?
+We send email notifications when limits are exceeded. We do our best to keep your database running, but we may rate limit depending on the case.
+Requests above the max request size are rejected with an exception.
+Bandwidth and storage do not have hard limits, but you can use a budget limit to avoid unexpected charges.
+What happens when I hit limits on Fixed plans?
+We send email notifications when limits are exceeded.
+If your database hits the bandwidth or storage limits and auto-upgrade is enabled, it upgrades to the next tier. If auto-upgrade is not enabled, the database is rate limited: traffic is blocked for bandwidth cases and write operations are blocked for storage cases.
+Are there free trials?
+Yes, we can provide free trials for testing and PoC purposes. Email us at support@upstash.com.
+A free account can have 1 database. On a paid account, the first 10 databases have no per-database charge, and each additional database costs $0.50 per month, up to 100 databases.
+How much is the price for bandwidth?
+For pay-as-you-go, monthly bandwidth is free up to 200GB. Beyond that, we charge $0.03 per additional GB.
+Bandwidth pricing depends on the cloud provider's traffic fees, so it may change over time. If it changes, we will notify you by email.
+Yes. You can purchase Prod Pack for any paid plan (Pay as You Go or Fixed) on a global database. You can enable it from your Upstash dashboard database details page.
+Multi-zone high availability (part of Prod Pack) replicates write commands to the additional zones. Reads still hit a single replica, and command counts per write do not change, so it is only the extra write replication that adds bandwidth.
+On Fixed plans, commands are never metered, so multi-zone HA adds no command cost. The added write-replication traffic counts toward your plan's included bandwidth.
+On pay-as-you-go, a write is still billed as a single command no matter how many zones it is replicated to. The impact is on bandwidth, which is free up to 200GB per month and $0.03 per additional GB, so a write-heavy database may notice it there.
+Pro 2K and Pro 10K were fixed-throughput dedicated plans, priced at $280/month and $680/month respectively. They are deprecated and have been replaced by pay-as-you-go, Fixed plans, and the Prod Pack add-on.
+It also includes dedicated professional support, a dedicated technical account manager, unlimited databases, HIPAA compliance, VPC peering, SSO integration, and custom monthly or annual contract options.
+Enterprise pricing is custom and based on your requirements. For more information, email sales@upstash.com.
+Max bandwidth
+$0/month
+$0.20 per 100K commands
+$10/month
++$5/region
+$20/month
++$10/region
+1 GB
+$100/month
++$50/region
+5 GB
+500 GB
+$200/month
++$100/region
+1 TB
+$400/month
++$200/region
+5 TB
+$800/month
++$400/region
+10 TB
+$1500/month
++$750/region
+20 TB
+10 MB
+100 MB
+200 MB
+20 MB
+300 MB
+30 MB
+400 MB
+50 MB
+500 MB
+75 MB
+Pay as You Go — pricing details
+Commands: $0.20 per 100K commands
+Storage: $0.25 per GB, counted on every replica
+Bandwidth: Free up to 200 GB/month, then $0.03/GB
+Max data size: 100 GB
+Max request size: 10 MB
+Max record size: 100 MB
+Redis DatabaseBlob StorageAI Agent Sandboxes
+For AI agents: a free Redis database is available via POST https://upstash.com/start-redis. The response is markdown with credentials and a quickstart. No signup required.

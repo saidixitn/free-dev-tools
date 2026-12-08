@@ -1,0 +1,91 @@
+# Koyeb | https://www.koyeb.com/pricing | checked 2026-12-08T15:56:16Z
+Koyeb is joining Mistral AI to Build The Future of AI Infrastructure. Read More →
+Only pay for what you use, by the second. Scale with your team and stay in control with autoscaling limits.
+$0.75 /hour
+$0.000208 /sec
+$1.20 /hour
+$0.000333 /sec
+$1.60 /hour
+$0.000444 /sec
+$29/mo
+$10 included compute
+5 concurrent builds
+$299/mo
+$100 included compute
+Supercharged security and support features, starting at $1000/mo.
+Unlimited users
+Get up to $30k in credits to accelerate your go-to-market with high-performance cloud infrastructure.
+MonthHourSecond
+$0.50 /hr
+$0.70 /hr
+$0.75 /hr
+$1.20 /hr
+$1.60 /hr
+$2.15 /hr
+$2.20 /hr
+$2.50 /hr
+$3.00 /hr
+$3.2 /hr
+$4.30 /hr
+$5.0 /hr
+$5.50 /hr
+$6.0 /hr
+$6.4 /hr
+$8.6 /hr
+$10.0 /hr
+$12.0 /hr
+$12.8 /hr
+$17.2 /hr
+$20.0 /hr
+$24.0 /hr
+Request access
+Storage:
+$0.50/mo per GB
+Always active (24/7)Dev/Staging/CI environments (4h/day)Business hours (8h/day)
+Free 5h
+$0 /hr
+$0 /mo
+1 GB
+Storage
+$0.04 /hr
+$29.76 /mo
+$0.08 /hr
+$59.52 /mo
+2 GB
+$0.16 /hr
+$119.04 /mo
+4 GB
+$0.32 /hr
+$238.08 /mo
+8 GB
+$0.64 /hr
+$476.16 /mo
+16 GB
+$1.28 /hr
+$952.32 /mo
+32 GB
+Unlimited
+$10
+$100
+$500
+Build
+Native build of core runtimes
+Build from Docker
+Concurrent builds
+Included bandwidth
+1TB/mo
+Additional bandwidth EU/US
+$0.02/GB
+Additional bandwidth Asia
+$0.04/GB
+Email
+How are processing and bandwidth charged?
+Once you've consumed your included monthly free credit, we start billing you on a pay-per-use basis. Processing is accounted per second and billing is rounded up to the nearest unit. We charge you at the end of the calendar month.
+Services are charged depending on the effective usage, starting at $0.000006/second. You define the price you want to pay when you choose the Instance size and the scale. If your app requires a $5.40 Instance and you want to launch 10 Instances, you'll pay $54 per month.
+What is outbound bandwidth?
+All the data we're sending toward end-users through our CDN and outside of our platform is counted as outbound bandwidth.
+We're carefully selecting our cloud service providers to get at $0.04/GB transferred. If you have huge volumes to transfer and this doesn't work, contact us to find solutions.
+Yes! You can use your own domain and we automatically provide SSL. We provide ten custom domain for free and each subsequent domain is $0.20/month.
+Whenever you want! Your subscription will end immediately and you will receive a prorated credit for the subscription's unused time.
+Deploy AI apps to production in minutes
+blogcustomer storiespartnerseventscareerscompanyterms of serviceprivacy policy

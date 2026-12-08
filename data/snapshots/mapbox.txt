@@ -1,0 +1,146 @@
+# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-08T15:56:16Z
+Build agents, apps, and vehicles that understand the physical world
+Events
+Flexible pricing options so you can build without friction.
+Sign up and start building with meaningful free tiers for most products.
+Unlimited trips
+Embed navigation with routing and guidance directly into your app. Pay a lower fee for each monthly active user (MAU) of your app plus a fee for each trip your users take.
+Free
+per month
+Monthly active users
+A user of Mapbox services within your app during your month-long billing period. Monthly active users will appear on your invoice as Navigation SDK for Mobile.
+Monthly trips
+Active guidance trips will appear on your invoice as Active Guidance Trips for Mobile and free-drive trips will appear as Free Drive Trips for Mobile.
+Navigation SDK v3.x (Metered trips): monthly active user pricing
+$0.30
+Navigation SDK v3.x (Metered trips): monthly trip pricing
+Monthly trip counts
+$0.08
+$0.064
+$0.048
+Navigation SDK v3.x (Unlimited trips)
+Embed navigation with routing and guidance directly into your app. Pay one fee for each monthly active user (MAU) of your application. This option includes unlimited trips at no additional cost.
+A user of Mapbox services within your app during your month-long billing period including Directions API, Vector Tiles API, and Raster Tiles API requests.
+Navigation SDK v3.x (Unlimited trips): monthly active user pricing
+Navigation SDK v2.x (Metered trips): monthly active user pricing
+Navigation SDK v2.x (Metered trips): monthly trip pricing
+Navigation SDK v2.x (Unlimited trips)
+Navigation SDK v2.x (Unlimited trips): monthly active user pricing
+Monthly requests
+A single request for a traffic- and incident-aware route for driving, walking, or cycling.
+Directions API: monthly request pricing
+$2.00
+$1.60
+$1.20
+A single request that takes recorded traces and snaps them to the Mapbox Streets road network.
+Map Matching API: monthly request pricing
+A single request for a duration-optimized route between multiple input coordinates.
+Optimization API: monthly request pricing
+Monthly matrix elements
+Matrix API: monthly matrix element pricing
+A single request for polygon or line features that show areas that are reachable within a specified amount of time from a location.
+Isochrone API: monthly request pricing
+Free via Navigation SDK.
+Maps SDKs for Mobile: monthly active user pricing
+$4.00
+$3.20
+$2.40
+Map Seats for Web
+Monthly loads
+A map load is counted every time Mapbox GL JS initializes on a webpage or in a web app. A map load includes unlimited Vector Tiles API and Raster Tiles API requests.
+Mapbox GL JS (Map Loads): monthly map load pricing
+$5.00
+$3.00
+$2.50
+Mapbox GL JS (Map Seats)
+Mapbox GL JS Seats is a JavaScript library built on top of Mapbox GL JS that offers metering and billing of Mapbox APIs by seats. The Seats option offers metering and billing by the number of monthly active users.
+Monthly seats
+A user who uses Mapbox services within your web application during your month-long billing period. Each user may make unlimited Vector Tiles API and Raster Tiles API requests.
+Mapbox GL JS (Map Seats): monthly active user pricing
+Cost per seat
+A single request for a PNG image with customizable height and width generated from a GL style.
+Static Images API: monthly request pricing
+$1.00
+$0.80
+$0.60
+Tilequery API: monthly request pricing
+$1.50
+$0.90
+Monthly tile requests
+A single tile request from a vector tileset. This is typically one of a series of requests used to render vector-based slippy maps.
+Vector Tiles API: monthly tile request pricing
+$0.25
+$0.20
+$0.15
+Retrieve raster tiles generated from Mapbox styles. Well-suited for maps with limited interactivity or use on devices that do not support WebGL.
+A request for a single raster tile generated from a GL style. This is typically one of a series of requests to make Mapbox.js, Leaflet, or other raster-based slippy maps.
+Static Tiles API: monthly tile request pricing
+$0.50
+$0.40
+A single tile request from a raster tileset like Mapbox Satellite or another Mapbox-hosted raster tileset. This is typically one of a series of requests used to make slippy maps.
+Raster Tiles API: monthly tile request pricing
+Japan Weather Layers: monthly tile request pricing
+Indoor Map Tiles: monthly tile request pricing
+$7.00
+$4.25
+Mapbox Geofencing: monthly active user pricing
+Monthly sessions
+A session is a series of /suggest calls that share a session_token, usually ended by one /retrieve call, and it bills as one session. It also ends after 50 successive /suggest calls, or 180 seconds after a /suggest with no /retrieve.
+Search Box API - Sessions: introductory preview monthly session pricing
+$2.75
+Example: 10,500 sessions in a month = 500 free + 10,000 × $3.00/1,000 = $30.00
+Search Box API - Requests
+Category search, reverse lookup and one-off search (/category, /reverse, /forward) are billed per request.
+Search Box API - Requests: introductory preview monthly request pricing
+$0.85
+$0.70
+Example: 100,000 requests in a month = 50,000 free + 50,000 × $1.00/1,000 = $50.00
+Total Temporary Geocoding API requests per month. Each request converts an address or region (city, district, locality, etc.) to coordinates, or coordinates to an address or region.
+Temporary Geocoding API: monthly request pricing
+$0.75
+$0.45
+Default for Geocoding API requests that do not require caching. Results are for temporary use only and cannot be stored or cached. 100,000 free requests per month, then billed per 1,000 requests. To store results, use Permanent Geocoding (permanent=true).
+Example: 1,000,000 temporary Geocoding requests in a month = 100,000 free + 400,000 × $0.75/1,000 + 500,000 × $0.60/1,000 = $600
+Permanently store forward and reverse geocoding results for an address or region, make batch geocoding requests, or both. Results from the Permanent Geocoding API are only available for your own personal or business use, and cannot be used for distribution or sublicense.
+Total Permanent Geocoding API requests per month. Each request converts an address or region (city, district, locality, etc.) to coordinates, or coordinates to an address or place. Same data as temporary geocoding, with storage rights.
+Permanent Geocoding API: monthly request pricing
+Add permanent=true to a Geocoding API request. Results can be stored, and batch requests are supported. Permanent Geocoding has no free tier; the 100,000 free monthly requests apply to Temporary Geocoding only.
+The total number of user autofill sessions during your month-long billing period. Each session may include unlimited Temporary Geocoding API requests.
+Address Autofill: monthly session pricing
+$12.50
+$10.00
+$7.50
+Monthly MB
+Monthly CUs
+Custom Data Tileset Processing: monthly MB pricing
+Cost per MB
+$0.007
+Custom Data Tileset Processing: monthly compute unit pricing
+Monthly compute units (CUs)
+The number of custom tilesets multiplied by the days per month you host each tileset. For example, 3 tilesets hosted for 15 days is 45 tileset hosting days.
+Monthly hosted tilesets
+Monthly tileset hosting days
+Days hosted per month
+Custom Data Tileset Hosting: monthly tileset hosting day pricing
+$0.01370
+$0.01096
+$0.00822
+$0.00548
+$0.00274
+Custom Data Tileset Hosting: monthly hosted tileset pricing
+Average monthly hosted tilesets
+Monthly cost per tileset (30 days)
+$0.41
+$0.33
+$0.16
+Monthly cost
+A Commercial Application License provides clear commercial terms and predictable pricing. A Commercial Application License consists of an annual subscription and, where applicable, a per-user or seat-based component.
+$50
+of monthly spend
+($500/mo minimum)
+$6000
+Customers with an estimated annual spend with Mapbox of less than $60k can subscribe directly through their Mapbox account. Customers with an annual spend of greater than $60K can contact sales to subscribe.
+4 hour emergency response
+within Mapbox Support business hours
+Emergency response within 30 minutes
+Eligible for Technical Program Management support for complex deliveries

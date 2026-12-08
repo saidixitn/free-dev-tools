@@ -1,0 +1,107 @@
+category:
+  slug: dev-tools
+  name: IDEs, Cloud Dev Environments & API Tools
+  emoji: 💻
+  description: Code editors, cloud dev environments, AI coding assistants and API clients you can use without paying.
+tools:
+- name: GitHub Codespaces
+  url: "https://github.com/features/codespaces"
+  pricing_url: "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces"
+  description: Cloud development environments based on VS Code, launched from any repository.
+  free_tier: Personal accounts get 120 core hours and 15 GB storage per month.
+  card_required: false
+  tags:
+  - cloud-ide
+  - vscode
+- name: GitHub Copilot Free
+  url: "https://github.com/features/copilot"
+  pricing_url: "https://github.com/features/copilot/plans"
+  description: AI pair programmer in VS Code, JetBrains and GitHub.
+  free_tier: "Copilot Free: a monthly allowance of code completions and chat requests."
+  card_required: false
+  tags:
+  - ai-coding
+  - autocomplete
+- name: StackBlitz
+  url: "https://stackblitz.com"
+  pricing_url: "https://stackblitz.com/pricing"
+  description: In-browser IDE powered by WebContainers for Node.js projects.
+  free_tier: Free personal plan for public projects.
+  card_required: false
+  tags:
+  - cloud-ide
+  - nodejs
+- name: CodeSandbox
+  url: "https://codesandbox.io"
+  pricing_url: "https://codesandbox.io/pricing"
+  description: Cloud development platform with instant sandboxes and dev environments.
+  free_tier: Free plan with monthly VM credits and unlimited browser sandboxes.
+  card_required: false
+  tags:
+  - cloud-ide
+  - sandboxes
+- name: Firebase Studio
+  url: "https://firebase.studio"
+  pricing_url: "https://firebase.google.com/docs/studio"
+  description: Google's browser-based, AI-assisted development environment (formerly Project IDX).
+  free_tier: Free with a limited number of workspaces.
+  card_required: false
+  tags:
+  - cloud-ide
+  - ai-coding
+  - google
+- name: Replit
+  url: "https://replit.com"
+  pricing_url: "https://replit.com/pricing"
+  description: Browser-based IDE with an AI agent, hosting and collaboration.
+  free_tier: Starter plan free with limited AI usage and public apps.
+  card_required: false
+  tags:
+  - cloud-ide
+  - ai-agent
+- name: JetBrains IDEs (non-commercial)
+  url: "https://www.jetbrains.com"
+  pricing_url: "https://www.jetbrains.com/store/"
+  description: IntelliJ IDEA, WebStorm, RustRover, PyCharm and more.
+  free_tier: Several IDEs are free for non-commercial use, and Community editions are free and open source.
+  card_required: false
+  tags:
+  - ide
+  - desktop
+- name: Visual Studio Code
+  url: "https://code.visualstudio.com"
+  pricing_url: "https://code.visualstudio.com/license"
+  description: Free, extensible code editor from Microsoft.
+  free_tier: Completely free, with thousands of free extensions.
+  card_required: false
+  tags:
+  - editor
+  - desktop
+- name: Postman
+  url: "https://www.postman.com"
+  pricing_url: "https://www.postman.com/pricing/"
+  description: API platform for designing, testing and documenting APIs.
+  free_tier: Free plan for individuals with collections, environments and a monthly mock and monitor allowance.
+  card_required: false
+  tags:
+  - api-client
+  - testing
+- name: Hoppscotch
+  url: "https://hoppscotch.io"
+  pricing_url: "https://hoppscotch.com/pricing"
+  description: Open-source API development ecosystem in the browser.
+  free_tier: Free cloud for individuals; open source and self-hostable.
+  card_required: false
+  tags:
+  - api-client
+  - open-source
+- name: Bruno
+  url: "https://www.usebruno.com"
+  pricing_url: "https://www.usebruno.com/pricing"
+  description: Offline-first, Git-friendly open-source API client.
+  free_tier: Open-source edition is free forever.
+  card_required: false
+  tags:
+  - api-client
+  - git
+  - offline

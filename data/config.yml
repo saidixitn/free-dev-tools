@@ -1,0 +1,39 @@
+site:
+  name: Free Dev Tools
+  tagline: Free developer tools, verified every day.
+  description: >-
+    A curated list of free tiers for developers (hosting, databases, auth, email, AI APIs and more),
+    automatically re-checked several times a day, with alerts when a free tier changes or disappears.
+  url: https://saidixitn.github.io/free-dev-tools
+  repo: saidixitn/free-dev-tools
+  language: en
+author:
+  name: Sai Dixit Naidu
+  github: saidixitn
+  url: https://saidixit.vercel.app/
+  bio: >-
+    Engineer working on data pipelines, automation and monitoring. I build small, supervised
+    services that run on schedule and only speak up when something has actually changed.
+  same_as:
+    - https://github.com/saidixitn
+    - https://www.linkedin.com/in/sai-dixit
+    - https://x.com/SaiDixitNaidu
+    - https://saidixit.vercel.app/
+seo:
+  google_site_verification: ""
+  indexnow_key: 0dd2eb1d940a79c9aea06368a12afb7c
+commit:
+  name: Sai Dixit Naidu
+  email: 227378374+saidixitn@users.noreply.github.com
+ai:
+  max_calls_per_run: 40
+  max_calls_per_day: 150
+checks:
+  shards: 4
+  reaudit_days: 30
+  stale_hours: 30
+submissions:
+  auto_merge: true
+category_order: [static-hosting, app-hosting, databases, auth, ai-apis, ai-infra, email, storage-cdn,
+  backend-services, ci-cd, monitoring, analytics, dev-tools, testing-quality, networking-security, design,
+  docs-collaboration, apis-data]

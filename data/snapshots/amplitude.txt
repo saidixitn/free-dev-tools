@@ -1,0 +1,47 @@
+# Amplitude | https://amplitude.com/pricing | checked 2026-12-08T15:56:16Z
+Events
+CommunityEventsCustomersPartners
+Free analytics with AI built in. Every plan includes the full platform and unlimited seats.
+Free
+2M Events/month forever.
+Start for free
+No Credit Card required.
+10K monthly session replays
+Limited Experiments, Guides & Surveys
+Starts at $0
+First 2M Events/month free.
+Credit Card required. Estimate bill
+Everything in Free, and:
+Scale up to 70M Events
+Custom events and formulas
+20K monthly session replays
+SSO & Project Permissions
+Unlimited projects per portfolio
+Unlimited Monitoring and Alerts
+50K monthly session replays
+Startups with under $10M in funding and fewer than 20 employees receive one free year on our Growth plan.
+Starter templates
+Limited
+Monthly sessions
+Monthly Agent Sessions
+Unlimited
+Experiment & Project-level permissions
+Monthly feedback records
+One-time daily analysis
+Unlimited sources and destinations
+Limited / Add-on for more
+SSO and project-level permissions
+Unlock advanced features and unlimited usage for the products driving your growth.
+Unlimited active experiments
+Unlimited live guides & surveys
+Unlimited scheduled syncs
+Custom Monthly Sessions
+Does Amplitude have a free plan?
+What is a monthly tracked user (MTU)?
+An MTU is a unique user who triggers one or more events in your product within a calendar month. One MTU can generate many events, which is why Amplitude's Free plan measures usage by event volume, with 2 million events included per month.
+Does Amplitude's free plan require a credit card?
+You don't need a credit card to get started in Amplitude. The Free plan requires no credit card at all. You only need to add one when you upgrade to Plus and start growing beyond the free limits.
+What's the difference between Free and Plus?
+Amplitude can enter a Business Associate Agreement (BAA) with customers on Growth and Enterprise plans that process protected health information. A BAA is not available on Free or Plus plans. Contact your account team to discuss your requirements and start the process.
+Does Amplitude offer a free trial?
+Free Chart Maker

@@ -1,0 +1,111 @@
+# Axiom | https://axiom.co/pricing | checked 2026-12-08T15:56:16Z
+Sign inStart free→→
+Usage-based pricing with automatic volume discounts as you scale. Always Free allowances on every plan. Add-ons unlock in the Console, not on a sales call.
+Start free→→Talk to sales→→
+$25/month
+→Always Free allowance (1 TB / 100 GB-hrs / 100 GB) included
+→Compute credit pre-purchase for deeper discounts
+→Email support (paid SLA + dedicated available)
+For individual developers and small projects.
+$0/month
+Permanent. No credit card required.
+→500 GB/mo data loading compute
+→10 GB-hours query compute
+→25 GB storage
+Start Free→→
+Monthly Estimate
+1 TB/mo
+Query (GB-hrs/mo)
+Low50GB-hrs/moBase250GB-hrs/moHigh1,500GB-hrs/moCustomManualGB-hrs/mo
+SAML SSO+$100RBAC+$50Extended Audit Logs+$50Directory Sync+$100
+Total compute credits
+0cr/mo
+Storage
+$25/mo
+Pay as you go
+Role-Based Access Control$50/ month
+Extended Audit Logs$50/ month
+Single Sign-On (SAML SSO)$100/ month
+Directory Sync$100/ month
+Explore every feature, limit, and capability side by side to find the plan that best fits your team's needs.
+Start Free
+ALWAYS FREE ALLOWANCE
+500 GB / mo
+1 TB / mo (included in platform fee)
+10 GB-hours / mo
+100 GB-hours / mo
+25 GB
+100 GB
+$0 / mo, permanent
+$25 / mo platform fee + usage
+Pre-purchase compute credits
+$100 / mo
+$50 / mo
+Email included. SLA / dedicated as add-ons
+SOFT LIMITS (CAN BE LIFTED ON REQUEST)
+Soft limits
+Logs + metrics on one usage-based dial. No Standard Indexing SKU.
+Estimate my monthly cost for 1 PB/month ingest with 12-month retention.
+How does the Always Free allowance work?
+Every organization gets a free allowance each month, and you only pay for usage above it.
+On Personal, that's 500 GB of data loading compute, 10 GB-hours of query compute and 25 GB of storage, with no credit card needed. On Axiom Cloud, it's 1 TB of data loading compute, 100 GB-hours of query compute and 100 GB of storage, included in the $25 monthly platform fee.
+What happens when usage exceeds the Always Free allowance?
+On Axiom Cloud, you pay as you go for anything above the allowance. There's no separate overage rate: extra usage is billed at the normal rates, and those rates get lower as your monthly volume grows.
+Can I set a spending limit?
+Yes. You can set a spending limit and spend alerts in the Console. If you reach the limit, usage beyond it is paused rather than billed.
+What do data loading compute, query compute and storage cost?
+Storage is charged on compressed data, which moves to cheaper tiers as it ages. The first 100 GB is free.
+Per month
+Per GB
+0 – 999 GB
+1,000 – 99,999 GB
+$0.12
+100,000 – 499,999 GB
+$0.10
+500,000 – 999,999 GB
+$0.085
+1,000,000 – 4,999,999 GB
+$0.07
+5,000,000+ GB
+$0.06
+Per GB-hour
+0 – 99 GB-hrs
+100 – 499 GB-hrs
+$0.20
+500 – 4,999 GB-hrs
+$0.16
+5,000 – 49,999 GB-hrs
+50,000 – 2,499,999 GB-hrs
+2,500,000+ GB-hrs
+$0.08
+Per GB per month
+$0.03
+$0.0163
+$0.00522
+Personal is for individual developers and small projects. It's free, needs no credit card, and keeps data for 30 days.
+Axiom Cloud is for teams. It costs $25 a month plus usage, comes with a larger free allowance, lets you choose how long to keep data, and lets you turn on paid add-ons yourself in the Console. Both run on the same platform.
+Can I pre-purchase compute credits, or is everything pay as you go?
+Committed use · price per compute credit
+Compute credits a year
+$1.00
+$0.9010% off
+$0.8614% off
+$0.8317% off
+$0.8515% off
+$0.8119% off
+$0.7822% off
+$0.8020% off
+$0.7624% off
+$0.7327% off
+$0.7030% off
+$0.6634% off
+$0.6337% off
+$0.6040% off
+$0.5644% off
+$0.5347% off
+Yes. You can pre-purchase compute credits through AWS Marketplace.
+Yes. When you pre-purchase compute credits on Axiom Cloud, you can pay for them by invoice or purchase order. The platform fee, storage and any add-ons are invoiced monthly.
+No. The MCP server, SRE skill and Metrics skill are included with Axiom Cloud at no extra cost, and agents have no separate rate limits. Queries run by agents count toward your query compute in exactly the same way as queries run by people.
+Start free. Scale without renegotiating.
+Always Free allowance on every plan. No credit card to start. No sales call required.
+Start free→→Talk to sales
