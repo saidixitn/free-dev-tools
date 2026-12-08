@@ -927,8 +927,9 @@ class Site:
             hexc = BRAND_HEX.get(si, "#6e7681")
             mark = (f'<img src="https://cdn.simpleicons.org/{si}/white" alt="" loading="lazy" width="48" height="48">' if si else self.brand(t))
             first = re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;")
+            tx = "mono" if hexc in ("#8a8f98", "#6e7681", "#8a8a8a", "#1f1e37") else "silk"
             return (f'<a class="bc rv" href="{self.href("/tool/" + t["slug"] + "/")}">'
-                    f'<span class="bc-art tx-{textures[i % 4]}" style="--c:{hexc}" aria-hidden="true"><span class="bc-sheen"></span>'
+                    f'<span class="bc-art tx-{tx}" style="--c:{hexc};--a:{(105, 135, 160, 120)[i % 4]}deg" aria-hidden="true"><span class="bc-sheen"></span>'
                     f'<span class="bc-mark">{mark}<b>{e(t["name"])}</b></span></span>'
                     f'<span class="bc-cap">{e(first)}</span></a>')
 
