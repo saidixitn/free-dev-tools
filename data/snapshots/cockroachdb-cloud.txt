@@ -1,4 +1,4 @@
-# CockroachDB Cloud | https://www.cockroachlabs.com/pricing/ | checked 2026-12-08T16:33:26Z
+# CockroachDB Cloud | https://www.cockroachlabs.com/pricing/ | checked 2026-12-08T16:48:30Z
 Try for Free
 With Cockroach Continuum, pay only for what you use. New Cloud organizations get a 30-day free trial with $400 in credit.
 Start free with a $400 credit today

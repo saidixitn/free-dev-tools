@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-08T16:33:26Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-08T16:48:30Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -26,7 +26,7 @@ Includes Requestly Pro (HTTP Interceptor)
 24/5 Support with 6 hour response times SLA
 Freelancer Plan
 Billed Annually. $19 month-to-month.
-100 minutes of Live - Desktop & Mobile. Only 1 user/account.
+100 minutes of Live - Desktop & Mobile.
 “If we have a critical bug, our end-to-end time to get a fix out the door with BrowserStack is now just a couple of hours. That is a big, big drop in turnaround time”
 Reddit slashes regression cycles from 5 days to hours with BrowserStack App Automate
 “Mastercard accelerates releases, saving 9 hours per iteration with AI-powered Percy”
@@ -68,7 +68,7 @@ Unlimited Interactive App Testing
 Direct and URL uploads, beta distribution tool integrations, build tool integrations or App Store/Play Store installation, Test Flight or App Centre
 Troubleshoot and pinpoint frontend app performance issues with a hassle-free setup & intuitive workflow
 Email Support
-100 minutes of App Live. Only 1 user/account.
+100 minutes of App Live.
 Unlimited Users & testing minutes
 Multi-Project Customisable Dashboards with Pluggable Widgets
 Upload directly or via URL, build tool integrations or use App Store/Play Store installation

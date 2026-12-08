@@ -1,4 +1,4 @@
-# Sentry | https://sentry.io/pricing/ | checked 2026-12-08T16:33:26Z
+# Sentry | https://sentry.io/pricing/ | checked 2026-12-08T16:48:30Z
 Events
 MonthlyAnnually
 Free
@@ -7,10 +7,13 @@ Alerts and notifications via email
 start trial
 $29/mo
 Unlimited users
+Seer: AI debugging agent (500 credits included)
 Additional events
 $89/mo
 Unlimited custom dashboards
 Unlimited metric alerts with anomaly detection
+$5 credit
+Free every month
 Each paid plan includes a baseline volume per telemetry type. Going over that amount is fine; Sentry charges for extra volume at the rates below. The free Developer plan does not allow additional volume beyond the included amount.
 From $0.000363 / error
 From $0.0000020 / span
@@ -24,6 +27,9 @@ From $0.78 / monitor
 0 hours
 From $0.0315 / hour
 From $0.25 / hour
+Seer credits
+0 credits
+500 credits
 Unlimited projects
 Email support
 Unlimited
@@ -71,7 +77,6 @@ Price per hours
 0 hours+
 $0.0315
 $0.25
-New credit-based pricing for Seer is coming December 8.
 Estimated monthly cost
 $26.00/mo
 Annual total: $312.00/yr
@@ -87,4 +92,5 @@ Uptime Monitors$0.00
 Cont. profile hrs$0.00
 UI profile hrs$0.00
 Total$26.00/mo
+$5 credit included in all paid plans, refreshes monthly
 Try for free

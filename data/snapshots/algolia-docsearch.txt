@@ -1,3 +1,3 @@
-# Algolia DocSearch | https://docsearch.algolia.com/docs/who-can-apply | checked 2026-12-08T16:33:26Z
+# Algolia DocSearch | https://docsearch.algolia.com/docs/who-can-apply | checked 2026-12-08T16:48:30Z
 We built DocSearch to improve search on large technical documentation sites. We offer the free DocSearch program to public technical documentation and technical blogs.
 The application process includes automated validation. If we can't determine your eligibility automatically, we'll conduct a manual review that may take one to two business days.

@@ -1,4 +1,4 @@
-# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-08T16:33:26Z
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-08T16:48:30Z
 AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
 Our goal continues to be building the best AI engineering platform
 Limit reasoning effort and fast mode in AI Gateway policies

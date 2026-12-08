@@ -1,10 +1,10 @@
 {
  "date": "2026-12-08",
- "total": 40,
+ "total": 80,
  "by_provider": {
-  "groq": 8,
-  "gemini": 9,
-  "openrouter": 1,
-  "cloudflare": 22
+  "groq": 11,
+  "gemini": 37,
+  "openrouter": 2,
+  "cloudflare": 30
  }
 }

@@ -1,4 +1,4 @@
-# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-08T16:33:26Z
+# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-08T16:48:30Z
 AtlasBuild with the intelligent data platform
 DatabasePower critical apps with real-time dataSearchDeliver fast, relevant search at scaleVector SearchBuild AI apps with accurate contextVoyage AIEmbed meaning and rerank resultsAtlas Agent EngineBuild, deploy, and govern agents in production
 Build with MongoDB Atlas

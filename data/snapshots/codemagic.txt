@@ -1,4 +1,4 @@
-# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-08T16:33:26Z
+# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-08T16:48:30Z
 Pay as you go
 Only pay for what you use, billed monthly.
 Mac mini M2 minutes $0.095/minute
