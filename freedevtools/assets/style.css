@@ -2052,8 +2052,8 @@ html:not(.mo-on) [data-split] .w>span{transform:none}
 .prose h4{font:500 18px var(--ow-sans)!important;letter-spacing:-.015em!important}
 .table-wrap,.callout,.toc{border-radius:12px!important}
 .reads-sec{margin:72px 0}
-.ow-cards .ow-card.big{grid-column:auto;display:flex}
-.ow-cards .ow-card.big .oc{aspect-ratio:16/10}
+.page .ow-cards .ow-card.big{grid-column:auto;display:flex}
+.page .ow-cards .ow-card.big .oc{aspect-ratio:16/10}
 .blog-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:48px 0 32px}
 @media (max-width:640px){.pg-hero-in{min-height:340px;padding:96px 20px 32px}.ow-hero-act .hb{height:44px}.hb-1 kbd{display:none}}
 @media (prefers-reduced-motion:reduce){.grad i{animation:none}}
@@ -2063,3 +2063,80 @@ html:not(.mo-on) [data-split] .w>span{transform:none}
 .ow-hero-copy{max-width:1180px}
 .ow-hero-title{font-size:clamp(40px,5.2vw,80px)}
 .dir .cat-pills{display:none!important}
+
+/* ==============================================================================================
+   v5: black band with brand cards (textured brand colour, white mark, sentence below)
+   ============================================================================================== */
+.band{width:auto!important;max-width:none!important;margin:120px 0 0;padding:120px 20px 140px;background:#000;color:#fff}
+.band-logos{display:grid;grid-template-columns:repeat(6,1fr);align-items:center;justify-items:center;max-width:1300px;margin:0 auto}
+.bl img{width:clamp(44px,4.4vw,72px);height:auto;transition:transform .6s var(--ow-ease)}
+.bl:hover img{transform:translateY(-6px) scale(1.05)}
+.band-head{text-align:center;margin:110px auto 72px;max-width:980px}
+.band-head h2{margin:0;font:400 clamp(34px,3.6vw,56px)/1.05 var(--ow-sans);letter-spacing:-.035em;color:#fff}
+.band-head p{margin:20px auto 0;max-width:60ch;font:400 17px/1.5 var(--ow-sans);color:rgba(255,255,255,.72)}
+.band-act{display:flex;gap:16px;justify-content:center;align-items:center;margin-top:32px}
+.hb-dark{background:#2a2a2a;color:#fff}.hb-dark:hover{background:#3a3a3a}
+.hb-link{background:none;border:0;color:#fff;font:500 15px var(--ow-sans);cursor:pointer;padding:0 8px}.hb-link:hover{opacity:.7}
+
+.bc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 24px;max-width:1640px;margin:0 auto}
+.bc{display:block;color:#fff;text-decoration:none}
+.bc-art{position:relative;display:grid;place-items:center;aspect-ratio:1;border-radius:6px;overflow:hidden;isolation:isolate;background:#0b0b0b}
+.bc-mark{position:relative;z-index:2;display:flex;align-items:center;gap:14px;transition:transform .8s var(--ow-ease)}
+.bc-mark img{width:clamp(34px,3vw,48px);height:clamp(34px,3vw,48px);object-fit:contain;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
+.bc-mark .bm{filter:grayscale(1) brightness(0) invert(1)!important;width:40px;height:40px}
+.bc-mark b{font:500 clamp(22px,2.1vw,34px)/1 var(--ow-sans);letter-spacing:-.035em;color:#fff;text-shadow:0 4px 24px rgba(0,0,0,.25)}
+.bc:hover .bc-mark{transform:scale(1.04)}
+.bc-cap{display:block;margin-top:16px;font:400 17px/1.45 var(--ow-sans);letter-spacing:-.01em;color:#f2f2f2;max-width:34ch}
+.bc:hover .bc-cap{color:#fff}
+.bc-sheen{position:absolute;inset:-20%;z-index:1;pointer-events:none;transition:transform 1.4s var(--ow-ease)}
+.bc:hover .bc-sheen{transform:translateX(6%)}
+
+/* brushed metal: fine strokes and a hot light streak */
+.tx-brush{background:
+  repeating-linear-gradient(97deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px),
+  linear-gradient(97deg,color-mix(in srgb,var(--c) 25%,#000) 0%,color-mix(in srgb,var(--c) 55%,#000) 10%,var(--c) 17%,color-mix(in srgb,var(--c) 40%,#000) 30%,color-mix(in srgb,var(--c) 18%,#000) 60%,#020208 100%)}
+.tx-brush .bc-sheen{background:linear-gradient(97deg,transparent 22%,color-mix(in srgb,var(--c) 70%,#fff) 26%,transparent 32%);opacity:.45;filter:blur(6px)}
+
+/* paint: a wide brush stroke over pale paper */
+.tx-paint{background:#e8e2dc}
+.tx-paint .bc-sheen{inset:-10% -15% 4% -20%;border-radius:46% 54% 40% 60%/60% 46% 54% 40%;
+  background:
+   repeating-linear-gradient(168deg,rgba(255,255,255,.07) 0 2px,transparent 2px 5px),
+   radial-gradient(120% 90% at 40% 35%,color-mix(in srgb,var(--c) 85%,#fff) 0%,var(--c) 35%,color-mix(in srgb,var(--c) 70%,#000) 100%);
+  transform:rotate(-8deg)}
+.bc:hover .tx-paint .bc-sheen{transform:rotate(-6deg) translateX(3%)}
+
+/* water: deep pools of light and a bright surface line */
+.tx-water{background:
+  radial-gradient(60% 45% at 30% 25%,color-mix(in srgb,var(--c) 70%,#fff) 0%,transparent 70%),
+  radial-gradient(70% 60% at 75% 70%,var(--c) 0%,transparent 70%),
+  radial-gradient(90% 80% at 50% 50%,color-mix(in srgb,var(--c) 55%,#000) 0%,color-mix(in srgb,var(--c) 22%,#000) 100%)}
+.tx-water .bc-sheen{inset:0;background:
+  radial-gradient(140% 6% at 50% 78%,color-mix(in srgb,var(--c) 40%,#fff) 0%,transparent 60%),
+  radial-gradient(2px 2px at 20% 30%,rgba(255,255,255,.35),transparent),radial-gradient(2px 2px at 70% 20%,rgba(255,255,255,.3),transparent),
+  radial-gradient(3px 3px at 82% 55%,rgba(255,255,255,.25),transparent);opacity:.8}
+
+/* silk: soft diagonal light, brand tint */
+.tx-silk{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 85%,#000) 0%,var(--c) 40%,color-mix(in srgb,var(--c) 45%,#fff) 100%)}
+.tx-silk .bc-sheen{background:
+  linear-gradient(120deg,transparent 30%,rgba(255,255,255,.35) 42%,transparent 55%),
+  linear-gradient(150deg,transparent 55%,rgba(255,255,255,.22) 66%,transparent 78%);filter:blur(14px)}
+
+/* read covers: soft sky gradient with white tiles */
+.oc{background:linear-gradient(140deg,#2f4fe0 0%,#5f8cf5 35%,#8fd3f4 70%,#cfefff 100%)!important}
+.ow-card:nth-child(4n+2) .oc{background:linear-gradient(140deg,#5b2fd6 0%,#8b6cf5 40%,#d2b8ff 100%)!important}
+.ow-card:nth-child(4n+3) .oc{background:linear-gradient(140deg,#0b6e5f 0%,#29b39a 45%,#b6f0e1 100%)!important}
+.ow-card:nth-child(4n+4) .oc{background:linear-gradient(140deg,#c2410c 0%,#f97316 40%,#fed7aa 100%)!important}
+.oc::before{content:"";position:absolute;inset:-20%;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.35) 48%,transparent 60%);filter:blur(18px)}
+.oc-dots{display:none}
+.oc-chip{border-radius:18px!important;background:rgba(255,255,255,.92)!important;box-shadow:0 10px 30px -10px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.6)!important}
+.oc-pair i{background:rgba(255,255,255,.25);backdrop-filter:blur(6px)}
+.oc-ico{background:rgba(255,255,255,.92)!important;color:#060606!important;border-radius:22px}
+.oc-word,.oc-rip{color:#fff!important;border-color:rgba(255,255,255,.6)!important}
+
+@media (max-width:1100px){.bc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.bc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 10px}.bc-cap{font-size:14px}.band{padding:80px 16px 96px}
+  .band-logos{grid-template-columns:repeat(3,1fr);row-gap:32px}.band-head{margin:64px auto 48px}.bc-mark b{display:none}}
+.brand{display:inline-flex;align-items:center;gap:10px}
+.brand .mark{width:28px;height:28px;flex:none}
+.brand span,.topbar .brand span,.ow-foot .brand span{font:600 18px/1 var(--ow-sans)!important;letter-spacing:-.05em!important;text-transform:none!important}

@@ -95,6 +95,17 @@ EXPLODE_ART = """<svg class="explode" viewBox="0 0 560 560" fill="none" aria-hid
 </svg>"""
 
 # Brand wall: tool slug -> Simple Icons slug ("" = use the favicon). Shown as monochrome marks, colour on hover.
+BRAND_HEX = {"vercel": "#8a8f98", "github": "#6e7681", "supabase": "#3fcf8e", "cloudflare": "#f38020", "netlify": "#00a8a0",
+             "mongodb": "#47a248", "firebase": "#ff9100", "render": "#6c4ef5", "googlegemini": "#4f7bff", "huggingface": "#ffb400",
+             "mistralai": "#fa520f", "awslambda": "#ff9900", "googlecloud": "#4285f4", "clerk": "#6c47ff", "auth0": "#eb5424",
+             "sentry": "#7553ff", "posthog": "#f54e00", "grafana": "#f46800", "datadog": "#632ca6", "newrelic": "#1ce783",
+             "figma": "#a259ff", "notion": "#8a8a8a", "linear": "#5e6ad2", "slack": "#4a154b", "discord": "#5865f2",
+             "postman": "#ff6c37", "githubcopilot": "#8957e5", "replit": "#f26207", "stackblitz": "#1389fd", "codesandbox": "#8a8a8a",
+             "circleci": "#6e7681", "gitlab": "#fc6d26", "cloudinary": "#3448c5", "upstash": "#00e9a3", "redis": "#ff4438",
+             "mailgun": "#f06b66", "brevo": "#0b996e", "resend": "#8a8a8a", "tailscale": "#6e7681", "ngrok": "#1f1e37",
+             "deno": "#70ffaf", "algolia": "#003dff", "mapbox": "#4264fb", "letsencrypt": "#003a70", "turso": "#4ff8d2",
+             "trello": "#0052cc", "jira": "#0052cc", "jetbrains": "#fe2857"}
+
 POPULAR = {"vercel": "vercel", "github-pages": "github", "supabase": "supabase", "cloudflare-workers": "cloudflare",
            "netlify": "netlify", "mongodb-atlas": "mongodb", "firebase-firestore": "firebase", "render": "render",
            "google-gemini-api": "googlegemini", "hugging-face-spaces": "huggingface", "mistral-ai": "mistralai",
@@ -177,11 +188,10 @@ def icon(name: str, size: int = 15, stroke: float = 2.0) -> str:
 
 
 # Architectural geometric precision mark (0px sharp frame + crosshair + signal indicator)
-LOGO = ('<svg class="mark" viewBox="0 0 28 28" width="26" height="26" fill="none" aria-hidden="true">'
-        '<rect x="1" y="1" width="26" height="26" stroke="currentColor" stroke-width="1.4"/>'
-        '<path d="M1 7h4M23 7h4M1 21h4M23 21h4M14 1v4M14 23v4" stroke="currentColor" stroke-opacity=".35" stroke-width="1"/>'
-        '<path d="M8.5 14.5l3.5 3.5 7.5-8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/>'
-        '<rect x="21" y="4" width="3" height="3" fill="var(--signal)"/></svg>')
+LOGO = ('<svg class="mark" viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><defs><mask id="fdt-m">'
+        '<rect width="28" height="28" fill="#fff"/><text x="14" y="18.6" text-anchor="middle" font-family="Geist,Helvetica Neue,Arial,sans-serif" '
+        'font-size="13.5" font-weight="600" letter-spacing="-.6" fill="#000">$0</text></mask></defs>'
+        '<rect width="28" height="28" rx="8" fill="currentColor" mask="url(#fdt-m)"/></svg>')
 
 HERO_TOPO = """<svg class="hero-topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
 <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
@@ -570,7 +580,7 @@ class Site:
 <div class="loadbar" aria-hidden="true"></div>
 <div class="arch-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
 <header class="topbar"><nav class="wrap nav" aria-label="Main">
-<a class="brand" href="{self.href('/')}">{LOGO}<span>FREE DEV TOOLS</span></a>
+<a class="brand" href="{self.href('/')}">{LOGO}<span>freedevtools</span></a>
 <div class="links">{nav_html}</div>
 <div class="nav-actions">
 <button class="nav-search" type="button" data-cmdk aria-label="Search">{icon("search", 14, 2.2)}<span>Search</span><kbd>⌘K</kbd></button>
@@ -910,14 +920,21 @@ class Site:
             return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
 
         feat = sel
-        work = "".join(
-            f'<a class="ow-work" href="{self.href("/tool/" + t["slug"] + "/")}">'
-            f'<div class="ow-media{" dark" if (i + i // 4) % 2 else ""}"><div class="ow-media-in" data-zoom-in>'
-            f'<span class="arches" aria-hidden="true">{"<i></i>" * 7}</span>'
-            f'<span class="ow-logo">{self.brand(t)}</span>'
-            f'<p class="ow-media-cap">{e(t["free_tier"])}</p></div></div>'
-            f'<div class="ow-work-meta"><h3 class="roll-h"><span data-t="{e(t["name"])}">{e(t["name"])}</span></h3><div class="ow-tags">{tags(t)}</div></div></a>'
-            for i, t in enumerate(feat))
+        textures = ["brush", "paint", "water", "silk"]
+
+        def bcard(t, i):
+            si = POPULAR.get(t["slug"], "")
+            hexc = BRAND_HEX.get(si, "#6e7681")
+            mark = (f'<img src="https://cdn.simpleicons.org/{si}/white" alt="" loading="lazy" width="48" height="48">' if si else self.brand(t))
+            first = re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;")
+            return (f'<a class="bc rv" href="{self.href("/tool/" + t["slug"] + "/")}">'
+                    f'<span class="bc-art tx-{textures[i % 4]}" style="--c:{hexc}" aria-hidden="true"><span class="bc-sheen"></span>'
+                    f'<span class="bc-mark">{mark}<b>{e(t["name"])}</b></span></span>'
+                    f'<span class="bc-cap">{e(first)}</span></a>')
+
+        work = "".join(bcard(t, i) for i, t in enumerate(feat))
+        big_logos = "".join(f'<span class="bl"><img src="https://cdn.simpleicons.org/{POPULAR[t["slug"]]}{"/white" if t["slug"] in ("github-pages", "vercel") else ""}" alt="{e(t["name"])}" loading="lazy" width="64" height="64" onerror="this.parentNode.remove()"></span>'
+                            for t in [self.by_slug[x] for x in ("supabase", "github-pages", "figma", "discord", "cloudflare-workers", "posthog") if x in self.by_slug])
         intro_cards = "".join(f'<div class="ow-fly" style="--i:{i};--x:{x}vw;--y:{y}vh">{self.brand(t)}</div>'
                               for i, (t, x, y) in enumerate(zip(sel, [-30, 4, 26, -14, 18, -4, 30, -22], [-6, -18, 4, 14, -10, 10, 16, -14])))
         about_logos = "".join(f'<li>{self.brand(t)}</li>' for t in sel[:8])
@@ -955,9 +972,12 @@ class Site:
 </div>
 </section>
 
-<section class="ow-sel ow-wrap">
-<div class="ow-sec-head"><h2 class="ow-serif" data-fill>Selected Tools</h2><a href="#tools">View all ↗</a></div>
-<div class="ow-grid">{work}</div>
+<section class="ow-sel band">
+<div class="band-logos">{big_logos}</div>
+<div class="band-head"><h2>Every free plan you already use, in one list</h2>
+<p>{s['tools']} tools across hosting, databases, auth, email and AI, each linked to its official pricing page.</p>
+<div class="band-act"><a class="hb hb-dark" href="#tools">Browse all tools ↗</a><button type="button" class="hb-link" data-cmdk>Search ↗</button></div></div>
+<div class="bc-grid">{work}</div>
 </section>
 
 <section class="ow-more ow-wrap">
