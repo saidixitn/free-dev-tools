@@ -1,4 +1,4 @@
-# LangSmith | https://www.langchain.com/pricing | checked 2026-12-08T16:33:26Z
+# LangSmith | https://www.langchain.com/pricing | checked 2026-12-08T16:48:30Z
 Build long-running agents for complex tasks
 Build agents with low-level control
 Free courses on building agents

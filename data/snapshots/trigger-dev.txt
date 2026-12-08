@@ -1,4 +1,4 @@
-# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-08T16:33:26Z
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-08T16:48:30Z
 Build and deploy invincible AI agents.
 See what we're building next.
 Building an AI agent that warns API customers about breaking changes

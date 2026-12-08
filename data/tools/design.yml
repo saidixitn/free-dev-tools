@@ -55,7 +55,7 @@ tools:
   url: "https://www.canva.com"
   pricing_url: "https://www.canva.com/pricing/"
   description: Online graphic design for social images, presentations and more.
-  free_tier: Free plan with thousands of templates and 5 GB storage.
+  free_tier: Free plan with limited AI allowance and 5 GB storage.
   card_required: false
   tags:
   - graphics

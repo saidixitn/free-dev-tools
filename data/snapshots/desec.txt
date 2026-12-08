@@ -1,4 +1,4 @@
-# deSEC | https://desec.io | checked 2026-12-08T16:33:26Z
+# deSEC | https://desec.io | checked 2026-12-08T16:48:30Z
 .dedyn.io registration is now suspended until further notice. Do NOT email us for exceptions.
 deSEC is a free DNS hosting service, designed with security in mind.
 Running on open-source software and supported by SSE, deSEC is free for everyone to use.

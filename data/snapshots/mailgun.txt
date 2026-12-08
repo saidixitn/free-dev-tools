@@ -1,4 +1,4 @@
-# Mailgun | https://www.mailgun.com/pricing/ | checked 2026-12-08T16:33:26Z
+# Mailgun | https://www.mailgun.com/pricing/ | checked 2026-12-08T16:48:30Z
 Sinch Email
 Email on Acid
 Email API & SMTP services to send, receive, and track emails

@@ -1,4 +1,4 @@
-# The Movie Database (TMDB) API | https://www.themoviedb.org/documentation/api/terms-of-use | checked 2026-12-08T16:33:26Z
+# The Movie Database (TMDB) API | https://www.themoviedb.org/documentation/api/terms-of-use | checked 2026-12-08T16:48:30Z
 Attempt to cloak or conceal Your identity, or the identity of any website, program, service, application, or other product (collectively "Application(s)") that accesses TMDB or the TMDB APIs, when using or requesting authorization to use TMDB APIs.
 Use the TMDB APIs in any manner, or for any purpose, that violates any law or regulation, or the rights of any person, including but not limited to intellectual property rights, rights of privacy, or rights of personality.
 7. Limitation of Liability

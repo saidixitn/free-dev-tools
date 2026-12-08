@@ -1,4 +1,4 @@
-# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-08T16:33:26Z
+# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-08T16:48:30Z
 Free$0/mo.Free forever for production apps within its limits. No credit card.
 StarterMost popular$10/mo.For apps that need backups or outgrow Free.
 Pro$49/mo.For apps with real traffic.
