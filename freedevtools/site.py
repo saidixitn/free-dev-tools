@@ -731,6 +731,30 @@ class Site:
                 + (f'<div class="w-tags">{tags_html}</div>' if tags_html else "")
                 + '</div></article>')
 
+    def ow_cover(self, r: dict, bg: str) -> str:
+        if r.get("vs"):
+            a, b = r["tools"]
+            art = f'<span class="oc-pair"><span class="oc-chip">{self.brand(a)}</span><i>vs</i><span class="oc-chip">{self.brand(b)}</span></span>'
+        elif r.get("grave"):
+            art = '<span class="oc-rip">RIP</span>'
+        elif r.get("cat"):
+            art = (f'<span class="oc-ico">{cat_icon(r["cat"], 38)}</span>'
+                   f'<span class="oc-stack">{"".join(f"<span class=oc-chip>{self.brand(t)}</span>" for t in r["tools"])}</span>')
+        else:
+            head = re.split(r"[:(]| in 20\d\d| \u2014 ", r["title"])[0].strip()
+            words = head.split()
+            head = " ".join(words[:6]) + ("…" if len(words) > 6 else "")
+            art = f'<span class="oc-word">{e(head)}</span>'
+        return f'<span class="oc" style="--bg:{bg}" aria-hidden="true"><span class="oc-dots"></span>{art}</span>'
+
+    def ow_card(self, r: dict, bg: str, big: bool = False) -> str:
+        when = _short(r.get("date")) if r.get("date") else ""
+        return (f'<a class="ow-card{" big" if big else ""} rv" href="{self.href(r["url"])}">{self.ow_cover(r, bg)}'
+                f'<span class="ow-card-body"><span class="ow-card-meta"><span class="ow-tag">{e(r["kind"])}</span>'
+                f'<span>{e(when)}{" · " if when else ""}{r["mins"]} min read</span></span>'
+                f'<span class="ow-card-title">{e(r["title"])}</span><span class="ow-card-dek">{e(r["dek"])}</span>'
+                f'<span class="ow-card-go">Read ↗</span></span></a>')
+
     def reads_page(self) -> None:
         items = self.reads()
         kinds = [("Compare", "Head-to-Head Comparisons"), ("Deep dive", "Deep Dives"), ("Guide", "Category Guides"),
@@ -883,17 +907,25 @@ class Site:
 
         work = "".join(
             f'<a class="ow-work{" wide" if i == 6 else ""} rv" href="{self.href("/tool/" + t["slug"] + "/")}">'
-            f'<div class="ow-media" style="--bg:{pastel[i % len(pastel)]}"><div class="ow-media-in">{self.brand(t)}'
-            f'<p class="ow-media-cap">{e(t["free_tier"][:90])}</p></div></div>'
-            f'<div class="ow-work-meta"><h3>{e(t["name"])}</h3><div class="ow-tags">{tags(t)}</div></div></a>'
+            f'<div class="ow-media" style="--bg:{pastel[i % len(pastel)]}"><span class="oc-dots"></span><div class="ow-media-in">'
+            f'<span class="ow-big-chip">{self.brand(t)}</span>'
+            f'<p class="ow-media-cap">{e(t["free_tier"][:150])}</p></div></div>'
+            f'<div class="ow-work-meta"><h3>{e(t["name"])}</h3><div class="ow-tags">{tags(t)}</div></div>'
+            f'<p class="ow-work-dek">{e(t.get("description") or "")}</p></a>'
             for i, t in enumerate(sel))
         intro_cards = "".join(f'<div class="ow-fly" style="--i:{i};--bg:{pastel[i % len(pastel)]};--x:{x}vw;--y:{y}vh">{self.brand(t)}</div>'
                               for i, (t, x, y) in enumerate(zip(sel, [-30, 4, 26, -14, 18, -4, 30], [-6, -18, 4, 14, -10, 10, 16])))
         rd = self.reads()
-        more = "".join(
-            f'<a class="ow-row rv" href="{self.href(r["url"])}"><span class="ow-row-kind">{e(r["kind"])}</span>'
-            f'<span class="ow-row-title">{e(r["title"])}</span><span class="ow-row-date">{e(_short(r["date"]) if r.get("date") else "")}</span>'
-            f'<span class="ow-row-go">↗</span></a>' for r in rd[:10])
+        picks = [r for r in rd if r.get("vs")][:3] + [r for r in rd if r.get("post")][:3] + [r for r in rd if r.get("grave")][:1] + [r for r in rd if r.get("cat")][:2]
+        more = "".join(self.ow_card(r, pastel[(i + 2) % len(pastel)], big=(i == 0)) for i, r in enumerate(picks))
+        cats_html = "".join(
+            f'<a class="ow-cat rv" href="{self.href("/category/" + c["slug"] + "/")}" style="--bg:{pastel[i % len(pastel)]}">'
+            f'<span class="ow-cat-top"><span class="ow-cat-ico">{cat_icon(c["slug"], 22)}</span><span class="ow-cat-n">{len(c["tools"]):02d}</span></span>'
+            f'<span class="ow-cat-name">{e(c["name"])}</span>'
+            f'<span class="ow-cat-dek">{e(c.get("description", ""))}</span>'
+            f'<span class="ow-cat-foot"><span class="oc-stack">{"".join(f"<span class=oc-chip>{self.brand(t)}</span>" for t in c["tools"][:4])}</span>'
+            f'<span class="ow-cat-go">{sum(1 for t in c["tools"] if t.get("card_required") is False)} no card ↗</span></span></a>'
+            for i, c in enumerate(self.categories))
 
         hero = f"""
 <div class="ow-intro" aria-hidden="true">{intro_cards}</div>
@@ -917,9 +949,14 @@ class Site:
 </section>
 
 <section class="ow-more ow-wrap">
-<h2 class="ow-serif ow-center">More Reads<sup>({len(rd):02d})</sup></h2>
-<div class="ow-rows">{more}</div>
+<div class="ow-sec-head"><h2 class="ow-serif">Reads<sup>({len(rd):02d})</sup></h2><a href="{self.href('/reads/')}">View all ↗</a></div>
+<div class="ow-cards">{more}</div>
 <p class="ow-center"><a class="ow-pill" href="{self.href('/reads/')}">All reads ↗</a></p>
+</section>
+
+<section class="ow-cats ow-wrap" id="categories">
+<div class="ow-sec-head"><h2 class="ow-serif">Categories<sup>({len(self.categories):02d})</sup></h2><a href="#tools">Full list ↗</a></div>
+<div class="ow-cat-grid">{cats_html}</div>
 </section>
 
 <section id="tools" class="dir wrap">

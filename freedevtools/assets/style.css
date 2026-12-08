@@ -1600,3 +1600,81 @@ body.is-home .topbar:not(.ow-solid) .nav-search{background:rgba(255,255,255,.12)
 .topbar .links{background:none!important;border:0!important;box-shadow:none!important}
 .ow-media-in{background:none}
 .ow-work.rv{opacity:1!important;transform:none!important}
+
+/* ---- cover thumbnails (old Reads covers, reworked) ---- */
+.oc,.ow-media{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:var(--ow-r);background:var(--bg)}
+.oc{aspect-ratio:16/10}
+.oc-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(6,6,6,.13) 1.1px,transparent 1.3px);background-size:18px 18px;
+  -webkit-mask:radial-gradient(75% 75% at 50% 50%,#000 30%,transparent 85%);mask:radial-gradient(75% 75% at 50% 50%,#000 30%,transparent 85%)}
+.oc-chip,.ow-big-chip{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:20px;background:#fff;
+  box-shadow:0 22px 40px -18px rgba(6,6,6,.35),0 0 0 1px rgba(6,6,6,.04);transition:transform .7s var(--ease)}
+.oc-chip .bm{width:40px;height:40px;object-fit:contain;filter:none!important}
+.oc-pair{position:relative;display:flex;align-items:center;gap:16px}
+.oc-pair i{font:500 13px var(--mono);font-style:normal;color:#fff;background:#060606;padding:7px 10px;border-radius:99px}
+.ow-card:hover .oc-pair .oc-chip:first-child{transform:rotate(-7deg) translateX(-6px)}
+.ow-card:hover .oc-pair .oc-chip:last-child{transform:rotate(7deg) translateX(6px)}
+.oc-ico{position:relative;display:grid;place-items:center;width:88px;height:88px;border-radius:24px;background:#060606;color:#fff;box-shadow:0 24px 40px -18px rgba(6,6,6,.5)}
+.oc-stack{display:flex}
+.oc .oc-stack{position:absolute;right:16px;bottom:14px}
+.oc-stack .oc-chip{width:36px;height:36px;border-radius:11px;margin-left:-8px;box-shadow:0 0 0 3px var(--bg)}
+.oc-stack .oc-chip .bm{width:20px;height:20px}
+.oc-rip{position:relative;font:400 64px/1 var(--ow-serif);color:#060606;padding:26px 34px 14px;border:1.5px solid rgba(6,6,6,.5);border-radius:90px 90px 10px 10px}
+.oc-word{position:relative;max-width:78%;text-align:center;font:400 clamp(26px,2.6vw,40px)/1 var(--ow-serif);color:#060606;letter-spacing:-.01em}
+.ow-card:hover .oc-ico,.ow-card:hover .oc-word,.ow-card:hover .oc-rip{transform:scale(1.05)}
+.oc-ico,.oc-word,.oc-rip{transition:transform .7s var(--ease)}
+
+/* ---- read cards ---- */
+.ow-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 10px}
+.ow-card{display:flex;flex-direction:column;color:var(--ink);text-decoration:none}
+.ow-card.big{grid-column:1/-1;display:grid;grid-template-columns:1.6fr 1fr;gap:28px;align-items:end}
+.ow-card.big .oc{aspect-ratio:16/8}
+.ow-card-body{display:flex;flex-direction:column;gap:8px;padding-top:14px}
+.ow-card-meta{display:flex;gap:10px;align-items:center;font:400 12px var(--ow-sans);color:var(--muted)}
+.ow-card-title{font:400 22px/1.18 var(--ow-sans);letter-spacing:-.02em}
+.ow-card.big .ow-card-title{font:400 clamp(30px,3vw,44px)/1.05 var(--ow-serif);letter-spacing:-.01em}
+.ow-card-dek{font-size:14.5px;line-height:1.5;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ow-card-go{font-size:13px;margin-top:4px;opacity:0;transform:translateX(-6px);transition:.4s var(--ease)}
+.ow-card:hover .ow-card-go{opacity:1;transform:none}
+.ow-more{padding-top:clamp(100px,12vw,170px)}
+
+/* ---- selected tools: content in the panel ---- */
+.ow-media-in{flex-direction:column;gap:22px;padding:28px;text-align:center}
+.ow-big-chip{width:112px;height:112px;border-radius:30px}
+.ow-big-chip .bm{width:58px;height:58px;filter:none!important}
+.ow-media .ow-media-cap{position:static;opacity:1;transform:none;max-width:34ch;font:400 clamp(15px,1.25vw,18px)/1.35 var(--ow-sans);color:rgba(6,6,6,.75);letter-spacing:-.01em}
+.ow-work:hover .ow-big-chip{transform:translateY(-6px) rotate(-4deg)}
+.ow-work-dek{margin:6px 0 0;font-size:14.5px;line-height:1.5;color:var(--muted);max-width:60ch}
+
+/* ---- categories ---- */
+.ow-cats{padding-top:clamp(100px,12vw,170px)}
+.ow-cat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.ow-cat{position:relative;display:flex;flex-direction:column;gap:10px;min-height:280px;padding:20px;border-radius:var(--ow-r);
+  background:#f4f4f2;color:var(--ink);text-decoration:none;overflow:hidden;isolation:isolate}
+.ow-cat::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);transform:translateY(101%);transition:transform .7s var(--ease)}
+.ow-cat:hover::before{transform:none}
+.ow-cat-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:auto}
+.ow-cat-ico{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#060606;color:#fff}
+.ow-cat-n{font:400 48px/1 var(--ow-serif);color:rgba(6,6,6,.25);transition:color .5s}
+.ow-cat:hover .ow-cat-n{color:#060606}
+.ow-cat-name{font:400 22px/1.15 var(--ow-sans);letter-spacing:-.02em;margin-top:28px}
+.ow-cat-dek{font-size:13.5px;line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ow-cat:hover .ow-cat-dek{color:rgba(6,6,6,.7)}
+.ow-cat-foot{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.ow-cat .oc-stack{padding-left:8px}.ow-cat .oc-stack .oc-chip{box-shadow:0 0 0 3px #f4f4f2;width:32px;height:32px;border-radius:10px}
+.ow-cat:hover .oc-stack .oc-chip{box-shadow:0 0 0 3px var(--bg)}
+.ow-cat-go{font-size:12px;color:var(--muted)}
+
+/* directory: categories now live above, so drop the side list */
+.dir{grid-template-columns:minmax(0,1fr)!important}
+.dir .side{display:none}
+
+[data-theme=dark] .ow-cat{background:#1a1a1a}
+[data-theme=dark] .ow-cat .oc-stack .oc-chip{box-shadow:0 0 0 3px #1a1a1a}
+[data-theme=dark] .ow-cat:hover{color:#060606}
+
+@media (max-width:1100px){.ow-cat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.ow-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){
+  .ow-card.big{grid-template-columns:1fr;gap:0}
+  .ow-cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:560px){.ow-cards,.ow-cat-grid{grid-template-columns:1fr}.ow-cat{min-height:220px}.ow-big-chip{width:84px;height:84px;border-radius:22px}}
