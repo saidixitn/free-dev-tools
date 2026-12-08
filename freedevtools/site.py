@@ -126,7 +126,7 @@ def _asset_version() -> str:
 
 
 ASSET_VERSION = _asset_version()
-FONTS = ("https://fonts.googleapis.com/css2?family=Inter:wght@300..600&family=Instrument+Serif&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400"
+FONTS = ("https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&family=Instrument+Serif&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400"
          "&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap")
 
 STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
@@ -905,20 +905,26 @@ class Site:
                 out.append("Verified")
             return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
 
-        def receipt(t, i):
-            st_ = self.st(t)
-            when = _short(st_.get("verified") or st_.get("checked")) if (st_.get("verified") or st_.get("checked")) else ""
-            ok = tool_state(st_) == "verified"
-            cat = self.cat_names.get(t["category"], "")
-            card = ("No card needed" if t.get("card_required") is False else "Card required" if t.get("card_required") else "Free plan")
-            return (f'<a class="rc{" rc-lead" if i == 0 else ""} rv" href="{self.href("/tool/" + t["slug"] + "/")}">'
-                    f'<span class="rc-head"><span class="rc-logo">{self.brand(t)}</span><span class="rc-id"><b>{e(t["name"])}</b>'
-                    f'<span>{e(cat)}</span></span><span class="rc-price">$0<small>/mo</small></span></span>'
-                    f'<span class="rc-quote">{e(t["free_tier"])}</span>'
-                    f'<span class="rc-foot"><span class="{"rc-ok" if ok else "rc-wait"}"><i></i>{"Verified" if ok else "Checked"}{" " + e(when) if when else ""}</span>'
-                    f'<span>{e(card)}</span></span></a>')
+        def tags(t):
+            st_ = tool_state(self.st(t))
+            out = [self.cat_names.get(t["category"], "").split(",")[0].split("&")[0].strip()]
+            out.append("No card" if t.get("card_required") is False else "Card" if t.get("card_required") else "Free plan")
+            if st_ == "verified":
+                out.append("Verified")
+            return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
 
-        work = "".join(receipt(t, i) for i, t in enumerate(sel))
+        feat = sel[:5]
+        work = "".join(
+            f'<a class="ow-work{" wide" if i == 2 else ""}" href="{self.href("/tool/" + t["slug"] + "/")}">'
+            f'<div class="ow-media{" dark" if i in (1, 2) else ""}"><div class="ow-media-in" data-zoom-in>'
+            f'<span class="arches" aria-hidden="true">{"<i></i>" * 7}</span>'
+            f'<span class="ow-logo">{self.brand(t)}</span>'
+            f'<p class="ow-media-cap">{e(t["free_tier"])}</p></div></div>'
+            f'<div class="ow-work-meta"><h3 class="roll-h"><span data-t="{e(t["name"])}">{e(t["name"])}</span></h3><div class="ow-tags">{tags(t)}</div></div></a>'
+            for i, t in enumerate(feat))
+        intro_cards = "".join(f'<div class="ow-fly" style="--i:{i};--x:{x}vw;--y:{y}vh">{self.brand(t)}</div>'
+                              for i, (t, x, y) in enumerate(zip(sel, [-30, 4, 26, -14, 18, -4, 30, -22], [-6, -18, 4, 14, -10, 10, 16, -14])))
+        about_logos = "".join(f'<li>{self.brand(t)}</li>' for t in sel[:8])
         rd = self.reads()
         picks = [r for r in rd if r.get("vs")][:3] + [r for r in rd if r.get("post")][:3] + [r for r in rd if r.get("grave")][:1] + [r for r in rd if r.get("cat")][:2]
         more = "".join(self.ow_card(r, pastel[(i + 2) % len(pastel)], big=(i == 0)) for i, r in enumerate(picks))
@@ -931,58 +937,38 @@ class Site:
             f'<span class="ow-cat-go">{sum(1 for t in c["tools"] if t.get("card_required") is False)} no card ↗</span></span></a>'
             for i, c in enumerate(self.categories))
 
-        chg = [c for c in reversed(self.changes) if c.get("old") and c.get("new") and c.get("name")][:4]
-        diffs = "".join(
-            f'<a class="df rv" href="{self.href("/tool/" + c["slug"] + "/")}"><span class="df-head"><b>{e(c["name"])}</b>'
-            f'<time>{e(_short(c.get("date")))}</time></span><del>{e(c["old"])}</del><ins>{e(c["new"])}</ins></a>' for c in chg)
-        lines_ = page_lines.replace("<li class=hit>", '<li class="hit"><mark>').replace("</li>", "</li>")
-        lines_ = re.sub(r'(<li class="hit"><mark>)(.*?)(</li>)', r"\1\2</mark>\3", lines_)
-        last = self.stats.get("last_run") or ""
         hero = f"""
-<section class="hx"><div class="hx-in">
-<div class="hx-copy">
-<p class="hx-live"><i class="live-dot"></i><span data-ago="{e(str(last))}">Last check {e(stamp(last))}</span></p>
-<h1 class="hx-title">Free developer plans, checked against the pricing page</h1>
-<p class="hx-sub">{s['tools']} tools, from hosting to AI APIs. We re-read every official pricing page {self.checks_per_day} times a day, so when a free plan shrinks or ends, it shows here the same day.</p>
-<div class="hx-act"><button type="button" class="hx-btn" data-cmdk>Search {s['tools']} tools <kbd>⌘K</kbd></button><a class="hx-btn ghost" href="#categories">Browse categories</a></div>
-<dl class="hx-stats"><div><dt>Tools tracked</dt><dd>{s['tools']}</dd></div><div><dt>No card needed</dt><dd>{s['no_card']}</dd></div><div><dt>Quoted word for word</dt><dd>{s['verified']}</dd></div><div><dt>Free plans ended</dt><dd>{len(self.graveyard)}</dd></div></dl>
-</div>
-<div class="hx-art" aria-label="Example check of {e(demo['name'] if demo else '')}">
-<div class="paper">
-<div class="paper-head"><span class="rc-logo">{self.brand(demo) if demo else ''}</span><span><b>{e(demo['name'] if demo else '')}</b><span>{e(demo_pricing)}</span></span><span class="paper-no">#{len(self.changes):04d}</span></div>
-<p class="paper-label">From the pricing page</p>
-<ul class="paper-lines">{lines_}</ul>
-<div class="paper-total"><span>Free plan</span><i></i><b>$0.00<small>/mo</small></b></div>
-<div class="paper-stamp"><i class="live-dot"></i>Quoted and verified · {e(stamp(last))}</div>
-</div>
-{f'<div class="paper-diff">{diffs.split("</a>")[0]}</a></div>' if diffs else ''}
-</div>
+<div class="ow-intro" aria-hidden="true">{intro_cards}</div>
+<section class="ow-hero"><div class="ow-hero-media" data-hero-zoom>
+<div class="tunnel" aria-hidden="true">{"".join(f'<i style="--k:{k}"></i>' for k in range(12))}</div>
+<div class="ring" aria-hidden="true"><span>$0</span></div>
+<h1 class="ow-hero-title" data-split>Every free developer plan<br>worth knowing, checked daily.</h1>
+<div class="ow-hero-foot"><span><i class="live-dot"></i>{s['tools']} tools, re-checked {self.checks_per_day}× a day</span><button type="button" data-cmdk>Search the list <kbd>⌘K</kbd></button></div>
 </div></section>"""
 
         body = f"""
 <section class="ow-about ow-wrap">
-<div class="ow-about-text rv">
-<p class="ow-label">How it works</p>
-<p>Every listing links to the tool's own pricing page. We only mark a plan verified when its limits appear there word for word.</p>
-<p class="muted">{s['verified']} plans are quoted exactly today. When a plan changes we log the old and new wording, and when one ends it moves to the Graveyard with what to use instead.</p>
-<a class="ow-pill" href="{self.href('/changes/')}">Full changelog ↗</a>
+<h3 class="ow-label">About</h3>
+<div class="ow-about-logo" aria-hidden="true"><ul data-cycle>{about_logos}</ul></div>
+<div class="ow-about-text">
+<p data-split>We track the free plans of {s['tools']} developer tools, from hosting and databases to AI APIs, and re-read every official pricing page {self.checks_per_day} times a day.</p>
+<p class="muted" data-split>{s['verified']} plans are quoted word for word. {len(self.graveyard)} free plans have ended so far, each with what to use instead.</p>
 </div>
-<div class="df-list"><p class="ow-label">What changed recently</p>{diffs}</div>
 </section>
 
 <section class="ow-sel ow-wrap">
-<div class="ow-sec-head"><h2 class="ow-serif">Selected Tools</h2><a href="#tools">View all ↗</a></div>
+<div class="ow-sec-head"><h2 class="ow-serif" data-fill>Selected Tools</h2><a href="#tools">View all ↗</a></div>
 <div class="ow-grid">{work}</div>
 </section>
 
 <section class="ow-more ow-wrap">
-<div class="ow-sec-head"><h2 class="ow-serif">Reads<sup>({len(rd):02d})</sup></h2><a href="{self.href('/reads/')}">View all ↗</a></div>
+<div class="ow-sec-head"><h2 class="ow-serif" data-fill>Reads<sup>({len(rd):02d})</sup></h2><a href="{self.href('/reads/')}">View all ↗</a></div>
 <div class="ow-cards">{more}</div>
 <p class="ow-center"><a class="ow-pill" href="{self.href('/reads/')}">All reads ↗</a></p>
 </section>
 
 <section class="ow-cats ow-wrap" id="categories">
-<div class="ow-sec-head"><h2 class="ow-serif">Categories<sup>({len(self.categories):02d})</sup></h2><a href="#tools">Full list ↗</a></div>
+<div class="ow-sec-head"><h2 class="ow-serif" data-fill>Categories<sup>({len(self.categories):02d})</sup></h2><a href="#tools">Full list ↗</a></div>
 <div class="ow-cat-grid">{cats_html}</div>
 </section>
 
