@@ -27,7 +27,7 @@ def build(categories: list[dict], status: dict, cfg: dict) -> str:
         " ".join([
             badge("tools", s["tools"], "2ea44f"),
             badge("verified free", s["verified"], "2ea44f"),
-            badge("checked", "every 6 hours", "0969da"),
+            badge("checked", "6× a day", "0969da"),
             f"[![update](https://github.com/{repo}/actions/workflows/update.yml/badge.svg)]"
             f"(https://github.com/{repo}/actions/workflows/update.yml)",
             badge("cost", "$0", "6e7781"),
@@ -83,8 +83,8 @@ def build(categories: list[dict], status: dict, cfg: dict) -> str:
     out += [
         "", f"[Full changelog →]({site['url']}/changes/)", "",
         "## How it works", "",
-        "1. **Every 6 hours** a scheduled GitHub Actions run checks a quarter of the list, so every tool is "
-        "visited at least once a day.",
+        "1. **Every hour** a scheduled GitHub Actions run checks a quarter of the list, so every tool is "
+        "re-read every 4 hours (6 times a day).",
         "2. It opens each tool's website and plans page, keeps only the lines about plans and limits, and "
         "compares them with the last snapshot in [`data/snapshots/`](data/snapshots/).",
         "3. When something changed (or a tool was never verified), an AI model reads the page and answers "

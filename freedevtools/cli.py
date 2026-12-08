@@ -37,7 +37,8 @@ def cmd_run(args) -> int:
     if args.shard == "all":
         shard = None
     elif args.shard == "auto":
-        shard = run.now.hour * shards // 24
+        every = int(cfg["checks"].get("every_hours", 24 // shards))
+        shard = (run.now.hour // every) % shards  # consecutive runs take consecutive shards
     else:
         shard = int(args.shard) % shards
     tools = run.select(shard, args.limit)
@@ -51,7 +52,7 @@ def cmd_run(args) -> int:
     events = run.finish()
     if not args.dry_run:
         save_status(status)
-    written = [] if args.dry_run else content.run(categories, status, ai, run.now)
+    written = [] if args.dry_run else content.run(categories, status, ai, run.now, int(cfg.get("content", {}).get("compares_per_day", 8)))
     ai.save_usage()
     if not args.dry_run:
         readme.write(load_catalog(), status, cfg)

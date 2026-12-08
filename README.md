@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated list of free plans for developers, re-checked automatically several times a day by a GitHub Actions bot. When a free plan changes or disappears, the list updates itself and the change is logged.
 
-![tools](https://img.shields.io/badge/tools-181-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-27-2ea44f) ![checked](https://img.shields.io/badge/checked-every%206%20hours-0969da) [![update](https://github.com/saidixitn/free-dev-tools/actions/workflows/update.yml/badge.svg)](https://github.com/saidixitn/free-dev-tools/actions/workflows/update.yml) ![cost](https://img.shields.io/badge/cost-%240-6e7781)
+![tools](https://img.shields.io/badge/tools-181-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-27-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da) [![update](https://github.com/saidixitn/free-dev-tools/actions/workflows/update.yml/badge.svg)](https://github.com/saidixitn/free-dev-tools/actions/workflows/update.yml) ![cost](https://img.shields.io/badge/cost-%240-6e7781)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml) · 🔌 [JSON API](https://saidixitn.github.io/free-dev-tools/api/)
 
@@ -406,7 +406,7 @@ Free plans that were removed or shut down.
 
 ## How it works
 
-1. **Every 6 hours** a scheduled GitHub Actions run checks a quarter of the list, so every tool is visited at least once a day.
+1. **Every hour** a scheduled GitHub Actions run checks a quarter of the list, so every tool is re-read every 4 hours (6 times a day).
 2. It opens each tool's website and plans page, keeps only the lines about plans and limits, and compares them with the last snapshot in [`data/snapshots/`](data/snapshots/).
 3. When something changed (or a tool was never verified), an AI model reads the page and answers *does the free plan we list still match?* It must quote the page word for word; answers whose quote is not on the page are thrown away.
 4. Corrections are applied automatically. A removal needs **two checks on different days** before a tool moves to the Graveyard, and an issue is opened in the meantime.

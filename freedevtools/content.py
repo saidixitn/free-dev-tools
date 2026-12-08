@@ -1,20 +1,24 @@
-"""Scheduled writing: a weekly report every Monday and one refreshed category guide per day.
+"""Scheduled writing: a weekly report every Monday, one refreshed category guide per day, and
+"X vs Y" free plan comparisons (a few per day, one per run).
 
 Facts (lists, numbers, names) are always generated from data. AI only writes the short prose
 around them, and every piece has a template fallback so nothing breaks without AI.
 """
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 
 import yaml
 
 from .ai import AI
-from .catalog import CONTENT, load_changes, parse_iso
+from .catalog import CONTENT, DATA, load_changes, parse_iso
 from .markdown import split_front_matter
 
 BLOG = CONTENT / "blog"
 GUIDES = CONTENT / "guides"
+COMPARE = CONTENT / "compare"
+SNAPSHOTS = DATA / "snapshots"
 
 EVENT_LABELS = {
     "reduced": "Free plan reduced", "improved": "Free plan improved", "updated": "Free plan updated",
@@ -168,10 +172,145 @@ def write_guide(categories: list[dict], status: dict, ai: AI, now: datetime) -> 
     return title
 
 
-def run(categories: list[dict], status: dict, ai: AI, now: datetime) -> list[str]:
+# --- "X vs Y" comparisons --------------------------------------------------------------------
+# Only tools whose free plan is verified or link-checked are compared, and only within a category.
+# The table is generated from data. The AI writes three short paragraphs; every number in them must
+# appear in the facts it was given (listing + the latest plans-page snapshot), otherwise nothing is published.
+
+COMPARE_TOP = 8          # compare among the first N tools of each category (the list is ordered by usefulness)
+
+
+def snapshot_lines(slug: str, limit: int = 30) -> list[str]:
+    path = SNAPSHOTS / f"{slug}.txt"
+    if not path.exists():
+        return []
+    lines = [ln.strip() for ln in path.read_text().splitlines()[1:] if 6 <= len(ln.strip()) <= 140]
+    return [ln for ln in lines if re.search(r"\d|free", ln, re.I)][:limit]
+
+
+UNITS = {"kb", "mb", "gb", "tb", "kib", "mib", "gib", "tib", "k", "m", "ms", "s", "sec", "second", "min", "minute",
+         "h", "hr", "hour", "day", "week", "month", "year", "%", "gb-hour", "vcpu", "cpu", "project", "site", "seat",
+         "user", "request", "build", "credit", "email", "token", "invocation", "repo", "app", "member"}
+TOKEN = re.compile(r"(?<![a-z\d])\d[\d,]*(?:\.\d+)?|[a-z%][a-z-]*", re.I)  # "Auth0" is a name, not a number
+HYPHENS = str.maketrans({"\u2010": "-", "\u2011": "-", "\u2012": "-", "\u2013": "-", "\u2014": "-", "\u00a0": " "})
+
+
+def _unit(word: str | None) -> str:
+    word = (word or "").lower()
+    if len(word) > 3 and word.endswith("s"):
+        word = word[:-1]  # hours -> hour, users -> user
+    return word if word in UNITS else ""
+
+
+def _quantities(text: str, reach: int = 1) -> set[tuple[str, str]]:
+    """(number, unit) pairs. A unit counts when it is one of the next `reach` words after the number."""
+    tokens = TOKEN.findall(text.translate(HYPHENS))
+    out = set()
+    for i, tok in enumerate(tokens):
+        if not tok[0].isdigit():
+            continue
+        n = tok.replace(",", "").rstrip(".")
+        out.add((n, ""))
+        for nxt in tokens[i + 1:i + 1 + reach]:
+            if nxt[0].isdigit():
+                break
+            if _unit(nxt):
+                out.add((n, _unit(nxt)))
+    return out
+
+
+def grounded(text: str, facts: str) -> bool:
+    """True when every number in `text`, with its unit (GB, hours, users...), also appears in `facts`.
+    "1 GB" is rejected when the facts only say "1 week"; a bare number only needs the number."""
+    known = _quantities(facts, reach=4)  # facts may say "50,000 monthly active users"
+    for n, unit in _quantities(text):
+        if (n, unit) not in known:
+            return False
+    return True
+
+
+def compare_slug(a: dict, b: dict) -> str:
+    return f"{a['slug']}-vs-{b['slug']}"
+
+
+def compare_candidates(categories: list[dict], status: dict) -> list[tuple[dict, dict, dict]]:
+    """Unwritten pairs, round-robin across categories so every category gets comparisons early."""
+    per_cat = []
+    for cat in categories:
+        ok = [t for t in cat["tools"]
+              if not (status["tools"].get(t["slug"], {}).get("flag") or status["tools"].get(t["slug"], {}).get("dead"))][:COMPARE_TOP]
+        pairs = [(cat, a, b) for i, a in enumerate(ok) for b in ok[i + 1:]
+                 if not (COMPARE / f"{compare_slug(a, b)}.md").exists()
+                 and not (COMPARE / f"{compare_slug(b, a)}.md").exists()]
+        written = len(ok) * (len(ok) - 1) // 2 - len(pairs)
+        per_cat.append((written, len(per_cat), pairs))
+    per_cat = [pairs for _, _, pairs in sorted(per_cat)]  # least-covered categories first
+    out = []
+    while any(per_cat):
+        for pairs in per_cat:
+            if pairs:
+                out.append(pairs.pop(0))
+    return out
+
+
+def compares_today(now: datetime) -> int:
+    today = now.strftime("%Y-%m-%d")
+    if not COMPARE.exists():
+        return 0
+    return sum(1 for p in COMPARE.glob("*.md") if f"date: '{today}'" in p.read_text()[:400]
+               or f"date: {today}" in p.read_text()[:400])
+
+
+def _facts(tool: dict, status: dict) -> str:
+    st = status["tools"].get(tool["slug"], {})
+    card = {True: "credit card required", False: "no credit card needed", None: "card requirement not stated"}[tool.get("card_required")]
+    lines = [f"{tool['name']}: {tool['description']}", f"Free plan (our listing): {tool['free_tier']}", f"Sign-up: {card}"]
+    if st.get("verified"):
+        lines.append(f"Free plan verified against the plans page on {st['verified'][:10]}")
+    snap = snapshot_lines(tool["slug"])
+    if snap:
+        lines.append("Lines from the plans page:\n  " + "\n  ".join(snap))
+    return "\n".join(lines)
+
+
+def write_compare(categories: list[dict], status: dict, ai: AI, now: datetime, per_day: int = 8) -> str | None:
+    if not ai.available() or compares_today(now) >= per_day:
+        return None
+    for cat, a, b in compare_candidates(categories, status)[:3]:  # a rejected draft lets the next pair try
+        facts = _facts(a, status) + "\n\n" + _facts(b, status)
+        reply, _ = ai.chat(
+            WRITER_SYSTEM,
+            f"Compare the free plans of {a['name']} and {b['name']} ({cat['name']}). Reply as JSON with keys "
+            f'"summary" (2-3 sentences: how the two free plans differ), "pick_a" (1-2 sentences: who should '
+            f'pick {a["name"]}), "pick_b" (1-2 sentences: who should pick {b["name"]}). Only use numbers that '
+            f"appear in the facts, exactly as written. Every claim must follow from the facts; never contradict them "
+            f"(for example, do not call a service always-on if the facts say it sleeps). If a fact is missing, leave it "
+            f"out instead of guessing.\n\nFacts:\n{facts}",
+            max_tokens=700)
+        if not isinstance(reply, dict):
+            continue
+        parts = [" ".join(str(reply.get(k, "")).replace("#", "").split()) for k in ("summary", "pick_a", "pick_b")]
+        if any(len(p) < 40 for p in parts) or not all(grounded(p, facts) for p in parts):
+            continue  # too thin or a number that is not in the facts: publish nothing for this pair
+        today = now.strftime("%Y-%m-%d")
+        title = f"{a['name']} vs {b['name']}: free plans compared"
+        body = [parts[0], "", f"## Choose {a['name']} if", parts[1], "", f"## Choose {b['name']} if", parts[2]]
+        _write(COMPARE / f"{compare_slug(a, b)}.md",
+               {"title": title, "date": today, "category": cat["slug"], "a": a["slug"], "b": b["slug"],
+                "description": f"{a['name']} vs {b['name']} free tier: limits, credit card and which to pick, "
+                               f"checked against both plans pages."},
+               "\n".join(body))
+        return title
+    return None
+
+
+def run(categories: list[dict], status: dict, ai: AI, now: datetime, compares_per_day: int = 8) -> list[str]:
     written = []
     for fn in (write_weekly, write_guide):
         title = fn(categories, status, ai, now)
         if title:
             written.append(title)
+    title = write_compare(categories, status, ai, now, compares_per_day)
+    if title:
+        written.append(title)
     return written

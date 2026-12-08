@@ -62,20 +62,109 @@
   });
   rel(); setInterval(rel, 60000);
 
-  // --- next scheduled check (cron: 23 0,6,12,18 * * *) ----------------------------------------
+  // --- next scheduled check (every N hours at minute M, UTC) -------------------------------------
   const next = document.getElementById('nextRun');
   if (next) {
+    const every = Number(next.dataset.every) || 6, minute = Number(next.dataset.minute) || 0;
     const tick = () => {
-      const now = new Date();
-      let best = null;
-      for (let day = 0; day < 2; day++) for (const h of [0, 6, 12, 18]) {
-        const t = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + day, h, 23);
-        if (t > now && (best === null || t < best)) best = t;
-      }
-      const m = Math.round((best - now) / 6e4);
+      const now = Date.now(), d = new Date(now);
+      let t = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 0, minute);
+      while (t <= now) t += every * 3600e3;
+      const m = Math.max(1, Math.round((t - now) / 6e4));
       next.textContent = m >= 60 ? `${Math.floor(m / 60)}h ${String(m % 60).padStart(2, '0')}m` : `${m} min`;
     };
     tick(); setInterval(tick, 30000);
+  }
+
+  // --- theme toggle ---------------------------------------------------------------------------
+  document.querySelectorAll('[data-theme-toggle]').forEach((b) => b.addEventListener('click', () => {
+    const t = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const apply = () => { root.dataset.theme = t; try { localStorage.setItem('theme', t); } catch (e) {} };
+    document.startViewTransition && on ? document.startViewTransition(apply) : apply();
+  }));
+
+  // --- cursor spotlight on cards --------------------------------------------------------------
+  document.addEventListener('pointermove', (ev) => {
+    const c = ev.target.closest && ev.target.closest('.card,.cat-card,.step');
+    if (!c) return;
+    const r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+    c.style.setProperty('--my', `${ev.clientY - r.top}px`);
+  }, { passive: true });
+
+  // --- ⌘K command palette ---------------------------------------------------------------------
+  const box = document.getElementById('cmdk');
+  if (box) {
+    const base = document.body.dataset.base || '';
+    const input = document.getElementById('cmdk-q'), list = document.getElementById('cmdk-list');
+    let data = null, items = [], sel = 0, lastFocus = null;
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const fav = (d) => `https://www.google.com/s2/favicons?domain=${encodeURIComponent(d)}&sz=64`;
+    const load = () => data ? Promise.resolve(data) : fetch(`${base}/search.json`).then((r) => r.json()).then((j) => (data = j));
+    const score = (text, words) => {
+      text = text.toLowerCase();
+      let s = 0;
+      for (const w of words) { const i = text.indexOf(w); if (i < 0) return -1; s += i === 0 ? 3 : text[i - 1] === ' ' ? 2 : 1; }
+      return s;
+    };
+    const render = () => {
+      if (!data) return;
+      const words = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      let out = [];
+      if (!words.length) {
+        out = [{ h: 'Jump to' }, ...data.pages.map((p) => ({ k: 'page', ...p })), { h: 'Categories' }, ...data.cats.slice(0, 6).map((c) => ({ k: 'cat', ...c }))];
+      } else {
+        const tools = data.tools.map((t) => ({ ...t, k: 'tool', s: Math.max(score(t.n, words) * 3, score(`${t.n} ${t.c} ${t.k || ''} ${t.f} ${t.d}`, words)) }))
+          .filter((t) => t.s >= 0).sort((a, b) => b.s - a.s).slice(0, 8);
+        const cats = data.cats.map((c) => ({ ...c, k: 'cat', s: score(c.n, words) })).filter((c) => c.s >= 0).slice(0, 3);
+        const pages = data.pages.map((p) => ({ ...p, k: 'page', s: score(p.n, words) })).filter((p) => p.s >= 0);
+        if (tools.length) out.push({ h: 'Tools' }, ...tools);
+        if (cats.length) out.push({ h: 'Categories' }, ...cats);
+        if (pages.length) out.push({ h: 'Pages' }, ...pages);
+      }
+      items = out.filter((o) => !o.h); sel = Math.min(sel, Math.max(0, items.length - 1));
+      let n = -1;
+      list.innerHTML = out.length ? out.map((o) => {
+        if (o.h) return `<li class="cmdk-h mono" role="presentation">${o.h}</li>`;
+        n++;
+        const ico = o.k === 'tool' ? `<span class="logo sm" data-l="${esc(o.n[0])}"><img src="${fav(o.d)}" alt="" loading="lazy" onerror="this.remove()"></span>`
+          : o.k === 'cat' ? `<span class="cat-ico sm cc-${o.cc}">${o.i}</span>` : `<span class="cmdk-arrow">→</span>`;
+        const sub = o.k === 'tool' ? `<small>${esc(o.f)}</small>` : o.k === 'cat' ? `<small>${o.count} tools</small>` : '';
+        const tag = o.k === 'tool' ? (o.v ? '<span class="status verified">Verified</span>' : `<span class="cmdk-cat mono">${esc(o.c)}</span>`) : '';
+        return `<li role="option" id="cmdk-${n}" aria-selected="${n === sel}" data-n="${n}"><a href="${base}${o.u}">${ico}<span class="cmdk-text"><b>${esc(o.n)}</b>${sub}</span>${tag}</a></li>`;
+      }).join('') : `<li class="cmdk-empty">No matches. Try “postgres”, “email” or “ai”.</li>`;
+      input.setAttribute('aria-activedescendant', items.length ? `cmdk-${sel}` : '');
+    };
+    const move = (d) => {
+      if (!items.length) return;
+      sel = (sel + d + items.length) % items.length;
+      list.querySelectorAll('[role=option]').forEach((li) => li.setAttribute('aria-selected', String(Number(li.dataset.n) === sel)));
+      const cur = list.querySelector(`[data-n="${sel}"]`); cur && cur.scrollIntoView({ block: 'nearest' });
+      input.setAttribute('aria-activedescendant', `cmdk-${sel}`);
+    };
+    const open = () => {
+      lastFocus = document.activeElement; box.hidden = false; root.classList.add('cmdk-open');
+      requestAnimationFrame(() => box.classList.add('open')); input.value = ''; sel = 0; input.focus();
+      load().then(render).catch(() => { list.innerHTML = '<li class="cmdk-empty">Search is unavailable right now.</li>'; });
+    };
+    const close = () => {
+      box.classList.remove('open'); root.classList.remove('cmdk-open');
+      setTimeout(() => { box.hidden = true; }, on ? 160 : 0); lastFocus && lastFocus.focus && lastFocus.focus();
+    };
+    document.querySelectorAll('[data-cmdk]').forEach((b) => b.addEventListener('click', open));
+    box.addEventListener('click', (ev) => { if (ev.target.closest('[data-close]')) close(); });
+    input.addEventListener('input', () => { sel = 0; render(); });
+    list.addEventListener('mousemove', (ev) => { const li = ev.target.closest('[role=option]'); if (li && Number(li.dataset.n) !== sel) { sel = Number(li.dataset.n) - 0; move(0); } });
+    document.addEventListener('keydown', (ev) => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if ((ev.key === 'k' && (ev.metaKey || ev.ctrlKey)) || (ev.key === '/' && !typing && box.hidden)) { ev.preventDefault(); box.hidden ? open() : close(); return; }
+      if (box.hidden) return;
+      if (ev.key === 'Escape') { ev.preventDefault(); close(); }
+      else if (ev.key === 'ArrowDown') { ev.preventDefault(); move(1); }
+      else if (ev.key === 'ArrowUp') { ev.preventDefault(); move(-1); }
+      else if (ev.key === 'Enter') { const a = list.querySelector(`[data-n="${sel}"] a`); if (a) { ev.preventDefault(); location.href = a.href; } }
+      else if (ev.key === 'Tab') { ev.preventDefault(); input.focus(); }
+    });
   }
 
   // --- thin loading bar when leaving the page -------------------------------------------------
