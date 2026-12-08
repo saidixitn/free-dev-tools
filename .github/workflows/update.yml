@@ -53,7 +53,8 @@ jobs:
           email=$(python -c "import yaml;print(yaml.safe_load(open('data/config.yml'))['commit']['email'])")
           git config user.name "$name"
           git config user.email "$email"
-          git add data content README.md
+          git add -A data README.md
+          if [ -d content ]; then git add -A content; fi
           if git diff --cached --quiet; then
             echo "Nothing changed."
             exit 0
