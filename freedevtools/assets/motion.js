@@ -830,3 +830,54 @@
     works.forEach(w => io.observe(w));
   }
 })();
+
+/* Oui Will exact pass: split words, scroll fill, zoom-in media, hero shrink, logo cycle */
+(() => {
+  const d = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // split text into masked words (keeps <br>)
+  document.querySelectorAll('[data-split]').forEach(el => {
+    let i = 0;
+    const walk = node => [...node.childNodes].forEach(n => {
+      if (n.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        n.textContent.split(/(\s+)/).forEach(part => {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+          const w = document.createElement('span'); w.className = 'w';
+          const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
+          w.appendChild(inner); frag.appendChild(w);
+        });
+        n.replaceWith(frag);
+      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+    });
+    el.setAttribute('aria-label', el.textContent.trim());
+    walk(el);
+  });
+  const intro = d.classList.contains('ow-seen') ? 150 : 2300;
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    if (x.isIntersecting) { const t = x.target; setTimeout(() => t.classList.add('in'), t.closest('.ow-hero') ? intro : 0); io.unobserve(t); }
+  }), { threshold: .2 });
+  document.querySelectorAll('[data-split]').forEach(el => io.observe(el));
+
+  // fill titles
+  const fills = [...document.querySelectorAll('[data-fill]')];
+  fills.forEach(el => { const f = document.createElement('span'); f.className = 'fill'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = el.innerHTML; el.appendChild(f); });
+  const zooms = [...document.querySelectorAll('[data-zoom-in]')];
+  const hero = document.querySelector('[data-hero-zoom]');
+  const clamp = v => Math.max(0, Math.min(1, v));
+  let raf = 0;
+  const frame = () => {
+    raf = 0;
+    const vh = innerHeight;
+    fills.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--afill', reduce ? 1 : clamp((vh * .9 - r.top) / (vh * .45)).toFixed(3)); });
+    zooms.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const p = clamp((vh - r.top) / (vh + r.height)); el.style.setProperty('--z', reduce ? 1 : (1.18 - p * .18).toFixed(4)); });
+    if (hero && !reduce) { const p = clamp(scrollY / vh); hero.style.transform = `scale(${1 - p * .06})`; hero.style.borderRadius = `${10 + p * 14}px`; }
+  };
+  const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
+  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+
+  // about logo cycle
+  const ul = document.querySelector('[data-cycle]');
+  if (ul && !reduce) { let k = 0; const n = ul.children.length; setInterval(() => { k = (k + 1) % n; ul.style.transform = `translateY(${-k * 64}px)`; }, 2200); }
+})();
