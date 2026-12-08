@@ -9,16 +9,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 31,
-   "fingerprint": "c720d743a40471b4",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "gemini",
-    "grounded": true,
-    "confidence": 0.9,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "c720d743a40471b4"
   },
   "aiven": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -29,16 +20,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 52,
-   "fingerprint": "eead5ad6e4a15028",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "gemini",
-    "grounded": true,
-    "confidence": 0.9,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "eead5ad6e4a15028"
   },
   "algolia": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -49,16 +31,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 50,
-   "fingerprint": "dd6dc293f5310203",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "gemini",
-    "grounded": true,
-    "confidence": 0.9,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "dd6dc293f5310203"
   },
   "algolia-docsearch": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -186,16 +159,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 110,
-   "fingerprint": "4be93dcd164dbf69",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "4be93dcd164dbf69"
   },
   "azure-functions": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -206,16 +170,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 65,
-   "fingerprint": "94777ba133b0cb62",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "94777ba133b0cb62"
   },
   "azure-pipelines": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -246,16 +201,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 42,
-   "fingerprint": "398c2b53cc2bc646",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "398c2b53cc2bc646"
   },
   "backblaze-b2": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -297,16 +243,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 265,
-   "fingerprint": "f81a183eedc3bd7d",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "f81a183eedc3bd7d"
   },
   "bitbucket-pipelines": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -377,27 +314,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 13,
-   "fingerprint": "c8f725008b2ae3b6",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "no_free_tier",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "flag": {
-    "kind": "removed",
-    "since": "2026-12-08",
-    "checks": [
-     {
-      "date": "2026-12-08",
-      "provider": "cloudflare",
-      "evidence": "Start a free 14-day trial of Bruno Ultimate!"
-     }
-    ],
-    "issue": 1
-   }
+   "fingerprint": "c8f725008b2ae3b6"
   },
   "canva": {
    "last_ok": "2026-12-08T15:56:16Z",
@@ -419,16 +336,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 70,
-   "fingerprint": "56418a264adf131f",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "56418a264adf131f"
   },
   "chromatic": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -439,16 +347,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 25,
-   "fingerprint": "d7adc40b567ad93a",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "d7adc40b567ad93a"
   },
   "circleci": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -459,16 +358,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 91,
-   "fingerprint": "ce0dd8ee7d7506cd",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "ce0dd8ee7d7506cd"
   },
   "clerk": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -479,16 +369,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 104,
-   "fingerprint": "dea4b6aa953761fc",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "dea4b6aa953761fc"
   },
   "cloudflare-cdn": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -499,16 +380,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 140,
-   "fingerprint": "792a959b0636ec23",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "792a959b0636ec23"
   },
   "cloudflare-d1": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -519,16 +391,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 31,
-   "fingerprint": "9068528c51db594d",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "9068528c51db594d"
   },
   "cloudflare-dns": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -1948,16 +1811,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 61,
-   "fingerprint": "6583acc24438f603",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "groq",
-    "grounded": true,
-    "confidence": 0.97,
-    "reason": "changed"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "6583acc24438f603"
   },
   "snyk": {
    "last_ok": "2026-12-08T16:33:26Z",
@@ -2209,16 +2063,7 @@
    "plan": "ok",
    "plan_via": "direct",
    "lines": 61,
-   "fingerprint": "1c4a44b0c8b6661d",
-   "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "gemini",
-    "grounded": true,
-    "confidence": 0.9,
-    "reason": "changed"
-   },
-   "verified": "2026-12-08T16:33:26Z"
+   "fingerprint": "1c4a44b0c8b6661d"
   },
   "val-town": {
    "last_ok": "2026-12-08T16:33:26Z",

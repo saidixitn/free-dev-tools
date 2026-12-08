@@ -9,6 +9,7 @@ two-day confirmation before anything is moved to the Graveyard.
 from __future__ import annotations
 
 import hashlib
+import re
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import timedelta
@@ -50,12 +51,59 @@ Return JSON with exactly these keys:
 }}
 
 Rules:
-- "matches": the page supports our listed free plan. Different wording is fine.
-- "outdated": a free plan exists but a specific number, limit or included feature in our listing is wrong.
-- "no_free_tier": the page clearly shows there is no free plan anymore (only paid plans or a time-limited trial).
+- A free plan includes: a free tier, a free-forever plan, a free hobby/personal plan, or a free open-source,
+  community or self-hosted edition. Time-limited trials are NOT free plans.
+- Judge only the FREE plan. Ignore numbers that belong to paid plans (Pro, Team, Business, Enterprise).
+- "matches": the page supports our listed free plan. Different wording or missing details are fine.
+- "outdated": a free plan exists AND a specific number or limit in our listing is contradicted by the free plan's
+  number on the page. Missing details are NOT a reason for "outdated".
+- "no_free_tier": the page clearly shows there is no free plan or free edition of any kind anymore.
 - "unclear": the page text does not say enough to decide. Prefer this over guessing.
+- "free_tier" (only for "outdated"): start from our listing, change only the facts that are wrong, keep every
+  other detail and number, and include the concrete limits. Every number you write must appear on the page.
 - "direction" compares the real free plan to our listing: better (more generous), worse (less generous), same, unknown.
 - The evidence MUST be copied word for word from the page text above."""
+
+
+CHECK_PROMPT = """Tool: {name}
+Proposed description of its FREE plan: "{proposal}"
+
+Page text (from {url}):
+---
+{page}
+---
+
+Is every number and limit in the proposed description supported by the page text for the FREE plan
+(not a paid plan)? Return JSON: {{"supported": true or false, "evidence": "exact quote (5-25 words) from the page", "problem": "short reason if not supported"}}"""
+
+NUM = re.compile(r"\d[\d,.]*")
+FOCUS = re.compile(r"\bfree\b|\bhobby\b|\bstarter\b|\bpersonal\b|\$0\b|open.source|community", re.I)
+PAGE_BUDGET = 4500  # characters of page text sent to AI (free tiers have small per-request token limits)
+
+
+def numbers(text: str) -> set[str]:
+    return {n.rstrip(".,").replace(",", "") for n in NUM.findall(text or "") if n.rstrip(".,")}
+
+
+def focus_lines(lines: list[str], budget: int = PAGE_BUDGET) -> str:
+    """Keep the lines around free-plan mentions first, then fill up to the budget, in page order."""
+    keep: set[int] = set()
+    for i, line in enumerate(lines):
+        if FOCUS.search(line):
+            keep.update(range(max(0, i - 2), min(len(lines), i + 14)))
+    chosen, size = set(), 0
+    for i in sorted(keep) + [i for i in range(len(lines)) if i not in keep]:
+        if size + len(lines[i]) + 1 > budget:
+            continue
+        chosen.add(i)
+        size += len(lines[i]) + 1
+    return "\n".join(lines[i] for i in sorted(chosen))
+
+
+def numbers_on_page(text: str, lines: list[str]) -> bool:
+    page = numbers(" ".join(lines))
+    page_compact = " ".join(lines).replace(",", "")
+    return all(n in page or n in page_compact for n in numbers(text))
 
 
 @dataclass
@@ -230,7 +278,8 @@ class Run:
                 queue.append((1, "changed", r))
             elif not st.get("audit"):
                 queue.append((2, "audit", r))
-            elif last_audit and self.now - last_audit > reaudit:
+            elif last_audit and self.now - last_audit > (
+                    timedelta(days=3) if st["audit"].get("verdict") == "unclear" else reaudit):
                 queue.append((3, "reaudit", r))
         queue.sort(key=lambda q: (q[0], q[2].tool["slug"]))
         for _, reason, r in queue:
@@ -246,7 +295,7 @@ class Run:
             removed, added = diff_lines(r.old_lines, r.lines)
             changes = ("Lines that disappeared since the last check:\n" + "\n".join(removed[:25]) +
                        "\n\nLines that are new since the last check:\n" + "\n".join(added[:25]) + "\n\n")
-        page = "\n".join(r.lines)[:7000]
+        page = focus_lines(r.lines)
         prompt = USER_TEMPLATE.format(name=tool["name"], claim=tool["free_tier"], changes=changes,
                                       url=tool["pricing_url"], page=page)
         flag = st.get("flag")
@@ -273,9 +322,12 @@ class Run:
         if kind == "matches" and confidence >= MATCH_CONF:
             self._mark_verified(tool, st, provider)
         elif kind == "outdated" and confidence >= CONFIRM_CONF:
-            self._apply_correction(tool, st, verdict, evidence, provider)
+            self._apply_correction(tool, st, verdict, evidence, provider, r)
         elif kind == "no_free_tier" and confidence >= CONFIRM_CONF:
-            self._flag_removal(tool, st, evidence, provider)
+            if re.search(r"open.source|self-host", tool["free_tier"], re.I):
+                st["audit"]["verdict"] = "unclear"  # paid cloud pages don't disprove a free open-source edition
+            else:
+                self._flag_removal(tool, st, evidence, provider)
 
     def _clear_flag(self, tool: dict, st: dict) -> None:
         flag = st.pop("flag", None)
@@ -289,9 +341,33 @@ class Run:
         self.counts["verified"] += 1
         self._clear_flag(tool, st)
 
-    def _apply_correction(self, tool: dict, st: dict, verdict: dict, evidence: str, provider: str) -> None:
+    def _apply_correction(self, tool: dict, st: dict, verdict: dict, evidence: str, provider: str,
+                          r: "Fetched") -> None:
         new_text = " ".join(str(verdict.get("free_tier", "")).split())
-        if not (20 <= len(new_text) <= 300) or new_text == tool["free_tier"]:
+        old = tool["free_tier"]
+        reject = None
+        if not (30 <= len(new_text) <= 300) or new_text == old:
+            reject = "length"
+        elif len(new_text) < 0.6 * len(old):
+            reject = "lost detail"
+        elif len(numbers(new_text)) < min(len(numbers(old)), 2):
+            reject = "lost numbers"
+        elif not NUM.search(evidence):
+            reject = "evidence has no number"
+        elif not numbers_on_page(new_text, r.lines):
+            reject = "number not on page"
+        if reject:
+            st["audit"].update(verdict="unclear", rejected=reject)
+            return
+        # Second opinion from a different provider before anything changes.
+        before = self.ai.run_calls
+        check, checker = self.ai.chat(SYSTEM_PROMPT, CHECK_PROMPT.format(
+            name=tool["name"], proposal=new_text, url=tool["pricing_url"], page=focus_lines(r.lines)),
+            max_tokens=400, avoid={provider})
+        self.counts["ai_calls"] += self.ai.run_calls - before
+        if not (isinstance(check, dict) and check.get("supported") is True
+                and evidence_in(str(check.get("evidence", "")), r.lines)):
+            st["audit"].update(verdict="unclear", rejected="second opinion disagreed")
             return
         direction = str(verdict.get("direction", "unknown")).lower()
         # A change after the tool was already verified is real-world news; before that it's a data fix.
@@ -299,8 +375,7 @@ class Run:
             kind = {"worse": "reduced", "better": "improved"}.get(direction, "updated")
         else:
             kind = "corrected"
-        old = tool["free_tier"]
-        self._event(kind, tool, old=old, new=new_text, evidence=evidence, provider=provider)
+        self._event(kind, tool, old=old, new=new_text, evidence=evidence, provider=f"{provider}+{checker}")
         if not self.dry_run:
             self._update_tool(tool["slug"], free_tier=new_text)
         tool["free_tier"] = new_text

@@ -10,11 +10,23 @@ from pathlib import Path
 from .catalog import ROOT, load_changes, load_graveyard, now_utc, parse_iso
 from .content import BLOG, EVENT_LABELS, GUIDES
 from .markdown import plain, split_front_matter, to_html
-from .view import STATE_LABEL, short_date, stamp, summary, tool_state
+from .view import short_date, stamp, summary, tool_state
 
 OUT = ROOT / "site"
 ASSETS = Path(__file__).parent / "assets"
 e = html.escape
+
+FONTS = ("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,400..700"
+         "&family=Google+Sans+Code:wght@400..500&display=swap")
+
+STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
+              "link_ok": "Checking", "pending": "Checking"}
+
+GITHUB_ICON = ('<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 '
+               '3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 '
+               '1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 '
+               '0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 '
+               '3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>')
 
 
 class Site:
@@ -32,6 +44,7 @@ class Site:
         self.now = now_utc()
         self.stats = summary(categories, status)
         self.posts = self._load_posts()
+        self.cat_names = {c["slug"]: c["name"] for c in categories}
 
     # --- helpers ------------------------------------------------------------------------------
     def href(self, path: str) -> str:
@@ -58,27 +71,42 @@ class Site:
         path = GUIDES / f"{cat['slug']}.md"
         return split_front_matter(path.read_text()) if path.exists() else ({}, "")
 
+    def person(self) -> dict:
+        a = self.author
+        return {"@type": "Person", "name": a["name"], "url": a["url"], "sameAs": a.get("same_as", []),
+                "description": " ".join(a.get("bio", "").split())}
+
+    # --- page shell ---------------------------------------------------------------------------
     def write(self, path: str, body: str, *, title: str, description: str, jsonld: list | None = None,
-              lastmod: str | None = None, noindex: bool = False) -> None:
+              lastmod: str | None = None, noindex: bool = False, hero: str = "") -> None:
         target = OUT / path.lstrip("/")
         if path.endswith("/"):
             target = target / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(self.layout(path, body, title, description, jsonld or [], noindex))
+        target.write_text(self.layout(path, body, title, description, jsonld or [], noindex, hero))
         if not noindex:
             self.pages.append((path, (lastmod or self.now.strftime("%Y-%m-%d"))[:10]))
 
-    def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool) -> str:
+    def page_hero(self, title: str, lead: str = "", crumbs: list[tuple[str, str]] | None = None, extra: str = "") -> str:
+        trail = ""
+        if crumbs:
+            parts = [f'<a href="{self.href(p)}">{e(n)}</a>' for p, n in crumbs]
+            trail = f'<p class="crumbs">{" <span>/</span> ".join(parts)}</p>'
+        return (f'<section class="hero hero-sm"><div class="wrap narrow">{trail}<h1>{title}</h1>'
+                + (f'<p class="lead">{lead}</p>' if lead else "") + extra + "</div></section>")
+
+    def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool, hero: str) -> str:
         site, a = self.cfg["site"], self.author
         canonical = self.abs(path)
         verification = self.cfg.get("seo", {}).get("google_site_verification")
         ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": self.url + "/",
                "description": site["description"], "inLanguage": site.get("language", "en"),
                "author": self.person(), "publisher": self.person()}] + jsonld
-        nav = [("/", "Tools"), ("/graveyard/", "Graveyard"), ("/changes/", "Changes"), ("/blog/", "Blog"),
+        nav = [("/#tools", "Tools"), ("/graveyard/", "Graveyard"), ("/changes/", "Changelog"), ("/blog/", "Blog"),
                ("/about/", "About")]
-        nav_html = "".join(f'<a href="{self.href(p)}"{" aria-current=page" if p == path else ""}>{n}</a>'
-                           for p, n in nav)
+        nav_html = "".join(f'<a href="{self.href(p)}"{" aria-current=page" if p == path else ""}>{n}</a>' for p, n in nav)
+        og = (f'<meta property="og:image" content="{self.abs("/assets/og.png")}">'
+              if (ASSETS / "og.png").exists() else "")
         return f"""<!doctype html>
 <html lang="{site.get('language', 'en')}">
 <head>
@@ -87,97 +115,142 @@ class Site:
 <title>{e(title)}</title>
 <meta name="description" content="{e(description)}">
 <meta name="author" content="{e(a['name'])}">
+<meta name="theme-color" content="#0d1410">
 {'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'}
 {f'<meta name="google-site-verification" content="{e(verification)}">' if verification else ''}
 <link rel="canonical" href="{canonical}">
 <link rel="alternate" type="application/rss+xml" title="{e(site['name'])}" href="{self.abs('/feed.xml')}">
 <link rel="icon" href="{self.href('/assets/favicon.svg')}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="{self.href('/assets/style.css')}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{e(site['name'])}">
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canonical}">
-{f'<meta property="og:image" content="{self.abs("/assets/og.png")}">' if (ASSETS / "og.png").exists() else ''}
+{og}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@{e(a.get('twitter', 'SaiDixitNaidu'))}">
-<link rel="stylesheet" href="{self.href('/assets/style.css')}">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<header class="top"><div class="wrap">
-<a class="brand" href="{self.href('/')}"><span class="logo">$0</span> {e(site['name'])}</a>
-<nav>{nav_html}<a href="https://github.com/{site['repo']}" class="gh">GitHub</a></nav>
-</div></header>
+<header class="navbar"><nav class="pill" aria-label="Main">
+<a class="brand" href="{self.href('/')}"><span class="mark" aria-hidden="true">$0</span><span>{e(site['name'])}</span></a>
+<div class="links">{nav_html}</div>
+<a class="gh" href="https://github.com/{site['repo']}">{GITHUB_ICON}<span>GitHub</span></a>
+</nav></header>
+{hero}
 <main class="wrap">
 {body}
 </main>
-<footer class="wrap foot">
-<p><strong>{e(site['name'])}</strong>: {e(site['tagline'])} Built and maintained by
-<a href="{self.href('/about/')}" rel="author">{e(a['name'])}</a>.</p>
-<p>Checked automatically every 6 hours · Last check {e(stamp(self.stats['last_run']))} ·
-<a href="{self.href('/api/')}">JSON API</a> · <a href="{self.abs('/feed.xml')}">RSS</a> ·
-<a href="https://github.com/{site['repo']}">Source on GitHub</a> · Data CC BY 4.0</p>
-</footer>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="{self.href('/')}"><span class="mark" aria-hidden="true">$0</span><span>{e(site['name'])}</span></a>
+<p>{e(site['tagline'])} Built and maintained by <a href="{self.href('/about/')}" rel="author">{e(a['name'])}</a>.</p></div>
+<div><h4>Project</h4><a href="{self.href('/about/')}">How it works</a><a href="{self.href('/changes/')}">Changelog</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/blog/')}">Weekly reports</a></div>
+<div><h4>Data</h4><a href="{self.href('/api/')}">JSON API</a><a href="{self.abs('/feed.xml')}">RSS feed</a><a href="https://github.com/{site['repo']}">Source on GitHub</a><a href="https://github.com/{site['repo']}/issues/new?template=suggest-tool.yml">Suggest a tool</a></div>
+</div>
+<p class="fine mono">Last check {e(stamp(self.stats['last_run']))} · Checked 4× a day · Data CC BY 4.0 · Runs on free tiers, costs $0</p>
+</div></footer>
 </body>
 </html>
 """
 
-    def person(self) -> dict:
-        a = self.author
-        return {"@type": "Person", "name": a["name"], "url": a["url"], "sameAs": a.get("same_as", []),
-                "description": " ".join(a.get("bio", "").split())}
-
-    def badge(self, tool: dict) -> str:
+    # --- building blocks ----------------------------------------------------------------------
+    def status_tag(self, tool: dict, long: bool = False) -> str:
         st = self.st(tool)
         state = tool_state(st)
-        icon, label = STATE_LABEL[state]
-        when = f" · {short_date(st.get('verified'))}" if state == "verified" else ""
-        return f'<span class="badge {state}">{icon} {label}{when}</span>'
+        text = STATE_TEXT[state]
+        if state == "verified" and st.get("verified"):
+            text = f"Verified {short_date(st['verified'])}" if long else "Verified"
+        return f'<span class="status {state}"><i></i>{e(text)}</span>'
 
-    def card(self, tool: dict) -> str:
-        card = {True: '<span class="pill warn">Card required</span>',
-                False: '<span class="pill">No card</span>'}.get(tool.get("card_required"), "")
-        tags = " ".join(e(t) for t in tool.get("tags", []))
-        return (f'<article class="card" data-search="{e((tool["name"] + " " + tool["description"] + " " + tags).lower())}">'
-                f'<h3><a href="{self.href("/tool/" + tool["slug"] + "/")}">{e(tool["name"])}</a></h3>'
-                f'<p class="desc">{e(tool["description"])}</p>'
-                f'<p class="free"><strong>Free:</strong> {e(tool["free_tier"])}</p>'
-                f'<p class="meta">{self.badge(tool)} {card}</p></article>')
+    def row(self, tool: dict) -> str:
+        st = self.st(tool)
+        state = tool_state(st)
+        card = tool.get("card_required")
+        search = " ".join([tool["name"], tool["description"], " ".join(tool.get("tags", [])),
+                           self.cat_names.get(tool["category"], "")]).lower()
+        return (f'<a class="row" href="{self.href("/tool/" + tool["slug"] + "/")}" data-search="{e(search)}" '
+                f'data-card="{"yes" if card else "no"}" data-state="{state}">'
+                f'<span class="r-name"><strong>{e(tool["name"])}</strong><small>{e(tool["description"])}</small></span>'
+                f'<span class="r-free">{e(tool["free_tier"])}</span>'
+                f'<span class="r-meta">{self.status_tag(tool)}'
+                + ('<span class="tag">Card</span>' if card else "") + "</span></a>")
+
+    def panel(self, cat: dict, tools: list[dict] | None = None, link: bool = True) -> str:
+        tools = tools if tools is not None else cat["tools"]
+        head = (f'<div class="panel-head"><h2 id="{cat["slug"]}">{e(cat["name"])}</h2>'
+                f'<span class="count mono">{len(tools)}</span>'
+                + (f'<a class="more" href="{self.href("/category/" + cat["slug"] + "/")}">Guide →</a>' if link else "")
+                + "</div>")
+        return f'<section class="panel group">{head}<div class="rows">{"".join(self.row(t) for t in tools)}</div></section>'
+
+    def change_list(self, events: list[dict], limit: int | None = None) -> str:
+        items = []
+        for ev in events:
+            if ev["type"] not in EVENT_LABELS:
+                continue
+            detail = ""
+            if ev.get("new"):
+                detail = f'<small>Now: {e(ev["new"])}</small>'
+            elif ev.get("evidence"):
+                detail = f'<small>“{e(ev["evidence"])}”</small>'
+            items.append(f'<li><time class="mono">{e(ev["date"])}</time><span><a href="{self.href("/tool/" + ev["slug"] + "/")}">'
+                         f'{e(ev["name"])}</a> <span class="ev {ev["type"]}">{EVENT_LABELS[ev["type"]]}</span>{detail}</span></li>')
+            if limit and len(items) >= limit:
+                break
+        return f'<ul class="feed">{"".join(items)}</ul>' if items else ""
 
     # --- pages --------------------------------------------------------------------------------
     def home(self) -> None:
         s = self.stats
-        cats = "".join(
-            f'<a class="cat" href="{self.href("/category/" + c["slug"] + "/")}"><span>{c.get("emoji", "")}</span>'
-            f'<strong>{e(c["name"])}</strong><small>{len(c["tools"])} tools</small></a>' for c in self.categories)
-        sections = "".join(
-            f'<section class="group" id="{c["slug"]}"><h2>{c.get("emoji", "")} {e(c["name"])} '
-            f'<a class="more" href="{self.href("/category/" + c["slug"] + "/")}">Guide →</a></h2>'
-            f'<div class="grid">{"".join(self.card(t) for t in c["tools"])}</div></section>' for c in self.categories)
-        recent = self.change_list(self.changes[-8:][::-1]) or "<p class=muted>No changes recorded yet.</p>"
+        chips = "".join(f'<a class="chip" href="#{c["slug"]}">{e(c["name"])} <span class="mono">{len(c["tools"])}</span></a>'
+                        for c in self.categories)
+        recent = self.change_list(self.changes[::-1], limit=6) or (
+            '<p class="empty">No changes yet. When a free plan changes, it shows up here within hours.</p>')
+        graves = "".join(f'<li><time class="mono">{e(g["date"][:7])}</time><span><strong>{e(g["name"])}</strong>'
+                         f'<small>{e(g["what_happened"])}</small></span></li>' for g in self.graveyard[:4])
+        hero = f"""
+<section class="hero"><div class="wrap narrow center">
+<p class="live mono"><i></i> Live · re-checked 4× a day · last check {e(stamp(s['last_run']))}</p>
+<h1>Free developer tools,<br>verified every day.</h1>
+<p class="lead">{s['tools']} free plans for hosting, databases, auth, email, AI APIs and more. A bot reads every tool's
+plans page several times a day, so when a free tier shrinks or disappears, this list knows first.</p>
+<div class="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16Zm10 2-4.3-4.3"/></svg>
+<input id="q" type="search" placeholder="Search {s['tools']} tools: postgres, email, llm, hosting…" aria-label="Search tools" autocomplete="off"><kbd class="mono">/</kbd></div>
+<div class="filters"><label><input type="checkbox" id="f-card"> No card needed</label><label><input type="checkbox" id="f-verified"> Verified only</label></div>
+<dl class="stats">
+<div><dt class="mono">Tools</dt><dd>{s['tools']}</dd></div>
+<div><dt class="mono">Free plans verified</dt><dd>{s['verified']}</dd></div>
+<div><dt class="mono">No card needed</dt><dd>{s['no_card']}</dd></div>
+<div><dt class="mono">In the graveyard</dt><dd>{len(self.graveyard)}</dd></div>
+</dl>
+</div></section>"""
         body = f"""
-<section class="hero">
-<h1>Free developer tools, <em>verified every day</em></h1>
-<p class="lead">{s['tools']} free plans for hosting, databases, auth, email, AI APIs and more. A bot re-reads every
-tool's plans page several times a day, so when a free tier shrinks or disappears, this list knows first.</p>
-<div class="stats">
-<div><strong>{s['tools']}</strong><span>tools</span></div>
-<div><strong>{s['verified']}</strong><span>free plans verified</span></div>
-<div><strong>{s['links_ok']}</strong><span>links working</span></div>
-<div><strong>{s['no_card']}</strong><span>no card needed</span></div>
-<div><strong>{len(self.graveyard)}</strong><span>in the graveyard</span></div>
+<div class="two">
+<section class="panel pad"><div class="panel-head"><h2>Latest changes</h2><a class="more" href="{self.href('/changes/')}">Changelog →</a></div>{recent}</section>
+<section class="panel pad"><div class="panel-head"><h2>Recently removed</h2><a class="more" href="{self.href('/graveyard/')}">Graveyard →</a></div><ul class="feed">{graves}</ul></section>
 </div>
-<input id="q" type="search" placeholder="Search {s['tools']} free tools: postgres, email, llm, hosting…" aria-label="Search tools" autocomplete="off">
-<p id="count" class="muted" aria-live="polite"></p>
-</section>
-<nav class="cats" aria-label="Categories">{cats}</nav>
-<section class="recent"><h2>Latest changes</h2>{recent}<p><a href="{self.href('/changes/')}">All changes →</a></p></section>
-{sections}
+<nav class="chips" id="tools" aria-label="Categories">{chips}</nav>
+<p id="count" class="count-line mono" aria-live="polite"></p>
+{''.join(self.panel(c) for c in self.categories)}
+<p id="none" class="empty" hidden>No tools match. <a href="https://github.com/{self.cfg['site']['repo']}/issues/new?template=suggest-tool.yml">Suggest one →</a></p>
 <script>
-const q=document.getElementById('q'),extra=[...document.querySelectorAll('.cats,.recent')],cards=[...document.querySelectorAll('.card')],groups=[...document.querySelectorAll('.group')],count=document.getElementById('count');
-q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();let n=0;cards.forEach(c=>{{const hit=!v||v.split(/\\s+/).every(w=>c.dataset.search.includes(w));c.hidden=!hit;if(hit)n++}});groups.forEach(g=>g.hidden=![...g.querySelectorAll('.card')].some(c=>!c.hidden));extra.forEach(x=>x.hidden=!!v);count.textContent=v?n+' matching tools':''}});
+(()=>{{const q=document.getElementById('q'),fc=document.getElementById('f-card'),fv=document.getElementById('f-verified'),
+rows=[...document.querySelectorAll('.row')],groups=[...document.querySelectorAll('.group')],count=document.getElementById('count'),
+none=document.getElementById('none'),hide=[...document.querySelectorAll('.two,.chips')];
+function run(){{const words=q.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);let n=0;
+rows.forEach(r=>{{const ok=words.every(w=>r.dataset.search.includes(w))&&(!fc.checked||r.dataset.card==='no')&&(!fv.checked||r.dataset.state==='verified');r.hidden=!ok;if(ok)n++}});
+groups.forEach(g=>{{const vis=[...g.querySelectorAll('.row')].filter(r=>!r.hidden).length;g.hidden=!vis;g.querySelector('.count').textContent=vis}});
+const active=words.length||fc.checked||fv.checked;hide.forEach(x=>x.hidden=active);count.textContent=active?n+' matching tools':'';none.hidden=n>0}}
+[q,fc,fv].forEach(x=>x.addEventListener('input',run));
+document.addEventListener('keydown',ev=>{{if(ev.key==='/'&&document.activeElement!==q){{ev.preventDefault();q.focus()}}}});}})();
 </script>"""
-        self.write("/", body, title=f"{self.cfg['site']['name']}: {s['tools']} free developer tools, verified daily",
+        self.write("/", body, hero=hero,
+                   title=f"{self.cfg['site']['name']}: {s['tools']} free developer tools, verified daily",
                    description=self.cfg["site"]["description"],
                    jsonld=[{"@context": "https://schema.org", "@type": "ItemList", "name": "Free developer tools",
                             "numberOfItems": s["tools"],
@@ -191,15 +264,14 @@ q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();let n=0;ca
         title = meta.get("title") or f"Best free {cat['name'].lower()} for developers ({month})"
         intro_md, _, rest_md = md.partition("## ")
         rest_md = ("## " + rest_md) if rest_md else ""
-        intro = self._content_html(intro_md) if intro_md.strip() else f"<p>{e(cat['description'])}</p>"
-        body = f"""
-<p class="crumbs"><a href="{self.href('/')}">Free Dev Tools</a> › {e(cat['name'])}</p>
-<h1>{cat.get('emoji', '')} {e(title)}</h1>
-<div class="prose">{intro}</div>
-<p class="muted">{len(cat['tools'])} tools · every free plan re-checked automatically · updated {e(short_date(meta.get('updated')) or short_date(self.stats['last_run']) or month)}</p>
-<div class="grid">{''.join(self.card(t) for t in cat['tools'])}</div>
-<div class="prose">{self._content_html(rest_md)}</div>"""
-        self.write(f"/category/{cat['slug']}/", body, title=f"{title} | Free Dev Tools",
+        lead = e(cat["description"])
+        intro = self._content_html(intro_md) if intro_md.strip() else ""
+        updated = short_date(meta.get("updated")) or short_date(self.stats["last_run"]) or month
+        hero = self.page_hero(e(title), lead, [("/", "Free Dev Tools"), ("/#tools", "Categories")],
+                              f'<p class="meta mono">{len(cat["tools"])} tools · free plans re-checked daily · updated {e(updated)}</p>')
+        body = ((f'<div class="prose panel pad">{intro}</div>' if intro else "") + self.panel(cat, link=False)
+                + (f'<div class="prose panel pad">{self._content_html(rest_md)}</div>' if rest_md.strip() else ""))
+        self.write(f"/category/{cat['slug']}/", body, hero=hero, title=f"{title} | Free Dev Tools",
                    description=meta.get("description") or cat["description"],
                    jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
                             "author": self.person(), "dateModified": str(meta.get("updated") or self.now.date()),
@@ -213,40 +285,44 @@ q.addEventListener('input',()=>{{const v=q.value.trim().toLowerCase();let n=0;ca
         state = tool_state(st)
         verified = st.get("verified")
         month = (parse_iso(verified) or self.now).strftime("%B %Y")
+        short = {"verified": "Yes", "review": "Possibly not anymore", "dead": "Unknown"}.get(state, "Yes")
         answer = {
             "verified": f"Yes. {tool['name']} has a free plan: {tool['free_tier']}",
             "review": f"Possibly not anymore. Our latest check could not find {tool['name']}'s free plan and it is under review. Last listed free plan: {tool['free_tier']}",
             "dead": f"Unknown. {tool['name']}'s website has been unreachable during recent checks. Last listed free plan: {tool['free_tier']}",
-        }.get(state, f"Yes, {tool['name']} lists a free plan: {tool['free_tier']} (automatic verification pending)")
+        }.get(state, f"Yes, {tool['name']} lists a free plan: {tool['free_tier']}")
+        detail = {
+            "verified": f"{tool['name']} has a free plan: {tool['free_tier']}",
+            "review": f"Our latest check could not find the free plan, so it is under review. Last listed: {tool['free_tier']}",
+            "dead": f"The website was unreachable in recent checks. Last listed free plan: {tool['free_tier']}",
+        }.get(state, f"{tool['name']} lists a free plan: {tool['free_tier']}")
         card = {True: "Yes, a credit card is required to sign up.", False: "No credit card is needed.",
                 None: "Not stated."}[tool.get("card_required")]
         history = [c for c in self.changes if c.get("slug") == tool["slug"]][::-1]
         alts = [t for t in cat["tools"] if t["slug"] != tool["slug"]][:6]
-        checked = st.get("checked")
         evidence = (st.get("flag") or {}).get("checks", [{}])[-1].get("evidence")
         rows = [("Free plan", e(tool["free_tier"])), ("Credit card", e(card)),
-                ("Status", self.badge(tool)),
-                ("Last checked", e(stamp(checked))),
+                ("Status", self.status_tag(tool, long=True)),
+                ("Last checked", f'<span class="mono">{e(stamp(st.get("checked")))}</span>'),
                 ("Category", f'<a href="{self.href("/category/" + cat["slug"] + "/")}">{e(cat["name"])}</a>'),
-                ("Website", f'<a href="{e(tool["url"])}" rel="nofollow noopener">{e(tool["url"])}</a>'),
-                ("Plans page", f'<a href="{e(tool["pricing_url"])}" rel="nofollow noopener">{e(tool["pricing_url"])}</a>')]
+                ("Website", f'<a href="{e(tool["url"])}" rel="nofollow noopener">{e(tool["url"].split("//")[1].rstrip("/"))}</a>'),
+                ("Plans page", f'<a href="{e(tool["pricing_url"])}" rel="nofollow noopener">{e(tool["pricing_url"].split("//")[1].rstrip("/"))}</a>')]
         if tool.get("tags"):
-            rows.append(("Tags", " ".join(f'<span class="pill">{e(t)}</span>' for t in tool["tags"])))
-        table = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in rows)
+            rows.append(("Tags", " ".join(f'<span class="tag">{e(t)}</span>' for t in tool["tags"])))
+        facts = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in rows)
         title = f"Is {tool['name']} free? Free plan limits ({month})"
+        hero = self.page_hero(f"Is {e(tool['name'])} free?", e(tool["description"]),
+                              [("/", "Free Dev Tools"), (f"/category/{cat['slug']}/", cat["name"])])
+        alt_cat = {**cat, "name": f"Free alternatives to {tool['name']}"}
         body = f"""
-<p class="crumbs"><a href="{self.href('/')}">Free Dev Tools</a> › <a href="{self.href('/category/' + cat['slug'] + '/')}">{e(cat['name'])}</a> › {e(tool['name'])}</p>
-<h1>Is {e(tool['name'])} free?</h1>
-<p class="lead">{e(tool['description'])}</p>
-<div class="answer {state}"><p>{e(answer)}</p>{f'<blockquote>{e(evidence)}</blockquote>' if evidence else ''}</div>
-<table class="facts">{table}</table>
-<h2>Change history</h2>
-{self.change_list(history) or '<p class="muted">No changes recorded since this tool was added.</p>'}
-<h2>Free alternatives to {e(tool['name'])}</h2>
-<div class="grid">{''.join(self.card(t) for t in alts)}</div>
-<p class="muted small">How we verify: a bot opens the plans page above, keeps the lines about plans and limits,
+<section class="answer {state}"><p class="verdict">{e(short)}.</p><p>{e(detail)}</p>{f'<blockquote>“{e(evidence)}”</blockquote>' if evidence else ''}</section>
+<section class="panel pad"><dl class="facts">{facts}</dl></section>
+<section class="panel pad"><div class="panel-head"><h2>Change history</h2></div>
+{self.change_list(history) or '<p class="empty">No changes recorded since this tool was added.</p>'}</section>
+{self.panel(alt_cat, alts, link=False) if alts else ''}
+<p class="note">How we verify: a bot opens the plans page above several times a day, keeps the lines about plans and limits,
 and checks them against this listing. AI answers only count when they quote the page word for word.
-<a href="{self.href('/about/')}">More about the method</a>.</p>"""
+<a href="{self.href('/about/')}">Read about the method →</a></p>"""
         faq = [{"@type": "Question", "name": f"Is {tool['name']} free?",
                 "acceptedAnswer": {"@type": "Answer", "text": answer}},
                {"@type": "Question", "name": f"Does {tool['name']} need a credit card for the free plan?",
@@ -259,71 +335,58 @@ and checks them against this listing. AI answers only count when they quote the 
                       {"@type": "ListItem", "position": 1, "name": "Free Dev Tools", "item": self.url + "/"},
                       {"@type": "ListItem", "position": 2, "name": cat["name"], "item": self.abs(f"/category/{cat['slug']}/")},
                       {"@type": "ListItem", "position": 3, "name": tool["name"], "item": self.abs(f"/tool/{tool['slug']}/")}]}]
-        self.write(f"/tool/{tool['slug']}/", body, title=f"{title} | Free Dev Tools",
+        self.write(f"/tool/{tool['slug']}/", body, hero=hero, title=f"{title} | Free Dev Tools",
                    description=f"{answer[:150]}. Verified automatically against {tool['name']}'s plans page.",
-                   jsonld=jsonld, lastmod=(verified or checked or "")[:10] or None)
-
-    def change_list(self, events: list[dict]) -> str:
-        items = []
-        for ev in events:
-            if ev["type"] not in EVENT_LABELS:
-                continue
-            detail = ""
-            if ev.get("new"):
-                detail = f'<span class="muted">Now: {e(ev["new"])}</span>'
-            elif ev.get("evidence"):
-                detail = f'<span class="muted">“{e(ev["evidence"])}”</span>'
-            items.append(f'<li><time>{e(ev["date"])}</time> <a href="{self.href("/tool/" + ev["slug"] + "/")}">'
-                         f'{e(ev["name"])}</a> <span class="ev {ev["type"]}">{EVENT_LABELS[ev["type"]]}</span> {detail}</li>')
-        return f'<ul class="changes">{"".join(items)}</ul>' if items else ""
+                   jsonld=jsonld, lastmod=(verified or st.get("checked") or "")[:10] or None)
 
     def changes_page(self) -> None:
-        body = (f"<h1>Changelog</h1><p class=lead>Every change the bot has detected, newest first. "
-                f"The raw log is <a href=\"https://github.com/{self.cfg['site']['repo']}/blob/main/data/changes.jsonl\">"
-                f"data/changes.jsonl</a>.</p>" +
-                (self.change_list(self.changes[::-1][:500]) or "<p class=muted>No changes recorded yet.</p>"))
-        self.write("/changes/", body, title="Free tier changelog: what changed in free developer plans",
+        repo = self.cfg["site"]["repo"]
+        hero = self.page_hero("Changelog", f'Every change the bot has detected, newest first. The raw log is '
+                                           f'<a href="https://github.com/{repo}/blob/main/data/changes.jsonl">data/changes.jsonl</a>.')
+        body = (f'<section class="panel pad">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. The bot logs every change here.</p>"}</section>')
+        self.write("/changes/", body, hero=hero, title="Free tier changelog: what changed in free developer plans",
                    description="A live log of free plan changes, removals and corrections for developer tools.")
 
     def graveyard_page(self) -> None:
-        names = {c["slug"]: c["name"] for c in self.categories}
         rows = []
         for g in self.graveyard:
             alts = ", ".join(e(a) for a in g.get("alternatives") or [])
-            src = f' <a href="{e(g["source"])}" rel="nofollow noopener">Source</a>' if g.get("source") else ""
-            rows.append(f'<article class="grave"><h2>🪦 {e(g["name"])}</h2><p class="muted">{e(short_date(g["date"]) or g["date"])}'
-                        f' · {e(names.get(g.get("category"), g.get("category", "")))}</p><p>{e(g["what_happened"])}{src}</p>'
-                        + (f"<p><strong>Use instead:</strong> {alts}</p>" if alts else "") + "</article>")
-        body = ("<h1>The Free Tier Graveyard</h1><p class=lead>Free plans that were removed, cut or shut down, "
-                "with dates and free alternatives. New entries are added automatically after two independent checks "
-                "on different days agree.</p>" + "".join(rows))
-        self.write("/graveyard/", body, title="The Free Tier Graveyard: free plans that were removed",
+            src = f'<a href="{e(g["source"])}" rel="nofollow noopener">Source ↗</a>' if g.get("source") else ""
+            rows.append(f'<article class="grave"><time class="mono">{e(short_date(g["date"]) or g["date"])}</time>'
+                        f'<div><h2>{e(g["name"])}</h2><p class="muted">{e(self.cat_names.get(g.get("category"), g.get("category", "")))}</p>'
+                        f'<p>{e(g["what_happened"])} {src}</p>'
+                        + (f'<p class="alts"><span class="mono">Use instead</span> {alts}</p>' if alts else "") + "</div></article>")
+        hero = self.page_hero("The Free Tier Graveyard", "Free plans that were removed, cut or shut down, with dates and free "
+                                                         "alternatives. New entries are added automatically after two independent "
+                                                         "checks on different days agree.")
+        self.write("/graveyard/", f'<section class="panel">{"".join(rows)}</section>', hero=hero,
+                   title="The Free Tier Graveyard: free plans that were removed",
                    description="Every developer free tier that was removed or shut down (Heroku, PlanetScale, GitHub Models and more), with dates and alternatives.")
 
     def blog(self) -> None:
-        items = "".join(f'<li><time>{e(p["date"])}</time> <a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a>'
-                        f'<br><span class="muted">{e(p["description"])}</span></li>' for p in self.posts)
-        self.write("/blog/", f"<h1>Blog</h1><p class=lead>Weekly reports on what changed in free developer plans.</p>"
-                             f"<ul class=posts>{items or '<li>No posts yet.</li>'}</ul>",
-                   title="Blog: weekly free developer tools reports", description="Weekly reports on free tier changes.")
+        items = "".join(f'<li><time class="mono">{e(p["date"])}</time><span><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a>'
+                        f'<small>{e(p["description"])}</small></span></li>' for p in self.posts)
+        hero = self.page_hero("Blog", "Weekly reports on what changed in free developer plans, written from the bot's data.")
+        self.write("/blog/", f'<section class="panel pad"><ul class="feed">{items or "<li class=empty>The first weekly report arrives after the bot has a full week of data.</li>"}</ul></section>',
+                   hero=hero, title="Blog: weekly free developer tools reports", description="Weekly reports on free tier changes.")
         for p in self.posts:
-            body = (f'<p class="crumbs"><a href="{self.href("/blog/")}">Blog</a></p><article class="prose"><h1>{e(p["title"])}</h1>'
-                    f'<p class="muted">{e(short_date(p["date"]))} · by <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a></p>'
-                    f'{self._content_html(p["body"])}</article>')
-            self.write(f"/blog/{p['slug']}/", body, title=f"{p['title']} | Free Dev Tools", description=p["description"],
+            hero = self.page_hero(e(p["title"]), f'{e(short_date(p["date"]))} · by <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>',
+                                  [("/blog/", "Blog")])
+            body = f'<article class="prose panel pad">{self._content_html(p["body"])}</article>'
+            self.write(f"/blog/{p['slug']}/", body, hero=hero, title=f"{p['title']} | Free Dev Tools", description=p["description"],
                        jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
                                 "datePublished": p["date"], "author": self.person(),
                                 "mainEntityOfPage": self.abs(f"/blog/{p['slug']}/")}], lastmod=p["date"])
 
     def about(self) -> None:
         a, site = self.author, self.cfg["site"]
-        links = " · ".join(f'<a href="{e(u)}" rel="me">{e(u.split("//")[1].split("/")[0])}</a>' for u in a.get("same_as", []))
-        body = f"""<article class="prose">
-<h1>About Free Dev Tools</h1>
-<p class="lead">{e(site['description'])}</p>
+        links = "".join(f'<a class="chip" href="{e(u)}" rel="me">{e(u.split("//")[1].split("/")[0].removeprefix("www."))}</a>'
+                        for u in a.get("same_as", []))
+        hero = self.page_hero("About Free Dev Tools", e(site["description"]))
+        body = f"""<article class="prose panel pad">
 <h2>Who maintains it</h2>
 <p><strong>{e(a['name'])}</strong>. {e(' '.join(a.get('bio', '').split()))}</p>
-<p>{links}</p>
+<div class="chips left">{links}</div>
 <h2>How the verification works</h2>
 <ol>
 <li>Every 6 hours a scheduled GitHub Actions run checks a quarter of the list, so every tool is visited at least once a day.</li>
@@ -334,13 +397,13 @@ and checks them against this listing. AI answers only count when they quote the 
 </ol>
 <h2>It costs $0 to run</h2>
 <p>The whole project runs on free tiers: GitHub Actions and GitHub Pages for running and hosting, plus free AI APIs
-(Groq, Google Gemini and OpenRouter free models) with a strict daily budget. If every AI provider is unavailable,
-the bot still checks links and writes reports from templates.</p>
+(Groq, Google Gemini, OpenRouter free models, Cloudflare Workers AI and Mistral) with a strict daily budget. If every AI
+provider is unavailable, the bot still checks links and writes reports from templates.</p>
 <h2>Use the data</h2>
 <p>The list is open data under CC BY 4.0, available as <a href="{self.href('/api/')}">JSON</a> and on
-<a href="https://github.com/{site['repo']}">GitHub</a>. Please credit "Free Dev Tools by {e(a['name'])}" with a link.</p>
+<a href="https://github.com/{site['repo']}">GitHub</a>. Please credit “Free Dev Tools by {e(a['name'])}” with a link.</p>
 </article>"""
-        self.write("/about/", body, title=f"About Free Dev Tools and {a['name']}",
+        self.write("/about/", body, hero=hero, title=f"About Free Dev Tools and {a['name']}",
                    description=f"Free Dev Tools is built and maintained by {a['name']}. How the daily verification works.",
                    jsonld=[{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": self.person()}])
 
@@ -360,20 +423,20 @@ the bot still checks links and writes reports from templates.</p>
         (api_dir / "tools.json").write_text(json.dumps({"meta": meta, "tools": tools}, ensure_ascii=False, indent=1))
         (api_dir / "changes.json").write_text(json.dumps({"meta": meta, "changes": self.changes[::-1][:1000]}, ensure_ascii=False))
         (api_dir / "graveyard.json").write_text(json.dumps({"meta": meta, "graveyard": self.graveyard}, ensure_ascii=False, indent=1))
-        (api_dir / "stats.json").write_text(json.dumps({"meta": meta, **self.stats,
-                                                        "graveyard": len(self.graveyard),
-                                                        "changes_7d": sum(1 for c in self.changes if (parse_iso(c.get("time")) and (self.now - parse_iso(c["time"])).days < 7))},
-                                                       indent=1))
-        body = f"""<article class="prose"><h1>JSON API</h1>
-<p class="lead">Free, no key, CORS-friendly static JSON, refreshed every 6 hours. License: CC BY 4.0.</p>
-<ul>
-<li><a href="{self.href('/api/tools.json')}"><code>/api/tools.json</code></a>: every tool with its free plan and verification status</li>
-<li><a href="{self.href('/api/changes.json')}"><code>/api/changes.json</code></a>: the latest 1,000 detected changes</li>
-<li><a href="{self.href('/api/graveyard.json')}"><code>/api/graveyard.json</code></a>: removed free tiers</li>
-<li><a href="{self.href('/api/stats.json')}"><code>/api/stats.json</code></a>: summary numbers</li>
+        week = [c for c in self.changes if parse_iso(c.get("time")) and (self.now - parse_iso(c["time"])).days < 7]
+        (api_dir / "stats.json").write_text(json.dumps({"meta": meta, **self.stats, "graveyard": len(self.graveyard),
+                                                        "changes_7d": len(week)}, indent=1))
+        hero = self.page_hero("JSON API", "Free, no key, static JSON refreshed every 6 hours. License: CC BY 4.0.")
+        body = f"""<section class="panel pad prose">
+<ul class="endpoints">
+<li><a href="{self.href('/api/tools.json')}"><code>/api/tools.json</code></a> Every tool with its free plan and verification status</li>
+<li><a href="{self.href('/api/changes.json')}"><code>/api/changes.json</code></a> The latest 1,000 detected changes</li>
+<li><a href="{self.href('/api/graveyard.json')}"><code>/api/graveyard.json</code></a> Removed free tiers</li>
+<li><a href="{self.href('/api/stats.json')}"><code>/api/stats.json</code></a> Summary numbers</li>
 </ul>
-<p>Example: <code>curl {self.abs('/api/stats.json')}</code></p></article>"""
-        self.write("/api/", body, title="Free Dev Tools JSON API", description="Free JSON API with every free developer tool and its verification status.")
+<pre><code>curl {self.abs('/api/stats.json')}</code></pre></section>"""
+        self.write("/api/", body, hero=hero, title="Free Dev Tools JSON API",
+                   description="Free JSON API with every free developer tool and its verification status.")
 
     def feed(self) -> None:
         items = []
@@ -408,8 +471,9 @@ the bot still checks links and writes reports from templates.</p>
         if key:
             (OUT / f"{key}.txt").write_text(key)
         (OUT / ".nojekyll").write_text("")
-        self.write("/404.html", f'<h1>Page not found</h1><p>Try the <a href="{self.href("/")}">full list of free tools</a>.</p>',
-                   title="Not found | Free Dev Tools", description="Page not found.", noindex=True)
+        self.write("/404.html", f'<section class="panel pad"><p>Try the <a href="{self.href("/")}">full list of free tools</a>.</p></section>',
+                   hero=self.page_hero("Page not found"), title="Not found | Free Dev Tools", description="Page not found.",
+                   noindex=True)
 
     def build(self) -> int:
         if OUT.exists():

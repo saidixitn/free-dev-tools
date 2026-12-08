@@ -27,7 +27,7 @@ tools:
   url: "https://circleci.com"
   pricing_url: "https://circleci.com/pricing/"
   description: Cloud CI/CD platform with Docker, Linux, macOS and Windows executors.
-  free_tier: 30,000 free credits/month
+  free_tier: Free plan with a monthly allowance of credits (several thousand build minutes on small Linux machines).
   card_required: false
   tags:
   - docker

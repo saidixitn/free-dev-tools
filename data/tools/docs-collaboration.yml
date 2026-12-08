@@ -82,7 +82,7 @@ tools:
   url: "https://slack.com"
   pricing_url: "https://slack.com/pricing"
   description: Team messaging with channels, huddles and integrations.
-  free_tier: Free plan with unlimited message history and unlimited app integrations (free forever).
+  free_tier: Free plan with 90 days of message history and up to 10 app integrations.
   card_required: false
   tags:
   - chat
