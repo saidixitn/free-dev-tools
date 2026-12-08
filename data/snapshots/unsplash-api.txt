@@ -1,4 +1,4 @@
-# Unsplash API | https://unsplash.com/documentation#rate-limiting | checked 2026-12-08T15:56:16Z
+# Unsplash API | https://unsplash.com/documentation#rate-limiting | checked 2026-12-08T16:33:26Z
 Guidelines & Crediting
 Rate limiting
 Follow the instructions to register as a developer and then setup your application(s). When you’re ready, you can apply for a higher rate limit, provided your application follows the guidelines.

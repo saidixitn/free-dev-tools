@@ -1,4 +1,4 @@
-# Jira | https://www.atlassian.com/software/jira/pricing | checked 2026-12-08T15:56:16Z
+# Jira | https://www.atlassian.com/software/jira/pricing | checked 2026-12-08T16:33:26Z
 Get it free
 Usage-based billing starts . To prepare, review your included allowance, current usage, and forecast in Atlassian Administration.
 Monthly

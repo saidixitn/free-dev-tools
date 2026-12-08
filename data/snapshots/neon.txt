@@ -1,4 +1,4 @@
-# Neon | https://neon.com/pricing | checked 2026-12-08T15:56:16Z
+# Neon | https://neon.com/pricing | checked 2026-12-08T16:33:26Z
 Build your first software factory on Neon: here's a template
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation

@@ -66,7 +66,7 @@ tools:
   url: "https://azure.microsoft.com/products/functions"
   pricing_url: "https://azure.microsoft.com/pricing/details/functions/"
   description: Microsoft's event-driven serverless compute platform.
-  free_tier: "Consumption plan grant: 1 million executions and 400,000 GB-s per month."
+  free_tier: 250,000 executions and 100,000 GB-s per month
   card_required: true
   tags:
   - azure

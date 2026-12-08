@@ -1,4 +1,4 @@
-# is-a.dev | https://github.com/is-a-dev/register | checked 2026-12-08T15:56:16Z
+# is-a.dev | https://github.com/is-a-dev/register | checked 2026-12-08T16:33:26Z
 CopilotAI coding agent for tasks, projects, and automated work
 Build & Ship
 Build

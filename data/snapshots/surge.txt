@@ -1,4 +1,4 @@
-# Surge | https://surge.sh/pricing | checked 2026-12-08T15:56:16Z
+# Surge | https://surge.sh/pricing | checked 2026-12-08T16:33:26Z
 Free to publish. One plan if you need more.
 Plans are per account, not per project. Custom domains and certificates are free on every plan, and the bill is always the plan price.
 Free

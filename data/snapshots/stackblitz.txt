@@ -1,4 +1,4 @@
-# StackBlitz | https://stackblitz.com/pricing | checked 2026-12-08T15:56:16Z
+# StackBlitz | https://stackblitz.com/pricing | checked 2026-12-08T16:33:26Z
 Start with a free account to speed up your workflow on public projects or boost your entire team with instantly-opening production environments.
 Unlimited public projects
 Up to 1MB of file uploads per project
