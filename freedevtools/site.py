@@ -515,13 +515,10 @@ class Site:
         if crumbs:
             parts = [f'<a href="{self.href(p)}">{e(n)}</a>' for p, n in crumbs]
             trail = f'<p class="crumbs">{" <span>/</span> ".join(parts)}</p>'
-        copy_html = (f'{trail}<div class="title-row">{icon_html}<h1 class="h1 sm"><span class="line"><span>{title}</span></span></h1></div>'
-                     + (f'<p class="lede">{lead}</p>' if lead else "") + extra)
-        if art:
-            inner = f'<div class="stage-split"><div class="stage-copy">{copy_html}</div><div class="hero-art ticks">{art}</div></div>'
-        else:
-            inner = copy_html
-        return f'<section class="hero-wrap wrap"><div class="stage-sm ticks">{inner}</div></section>'
+        copy_html = (f'{trail}<div class="title-row">{icon_html}<h1 class="pg-title" data-split>{title}</h1></div>'
+                     + (f'<p class="pg-lede">{lead}</p>' if lead else "") + extra)
+        return (f'<section class="pg-hero"><div class="pg-hero-in"><div class="grad" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
+                f'<div class="pg-copy">{copy_html}</div></div></section>')
 
     def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool, hero: str) -> str:
         site, a = self.cfg["site"], self.author
@@ -763,10 +760,9 @@ class Site:
         for k, label in kinds:
             group = [r for r in items if r["kind"] == k]
             if group:
-                rows = "".join(self._writing_row(r, _read_diagram(r)) for r in group)
-                secs.append(f'<section class="reads-sec rv"><div class="sec-bar"><div><p class="eyebrow">Index // {e(k)}</p>'
-                            f'<h2 class="h3">{e(label)}</h2></div><span class="mono muted">{len(group)}</span></div>'
-                            f'<div class="writing-list">{rows}</div></section>')
+                rows = "".join(self.ow_card(r, "#f0f0ee") for r in group)
+                secs.append(f'<section class="reads-sec"><div class="ow-sec-head"><h2 class="ow-serif" data-fill>{e(label)}<sup>({len(group):02d})</sup></h2></div>'
+                            f'<div class="ow-cards">{rows}</div></section>')
         hero = self.page_hero("Reads &amp; Field Index",
                               "Comparisons, category guides, and technical breakdowns of developer free plans.",
                               [("/", "Index")], art=READS_ART)
@@ -895,7 +891,7 @@ class Site:
         presets_json = json.dumps(presets_data, ensure_ascii=False).replace("</", "<\\/")
 
         pastel = ["#e3b89a", "#a9bfd4", "#b9cfae", "#cbb8df", "#e6cc92", "#a8cccc", "#e0aeae", "#c9c9c1"]
-        sel = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:8]
+        sel = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:12]
 
         def tags(t):
             st_ = tool_state(self.st(t))
@@ -913,10 +909,10 @@ class Site:
                 out.append("Verified")
             return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
 
-        feat = sel[:5]
+        feat = sel
         work = "".join(
-            f'<a class="ow-work{" wide" if i == 2 else ""}" href="{self.href("/tool/" + t["slug"] + "/")}">'
-            f'<div class="ow-media{" dark" if i in (1, 2) else ""}"><div class="ow-media-in" data-zoom-in>'
+            f'<a class="ow-work" href="{self.href("/tool/" + t["slug"] + "/")}">'
+            f'<div class="ow-media{" dark" if (i + i // 4) % 2 else ""}"><div class="ow-media-in" data-zoom-in>'
             f'<span class="arches" aria-hidden="true">{"<i></i>" * 7}</span>'
             f'<span class="ow-logo">{self.brand(t)}</span>'
             f'<p class="ow-media-cap">{e(t["free_tier"])}</p></div></div>'
@@ -940,10 +936,13 @@ class Site:
         hero = f"""
 <div class="ow-intro" aria-hidden="true">{intro_cards}</div>
 <section class="ow-hero"><div class="ow-hero-media" data-hero-zoom>
-<div class="tunnel" aria-hidden="true">{"".join(f'<i style="--k:{k}"></i>' for k in range(12))}</div>
-<div class="ring" aria-hidden="true"><span>$0</span></div>
-<h1 class="ow-hero-title" data-split>Every free developer plan<br>worth knowing, checked daily.</h1>
-<div class="ow-hero-foot"><span><i class="live-dot"></i>{s['tools']} tools, re-checked {self.checks_per_day}× a day</span><button type="button" data-cmdk>Search the list <kbd>⌘K</kbd></button></div>
+<div class="grad" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="ow-hero-copy">
+<p class="ow-hero-kicker"><i class="live-dot"></i>{s['tools']} tools · re-checked {self.checks_per_day}× a day</p>
+<h1 class="ow-hero-title" data-split>Build for $0.<br>Every free plan, checked daily.</h1>
+<p class="ow-hero-sub">Hosting, databases, auth, email and AI APIs. We read each tool's official pricing page, so you know what's really free before you sign up.</p>
+<div class="ow-hero-act"><button type="button" class="hb hb-1" data-cmdk>Search {s['tools']} tools <kbd>⌘K</kbd></button><a class="hb hb-2" href="#categories">Browse categories</a></div>
+</div>
 </div></section>"""
 
         body = f"""
@@ -977,7 +976,7 @@ class Site:
 {''.join(f'<a href="#{c["slug"]}"><span><i class="dot"></i>{i + 1:02d} {e(c["name"])}</span><span class="mono">{len(c["tools"])}</span></a>' for i, c in enumerate(self.categories))}
 </nav></aside>
 <div class="dir-main">
-<div class="dir-head rv"><p class="eyebrow">The Directory</p><h2 class="h2">All {s['tools']} verified free tools.</h2></div>
+<div class="dir-head ow-sec-head"><h2 class="ow-serif" data-fill>All tools<sup>({s['tools']})</sup></h2><span class="dir-sub">Filter by category, card requirement or keyword</span></div>
 <nav class="cat-pills" aria-label="Jump to category">{cat_pills}</nav>
 <section class="stack-box is-collapsed ticks rv" id="stack-builder" aria-label="$0 Stack Builder">
 <div class="stack-bar">
@@ -1298,13 +1297,10 @@ class Site:
             group = "weekly" if pk in ("weekly", "report") else "deep-dive" if pk == "deep-dive" else "guides"
             mins = self.read_time(p["body"])
             tags_html = "".join(f'<span class="tag">{e(t)}</span>' for t in (p.get("tags") or [])[:4])
-            rows.append(self._writing_row(
+            rows.append(self.ow_card(
                 {"kind": label, "title": p["title"], "dek": p["description"] or _two_sentences(p["body"]),
-                 "url": f"/blog/{p['slug']}/", "date": p["date"], "mins": mins},
-                _post_diagram(p),
-                extra_attrs=f' data-blog-kind="{group}"',
-                tags_html=tags_html,
-            ))
+                 "url": f"/blog/{p['slug']}/", "date": p["date"], "mins": mins, "post": True},
+                "#f0f0ee").replace('<a class="ow-card', f'<a data-blog-kind="{group}" class="ow-card', 1))
         tabs = ('<div class="blog-tabs" role="group" aria-label="Filter writing">'
                 '<button type="button" class="f-chip on" data-blog-filter="all" aria-pressed="true">All</button>'
                 '<button type="button" class="f-chip" data-blog-filter="guides" aria-pressed="false">Guides</button>'
@@ -1314,7 +1310,7 @@ class Site:
         hero = self.page_hero("Writing",
                               "Technical benchmarks, $0 stack architectures, database quota audits, and weekly change reports.",
                               [("/", "Index")], art=BLOG_ART)
-        content = (tabs + f'<div class="writing-list">{"".join(rows)}</div>'
+        content = (tabs + f'<div class="ow-cards">{"".join(rows)}</div>'
                    if rows else '<section class="panel pad"><p class="empty">The first guides and weekly reports are on their way.</p></section>')
         self.write("/blog/", content, hero=hero,
                    title="Writing: free developer stacks, limits & weekly reports",
