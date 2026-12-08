@@ -1,6 +1,6 @@
 import unittest
 
-from freedevtools import ai, extract, fetch, markdown, submit, watch
+from freedevtools import ai, content, extract, fetch, markdown, submit, watch
 from freedevtools.catalog import load_catalog, slugify, validate
 
 
@@ -91,6 +91,20 @@ class CatalogTests(unittest.TestCase):
     def test_slugify(self):
         self.assertEqual(slugify("draw.io (diagrams.net)"), "draw-io-diagrams-net")
         self.assertEqual(slugify("Docs & Wiki+"), "docs-and-wiki-plus")
+
+
+class CompareTests(unittest.TestCase):
+    def test_grounded_accepts_only_numbers_from_the_facts(self):
+        facts = "500 MB database size\n50,000 monthly active users\nPaused after 1 week"
+        self.assertTrue(content.grounded("500 MB and 50000 users, paused after 1 week.", facts))
+        self.assertFalse(content.grounded("1 GB database and 50,000 users.", facts))
+        self.assertTrue(content.grounded("No numbers at all, unlike Auth0's plan.", facts))
+        self.assertTrue(content.grounded("5 GB\u2011hours of compute.", "Compute 5 GB-hours"))
+
+    def test_candidates_spread_across_categories(self):
+        cats = [{"slug": s, "tools": [{"slug": f"{s}-{i}"} for i in range(3)]} for s in ("a", "b")]
+        pairs = content.compare_candidates(cats, {"tools": {}})
+        self.assertEqual([p[0]["slug"] for p in pairs[:2]], ["a", "b"])  # one per category before repeating
 
 
 class MarkdownTests(unittest.TestCase):

@@ -94,7 +94,8 @@ From now on it runs by itself:
 
 | What | When |
 |---|---|
-| Link and free-plan checks | 4× a day (00:23, 06:23, 12:23, 18:23 UTC) |
+| Link and free-plan checks | every hour at :23 UTC; each tool is re-read every 4 hours |
+| "X vs Y" free plan comparisons | up to 8 per day, one per run (needs an AI key) |
 | Category guides | up to 1 per day (needs an AI key) |
 | Weekly report | every Monday, after the first week |
 | Tool suggestions from visitors | reviewed by the bot within minutes |

@@ -1,10 +1,11 @@
 name: Update
 
-# Runs 4 times a day. Each run verifies a quarter of the list, so every tool is checked daily.
+# Runs every hour. Each run verifies a quarter of the list, so every tool is re-read every 4 hours.
+# Public repositories get free Actions minutes, so hourly runs cost nothing.
 # Minute 23 avoids the top of the hour, when GitHub delays scheduled runs the most.
 on:
   schedule:
-    - cron: "23 0,6,12,18 * * *"
+    - cron: "23 * * * *"
   workflow_dispatch:
     inputs:
       shard:

@@ -20,18 +20,23 @@ author:
     - https://x.com/SaiDixitNaidu
     - https://saidixit.vercel.app/
 seo:
-  google_site_verification: ""
+  google_site_verification: ""   # Search Console "HTML tag" method: paste only the content="..." value
+  google_verification_file: ""   # or the "HTML file" method: paste the file name, e.g. google1234abcd.html
   indexnow_key: 0dd2eb1d940a79c9aea06368a12afb7c
 commit:
   name: Sai Dixit Naidu
   email: 227378374+saidixitn@users.noreply.github.com
 ai:
   max_calls_per_run: 40
-  max_calls_per_day: 150
+  max_calls_per_day: 300
 checks:
   shards: 4
+  every_hours: 1      # a scheduled run every hour (cron in .github/workflows/update.yml)
+  cron_minute: 23
   reaudit_days: 30
   stale_hours: 30
+content:
+  compares_per_day: 8   # "X vs Y" free plan comparisons; at most one per hourly run, only when AI is available
 submissions:
   auto_merge: true
 category_order: [static-hosting, app-hosting, databases, auth, ai-apis, ai-infra, email, storage-cdn,
