@@ -124,7 +124,7 @@ def load_dotenv() -> None:
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:
             continue
-        key, value = line.split("=", 1)
+        key, value = line.removeprefix("export ").split("=", 1)
         value = value.strip().strip('"').strip("'")
         if value and key.strip() not in os.environ:
             os.environ[key.strip()] = value
