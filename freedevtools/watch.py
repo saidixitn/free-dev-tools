@@ -318,6 +318,7 @@ class Run:
         if not grounded:
             st["audit"]["verdict"] = "unclear"
             return
+        st["audit"]["evidence"] = evidence[:240]  # the exact line from the plans page, shown on the tool page
 
         if kind == "matches" and confidence >= MATCH_CONF:
             self._mark_verified(tool, st, provider)
