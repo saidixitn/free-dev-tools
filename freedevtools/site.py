@@ -1324,29 +1324,32 @@ class Site:
         lead = e(cat["description"])
         intro = self._content_html(intro_md) if intro_md.strip() else ""
         updated = _short(meta.get("updated")) or _short(self.stats["last_run"]) or month
-        hero = self.page_hero(e(title), lead, [("/", "Index"), ("/tools/", "Directory")],
-                              f'<p class="meta mono">{len(cat["tools"])} tools · free plans re-checked daily · updated {e(updated)}</p>',
-                              icon_html=self.cat_tile(cat["slug"], "lg"), tone=self.cat_tone(cat["slug"]), seed=cat["slug"],
-                              art=self.float_stack([self.tool_float(t) for t in cat["tools"][:3]]))
         tools = cat["tools"]
         no_card = sum(1 for t in tools if t.get("card_required") is False)
         verified_n = sum(1 for t in tools if tool_state(self.st(t)) == "verified")
-        cards = "".join(self.cat_card(t, i) for i, t in enumerate(tools))
-        glance = (f'<aside class="cat-glance rv"><p class="cg-h">At a glance</p><dl>'
-                  f'<div><dt>Tools</dt><dd data-count="{len(tools)}">{len(tools)}</dd></div>'
-                  f'<div><dt>No card needed</dt><dd data-count="{no_card}">{no_card}</dd></div>'
-                  f'<div><dt>Quoted and verified</dt><dd data-count="{verified_n}">{verified_n}</dd></div>'
-                  f'<div><dt>Guide updated</dt><dd class="cg-date">{e(updated)}</dd></div></dl>'
-                  f'<a class="cta-btn block" href="#cat-tools">Browse {len(tools)} tools ↓</a></aside>')
-        guide_html, toc_html = self._with_toc(self._content_html(rest_md)) if rest_md.strip() else ("", "")
-        body = (f'<div class="wrap page cat-page">'
-                f'<section class="cat-intro">' + (f'<div class="prose cat-lead rv">{intro}</div>' if intro else '<div></div>') + glance + '</section>'
-                f'<section class="cat-tools" id="cat-tools"><div class="group-head"><h2>All {len(tools)} {e(cat["name"].lower())}</h2>'
-                f'<span class="count">ranked by how much the free plan gives you</span></div>'
-                f'<div class="cc-grid">{cards}</div></section>'
-                + (f'<section class="cat-guide"><div class="group-head"><h2>Guide</h2><span class="count">how to choose</span></div>'
-                   f'<div class="article-shell{" has-toc" if toc_html else ""}">{toc_html}<article class="prose rv">{guide_html}</article></div></section>'
-                   if guide_html else "")
+        guide_html, pill = self.reading(self._content_html(rest_md)) if rest_md.strip() else ("", "")
+        acts = (f'<a class="ta-btn is-main" href="#cat-tools">Browse the list {icon("arrow", 13)}</a>'
+                + (f'<a class="ta-btn" href="#guide">Read the guide</a>' if guide_html else ""))
+        top = tools[0]
+        top_line = re.split(r"(?<=[.;])\s", top["free_tier"])[0].rstrip(".;")
+        answer_band = (f'<div class="ta"><div class="ta-l"><p class="ta-v">{len(tools)} free plans</p>'
+                       f'<p class="ta-plan">{e(cat["name"])}, ranked by how much you get for $0. '
+                       f'{no_card} need no credit card, {verified_n} are quoted word for word.</p>'
+                       f'<div class="ta-acts">{acts}</div></div>'
+                       f'<a class="ta-r ta-top" href="{self.href("/tool/" + top["slug"] + "/")}"><span class="mono ta-top-k">Top pick</span>'
+                       f'<span class="ta-top-n">{self.logo(top, "sm")}<b>{e(top["name"])}</b></span>'
+                       f'<span class="ta-top-p">{e(top_line)}</span><span class="ta-top-go">Read the free plan {icon("arrow", 13)}</span></a></div>')
+        hero = self.ed_hero([("/", "Index"), ("/tools/", "Directory")],
+                            ["Category", f"{len(tools)} tools", f"Updated {updated}"],
+                            title, cat["description"], self.cat_tile(cat["slug"], "lg"),
+                            self.ed_band(self.cat_tone(cat["slug"]), [], "", "", answer_band))
+        body = (f'<div class="wrap page tool-page cat-v3">'
+                + (f'<div class="ts-col"><div class="prose cat-lead rv">{intro}</div></div>' if intro else "")
+                + f'<section class="dir dir-v3 cat-list" id="cat-tools">'
+                + self.grid(cat, heading=f"All {len(tools)} {cat['name']}, ranked", link=False)
+                + '</section>'
+                + (f'<section class="cat-guide" id="guide"><p class="cg-head mono">The guide · how to choose</p>'
+                   f'<article class="prose post-body">{guide_html}</article>{pill}</section>' if guide_html else "")
                 + "</div>")
         self.write(f"/category/{cat['slug']}/", body, hero=hero, bare=True, title=f"{title} | Free Dev Tools",
                    description=meta.get("description") or cat["description"],

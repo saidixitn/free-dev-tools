@@ -1749,3 +1749,32 @@ a.gv-alt:hover{border-color:var(--signal);transform:translateY(-2px)}
   .dz-brands.is-in .dz-brands-acts{opacity:1;transform:none;transition-delay:.74s}
   .dz-track-media{transition:opacity .35s}
 }
+
+/* ===== Category v3: same band and rows as the directory and tool pages ======================== */
+.cat-v3 .ts-col{gap:0}
+.cat-v3 .cat-lead{max-width:720px;margin:0 auto;font-size:20px;line-height:1.75;color:var(--ink-2)}
+.cat-v3 .cat-lead p:first-child{font-size:clamp(22px,2.2vw,26px);line-height:1.55;color:var(--ink);letter-spacing:-.015em}
+.cat-v3 .cat-list{padding-top:0;margin:0 auto;width:100%}
+.cat-v3 .cat-list .group{margin-top:0}
+.cat-v3 .cat-list .group-head .count{display:none}
+.cat-v3 .cat-list .card{counter-increment:rank}
+.cat-v3 .cat-list .cards{counter-reset:rank}
+.cat-v3 .cat-list .c-link{grid-template-columns:28px minmax(200px,260px) minmax(0,1fr)}
+.cat-v3 .cat-list .c-link::before{content:counter(rank,decimal-leading-zero);font:400 12px var(--mono);color:var(--muted)}
+.cat-v3 .cat-guide{max-width:880px;width:100%;margin:0 auto;padding-top:40px;border-top:1px solid var(--line)}
+.cg-head{text-align:center;margin:56px 0 8px}
+.cg-head span{font-size:12px;color:var(--muted)}
+.cg-head h2{margin:12px auto 0;max-width:16ch;font:500 clamp(36px,4.4vw,56px)/1.05 var(--sans);letter-spacing:-.045em;text-wrap:balance}
+.cat-v3 .cat-guide .post-body{max-width:680px;margin:0 auto}
+@media (max-width:900px){.cat-v3 .cat-list .c-link{grid-template-columns:1fr}.cat-v3 .cat-list .c-link::before{display:none}}
+.cat-v3 .ta-v{font-size:clamp(56px,7vw,104px)}
+.ta-top{display:grid;gap:12px;color:#fff;text-decoration:none;transition:background-color .2s,transform .35s var(--ease)}
+.ta-top:hover{background:rgba(255,255,255,.14);transform:translateY(-3px)}
+.ta-top-k{font-size:11.5px;color:rgba(255,255,255,.6)}
+.ta-top-n{display:flex;align-items:center;gap:10px;font-size:20px;letter-spacing:-.02em}
+.ta-top-p{font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.8)}
+.ta-top-go{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;margin-top:4px}
+.cat-v3 .cg-head{text-align:center;margin:0 0 -40px;font-size:12px;color:var(--muted)}
+.tool-page>*,.cat-v3>*{min-width:0;max-width:100%}
+.cat-v3 .post-body table{display:block;overflow-x:auto}
+.cat-v3 .post-body{min-width:0}
