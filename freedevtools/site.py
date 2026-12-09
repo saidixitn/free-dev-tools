@@ -1260,43 +1260,28 @@ class Site:
             f'<a class="dir-tile" href="#tools" data-cat-pick="{e(c["slug"])}">{self.cat_tile(c["slug"])}'
             f'<span><b>{e(c["name"])}</b><small class="mono">{len(c["tools"])} tools</small></span></a>'
             for c in self.categories)
+        finder = (f'<div class="df">'
+                  f'<label class="df-search">{icon("search", 20, 2)}<input id="q" type="search" placeholder="Search {s["tools"]} free plans: postgres, 10 GB, llm…" aria-label="Search tools" autocomplete="off"></label>'
+                  f'<div class="df-opts" role="group" aria-label="Filters">'
+                  f'<label class="df-tog"><input type="checkbox" id="f-card"><span>No credit card</span></label>'
+                  f'<label class="df-tog"><input type="checkbox" id="f-verified"><span>Quoted and verified</span></label>'
+                  f'<label class="df-sort"><select id="sort-tools" aria-label="Sort tools"><option value="recommended">Recommended</option>'
+                  f'<option value="name">Name A–Z</option><option value="verified">Verified first</option></select></label></div></div>')
         hero = self.ed_hero([("/", "Index")], ["Directory", f"{s['tools']} tools", f"Checked {_short(s['last_run'])}"],
                             "Every free developer plan, in one list",
-                            f"Search {s['tools']} free plans by limit, filter out the ones that need a card, and put together a $0 stack.",
+                            f"{s['tools']} free plans across {len(self.categories)} categories, each linked to its official pricing page.",
                             f'<span class="mono">{s["no_card"]} need no card · {s["verified"]} quoted</span>',
-                            self.ed_band(TONES["cobalt"], [], "", "",
-                                         f'<p class="ph-band-label mono">Jump to a category · {len(self.categories)}</p><div class="dir-tiles">{tiles}</div>'))
-        body = f"""<section id="tools" class="dir dir-page wrap">
-<div class="dir-head">
-<div><h2 class="dz-sec-h">Browse all {s['tools']}</h2></div>
-<span class="dir-scope mono" id="scope-label">Viewing <b>{e(first_cat_name)}</b> · <button type="button" class="textlink" data-cat-select="all">Show all {s['tools']}</button></span>
-</div>
-
-
-
-<div class="dz-dir-layout">
-<div class="dz-dir-content">
-<div class="toolbar"><label class="search">{icon("search", 15)}<input id="q" type="search" placeholder="Search {s['tools']} tools: postgres, 10 GB, llm, no card…" aria-label="Filter tools" autocomplete="off"></label>
-<div class="filters" role="group" aria-label="Filters"><label class="toggle"><input type="checkbox" id="f-card"><span>No credit card</span></label><label class="toggle"><input type="checkbox" id="f-verified"><span>Verified</span></label>
-<label class="sort-wrap"><select id="sort-tools" class="sort-select" aria-label="Sort tools"><option value="recommended">Recommended</option><option value="name">Name A–Z</option><option value="verified">Verified first</option></select></label></div></div>
-<div class="chip-bar" role="group" aria-label="Quick topic filters">
-<button type="button" class="f-chip on" data-topic="all" aria-pressed="true">All</button>
-<button type="button" class="f-chip" data-topic="oss" aria-pressed="false">Open source</button>
-<button type="button" class="f-chip" data-topic="ai" aria-pressed="false">AI &amp; LLMs</button>
-<button type="button" class="f-chip" data-topic="hosting" aria-pressed="false">Hosting</button>
-<button type="button" class="f-chip" data-topic="databases" aria-pressed="false">Databases</button>
-<button type="button" class="f-chip" data-topic="auth-email" aria-pressed="false">Auth &amp; Email</button>
-<button type="button" class="f-chip" data-topic="ops" aria-pressed="false">Monitoring &amp; CI</button>
-<button type="button" class="f-clear mono" id="clear-filters" hidden>Clear ×</button>
+                            self.ed_band(TONES["cobalt"], [], "", "", finder))
+        body = f"""<section id="tools" class="dir dir-page dir-v3 wrap">
+<nav class="cat-pills" data-dv aria-label="Browse by category">{cat_pills_btns}</nav>
+<div class="dv-bar">
+<span class="dir-scope" id="scope-label">Viewing <b>{e(first_cat_name)}</b> · <button type="button" class="textlink" data-cat-select="all">Show all {s['tools']}</button></span>
+<button type="button" class="f-clear mono" id="clear-filters" hidden>Clear filters ×</button>
 <span id="count" class="count-line mono" aria-live="polite">{s['tools']} tools</span>
 </div>
+<div class="dv-list">
 {''.join(self.grid(c) for c in self.categories)}
-<p id="none" class="empty" hidden>No tools match the current filters. <button type="button" class="textlink" id="none-reset">Clear filters</button></p>
-</div>
-<aside class="dz-cats-rail">
-<p class="dz-cats-label">Categories</p>
-<nav class="cat-pills" aria-label="Browse by category">{cat_pills_btns}</nav>
-</aside>
+<p id="none" class="empty" hidden>No tools match. <button type="button" class="textlink" id="none-reset">Clear filters</button></p>
 </div>
 <section class="stack-box is-collapsed stack-dock" id="stack-builder" aria-label="$0 Stack Builder">
 <div class="stack-bar">

@@ -232,6 +232,7 @@
         ? `${stack.length} tool${stack.length === 1 ? '' : 's'} · $0/mo`
         : '0 tools · $0/mo';
     }
+    stackBox?.classList.toggle('has-items', stack.length > 0);
     if (!stackBox || !slotsEl || !sumEl) return;
     if (!stack.length) {
       slotsEl.innerHTML = '<span class="stack-empty muted">Pick a preset above or click <b>+ Stack</b> on any tool below to assemble a $0 stack.</span>';
