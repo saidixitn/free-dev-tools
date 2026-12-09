@@ -5,6 +5,7 @@ import hashlib
 import html
 import json
 import re
+import zlib
 import shutil
 from datetime import date, datetime
 from email.utils import format_datetime
@@ -144,6 +145,32 @@ STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreach
               "link_ok": "Link checked", "pending": "Queued"}
 
 PALETTE = ["blue", "violet", "teal", "amber", "pink", "orange", "sky", "green"]
+
+# Header band palettes: three glow colours + base. Each page picks one so no two sections look alike.
+TONES = {
+    "cobalt":  ("#3B5BDB", "#10B981", "#F97316", "#0E1016"),
+    "ember":   ("#B91C1C", "#F97316", "#7C2D12", "#140A09"),
+    "amber":   ("#D97706", "#FBBF24", "#3B5BDB", "#14100A"),
+    "violet":  ("#7C3AED", "#3B82F6", "#EC4899", "#0F0B18"),
+    "emerald": ("#059669", "#14B8A6", "#84CC16", "#08130F"),
+    "sky":     ("#0EA5E9", "#6366F1", "#22D3EE", "#0A1118"),
+    "rose":    ("#E11D48", "#A855F7", "#F59E0B", "#150A10"),
+    "teal":    ("#0D9488", "#2563EB", "#F472B6", "#081214"),
+}
+TONE_ORDER = list(TONES)
+
+
+def _hue_hex(seed: str, s: float = .72, l: float = .52) -> str:
+    import colorsys
+    h = (zlib.crc32(seed.encode()) % 360) / 360
+    r, g, b = colorsys.hls_to_rgb(h, l, s)
+    return "#%02x%02x%02x" % (int(r * 255), int(g * 255), int(b * 255))
+
+
+def _vivid(hexc: str) -> bool:
+    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
+    return max(r, g, b) - min(r, g, b) > 60
+
 
 CAT_ICONS = {
     "static-hosting": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -494,6 +521,16 @@ class Site:
         return (f'<img class="bm {kind}" src="{src}" data-fb="{fav}" alt="" loading="lazy" width="32" height="32" '
                 f'onerror="if(this.dataset.fb&&!this.classList.contains(\'fav\')){{this.classList.replace(\'si\',\'fav\');this.src=this.dataset.fb.replace(/&amp;/g,\'&\')}}else{{this.remove()}}">')
 
+    def cat_tone(self, slug: str) -> tuple:
+        i = next((k for k, c in enumerate(self.categories) if c["slug"] == slug), 0)
+        return TONES[TONE_ORDER[i % len(TONE_ORDER)]]
+
+    def tool_tone(self, tool: dict) -> tuple:
+        b1, b2, b3, bg = self.cat_tone(tool["category"])
+        brand = BRAND_HEX.get(POPULAR.get(tool["slug"], ""), "")
+        lead = brand if brand and _vivid(brand) else _hue_hex(tool["slug"])
+        return (lead, b2, b1, bg)
+
     def logo(self, tool: dict, size: str = "") -> str:
         d = domain(tool["url"])
         return (f'<span class="logo {size}" data-l="{e(tool["name"][:1].upper())}" aria-hidden="true">'
@@ -517,7 +554,8 @@ class Site:
             self.pages.append((path, (lastmod or self.now.strftime("%Y-%m-%d"))[:10]))
 
     def page_hero(self, title: str, lead: str = "", crumbs: list[tuple[str, str]] | None = None, extra: str = "",
-                  icon_html: str = "", ghost: str = "", art: str = "") -> str:
+                  icon_html: str = "", ghost: str = "", art: str = "", tone: str | tuple = "cobalt",
+                  seed: str = "") -> str:
         trail = ""
         if crumbs:
             parts = [f'<a href="{self.href(p)}">{e(n)}</a>' for p, n in crumbs]
@@ -525,7 +563,10 @@ class Site:
         copy_html = (f'{trail}<div class="title-row">{icon_html}<h1 class="pg-title" data-split>{title}</h1></div>'
                      + (f'<p class="pg-lede">{lead}</p>' if lead else "") + extra)
         art_html = f'<div class="pg-art" aria-hidden="true">{art}</div>' if art else ""
-        return (f'<section class="pg-hero"><div class="pg-hero-in">'
+        b1, b2, b3, bg = TONES[tone] if isinstance(tone, str) else tone
+        variant = zlib.crc32((seed or title).encode()) % 3
+        band = f"--b1:{b1};--b2:{b2};--b3:{b3};--band:{bg}"
+        return (f'<section class="pg-hero"><div class="pg-hero-in pg-v{variant}" style="{band}">'
                 f'<div class="pg-band-bg" aria-hidden="true"><i></i><i></i><i></i></div>'
                 f'<div class="dz-reel-grid-lines" aria-hidden="true"></div><div class="dz-reel-spot" aria-hidden="true"></div>'
                 f'<div class="pg-grid-wrap"><div class="pg-copy">{copy_html}</div>{art_html}</div></div></section>')
@@ -780,7 +821,7 @@ class Site:
                             f'<div class="ow-cards">{rows}</div></section>')
         hero = self.page_hero("Reads &amp; Field Index",
                               "Comparisons, category guides, and technical breakdowns of developer free plans.",
-                              [("/", "Index")], art=READS_ART)
+                              [("/", "Index")], art=READS_ART, tone="rose")
         self.write("/reads/", "".join(secs), hero=hero, bare=False, title="Reads: free developer plan guides and comparisons",
                    description="Guides and side-by-side comparisons of free developer plans: hosting, databases, auth, AI APIs and more, kept current.")
 
@@ -1178,7 +1219,7 @@ class Site:
         updated = _short(meta.get("updated")) or _short(self.stats["last_run"]) or month
         hero = self.page_hero(e(title), lead, [("/", "Index"), ("/#categories", "Categories")],
                               f'<p class="meta mono">{len(cat["tools"])} tools · free plans re-checked daily · updated {e(updated)}</p>',
-                              icon_html=self.cat_tile(cat["slug"], "lg"))
+                              icon_html=self.cat_tile(cat["slug"], "lg"), tone=self.cat_tone(cat["slug"]), seed=cat["slug"])
         body = (f'<div class="wrap page">' + (f'<div class="prose panel pad rv">{intro}</div>' if intro else "")
                 + self.grid(cat, link=False, heading="All tools in this category")
                 + (f'<div class="prose panel pad rv">{self._content_html(rest_md)}</div>' if rest_md.strip() else "") + "</div>")
@@ -1230,7 +1271,7 @@ class Site:
         title = f"Is {tool['name']} free? Free plan limits ({month})"
         hero = self.page_hero(f"Is {e(tool['name'])} free?", e(tool["description"]),
                               [("/", "Index"), (f"/category/{cat['slug']}/", cat["name"])],
-                              icon_html=self.logo(tool, "lg"))
+                              icon_html=self.logo(tool, "lg"), tone=self.tool_tone(tool), seed=tool["slug"])
         vs = [c for c in self.compares if tool["slug"] in (c["a"], c["b"])][:8]
         vs_html = (f'<section class="panel pad rv"><div class="group-head"><h2>{e(tool["name"])} compared</h2></div><ul class="link-list">'
                    + "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in vs)
@@ -1320,7 +1361,8 @@ class Site:
             cat = cats.get(c["category"])
             crumbs = [("/", "Index"), ("/compare/", "Comparisons")]
             hero = self.page_hero(f"{e(a['name'])} vs {e(b['name'])}", "Free plans compared against both official pricing pages.",
-                                  crumbs, icon_html=f'<span class="vs-logos">{self.logo(a, "lg")}{self.logo(b, "lg")}</span>')
+                                  crumbs, icon_html=f'<span class="vs-logos">{self.logo(a, "lg")}{self.logo(b, "lg")}</span>',
+                                  tone=(self.tool_tone(a)[0], self.tool_tone(b)[0], self.cat_tone(a["category"])[0], "#0E1016"), seed=a["slug"] + b["slug"])
             more = [o for o in self.compares if o is not c and ({o["a"], o["b"]} & {c["a"], c["b"]})][:6]
             more_html = "".join(f'<li><a href="{self.href("/compare/" + o["slug"] + "/")}">{e(o["title"])}</a></li>' for o in more)
             article_html, toc_html = self._with_toc(self._content_html(c["body"]))
@@ -1386,14 +1428,14 @@ class Site:
             f'</section>'
         ) if qc_cats else ""
         hero = self.page_hero("Comparisons", "Side-by-side evaluations of free-tier limits, billing requirements, and trade-offs.",
-                              [("/", "Index")], art=COMPARE_ART)
+                              [("/", "Index")], art=COMPARE_ART, tone="violet")
         self.write("/compare/", quick_compare + ("".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way.</p></section>'),
                    hero=hero, title="Free tier comparisons: developer tools side by side",
                    description="Side-by-side comparisons of developer tool free plans (databases, hosting, AI APIs and more), verified against each plans page.")
 
     def changes_page(self) -> None:
         hero = self.page_hero("Changelog", "Every free plan delta detected across official pricing pages, newest first.",
-                              [("/", "Index")], art=CHANGES_ART)
+                              [("/", "Index")], art=CHANGES_ART, tone="amber")
         body = (f'<section class="panel pad ticks">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section>')
         self.write("/changes/", body, hero=hero, title="Free tier changelog: what changed in free developer plans",
                    description="A live log of free plan changes, removals and corrections for developer tools.")
@@ -1410,7 +1452,7 @@ class Site:
                         + (f'<p class="alts"><span class="mono">Use instead</span> {alts}</p>' if alts else "") + "</div></article>")
         hero = self.page_hero("The Free Tier Graveyard",
                               "Free plans that were removed, cut or shut down, archived with sunset dates and free alternatives.",
-                              [("/", "Index")], art=GRAVE_HERO_ART)
+                              [("/", "Index")], art=GRAVE_HERO_ART, tone="ember")
         self.write("/graveyard/", f'<section class="panel ticks">{"".join(rows)}</section>', hero=hero,
                    title="The Free Tier Graveyard: free plans that were removed",
                    description="Every developer free tier that was removed or shut down (Heroku, PlanetScale, GitHub Models and more), with dates and alternatives.")
@@ -1461,7 +1503,7 @@ class Site:
                 '</div>')
         hero = self.page_hero("Writing",
                               "Technical benchmarks, $0 stack architectures, database quota audits, and weekly change reports.",
-                              [("/", "Index")], art=BLOG_ART)
+                              [("/", "Index")], art=BLOG_ART, tone="emerald")
         content = (tabs + f'<div class="ow-cards">{"".join(rows)}</div>'
                    if rows else '<section class="panel pad"><p class="empty">The first guides and weekly reports are on their way.</p></section>')
         self.write("/blog/", content, hero=hero,
@@ -1479,6 +1521,7 @@ class Site:
                 f'{e(when)} · {mins} min read · by <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>',
                 [("/", "Index"), ("/blog/", "Writing")],
                 extra=extra,
+                tone=TONE_ORDER[zlib.crc32(p["slug"].encode()) % len(TONE_ORDER)], seed=p["slug"],
             )
             more_posts = [o for o in self.posts if o["slug"] != p["slug"]][:3]
             more_html = (f'<section class="panel pad rv"><h2>More from Writing</h2><ul class="link-list">'
@@ -1499,7 +1542,7 @@ class Site:
         a, site = self.author, self.cfg["site"]
         links = "".join(f'<a class="chip" href="{e(u)}" rel="me">{e(u.split("//")[1].split("/")[0].removeprefix("www."))}</a>'
                         for u in a.get("same_as", []))
-        hero = self.page_hero("Methodology &amp; Standards", e(site["description"]), [("/", "Index")], art=ABOUT_ART)
+        hero = self.page_hero("Methodology &amp; Standards", e(site["description"]), [("/", "Index")], art=ABOUT_ART, tone="sky")
         body = f"""<article class="prose panel pad ticks">
 <h2>Editorial stewardship</h2>
 <p><strong>{e(a['name'])}</strong>. {e(' '.join(a.get('bio', '').split()))}</p>
