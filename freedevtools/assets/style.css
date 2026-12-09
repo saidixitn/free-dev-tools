@@ -1588,3 +1588,58 @@ a.gv-alt:hover{border-color:var(--signal);transform:translateY(-2px)}
 .stack-dock .s-preset{flex:none;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;padding:8px 12px}
 .stack-dock .s-preset span{white-space:nowrap}
 .stack-dock .stack-title{flex:none;white-space:nowrap}
+
+/* ===== Tool page v3: editorial header, answer band, clean column ============================== */
+.ph-by .logo.lg{width:72px;height:72px;border-radius:18px}
+.ta{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:end;width:100%}
+.ta-v{margin:0;font:500 clamp(64px,8vw,120px)/.9 var(--sans);letter-spacing:-.06em;color:#fff}
+.ta-review .ta-v{color:#FCD34D}.ta-dead .ta-v{color:#FCA5A5}
+.ta-plan{margin:20px 0 0;max-width:40ch;font:400 clamp(18px,1.6vw,22px)/1.5 var(--sans);color:rgba(255,255,255,.85)}
+.ta-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.ta-btn{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 18px;border-radius:999px;font:500 14.5px var(--sans);cursor:pointer;
+  color:#fff;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);transition:background-color .2s,transform .3s var(--ease)}
+.ta-btn:hover{background:rgba(255,255,255,.18);transform:translateY(-2px)}
+.ta-btn.is-main{background:#fff;color:#111;border-color:#fff}
+.ta-btn.is-main:hover{background:#F2F2F2}
+.ta-btn.on{background:#22C55E;border-color:#22C55E;color:#fff}
+.ta-r{padding:24px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px)}
+.ta-price{margin:0;font:500 64px/1 var(--sans);letter-spacing:-.05em;color:#fff}
+.ta-price small{font-size:15px;letter-spacing:0;color:rgba(255,255,255,.6);margin-left:4px}
+.ta-facts{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px;font-size:14px;color:rgba(255,255,255,.8)}
+.ta-facts li{display:flex;gap:10px;align-items:center}
+.ta-facts li::before{content:"";width:6px;height:6px;border-radius:50%;background:#4ADE80;flex:none}
+
+.tool-page{padding-top:96px;gap:120px}
+.ts-col{max-width:880px;width:100%;margin:0 auto;display:grid;gap:96px}
+.ts-h{display:flex;align-items:baseline;gap:16px;margin-bottom:28px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.ts-h>span{font-size:12px;color:var(--muted)}
+.ts-h h2{margin:0;font:500 clamp(28px,3vw,40px)/1.1 var(--sans);letter-spacing:-.04em}
+.ts-more{margin-left:auto;display:inline-flex;gap:4px;align-items:center;font:500 14px var(--sans)}
+.ts-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px}
+.ts-list li{position:relative;padding:16px 0 16px 32px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
+.ts-list li::before{content:"";position:absolute;left:4px;top:22px;width:11px;height:6px;border-left:2px solid #15803D;border-bottom:2px solid #15803D;transform:rotate(-45deg)}
+.ts-col .fl-catch{margin-top:28px;font-size:16px;padding:16px 20px;border-radius:12px}
+.ts-col .fl-next{margin-top:28px}
+.ts-note{margin:20px 0 0;font-size:12px;color:var(--muted)}
+.ts-p{margin:0;font-size:18px;line-height:1.7;color:var(--ink-2);max-width:64ch}
+.ts-quote{margin:0}
+.ts-quote blockquote{margin:0;font:500 clamp(24px,2.6vw,34px)/1.35 var(--sans);letter-spacing:-.025em;color:var(--ink);text-wrap:balance}
+.ts-quote figcaption{margin-top:20px;font-size:12px;color:var(--muted)}
+.ts-quote figcaption a{color:var(--ink)}
+.ts-col .pr-list{border-top:0}
+.ts-col .pr-row{grid-template-columns:32px minmax(160px,220px) minmax(0,1fr) 110px;gap:24px;padding:20px 12px}
+.ts-col details{border-bottom:1px solid var(--line)}
+.ts-col summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:500 18px var(--sans)}
+.ts-col summary::-webkit-details-marker{display:none}
+.ts-col summary span{font-size:22px;line-height:1;color:var(--muted);transition:transform .3s var(--ease)}
+.ts-col details[open] summary span{transform:rotate(45deg)}
+.ts-col details p{margin:0 0 20px;font-size:16.5px;line-height:1.7;color:var(--ink-2)}
+.ts-col .link-list{margin:0}
+.tool-page .dz-alts{max-width:1200px;width:100%;margin:0 auto}
+.tool-page .note{text-align:center}
+@media (max-width:900px){
+  .ta{grid-template-columns:1fr;gap:24px}
+  .ts-list{grid-template-columns:1fr}
+  .ts-col .pr-row{grid-template-columns:28px minmax(0,1fr);gap:8px 14px}
+  .tool-page{padding-top:56px;gap:80px}.ts-col{gap:72px}
+}
