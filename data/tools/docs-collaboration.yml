@@ -35,7 +35,7 @@ tools:
   url: "https://trello.com"
   pricing_url: "https://trello.com/pricing"
   description: Kanban boards for organizing tasks and projects.
-  free_tier: Free plan with unlimited cards and up to 10 boards per workspace.
+  free_tier: Free plan with unlimited cards and up to 10 collaborators per Workspace
   card_required: false
   tags:
   - kanban

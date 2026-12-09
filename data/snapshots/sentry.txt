@@ -1,4 +1,4 @@
-# Sentry | https://sentry.io/pricing/ | checked 2026-12-08T16:48:30Z
+# Sentry | https://sentry.io/pricing/ | checked 2026-12-09T03:50:14Z
 Events
 MonthlyAnnually
 Free
@@ -7,7 +7,7 @@ Alerts and notifications via email
 start trial
 $29/mo
 Unlimited users
-Seer: AI debugging agent (500 credits included)
+Seer: AI debugging agent ($5 credit included)
 Additional events
 $89/mo
 Unlimited custom dashboards
@@ -27,9 +27,7 @@ From $0.78 / monitor
 0 hours
 From $0.0315 / hour
 From $0.25 / hour
-Seer credits
-0 credits
-500 credits
+Seer credit
 Unlimited projects
 Email support
 Unlimited

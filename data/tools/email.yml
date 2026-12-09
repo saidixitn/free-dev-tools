@@ -94,7 +94,7 @@ tools:
   url: "https://loops.so"
   pricing_url: "https://loops.so/pricing"
   description: "Email platform for SaaS: marketing, transactional and lifecycle emails."
-  free_tier: Free plan for up to 1,000 contacts and 4,000 sends per month.
+  free_tier: Unlimited contacts and up to 4,000 total marketing and transactional sends per rolling 30‑day window.
   card_required: false
   tags:
   - saas
