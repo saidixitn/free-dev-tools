@@ -309,7 +309,7 @@
   }
   syncStackUI();
 
-  // --- directory filtering, sorting & mobile category pills -----------------------------------
+  // --- directory filtering, sorting & scoped category switcher --------------------------------
   const dir = document.querySelector('.dir');
   if (dir) {
     const q = document.getElementById('q'), fc = document.getElementById('f-card'), fv = document.getElementById('f-verified');
@@ -317,10 +317,13 @@
     const cards = [...dir.querySelectorAll('.card')], groups = [...dir.querySelectorAll('.group')];
     const count = document.getElementById('count'), none = document.getElementById('none');
     const clearBtn = document.getElementById('clear-filters'), noneReset = document.getElementById('none-reset');
+    const scopeLabel = document.getElementById('scope-label');
     const chips = [...dir.querySelectorAll('.f-chip[data-topic]')];
     const links = [...dir.querySelectorAll('.side a')];
     const catPills = [...dir.querySelectorAll('.cat-pills a')];
+    const allBtns = [...dir.querySelectorAll('[data-cat-select="all"]')];
     let topic = 'all';
+    let activeCat = groups[0]?.id || 'all';
 
     groups.forEach((g) => {
       [...g.querySelectorAll('.card')].forEach((c, idx) => { c.dataset.order = String(idx); });
@@ -357,8 +360,22 @@
       return true;
     };
 
+    const syncCatButtons = (filtering) => {
+      const showAll = !filtering && activeCat === 'all';
+      links.forEach((a) => {
+        const sel = a.dataset.catSelect || '';
+        a.classList.toggle('on', !filtering && sel === activeCat);
+      });
+      catPills.forEach((a) => {
+        const sel = a.dataset.catSelect || '';
+        a.classList.toggle('on', !filtering && sel === activeCat);
+      });
+      allBtns.forEach((b) => b.classList.toggle('on', showAll));
+    };
+
     const run = () => {
       const words = (q?.value || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const filtering = Boolean(words.length || fc?.checked || fv?.checked || topic !== 'all');
       let n = 0;
       cards.forEach((r) => {
         const ok = words.every((w) => r.dataset.search.includes(w))
@@ -368,16 +385,39 @@
         r.hidden = !ok;
         if (ok) n++;
       });
+
+      let shownCount = 0;
+      let activeGroupName = '';
       groups.forEach((g, i) => {
         const vis = cards.filter((r) => !r.hidden && g.contains(r)).length;
-        g.hidden = !vis; g.classList.add('in');
+        const inScope = filtering || activeCat === 'all' || g.id === activeCat;
+        g.hidden = !vis || !inScope;
+        g.classList.add('in');
         const cEl = g.querySelector('.count'); if (cEl) cEl.textContent = vis;
-        if (links[i]) links[i].classList.toggle('off', !vis);
-        if (catPills[i]) catPills[i].classList.toggle('off', !vis);
+        if (links[i]) links[i].classList.toggle('off', filtering && !vis);
+        if (catPills[i]) catPills[i].classList.toggle('off', filtering && !vis);
+        if (!g.hidden) {
+          shownCount += vis;
+          if (g.id === activeCat) activeGroupName = g.querySelector('.group-head h2')?.textContent || g.id;
+        }
       });
-      const active = Boolean(words.length || fc?.checked || fv?.checked || topic !== 'all');
-      if (count) count.textContent = active ? `${n} of ${cards.length} tools` : `${cards.length} tools`;
-      if (clearBtn) clearBtn.hidden = !active;
+
+      syncCatButtons(filtering);
+      if (scopeLabel) {
+        if (filtering) {
+          scopeLabel.textContent = `Filtered across all ${cards.length} tools`;
+        } else if (activeCat === 'all') {
+          scopeLabel.innerHTML = `Viewing all <b>${cards.length}</b> tools · <button type="button" class="textlink" data-cat-select="${escHtml(groups[0]?.id || '')}">Focus on one category</button>`;
+        } else {
+          scopeLabel.innerHTML = `Viewing <b>${escHtml(activeGroupName)}</b> · <button type="button" class="textlink" data-cat-select="all">Show all ${cards.length}</button>`;
+        }
+      }
+      if (count) {
+        if (filtering) count.textContent = `${n} of ${cards.length} tools`;
+        else if (activeCat === 'all') count.textContent = `${cards.length} tools`;
+        else count.textContent = `${shownCount} in ${activeGroupName || 'category'} (${cards.length} total)`;
+      }
+      if (clearBtn) clearBtn.hidden = !filtering;
       if (none) none.hidden = n > 0;
     };
 
@@ -390,6 +430,23 @@
       run();
     };
 
+    dir.addEventListener('click', (ev) => {
+      const btn = ev.target.closest('[data-cat-select]');
+      if (!btn) return;
+      ev.preventDefault();
+      activeCat = btn.dataset.catSelect || 'all';
+      if (q) q.value = '';
+      if (fc) fc.checked = false;
+      if (fv) fv.checked = false;
+      topic = 'all';
+      chips.forEach((c) => { const onChip = c.dataset.topic === 'all'; c.classList.toggle('on', onChip); c.setAttribute('aria-pressed', String(onChip)); });
+      run();
+      if (btn.closest('.cat-pills')) {
+        const head = dir.querySelector('.dir-index-head');
+        if (head && head.getBoundingClientRect().top < 64) head.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
     [q, fc, fv].forEach((x) => x && x.addEventListener('input', run));
     if (sortSel) sortSel.addEventListener('change', applySort);
     chips.forEach((c) => c.addEventListener('click', () => {
@@ -399,17 +456,7 @@
     }));
     if (clearBtn) clearBtn.addEventListener('click', reset);
     if (noneReset) noneReset.addEventListener('click', reset);
-
-    if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver((es) => es.forEach((en) => {
-        if (en.isIntersecting) {
-          const href = '#' + en.target.id;
-          links.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === href));
-          catPills.forEach((a) => a.classList.toggle('on', a.getAttribute('href') === href));
-        }
-      }), { rootMargin: '-30% 0px -60% 0px' });
-      groups.forEach((g) => io.observe(g));
-    }
+    run();
   }
 
   // --- interactive quick compare (/compare/) -------------------------------------------------
@@ -787,97 +834,166 @@
   window.addEventListener('pageshow', () => bar && bar.classList.remove('go'));
 })();
 
-/* Oui Will-style layer: intro once per session, header hide/solid, live clocks, media reveal */
+/* Deztopia-style scroll reveals & subtle showreel scroll scale */
 (() => {
-  const d = document.documentElement;
-  try { if (sessionStorage.getItem('ow-seen')) d.classList.add('ow-seen'); else sessionStorage.setItem('ow-seen', '1'); } catch (e) {}
-  const bar = document.querySelector('.topbar');
-  if (bar) {
-    let last = 0;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const targets = [
+    ...document.querySelectorAll('.dz-statement, .dz-intro-acts, .dz-facts, .dz-card, .dz-disp, .dz-sec-h, .dz-track-left, .dz-track-media, .dz-logo-cell, .dz-foot-wordmark, .dz-foot-block, .answer, .panel, .grave, .feed li, .ow-card, .qc-card, .dz-verdict-band, .dz-spec-strip, .dz-curtain')
+  ];
+  targets.forEach((el, i) => {
+    if (!el.classList.contains('dz-curtain')) el.classList.add('dz-rv');
+    if (el.classList.contains('dz-card') || el.classList.contains('dz-disp')) {
+      el.style.setProperty('--d', `${(i % 3) * 0.08}s`);
+    }
+  });
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -6% 0px', threshold: 0.04 });
+    targets.forEach((el) => io.observe(el));
+  } else {
+    targets.forEach((el) => el.classList.add('in'));
+  }
+
+  // Rolling text hover on nav links
+  if (!reduce) {
+    document.querySelectorAll('.links a').forEach((a) => {
+      const txt = a.textContent.trim();
+      if (!txt || a.querySelector('.roll')) return;
+      const safe = txt.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      a.innerHTML = `<span class="roll"><span data-t="${safe}">${safe}</span></span>`;
+    });
+  }
+
+  const reel = document.querySelector('.dz-showreel');
+  if (reel && !reduce) {
+    let raf = 0;
     const onScroll = () => {
-      const y = scrollY;
-      bar.classList.toggle('ow-hide', y > 120 && y > last);
-      bar.classList.toggle('ow-solid', y > innerHeight * .8);
-      last = y;
+      raf = 0;
+      const r = reel.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight - r.top) / (innerHeight + r.height)));
+      reel.style.transform = `scale(${(0.97 + p * 0.05).toFixed(4)})`;
     };
-    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+    onScroll();
   }
-  const clocks = [...document.querySelectorAll('.ow-clock')];
-  if (clocks.length) {
-    const set = (c, h, m, sec) => {
-      c.querySelector('.h').style.transform = `rotate(${(h % 12) * 30 + m * .5}deg)`;
-      c.querySelector('.m').style.transform = `rotate(${m * 6 + sec * .1}deg)`;
-      c.querySelector('.s').style.transform = `rotate(${sec * 6}deg)`;
+
+  // Interactive "What we track" 18-tab showcase & collapsible full directory
+  const trackDataEl = document.getElementById('track-data');
+  const trackTabs = [...document.querySelectorAll('[data-track-tab]')];
+  if (trackDataEl && trackTabs.length) {
+    let trackData = {};
+    try { trackData = JSON.parse(trackDataEl.textContent || '{}'); } catch (e) {}
+    const mediaEl = document.getElementById('dz-track-media');
+    const dekEl = document.getElementById('dz-track-dek');
+    const topEl = document.getElementById('dz-track-top');
+    const linkEl = document.getElementById('dz-track-link');
+    const esc = (v) => String(v).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const activateTab = (slug) => {
+      const info = trackData[slug];
+      if (!info) return;
+      trackTabs.forEach((b) => b.classList.toggle('on', b.dataset.trackTab === slug));
+      if (mediaEl) mediaEl.innerHTML = (info.tools || []).map((t) => `<span class="dz-track-chip">${t.logo || ''}<span>${esc(t.name)}</span></span>`).join('');
+      if (dekEl) dekEl.textContent = info.desc || '';
+      if (topEl) topEl.innerHTML = (info.tools || []).map((t) => `<a href="${esc(t.href)}">${esc(t.name)}</a>`).join('');
+      if (linkEl) { linkEl.href = info.href; linkEl.textContent = `— View ${info.name} (${info.count})`; }
     };
-    const tick = () => {
-      const n = new Date();
-      clocks.forEach(c => {
-        if (c.dataset.clock === 'next') {
-          const min = +c.dataset.minute || 0;
-          let left = (min - n.getUTCMinutes() + 60) % 60 * 60 - n.getUTCSeconds();
-          if (left <= 0) left += 3600;
-          const mm = Math.floor(left / 60), ss = left % 60;
-          set(c, 0, mm, ss);
-          c.querySelector('[data-next]').textContent = `in ${mm}:${String(ss).padStart(2, '0')}`;
-        } else set(c, n.getUTCHours(), n.getUTCMinutes(), n.getUTCSeconds());
-      });
-    };
-    tick(); setInterval(tick, 1000);
+    trackTabs.forEach((b) => {
+      b.addEventListener('click', () => activateTab(b.dataset.trackTab));
+      b.addEventListener('mouseenter', () => activateTab(b.dataset.trackTab));
+    });
   }
-  const works = document.querySelectorAll('.ow-work');
-  if (works.length && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .15 });
-    works.forEach(w => io.observe(w));
-  }
+
+  const toolsSec = document.getElementById('tools');
+  document.querySelectorAll('[data-open-dir]').forEach((btn) => btn.addEventListener('click', () => {
+    if (!toolsSec) return;
+    toolsSec.hidden = false;
+    toolsSec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
+  document.querySelectorAll('[data-close-dir]').forEach((btn) => btn.addEventListener('click', () => {
+    if (!toolsSec) return;
+    toolsSec.hidden = true;
+    document.getElementById('what-we-track')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
 })();
 
-/* Oui Will exact pass: split words, scroll fill, zoom-in media, hero shrink, logo cycle */
+/* Interaction layer: spotlights, 3D tilt, scroll-linked words, footer letters, tab swaps */
 (() => {
-  const d = document.documentElement;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // split text into masked words (keeps <br>)
-  document.querySelectorAll('[data-split]').forEach(el => {
-    let i = 0;
-    const walk = node => [...node.childNodes].forEach(n => {
-      if (n.nodeType === 3) {
-        const frag = document.createDocumentFragment();
-        n.textContent.split(/(\s+)/).forEach(part => {
-          if (!part) return;
-          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
-          const w = document.createElement('span'); w.className = 'w';
-          const inner = document.createElement('span'); inner.textContent = part; inner.style.setProperty('--i', i++);
-          w.appendChild(inner); frag.appendChild(w);
-        });
-        n.replaceWith(frag);
-      } else if (n.nodeType === 1 && n.tagName !== 'BR') walk(n);
+  const fine = matchMedia('(pointer: fine)').matches;
+
+  // pointer-following spotlight (showreel + card media)
+  if (fine) {
+    document.querySelectorAll('.dz-showreel, .dz-media, .pg-hero-in, .oc').forEach((el) => {
+      el.addEventListener('pointermove', (ev) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${ev.clientX - r.left}px`);
+        el.style.setProperty('--my', `${ev.clientY - r.top}px`);
+      });
     });
-    el.setAttribute('aria-label', el.textContent.trim());
-    walk(el);
+  }
+
+  // 3D tilt + glare on showreel cards (keeps each card's resting offset)
+  if (fine && !reduce && innerWidth > 1060) {
+    const base = { 'dz-reel-c0': 12, 'dz-reel-c1': -16, 'dz-reel-c2': 8 };
+    document.querySelectorAll('.dz-reel-card').forEach((c) => {
+      const y0 = base[[...c.classList].find((k) => k in base)] || 0;
+      c.addEventListener('pointermove', (ev) => {
+        const r = c.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        c.style.transition = 'transform .12s ease-out, box-shadow .5s';
+        c.style.transform = `translateY(${y0 - 8}px) rotateX(${((0.5 - y) * 10).toFixed(2)}deg) rotateY(${((x - 0.5) * 12).toFixed(2)}deg)`;
+        c.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        c.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+      c.addEventListener('pointerleave', () => { c.style.transition = ''; c.style.transform = ''; });
+    });
+  }
+
+  // seamless marquee: duplicate the run so -50% lands on an identical frame
+  document.querySelectorAll('[data-marquee] .dz-marquee-track').forEach((t) => {
+    const span = t.querySelector('span');
+    if (span && t.children.length === 1) t.appendChild(span.cloneNode(true));
   });
-  const intro = d.classList.contains('ow-seen') ? 150 : 2300;
-  const io = new IntersectionObserver(es => es.forEach(x => {
-    if (x.isIntersecting) { const t = x.target; setTimeout(() => t.classList.add('in'), t.closest('.ow-hero') ? intro : 0); io.unobserve(t); }
-  }), { threshold: .2 });
-  document.querySelectorAll('[data-split]').forEach(el => io.observe(el));
 
-  // fill titles
-  const fills = [...document.querySelectorAll('[data-fill]')];
-  fills.forEach(el => { const f = document.createElement('span'); f.className = 'fill'; f.setAttribute('aria-hidden', 'true'); f.innerHTML = el.innerHTML; el.appendChild(f); });
-  const zooms = [...document.querySelectorAll('[data-zoom-in]')];
-  const hero = document.querySelector('[data-hero-zoom]');
-  const clamp = v => Math.max(0, Math.min(1, v));
-  let raf = 0;
-  const frame = () => {
-    raf = 0;
-    const vh = innerHeight;
-    fills.forEach(el => { const r = el.getBoundingClientRect(); el.style.setProperty('--afill', reduce ? 1 : clamp((vh * .9 - r.top) / (vh * .45)).toFixed(3)); });
-    zooms.forEach(el => { const r = el.parentElement.getBoundingClientRect(); const p = clamp((vh - r.top) / (vh + r.height)); el.style.setProperty('--z', reduce ? 1 : (1.18 - p * .18).toFixed(4)); });
-    if (hero && !reduce) { const p = clamp(scrollY / vh); hero.style.transform = `scale(${1 - p * .06})`; hero.style.borderRadius = `${10 + p * 14}px`; }
-  };
-  const req = () => { if (!raf) raf = requestAnimationFrame(frame); };
-  addEventListener('scroll', req, { passive: true }); addEventListener('resize', req); frame();
+  // statement fills in word by word as it scrolls through the viewport
+  const st = document.querySelector('[data-words]');
+  if (st && !reduce) {
+    const words = st.textContent.trim().split(/\s+/);
+    st.setAttribute('aria-label', st.textContent.trim());
+    st.innerHTML = words.map((w) => `<span class="w" aria-hidden="true">${w.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]))}</span>`).join(' ');
+    const ws = [...st.querySelectorAll('.w')];
+    let raf = 0;
+    const paint = () => {
+      raf = 0;
+      const r = st.getBoundingClientRect();
+      const p = Math.max(0, Math.min(1, (innerHeight * 0.85 - r.top) / (innerHeight * 0.5)));
+      ws.forEach((w, i) => {
+        const k = Math.max(0, Math.min(1, p * ws.length - i));
+        w.style.setProperty('--o', (0.18 + 0.82 * k).toFixed(3));
+      });
+    };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(paint); }, { passive: true });
+    paint();
+  }
 
-  // about logo cycle
-  const ul = document.querySelector('[data-cycle]');
-  if (ul && !reduce) { let k = 0; const n = ul.children.length; setInterval(() => { k = (k + 1) % n; ul.style.transform = `translateY(${-k * 64}px)`; }, 2200); }
+  // footer wordmark letters
+  document.querySelectorAll('[data-letters]').forEach((el) => {
+    const txt = el.textContent;
+    el.setAttribute('aria-label', txt);
+    el.innerHTML = [...txt].map((ch, i) => `<span class="l" style="--i:${i}" aria-hidden="true">${ch}</span>`).join('');
+  });
+
+  // "What we track": stagger the chips whenever the tab content swaps
+  const media = document.getElementById('dz-track-media');
+  if (media && !reduce) {
+    new MutationObserver(() => {
+      media.classList.remove('swap'); void media.offsetWidth; media.classList.add('swap');
+    }).observe(media, { childList: true });
+  }
+
+  // "Explore" buttons glide to the directory
+  document.querySelectorAll('[data-open-dir]').forEach((b) => b.addEventListener('click', () => {
+    document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }));
 })();

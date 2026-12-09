@@ -137,8 +137,8 @@ def _asset_version() -> str:
 
 
 ASSET_VERSION = _asset_version()
-FONTS = ("https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400..500&family=Instrument+Serif&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400"
-         "&family=Inter+Tight:wght@400..700&family=JetBrains+Mono:wght@400..600&display=swap")
+FONTS = ("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700"
+         "&family=JetBrains+Mono:wght@400;500&display=swap")
 
 STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
               "link_ok": "Link checked", "pending": "Queued"}
@@ -187,11 +187,8 @@ def icon(name: str, size: int = 15, stroke: float = 2.0) -> str:
             f'stroke-width="{stroke}" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{paths[name]}</svg>')
 
 
-# Architectural geometric precision mark (0px sharp frame + crosshair + signal indicator)
-LOGO = ('<svg class="mark" viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><defs><mask id="fdt-m">'
-        '<rect width="28" height="28" fill="#fff"/><text x="14" y="18.6" text-anchor="middle" font-family="Geist,Helvetica Neue,Arial,sans-serif" '
-        'font-size="13.5" font-weight="600" letter-spacing="-.6" fill="#000">$0</text></mask></defs>'
-        '<rect width="28" height="28" rx="8" fill="currentColor" mask="url(#fdt-m)"/></svg>')
+# Minimalist deztopia-style wordmark
+LOGO = ''
 
 HERO_TOPO = """<svg class="hero-topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
 <g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
@@ -527,8 +524,11 @@ class Site:
             trail = f'<p class="crumbs">{" <span>/</span> ".join(parts)}</p>'
         copy_html = (f'{trail}<div class="title-row">{icon_html}<h1 class="pg-title" data-split>{title}</h1></div>'
                      + (f'<p class="pg-lede">{lead}</p>' if lead else "") + extra)
-        return (f'<section class="pg-hero"><div class="pg-hero-in"><div class="grad" aria-hidden="true"><i></i><i></i><i></i><i></i></div>'
-                f'<div class="pg-copy">{copy_html}</div></div></section>')
+        art_html = f'<div class="pg-art" aria-hidden="true">{art}</div>' if art else ""
+        return (f'<section class="pg-hero"><div class="pg-hero-in">'
+                f'<div class="pg-band-bg" aria-hidden="true"><i></i><i></i><i></i></div>'
+                f'<div class="dz-reel-grid-lines" aria-hidden="true"></div><div class="dz-reel-spot" aria-hidden="true"></div>'
+                f'<div class="pg-grid-wrap"><div class="pg-copy">{copy_html}</div>{art_html}</div></div></section>')
 
     def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool, hero: str) -> str:
         site, a = self.cfg["site"], self.author
@@ -579,26 +579,31 @@ class Site:
 <div class="scroll-progress" aria-hidden="true"></div>
 <div class="loadbar" aria-hidden="true"></div>
 <div class="arch-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<header class="topbar"><nav class="wrap nav" aria-label="Main">
-<a class="brand" href="{self.href('/')}">{LOGO}<span>freedevtools</span></a>
+<header class="topbar" id="navigation"><nav class="wrap nav" aria-label="Main">
+<a class="brand" href="{self.href('/')}">freedevtools</a>
 <div class="links">{nav_html}</div>
 <div class="nav-actions">
-<button class="nav-search" type="button" data-cmdk aria-label="Search">{icon("search", 14, 2.2)}<span>Search</span><kbd>⌘K</kbd></button>
-<button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme"><span class="i-sun">{icon("sun", 16, 2)}</span><span class="i-moon">{icon("moon", 16, 2)}</span></button>
+<button class="nav-search" type="button" data-cmdk aria-label="Search">{icon("search", 14, 1.8)}<span>Search</span><kbd>⌘K</kbd></button>
+<button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme"><span class="i-sun">{icon("sun", 15, 1.8)}</span><span class="i-moon">{icon("moon", 15, 1.8)}</span></button>
 </div>
 </nav></header>
 {hero}
 <main>
 {body}
 </main>
-<footer class="ow-foot"><div class="ow-wrap">
-<div class="ow-clocks"><h2 class="ow-foot-h">Clocks</h2>
-<div class="ow-clock-col"><p>Now</p><p class="muted">Coordinated Universal Time</p><div class="ow-clock" data-clock="now"><i class="h"></i><i class="m"></i><i class="s"></i><b>UTC</b></div></div>
-<div class="ow-clock-col"><p>Next check</p><p class="muted">Every hour at :{self.run_minute:02d}</p><div class="ow-clock" data-clock="next" data-minute="{self.run_minute}"><i class="h"></i><i class="m"></i><i class="s"></i><b data-next>--</b></div></div></div>
-<div class="ow-foot-mid"><p class="ow-foot-tag">Every free developer plan<br><span>worth knowing, checked daily.</span></p>
-<nav><a href="{self.href('/#tools')}">Tools</a><a href="{self.href('/compare/')}">Compare</a><a href="{self.href('/reads/')}">Reads</a><a href="{self.href('/graveyard/')}">Graveyard</a></nav>
-<nav><a href="{self.href('/changes/')}">Changelog ↗</a><a href="{self.abs('/feed.xml')}">RSS ↗</a><a href="{self.href('/about/')}">About ↗</a><a href="{e(a['url'])}" rel="me">{e(a['name'])} ↗</a></nav></div>
-<div class="ow-foot-fine"><span>Last checked {e(stamp(self.stats['last_run']))}</span><span>Independent. No sponsored listings.</span></div>
+<footer class="dz-foot"><div class="wrap">
+<div class="dz-foot-wordmark" data-letters>freedevtools</div>
+<div class="dz-foot-blocks">
+<div class="dz-foot-block"><p class="muted">From $0 to production.</p><a href="{self.href('/#tools')}">Explore {len(self.tools)} tools</a></div>
+<div class="dz-foot-block"><p class="muted">Or compare plans</p><a href="{self.href('/compare/')}">Side-by-side comparisons</a></div>
+</div>
+<div class="dz-foot-bottom">
+<div class="dz-foot-rule"><span>Verified {self.checks_per_day}× daily</span><i></i><span class="mono">{self.now.year}</span></div>
+<div class="dz-foot-links">
+<nav><a href="{self.href('/#tools')}">Directory</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/about/')}">Methodology</a></nav>
+<a href="#navigation" class="dz-top">Back to top</a>
+</div>
+</div>
 </div></footer>
 <div class="cmdk" id="cmdk" hidden><div class="cmdk-backdrop" data-close></div>
 <div class="cmdk-panel ticks" role="dialog" aria-modal="true" aria-label="Search">
@@ -900,111 +905,202 @@ class Site:
         }
         presets_json = json.dumps(presets_data, ensure_ascii=False).replace("</", "<\\/")
 
-        pastel = ["#e3b89a", "#a9bfd4", "#b9cfae", "#cbb8df", "#e6cc92", "#a8cccc", "#e0aeae", "#c9c9c1"]
-        sel = [self.by_slug[x] for x in POPULAR if x in self.by_slug][:12]
+        featured_slugs = ("vercel", "supabase", "cloudflare-workers", "groq", "resend")
+        featured = [self.by_slug[x] for x in featured_slugs if x in self.by_slug]
+        if len(featured) < 5:
+            featured = (featured + [t for t in self.tools if t not in featured])[:5]
 
-        def tags(t):
-            st_ = tool_state(self.st(t))
-            out = [self.cat_names.get(t["category"], "").split(",")[0].split("&")[0].strip()]
-            out.append("No card" if t.get("card_required") is False else "Card" if t.get("card_required") else "Free plan")
-            if st_ == "verified":
-                out.append("Verified")
-            return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
-
-        def tags(t):
-            st_ = tool_state(self.st(t))
-            out = [self.cat_names.get(t["category"], "").split(",")[0].split("&")[0].strip()]
-            out.append("No card" if t.get("card_required") is False else "Card" if t.get("card_required") else "Free plan")
-            if st_ == "verified":
-                out.append("Verified")
-            return "".join(f'<span class="ow-tag">{e(x)}</span>' for x in out if x)
-
-        feat = sel
-        textures = ["brush", "paint", "water", "silk"]
-
-        def bcard(t, i):
-            si = POPULAR.get(t["slug"], "")
-            hexc = BRAND_HEX.get(si, "#6e7681")
-            mark = (f'<img src="https://cdn.simpleicons.org/{si}/white" alt="" loading="lazy" width="48" height="48">' if si else self.brand(t))
+        def dz_card(t: dict, idx: int) -> str:
+            cat_n = self.cat_names.get(t["category"], t["category"]).split(",")[0].split("&")[0].strip()
+            card_note = "No card" if t.get("card_required") is False else "Card req." if t.get("card_required") is True else "Free tier"
             first = re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;")
-            tx = "mono" if hexc in ("#8a8f98", "#6e7681", "#8a8a8a", "#1f1e37") else "silk"
-            return (f'<a class="bc rv" href="{self.href("/tool/" + t["slug"] + "/")}">'
-                    f'<span class="bc-art tx-{tx}" style="--c:{hexc};--a:{(105, 135, 160, 120)[i % 4]}deg" aria-hidden="true"><span class="bc-sheen"></span>'
-                    f'<span class="bc-mark">{mark}<b>{e(t["name"])}</b></span></span>'
-                    f'<span class="bc-cap">{e(first)}</span></a>')
+            wide = " is-wide" if idx == 3 else ""
+            if idx == 0:
+                scene = (
+                    f'<div class="dz-scene dz-sc-0"><div class="dz-beam"></div><div class="dz-grid-floor"></div>'
+                    f'<span class="dz-media-tile">{self.brand(t)}</span>'
+                    f'<span class="dz-float-pill mono"><i class="live-dot"></i> Hobby plan · $0/mo</span></div>'
+                )
+            elif idx == 1:
+                scene = (
+                    f'<div class="dz-scene dz-sc-1"><div class="dz-orb"></div>'
+                    f'<div class="dz-glass-prism"><span class="dz-media-tile">{self.brand(t)}</span>'
+                    f'<span class="mono">Postgres · 50K MAU</span></div></div>'
+                )
+            elif idx == 2:
+                scene = (
+                    f'<div class="dz-scene dz-sc-2">'
+                    f'<div class="dz-ui-float"><div class="dz-ui-row">{self.brand(t)}'
+                    f'<div><b>{e(t["name"])}</b><span class="mono">100k req / day</span></div>'
+                    f'<strong class="dz-ui-price">$0</strong></div>'
+                    f'<div class="dz-ui-bars"><i></i><i></i><i></i></div></div></div>'
+                )
+            elif idx == 3:
+                bars = "".join(f'<i style="--h:{h}%;--k:{k}"></i>' for k, h in enumerate((30, 52, 41, 68, 85, 60, 92, 74, 55, 80, 46, 63, 38, 28)))
+                scene = (
+                    f'<div class="dz-scene dz-sc-3"><div class="dz-wave">{bars}</div>'
+                    f'<span class="dz-media-tile">{self.brand(t)}</span>'
+                    f'<span class="dz-float-pill mono">Free API · {card_note}</span></div>'
+                )
+            else:
+                scene = (
+                    f'<div class="dz-scene dz-sc-4">'
+                    f'<div class="dz-paper-back"></div>'
+                    f'<div class="dz-paper-front"><span class="dz-media-tile">{self.brand(t)}</span>'
+                    f'<span class="mono">3,000 emails / mo · $0</span></div></div>'
+                )
+            return (
+                f'<a class="dz-card{wide}" href="{self.href("/tool/" + t["slug"] + "/")}">'
+                f'<div class="dz-media dz-curtain" aria-hidden="true">{scene}</div>'
+                f'<h3>{e(t["name"])}</h3>'
+                f'<p class="dz-dek">{e(first)}</p>'
+                f'<p class="dz-meta">{e(cat_n)} · {card_note}</p>'
+                f'</a>'
+            )
 
-        work = "".join(bcard(t, i) for i, t in enumerate(feat))
-        big_logos = "".join(f'<span class="bl"><img src="https://cdn.simpleicons.org/{POPULAR[t["slug"]]}{"/white" if t["slug"] in ("github-pages", "vercel") else ""}" alt="{e(t["name"])}" loading="lazy" width="64" height="64" onerror="this.parentNode.remove()"></span>'
-                            for t in [self.by_slug[x] for x in ("supabase", "github-pages", "figma", "discord", "cloudflare-workers", "posthog") if x in self.by_slug])
-        intro_cards = "".join(f'<div class="ow-fly" style="--i:{i};--x:{x}vw;--y:{y}vh">{self.brand(t)}</div>'
-                              for i, (t, x, y) in enumerate(zip(sel, [-30, 4, 26, -14, 18, -4, 30, -22], [-6, -18, 4, 14, -10, 10, 16, -14])))
-        about_logos = "".join(f'<li>{self.brand(t)}</li>' for t in sel[:8])
+        work_grid = "".join(dz_card(t, i) for i, t in enumerate(featured))
+
+        first_cat = self.categories[0] if self.categories else None
+        first_cat_name = first_cat["name"] if first_cat else "Catalog"
+        cat_pills_btns = "".join(
+            f'<a href="#{c["slug"]}" data-cat-select="{c["slug"]}" class="cat-pill{" on" if i == 0 else ""}">'
+            f'<span>{e(c["name"])}</span><span class="cat-n mono">{len(c["tools"])}</span></a>'
+            for i, c in enumerate(self.categories)
+        ) + f'<a href="#tools" data-cat-select="all" class="cat-pill cat-pill-all"><span>All {s["tools"]}</span></a>'
+
+        stack_preset_cards = "".join(
+            f'<button type="button" class="s-preset" data-preset="{pid}">'
+            f'<b>{e(pname)}</b><span class="mono">{e(pnote)}</span>'
+            f'</button>'
+            for pid, pname, pnote, _ in STACK_PRESETS
+        )
+
         rd = self.reads()
-        picks = [r for r in rd if r.get("vs")][:3] + [r for r in rd if r.get("post")][:3] + [r for r in rd if r.get("grave")][:1] + [r for r in rd if r.get("cat")][:2]
-        more = "".join(self.ow_card(r, pastel[(i + 2) % len(pastel)], big=(i == 0)) for i, r in enumerate(picks))
-        cats_html = "".join(
-            f'<a class="ow-cat rv" href="{self.href("/category/" + c["slug"] + "/")}" style="--bg:{pastel[i % len(pastel)]}">'
-            f'<span class="ow-cat-top"><span class="ow-cat-ico">{cat_icon(c["slug"], 22)}</span><span class="ow-cat-n">{len(c["tools"]):02d}</span></span>'
-            f'<span class="ow-cat-name">{e(c["name"])}</span>'
-            f'<span class="ow-cat-dek">{e(c.get("description", ""))}</span>'
-            f'<span class="ow-cat-foot"><span class="oc-stack">{"".join(f"<span class=oc-chip>{self.brand(t)}</span>" for t in c["tools"][:4])}</span>'
-            f'<span class="ow-cat-go">{sum(1 for t in c["tools"] if t.get("card_required") is False)} no card ↗</span></span></a>'
-            for i, c in enumerate(self.categories))
+        disp_items = [r for r in rd if r.get("vs")][:2] + ([
+            {"kind": "Graveyard", "title": f"{latest['name']} ended its free plan",
+             "dek": latest["what_happened"], "url": "/graveyard/", "date": latest.get("date"), "mins": 2}
+        ] if latest else [])
+        disp_html = "".join(
+            f'<a class="dz-disp" href="{self.href(r["url"])}">'
+            f'<span class="dz-disp-num mono">0{i + 1} / 0{len(disp_items)}</span>'
+            f'<div class="dz-disp-rule"></div>'
+            f'<h3>{e(r["title"])}</h3>'
+            f'<p>{e(r["dek"])}</p>'
+            f'<span class="dz-dash">— Read more</span>'
+            f'</a>'
+            for i, r in enumerate(disp_items)
+        )
 
+        reel_cards = "".join(
+            f'<a class="dz-reel-card dz-reel-c{i}" href="{self.href("/tool/" + t["slug"] + "/")}">'
+            f'<div class="dz-rc-top">{self.brand(t)}<span class="mono">{e(domain(t["url"]))}</span></div>'
+            f'<strong>{e(t["name"])}</strong>'
+            f'<p>{e(re.split(r"(?<=[.;])\\s", t["free_tier"])[0].rstrip(".;"))}</p>'
+            f'<span class="dz-rc-foot mono">{"No card · " if t.get("card_required") is False else ""}{e(STATE_TEXT[tool_state(self.st(t))])}</span>'
+            f'</a>'
+            for i, t in enumerate([self.by_slug[sl] for sl in ("vercel", "supabase", "cloudflare-workers") if sl in self.by_slug])
+        )
         hero = f"""
-<div class="ow-intro" aria-hidden="true">{intro_cards}</div>
-<section class="ow-hero"><div class="ow-hero-media" data-hero-zoom>
-<div class="grad" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-<div class="ow-hero-copy">
-<p class="ow-hero-kicker"><i class="live-dot"></i>{s['tools']} tools · re-checked {self.checks_per_day}× a day</p>
-<h1 class="ow-hero-title" data-split>Build for $0.<br>Every free plan, checked daily.</h1>
-<p class="ow-hero-sub">Hosting, databases, auth, email and AI APIs. We read each tool's official pricing page, so you know what's really free before you sign up.</p>
-<div class="ow-hero-act"><button type="button" class="hb hb-1" data-cmdk>Search {s['tools']} tools <kbd>⌘K</kbd></button><a class="hb hb-2" href="#categories">Browse categories</a></div>
+<section class="dz-hero wrap">
+<div class="dz-h1" aria-label="Every free tool for builders ships for $0">
+<div class="dz-row dz-row-1"><span>Every free tool</span></div>
+<div class="dz-row dz-row-2">
+<span class="dz-r2-text">for builders</span>
+<div class="dz-hero-thumb" aria-hidden="true"><div class="dz-prism"></div></div>
+<ul class="dz-disciplines"><li>Hosting</li><li>Databases</li><li>AI &amp; Auth</li></ul>
 </div>
-</div></section>"""
+<div class="dz-row dz-row-3">
+<p class="dz-hero-blurb">freedevtools reads {s['tools']} official developer pricing pages {self.checks_per_day}× daily. No credit-card traps, no stale lists.</p>
+<span class="dz-r3-text">ships for <span class="dz-zero">$0<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 3, 70 3, 117 8"/></svg></span>.</span>
+</div>
+</div>
+<div class="dz-showreel dz-curtain">
+<div class="dz-reel-bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="dz-reel-spot" aria-hidden="true"></div>
+<div class="dz-reel-grid-lines" aria-hidden="true"></div>
+<div class="dz-reel-stage">{reel_cards}</div>
+<p class="dz-reel-caption mono"><i class="live-dot"></i>Last check {e(stamp(s['last_run']))} · {s['verified']} plans quoted word for word</p>
+</div>
+<div class="dz-marquee" aria-hidden="true" data-marquee>
+<div class="dz-marquee-track"><span>hosting — databases — auth — email — ai apis — storage — monitoring — ci/cd — hosting — databases — auth — email — ai apis — storage —</span></div>
+</div>
+</section>"""
+
+        track_tabs_html = "".join(
+            f'<button type="button" class="dz-tab{" on" if i == 0 else ""}" data-track-tab="{c["slug"]}">'
+            f'{e(c["name"])}</button>'
+            for i, c in enumerate(self.categories)
+        )
+        track_data = {
+            c["slug"]: {
+                "name": c["name"],
+                "desc": c.get("description", ""),
+                "count": len(c["tools"]),
+                "href": self.href(f"/category/{c['slug']}/"),
+                "tools": [{"name": t["name"], "href": self.href(f"/tool/{t['slug']}/"), "logo": self.brand(t)} for t in c["tools"][:4]],
+            }
+            for c in self.categories
+        }
+        track_json = json.dumps(track_data, ensure_ascii=False).replace("</", "<\\/")
+        first_top_links = "".join(
+            f'<a href="{self.href("/tool/" + t["slug"] + "/")}">{e(t["name"])}</a>'
+            for t in (first_cat["tools"][:4] if first_cat else [])
+        )
+        first_media_logos = "".join(
+            f'<span class="dz-track-chip">{self.brand(t)}<span>{e(t["name"])}</span></span>'
+            for t in (first_cat["tools"][:4] if first_cat else [])
+        )
+        logo_strip = "".join(
+            f'<a class="dz-logo-cell" href="{self.href("/tool/" + sl + "/")}">{self.brand(self.by_slug[sl])}<span>{e(self.by_slug[sl]["name"])}</span></a>'
+            for sl in ("vercel", "supabase", "cloudflare-workers", "netlify", "mongodb-atlas", "firebase-firestore", "render", "figma")
+            if sl in self.by_slug
+        )
 
         body = f"""
-<section class="ow-about ow-wrap">
-<h3 class="ow-label">About</h3>
-<div class="ow-about-logo" aria-hidden="true"><ul data-cycle>{about_logos}</ul></div>
-<div class="ow-about-text">
-<p data-split>We track the free plans of {s['tools']} developer tools, from hosting and databases to AI APIs, and re-read every official pricing page {self.checks_per_day} times a day.</p>
-<p class="muted" data-split>{s['verified']} plans are quoted word for word. {len(self.graveyard)} free plans have ended so far, each with what to use instead.</p>
+<section class="dz-intro wrap">
+<h2 class="dz-statement" data-words>The future belongs to builders who ship without waiting for a budget.</h2>
+<div class="dz-intro-acts">
+<button type="button" class="dz-dash" data-open-dir>— Explore {s['tools']} tools</button>
+<a class="dz-dash" href="{self.href('/compare/')}">— Compare free plans</a>
 </div>
+<dl class="dz-facts rv">
+<div><dt>Tools tracked</dt><dd data-count="{s['tools']}">{s['tools']}</dd></div>
+<div><dt>No card needed</dt><dd data-count="{s['no_card']}">{s['no_card']}</dd></div>
+<div><dt>Quoted and verified</dt><dd data-count="{s['verified']}">{s['verified']}</dd></div>
+<div><dt>Free plans ended</dt><dd data-count="{len(self.graveyard)}">{len(self.graveyard)}</dd></div>
+</dl>
 </section>
 
-<section class="ow-sel band">
-<div class="band-logos">{big_logos}</div>
-<div class="band-head"><h2>Every free plan you already use, in one list</h2>
-<p>{s['tools']} tools across hosting, databases, auth, email and AI, each linked to its official pricing page.</p>
-<div class="band-act"><a class="hb hb-dark" href="#tools">Browse all tools ↗</a><button type="button" class="hb-link" data-cmdk>Search ↗</button></div></div>
-<div class="bc-grid">{work}</div>
+<section class="dz-work wrap">
+<div class="dz-grid">{work_grid}</div>
 </section>
 
-<section class="ow-more ow-wrap">
-<div class="ow-sec-head"><h2 class="ow-serif" data-fill>Reads<sup>({len(rd):02d})</sup></h2><a href="{self.href('/reads/')}">View all ↗</a></div>
-<div class="ow-cards">{more}</div>
-<p class="ow-center"><a class="ow-pill" href="{self.href('/reads/')}">All reads ↗</a></p>
+<section class="dz-track wrap" id="what-we-track">
+<div class="dz-track-left">
+<h2 class="dz-sec-h">What we track</h2>
+<button type="button" class="dz-dash" data-open-dir>— Explore all {s['tools']} tools</button>
+</div>
+<div class="dz-track-center">
+<div class="dz-track-media" id="dz-track-media" aria-hidden="true">{first_media_logos}</div>
+<p class="dz-track-dek" id="dz-track-dek">{e(first_cat.get("description", "") if first_cat else "")}</p>
+<div class="dz-track-top" id="dz-track-top">{first_top_links}</div>
+<a class="dz-dash" id="dz-track-link" href="{self.href('/category/' + (first_cat['slug'] if first_cat else '') + '/')}">— View {e(first_cat_name)} ({len(first_cat['tools']) if first_cat else 0})</a>
+</div>
+<div class="dz-track-tabs" role="tablist" aria-label="Tracked categories">{track_tabs_html}</div>
 </section>
 
-<section class="ow-cats ow-wrap" id="categories">
-<div class="ow-sec-head"><h2 class="ow-serif" data-fill>Categories<sup>({len(self.categories):02d})</sup></h2><a href="#tools">Full list ↗</a></div>
-<div class="ow-cat-grid">{cats_html}</div>
-</section>
+<section class="dz-logos wrap" aria-label="Featured platforms">{logo_strip}</section>
 
 <section id="tools" class="dir wrap">
-<aside class="side"><p class="eyebrow">Categories</p><nav aria-label="Categories">
-{''.join(f'<a href="#{c["slug"]}"><span><i class="dot"></i>{i + 1:02d} {e(c["name"])}</span><span class="mono">{len(c["tools"])}</span></a>' for i, c in enumerate(self.categories))}
-</nav></aside>
-<div class="dir-main">
-<div class="dir-head ow-sec-head"><h2 class="ow-serif" data-fill>All tools<sup>({s['tools']})</sup></h2><span class="dir-sub">Filter by category, card requirement or keyword</span></div>
-<nav class="cat-pills" aria-label="Jump to category">{cat_pills}</nav>
-<section class="stack-box is-collapsed ticks rv" id="stack-builder" aria-label="$0 Stack Builder">
+<div class="dir-head">
+<div><h2 class="dz-sec-h">Full directory</h2></div>
+<span class="dir-scope mono" id="scope-label">Viewing <b>{e(first_cat_name)}</b> · <button type="button" class="textlink" data-cat-select="all">Show all {s['tools']}</button></span>
+</div>
+
+<section class="stack-box is-collapsed rv" id="stack-builder" aria-label="$0 Stack Builder">
 <div class="stack-bar">
 <div class="stack-title"><span class="badge">$0 Stack</span><span class="stack-count mono" id="stack-count">0 tools · $0/mo</span></div>
-<div class="stack-presets" role="group" aria-label="Starter stack presets">
-{''.join(f'<button type="button" class="s-preset" data-preset="{pid}">{e(pname)}</button>' for pid, pname, _, _ in STACK_PRESETS)}
-</div>
+<div class="stack-presets" role="group" aria-label="Starter stack presets">{stack_preset_cards}</div>
 <button type="button" class="stack-toggle-btn" id="stack-expand" aria-expanded="false" aria-controls="stack-drawer"><span>Open</span><span class="chev" aria-hidden="true">▾</span></button>
 </div>
 <div class="stack-drawer" id="stack-drawer" hidden>
@@ -1018,25 +1114,39 @@ class Site:
 </div>
 </div>
 </section>
-<div class="toolbar"><label class="search">{icon("search", 16)}<input id="q" type="search" placeholder="Filter the list: postgres, 10 GB, llm…" aria-label="Filter tools" autocomplete="off"></label>
+
+<div class="dz-dir-layout">
+<div class="dz-dir-content">
+<div class="toolbar"><label class="search">{icon("search", 15)}<input id="q" type="search" placeholder="Search {s['tools']} tools: postgres, 10 GB, llm, no card…" aria-label="Filter tools" autocomplete="off"></label>
 <div class="filters" role="group" aria-label="Filters"><label class="toggle"><input type="checkbox" id="f-card"><span>No credit card</span></label><label class="toggle"><input type="checkbox" id="f-verified"><span>Verified</span></label>
-<label class="sort-wrap"><select id="sort-tools" class="sort-select" aria-label="Sort tools"><option value="recommended">Sort: Recommended</option><option value="name">Sort: Name A–Z</option><option value="verified">Sort: Verified first</option></select></label></div></div>
+<label class="sort-wrap"><select id="sort-tools" class="sort-select" aria-label="Sort tools"><option value="recommended">Recommended</option><option value="name">Name A–Z</option><option value="verified">Verified first</option></select></label></div></div>
 <div class="chip-bar" role="group" aria-label="Quick topic filters">
 <button type="button" class="f-chip on" data-topic="all" aria-pressed="true">All</button>
-<button type="button" class="f-chip" data-topic="oss" aria-pressed="false">Open source / Self-host</button>
+<button type="button" class="f-chip" data-topic="oss" aria-pressed="false">Open source</button>
 <button type="button" class="f-chip" data-topic="ai" aria-pressed="false">AI &amp; LLMs</button>
 <button type="button" class="f-chip" data-topic="hosting" aria-pressed="false">Hosting</button>
 <button type="button" class="f-chip" data-topic="databases" aria-pressed="false">Databases</button>
 <button type="button" class="f-chip" data-topic="auth-email" aria-pressed="false">Auth &amp; Email</button>
 <button type="button" class="f-chip" data-topic="ops" aria-pressed="false">Monitoring &amp; CI</button>
-<button type="button" class="f-clear mono" id="clear-filters" hidden>Clear filters ×</button>
+<button type="button" class="f-clear mono" id="clear-filters" hidden>Clear ×</button>
 <span id="count" class="count-line mono" aria-live="polite">{s['tools']} tools</span>
 </div>
 {''.join(self.grid(c) for c in self.categories)}
 <p id="none" class="empty" hidden>No tools match the current filters. <button type="button" class="textlink" id="none-reset">Clear filters</button></p>
 </div>
+<aside class="dz-cats-rail">
+<p class="dz-cats-label">Categories</p>
+<nav class="cat-pills" aria-label="Browse by category">{cat_pills_btns}</nav>
+</aside>
+</div>
 </section>
 
+<section class="dz-dispatches wrap">
+<div class="dir-head"><h2 class="dz-sec-h">Comparisons &amp; Graveyard</h2><a class="dz-dash" href="{self.href('/reads/')}">— All {len(rd)} reads</a></div>
+<div class="dz-disp-grid">{disp_html}</div>
+</section>
+
+<script id="track-data" type="application/json">{track_json}</script>
 <script id="stack-presets" type="application/json">{presets_json}</script>"""
         self.write("/", body, hero=hero, bare=True,
                    title=f"{self.cfg['site']['name']}: {s['tools']} free developer tools, verified daily",
@@ -1130,29 +1240,50 @@ class Site:
         guides_html = (f'<section class="panel pad rv"><div class="group-head"><h2>Writing mentioning {e(tool["name"])}</h2></div><ul class="link-list">'
                        + "".join(f'<li><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a></li>' for p in guides_ref)
                        + "</ul></section>") if guides_ref else ""
-        body = f"""<div class="wrap page tool-page">
-<div class="tool-main">
-<section class="answer ticks {state} rv"><div class="answer-badges">{self.status_tag(tool, long=True)}{card_pill}</div>
-<p class="verdict">{e(short)}.</p><p class="plan">{e(tool['free_tier'])}</p><p class="sub">{e(sub)}</p>
-{f'<figure class="evidence"><blockquote>“{e(evidence)}”</blockquote><figcaption class="mono">Quoted from {e(pricing_host)}</figcaption></figure>' if evidence else ''}</section>
+        alts_grid = (
+            f'<section class="dz-alts"><div class="group-head"><h2>Free alternatives to {e(tool["name"])}</h2></div>'
+            f'<div class="dz-alts-grid">' + "".join(
+                f'<a class="dz-card" href="{self.href("/tool/" + a["slug"] + "/")}">'
+                f'<div class="dz-media dz-curtain {("is-dark","is-emerald","is-slate","is-cobalt","is-warm")[i % 5]}" aria-hidden="true">'
+                f'<span class="dz-media-tile">{self.brand(a)}</span></div>'
+                f'<h3>{e(a["name"])}</h3>'
+                f'<p class="dz-dek">{e(re.split(r"(?<=[.;])\\s", a["free_tier"])[0].rstrip(".;"))}</p>'
+                f'<p class="dz-meta">{e(domain(a["url"]))}</p></a>'
+                for i, a in enumerate(alts[:3])
+            ) + "</div></section>"
+        ) if alts else ""
+
+        body = f"""<div class="wrap page dz-case">
+<div class="dz-spec-strip">
+<dl class="dz-spec-facts">{side}</dl>
+<div class="dz-spec-acts">
+<a class="cta-btn" href="{e(tool['url'])}" rel="nofollow noopener">Visit {e(domain(tool['url']))} {icon("arrow-up-right", 14, 2.2)}</a>
+<a class="ghost-btn" href="{e(tool['pricing_url'])}" rel="nofollow noopener">See pricing page</a>
+<button class="ghost-btn sm" type="button" data-copy-free data-name="{e(tool['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}">Copy free tier</button>
+<button class="ghost-btn sm" type="button" data-stack-toggle data-slug="{e(tool['slug'])}" data-name="{e(tool['name'])}" data-cat-name="{e(cat['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}" data-card="{card_attr}">+ Add to $0 Stack</button>
+</div>
+</div>
+
+<section class="dz-verdict-band {state}">
+<div class="dz-verdict-left">
+<div class="answer-badges">{self.status_tag(tool, long=True)}{card_pill}</div>
+<p class="verdict">{e(short)}.</p>
+</div>
+<div class="dz-verdict-right">
+<p class="plan">{e(tool['free_tier'])}</p>
+<p class="sub">{e(sub)}</p>
+{f'<figure class="evidence"><blockquote>“{e(evidence)}”</blockquote><figcaption class="mono">Quoted from {e(pricing_host)}</figcaption></figure>' if evidence else ''}
+{f'<div class="tags">{tags}</div>' if tags else ''}
+</div>
+</section>
+
 <section class="panel pad rv"><div class="group-head"><h2>Change history</h2></div>
 {self.change_list(history) or '<p class="empty">No changes recorded since this tool was added. When the free plan changes, it shows up here.</p>'}</section>
 {vs_html}
 {guides_html}
-{self.grid(cat, alts, heading=f"Free alternatives to {tool['name']}", link=False) if alts else ''}
+{alts_grid}
 <p class="note">Methodology: we re-read {e(tool['name'])}'s official pricing page several times a day and compare it against this listing.
 <a href="{self.href('/about/')}">Read how verification works →</a></p>
-</div>
-<aside class="tool-side"><div class="panel pad sticky ticks rv">
-<a class="cta-btn block" href="{e(tool['url'])}" rel="nofollow noopener">Visit {e(domain(tool['url']))} {icon("arrow-up-right", 14, 2.2)}</a>
-<a class="ghost-btn" href="{e(tool['pricing_url'])}" rel="nofollow noopener">See pricing page</a>
-<div class="side-actions">
-<button class="ghost-btn sm" type="button" data-copy-free data-name="{e(tool['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}">Copy free tier</button>
-<button class="ghost-btn sm" type="button" data-stack-toggle data-slug="{e(tool['slug'])}" data-name="{e(tool['name'])}" data-cat-name="{e(cat['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}" data-card="{card_attr}">+ Add to $0 Stack</button>
-</div>
-<dl class="facts">{side}</dl>
-{f'<div class="tags">{tags}</div>' if tags else ''}
-</div></aside>
 </div>"""
         faq = [{"@type": "Question", "name": f"Is {tool['name']} free?",
                 "acceptedAnswer": {"@type": "Answer", "text": answer}},
