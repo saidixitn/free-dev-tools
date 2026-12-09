@@ -66,7 +66,7 @@ tools:
   url: "https://ngrok.com"
   pricing_url: "https://ngrok.com/pricing"
   description: Secure tunnels to localhost for webhooks, demos and testing.
-  free_tier: Free plan with one static domain and a monthly data transfer allowance.
+  free_tier: Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit.
   card_required: false
   tags:
   - tunnel
