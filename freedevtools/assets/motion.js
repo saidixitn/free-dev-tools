@@ -1028,7 +1028,7 @@
   const setCur = (i) => {
     if (i === cur) return;
     cur = i;
-    label.textContent = i < 0 ? 'Introduction' : links[i].textContent.replace(/^\d+/, '').trim();
+    label.textContent = i < 0 ? 'Introduction' : (links[i].lastChild?.textContent || links[i].textContent).trim();
     links.forEach((a, k) => a.classList.toggle('is-active', k === i));
     label.animate?.([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
   };
@@ -1055,4 +1055,32 @@
   links.forEach((a) => a.addEventListener('click', close));
   document.addEventListener('click', (ev) => { if (!pill.contains(ev.target)) close(); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); });
+})();
+
+// Home showreel console: rows arrive on view, then a cursor walks the rows
+(() => {
+  const vr = document.querySelector('[data-vr]');
+  if (!vr) return;
+  const rows = [...vr.querySelectorAll('.vr-row')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let k = 0, timer = 0;
+  const step = () => { rows.forEach((r, i) => r.classList.toggle('is-cur', i === k)); k = (k + 1) % rows.length; };
+  const io = new IntersectionObserver(([en]) => {
+    if (en.isIntersecting) {
+      vr.classList.add('is-in');
+      if (!reduce && !timer && rows.length) { step(); timer = setInterval(step, 1800); }
+    } else if (timer) { clearInterval(timer); timer = 0; }
+  }, { threshold: 0.25 });
+  io.observe(vr);
+})();
+
+// Directory hero tiles pick a category in the list below
+(() => {
+  document.querySelectorAll('[data-cat-pick]').forEach((t) => t.addEventListener('click', (ev) => {
+    const target = document.querySelector(`.dir [data-cat-select="${t.dataset.catPick}"]`);
+    if (!target) return;
+    ev.preventDefault();
+    target.click();
+    document.getElementById('tools')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }));
 })();
