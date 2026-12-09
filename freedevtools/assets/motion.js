@@ -950,6 +950,20 @@
     });
   }
 
+  // header stack cards: tilt toward the pointer, glare follows
+  if (fine && !reduce) {
+    document.querySelectorAll('.pg-float').forEach((c) => {
+      c.addEventListener('pointermove', (ev) => {
+        const r = c.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
+        c.style.transform = `var(--tf) perspective(800px) rotateX(${((0.5 - y) * 12).toFixed(2)}deg) rotateY(${((x - 0.5) * 14).toFixed(2)}deg) translateZ(20px)`;
+        c.style.setProperty('--gx', `${(x * 100).toFixed(1)}%`);
+        c.style.setProperty('--gy', `${(y * 100).toFixed(1)}%`);
+      });
+      c.addEventListener('pointerleave', () => { c.style.transform = ''; });
+    });
+  }
+
   // seamless marquee: duplicate the run so -50% lands on an identical frame
   document.querySelectorAll('[data-marquee] .dz-marquee-track').forEach((t) => {
     const span = t.querySelector('span');
