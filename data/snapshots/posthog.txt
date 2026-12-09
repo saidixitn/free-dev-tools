@@ -1,4 +1,4 @@
-# PostHog | https://posthog.com/pricing | checked 2026-12-08T16:48:30Z
+# PostHog | https://posthog.com/pricing | checked 2026-12-09T03:50:14Z
 Get started – free
 97% of companies use PostHog for free.
 One day we’d like your money, but not today. Only add a card if you need more than the free tier limits, advanced features, or want more projects. Your free allowance renews every month. Yes, for everything. Yes, forever.
@@ -13,6 +13,7 @@ Billed with data warehouse. Free for now.
 100K events/month, shared with evaluations
 500 credits (worth $5)
 1,000 credits, first month only
+Unlimited tickets and seats
 10 GB ingested
 1,000 credits (worth $10)
 2000 credits (worth $20)

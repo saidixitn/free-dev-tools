@@ -1,4 +1,4 @@
-# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-08T16:48:30Z
+# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-09T03:50:14Z
 Building managed agents
 Ephemeral tokens
 Token counting
@@ -91,9 +91,11 @@ Output price Not available $7.50 (text and thinking)
 $30.00 (images)
 Equivalent to $0.0336 per 1K image,
 $0.0504 per 2K image,
-and $0.113 per 4K image*.
+$0.113 per 4K image,
+and $0.3402 per 8K image.
 Grounding with Google Web and Image Search** Not available 5,000 free search requests per month (shared across all Gemini 3 and newer models), then $14 per 1,000 requests for text and image-based grounding (subject to a daily cap of 1,500 requests per day).
 A customer-submitted request to Gemini may result in one or more queries to Google Search. You will be charged for each individual search query performed. Retrieved context (text or images) provided by Grounding with Google Search is not charged as input tokens.
+and $0.113 per 4K image*.
 Input price Not available $0.50 (text/image)
 Output price Not available $3 (text and thinking)
 $60.00 (images)
