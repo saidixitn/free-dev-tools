@@ -1134,14 +1134,11 @@ class Site:
 <div class="dz-reel-stage">{reel_cards}</div>
 <p class="dz-reel-caption mono"><i class="live-dot"></i>Last check {e(stamp(s['last_run']))} · {s['verified']} plans quoted word for word</p>
 </div>
-<div class="dz-marquee" aria-hidden="true" data-marquee>
-<div class="dz-marquee-track"><span>hosting — databases — auth — email — ai apis — storage — monitoring — ci/cd — hosting — databases — auth — email — ai apis — storage —</span></div>
-</div>
 </section>"""
 
         track_tabs_html = "".join(
             f'<button type="button" class="dz-tab{" on" if i == 0 else ""}" data-track-tab="{c["slug"]}">'
-            f'{e(c["name"])}</button>'
+            f'<span>{e(c["name"])}</span><span class="dz-tab-n mono">{len(c["tools"])}</span></button>'
             for i, c in enumerate(self.categories)
         )
         track_data = {
@@ -1170,11 +1167,19 @@ class Site:
         )
 
         brand_row = "".join(
-            f'<a class="dz-brand" style="--d:{(i % 8) * 0.55:.2f}s" href="{self.href("/tool/" + sl + "/")}" aria-label="{e(self.by_slug[sl]["name"])}">'
+            f'<a class="dz-brand" style="--d:{(i % 8) * 0.55:.2f}s;--k:{i}" href="{self.href("/tool/" + sl + "/")}" aria-label="{e(self.by_slug[sl]["name"])}">'
             f'<img src="https://cdn.simpleicons.org/{icon_slug}{"/white" if icon_slug in BRAND_DARK else ""}" alt="" width="64" height="64" loading="lazy">'
             f'<span class="mono">{e(self.by_slug[sl]["name"])}</span></a>'
             for i, (sl, icon_slug) in enumerate(BRAND_BAND) if sl in self.by_slug)
         body = f"""
+<section class="dz-brands" aria-labelledby="dz-brands-h">
+<div class="dz-brands-row">{brand_row}</div>
+<h2 id="dz-brands-h" class="dz-brands-h">Every free plan you already use, in one list</h2>
+<p class="dz-brands-dek">{s['tools']} tools across hosting, databases, auth, email and AI, each linked to its official pricing page.</p>
+<div class="dz-brands-acts"><a class="dz-brands-btn" href="{self.href('/tools/')}">Browse all tools {icon("arrow-up-right", 14, 2)}</a>
+<button type="button" class="dz-brands-link" data-cmdk>Search {icon("arrow-up-right", 14, 2)}</button></div>
+</section>
+
 <section class="dz-intro wrap">
 <h2 class="dz-statement" data-words>The future belongs to builders who ship without waiting for a budget.</h2>
 <div class="dz-intro-acts">
@@ -1207,13 +1212,7 @@ class Site:
 <div class="dz-track-tabs" role="tablist" aria-label="Tracked categories">{track_tabs_html}</div>
 </section>
 
-<section class="dz-brands" aria-labelledby="dz-brands-h">
-<div class="dz-brands-row">{brand_row}</div>
-<h2 id="dz-brands-h" class="dz-brands-h">Every free plan you already use, in one list</h2>
-<p class="dz-brands-dek">{s['tools']} tools across hosting, databases, auth, email and AI, each linked to its official pricing page.</p>
-<div class="dz-brands-acts"><a class="dz-brands-btn" href="{self.href('/tools/')}">Browse all tools {icon("arrow-up-right", 14, 2)}</a>
-<button type="button" class="dz-brands-link" data-cmdk>Search {icon("arrow-up-right", 14, 2)}</button></div>
-</section>
+
 
 <section class="dz-dispatches wrap">
 <div class="dir-head"><h2 class="dz-sec-h">Comparisons &amp; Graveyard</h2><a class="dz-dash" href="{self.href('/reads/')}">— All {len(rd)} reads</a></div>
