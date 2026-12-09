@@ -1412,14 +1412,6 @@ class Site:
         side = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in side_rows)
         tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in tool.get("tags", []))
         title = f"Is {tool['name']} free? Free plan limits ({month})"
-        hero = self.page_hero(f"Is {e(tool['name'])} free?", e(tool["description"]),
-                              [("/", "Index"), (f"/category/{cat['slug']}/", cat["name"])],
-                              icon_html=self.logo(tool, "lg"), tone=self.tool_tone(tool), seed=tool["slug"],
-                              art=self.float_stack(
-                                  ([{"href": f"/tool/{tool['slug']}/", "badge": '<span class="pf-kind">Quoted</span>', "meta": domain(tool["pricing_url"]),
-                                     "title": f"“{evidence}”", "foot": "From the official pricing page", "foot_cls": "is-ok"}]
-                                   if evidence else [])
-                                  + [{**self.tool_float(tool), "title": "$0 / month", "meta": tool["name"]}]))
         vs = [c for c in self.compares if tool["slug"] in (c["a"], c["b"])][:8]
         vs_html = (f'<section class="panel pad rv"><div class="group-head"><h2>{e(tool["name"])} compared</h2></div><ul class="link-list">'
                    + "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in vs)
@@ -1496,38 +1488,51 @@ class Site:
         faq_html = ('<section class="panel pad rv faq"><div class="group-head"><h2>Questions</h2></div>'
                     + "".join(f'<details><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>' for q, a in faq_items)
                     + "</section>")
-        body = f"""<div class="wrap page dz-case">
-<section class="tp-sheet {state}">
-<div class="tp-main">
-<div class="answer-badges">{self.status_tag(tool, long=True)}{card_pill}</div>
-<p class="verdict">{e(short)}.</p>
-<p class="plan">{e(tool['free_tier'])}</p>
-<p class="sub">{e(sub)}</p>
-{f'<figure class="evidence"><blockquote>{e(evidence)}</blockquote><figcaption class="mono">Quoted from {e(pricing_host)}</figcaption></figure>' if evidence else ''}
-{f'<div class="tags">{tags}</div>' if tags else ''}
-<div class="tp-acts">
-<a class="cta-btn" href="{e(tool['url'])}" rel="nofollow noopener">Visit {e(domain(tool['url']))} {icon("arrow-up-right", 14, 2.2)}</a>
-<a class="ghost-btn" href="{e(tool['pricing_url'])}" rel="nofollow noopener">See pricing page</a>
-<button class="ghost-btn sm" type="button" data-copy-free data-name="{e(tool['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}">Copy free tier</button>
-<button class="ghost-btn sm" type="button" data-stack-toggle data-slug="{e(tool['slug'])}" data-name="{e(tool['name'])}" data-cat-name="{e(cat['name'])}" data-free="{e(tool['free_tier'])}" data-url="{e(tool['url'])}" data-card="{card_attr}">+ Add to $0 Stack</button>
-</div>
-</div>
-<aside class="tp-side">
-<p class="tp-price"><span>$0</span><small>/month on the free plan</small></p>
-<dl class="tp-facts">{facts_html}</dl>
-</aside>
-</section>
+        verdict_word = {"verified": "Yes.", "review": "Maybe not.", "dead": "Unknown."}.get(state, "Yes.")
+        acts = (f'<a class="ta-btn is-main" href="{e(tool["url"])}" rel="nofollow noopener">Visit {e(domain(tool["url"]))} {icon("arrow-up-right", 14, 2)}</a>'
+                f'<a class="ta-btn" href="{e(tool["pricing_url"])}" rel="nofollow noopener">Pricing page {icon("arrow-up-right", 14, 2)}</a>'
+                f'<button class="ta-btn" type="button" data-stack-toggle data-slug="{e(tool["slug"])}" data-name="{e(tool["name"])}" '
+                f'data-cat-name="{e(cat["name"])}" data-free="{e(tool["free_tier"])}" data-url="{e(tool["url"])}" data-card="{card_attr}">+ Add to $0 Stack</button>')
+        answer_band = (f'<div class="ta ta-{state}"><div class="ta-l"><p class="ta-v">{e(verdict_word)}</p>'
+                       f'<p class="ta-plan">{e(tool["free_tier"])}</p><div class="ta-acts">{acts}</div></div>'
+                       f'<div class="ta-r"><p class="ta-price">$0<small>/month</small></p><ul class="ta-facts">'
+                       f'<li>{ {True: "Card required to sign up", False: "No credit card", None: "Card requirement not stated"}[card_val] }</li><li>{e(STATE_TEXT[state])}</li><li>{e(cat["name"])}</li></ul></div></div>')
+        hero = self.ed_hero([("/", "Index"), (f"/category/{cat['slug']}/", cat["name"])],
+                            ["Free plan", f"Checked {_short(st.get('checked')) or 'soon'}", domain(tool["url"])],
+                            f"Is {tool['name']} free?", tool["description"],
+                            f'{self.logo(tool, "lg")}',
+                            self.ed_band(self.tool_tone(tool), [], "", "", answer_band))
+        sec_n = [0]
 
-{detail_html}
-{peers_html}
-{f'<section class="panel pad rv tl-wrap"><div class="group-head"><h2>Change history</h2></div>{self.change_list(history)}</section>' if history else ''}
-{vs_html}
-{guides_html}
-{alts_grid}
-{faq_html}
-<p class="note">Methodology: we re-read {e(tool['name'])}'s official pricing page several times a day and compare it against this listing.
-<a href="{self.href('/about/')}">Read how verification works →</a></p>
-</div>"""
+        def sec(title: str, inner: str, extra: str = "") -> str:
+            sec_n[0] += 1
+            return (f'<section class="ts rv"><header class="ts-h"><span class="mono">{sec_n[0]:02d}</span><h2>{title}</h2>{extra}</header>{inner}</section>')
+        code = st.get("code")
+        check_line = (f'Read {e(stamp(st.get("checked")))}' + (f' · HTTP {code}' if code else "")
+                      + (f' · {st.get("lines")} lines' if st.get("lines") else "") + f' · {self.checks_per_day}× a day')
+        parts = [
+            sec("What you get for $0", f'<ul class="ts-list">{limits}</ul>{caveat_html}{outgrow}<p class="ts-note mono">{limits_note}</p>'),
+        ]
+        if evidence:
+            parts.append(sec("From the pricing page",
+                             f'<figure class="ts-quote"><blockquote>“{e(evidence)}”</blockquote>'
+                             f'<figcaption class="mono"><a href="{e(tool["pricing_url"])}" rel="nofollow noopener">{e(pricing_host)}</a> · {check_line}</figcaption></figure>'))
+        else:
+            parts.append(sec("How it is checked", f'<p class="ts-p">{e(sub)}</p><p class="ts-note mono">{check_line}</p>'))
+        if len(peers) > 1:
+            parts.append(sec(f"Against other {e(cat['name'].lower())}", f'<div class="pr-list">{peer_rows}</div>',
+                             f'<a class="ts-more" href="{self.href("/category/" + cat["slug"] + "/")}">All {len(cat["tools"])} {icon("arrow", 12)}</a>'))
+        if history:
+            parts.append(sec("Change history", f'<div class="tl-wrap">{self.change_list(history)}</div>'))
+        rel = "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in vs) + \
+              "".join(f'<li><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a></li>' for p in guides_ref)
+        if rel:
+            parts.append(sec("Read next", f'<ul class="link-list">{rel}</ul>'))
+        parts.append(sec("Questions", "".join(f'<details><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>'
+                                               for q, a in faq_items), ""))
+        body = (f'<div class="wrap page tool-page"><div class="ts-col">{"".join(parts)}</div>{alts_grid}'
+                f'<p class="note">We re-read {e(tool["name"])}\'s official pricing page {self.checks_per_day} times a day. '
+                f'<a href="{self.href("/about/")}">How verification works →</a></p></div>')
         faq = [{"@type": "Question", "name": f"Is {tool['name']} free?",
                 "acceptedAnswer": {"@type": "Answer", "text": answer}},
                {"@type": "Question", "name": f"Does {tool['name']} need a credit card for the free plan?",
