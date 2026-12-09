@@ -1236,7 +1236,7 @@ class Site:
         first_cat_name = first_cat["name"] if first_cat else "Catalog"
         cat_pills_btns = "".join(
             f'<a href="#{c["slug"]}" data-cat-select="{c["slug"]}" class="cat-pill{" on" if i == 0 else ""}">'
-            f'<span>{e(c["name"])}</span><span class="cat-n mono">{len(c["tools"])}</span></a>'
+            f'{self.cat_tile(c["slug"])}<span>{e(c["name"])}</span><span class="cat-n mono">{len(c["tools"])}</span></a>'
             for i, c in enumerate(self.categories)
         ) + f'<a href="#tools" data-cat-select="all" class="cat-pill cat-pill-all"><span>All {s["tools"]}</span></a>'
         stack_preset_cards = "".join(
@@ -1272,23 +1272,7 @@ class Site:
 <span class="dir-scope mono" id="scope-label">Viewing <b>{e(first_cat_name)}</b> · <button type="button" class="textlink" data-cat-select="all">Show all {s['tools']}</button></span>
 </div>
 
-<section class="stack-box is-collapsed rv" id="stack-builder" aria-label="$0 Stack Builder">
-<div class="stack-bar">
-<div class="stack-title"><span class="badge">$0 Stack</span><span class="stack-count mono" id="stack-count">0 tools · $0/mo</span></div>
-<div class="stack-presets" role="group" aria-label="Starter stack presets">{stack_preset_cards}</div>
-<button type="button" class="stack-toggle-btn" id="stack-expand" aria-expanded="false" aria-controls="stack-drawer"><span>Open</span><span class="chev" aria-hidden="true">▾</span></button>
-</div>
-<div class="stack-drawer" id="stack-drawer" hidden>
-<div class="stack-slots" id="stack-slots"><span class="stack-empty muted">Pick a preset above or click <b>+ Stack</b> on any tool below to assemble a $0 stack.</span></div>
-<div class="stack-foot">
-<span class="stack-summary mono" id="stack-summary">0 tools selected · $0/mo</span>
-<div class="stack-btns">
-<button type="button" class="c-mini" id="stack-copy" hidden>Copy Markdown</button>
-<button type="button" class="c-mini" id="stack-clear" hidden>Clear</button>
-</div>
-</div>
-</div>
-</section>
+
 
 <div class="dz-dir-layout">
 <div class="dz-dir-content">
@@ -1314,6 +1298,23 @@ class Site:
 <nav class="cat-pills" aria-label="Browse by category">{cat_pills_btns}</nav>
 </aside>
 </div>
+<section class="stack-box is-collapsed stack-dock" id="stack-builder" aria-label="$0 Stack Builder">
+<div class="stack-bar">
+<div class="stack-title"><span class="badge">$0 Stack</span><span class="stack-count mono" id="stack-count">0 tools · $0/mo</span></div>
+<div class="stack-presets" role="group" aria-label="Starter stack presets">{stack_preset_cards}</div>
+<button type="button" class="stack-toggle-btn" id="stack-expand" aria-expanded="false" aria-controls="stack-drawer"><span>Open</span><span class="chev" aria-hidden="true">▾</span></button>
+</div>
+<div class="stack-drawer" id="stack-drawer" hidden>
+<div class="stack-slots" id="stack-slots"><span class="stack-empty muted">Pick a preset above or click <b>+ Stack</b> on any tool below to assemble a $0 stack.</span></div>
+<div class="stack-foot">
+<span class="stack-summary mono" id="stack-summary">0 tools selected · $0/mo</span>
+<div class="stack-btns">
+<button type="button" class="c-mini" id="stack-copy" hidden>Copy Markdown</button>
+<button type="button" class="c-mini" id="stack-clear" hidden>Clear</button>
+</div>
+</div>
+</div>
+</section>
 </section>
 <script id="stack-presets" type="application/json">{presets_json}</script>"""
         self.write("/tools/", body, hero=hero, bare=True,
