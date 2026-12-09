@@ -5,7 +5,10 @@ name: Update
 # Minute 23 avoids the top of the hour, when GitHub delays scheduled runs the most.
 on:
   schedule:
+    # GitHub drops many hourly runs on busy hours, so a second, offset schedule acts as a backup.
+    # Every run also re-checks tools not checked in stale_hours, so a missed run never leaves a gap.
     - cron: "23 * * * *"
+    - cron: "47 */2 * * *"
   workflow_dispatch:
     inputs:
       shard:
