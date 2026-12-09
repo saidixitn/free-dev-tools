@@ -441,6 +441,18 @@ def _read_diagram(r: dict) -> str:
             f'</svg>')
 
 
+# Logos for the home brand band: (tool slug, Simple Icons slug). Rows of eight, colours mixed.
+BRAND_BAND = (
+    ("supabase", "supabase"), ("github-pages", "github"), ("figma", "figma"), ("discord", "discord"),
+    ("cloudflare-workers", "cloudflare"), ("vercel", "vercel"), ("mongodb-atlas", "mongodb"), ("netlify", "netlify"),
+    ("firebase-firestore", "firebase"), ("google-gemini-api", "googlegemini"), ("neon", "neon"), ("sentry", "sentry"),
+    ("postman", "postman"), ("redis-cloud", "redis"), ("clerk", "clerk"), ("gitlab-ci-cd", "gitlab"),
+    ("hugging-face-inference-providers", "huggingface"), ("render", "render"), ("auth0", "auth0"), ("posthog", "posthog"),
+    ("mistral-ai", "mistralai"), ("notion", "notion"), ("grafana-cloud", "grafana"), ("replit", "replit"),
+)
+BRAND_DARK = {"github", "vercel", "render", "sentry", "notion", "posthog", "resend", "deno", "circleci", "codesandbox", "betterstack", "koyeb"}
+
+
 class Site:
     def __init__(self, categories: list[dict], status: dict, cfg: dict, base: str | None = None):
         self.categories = categories
@@ -777,6 +789,7 @@ class Site:
 
     _FREE_HEAD = re.compile(r"^(free|hobby|free plan|free tier|free forever|spark|sandbox|personal|community|developer free)\b.{0,18}$", re.I)
     _PAID_HEAD = re.compile(r"^(pro|team|teams|business|enterprise|scale|growth|plus|premium|launch|startup)\b.{0,14}$", re.I)
+    _NOISE = re.compile(r"licen[cs]e|sponsor|pull request|github|open[- ]source|issues|\bstars?\b|\bfork|copyright|cookie|privacy|terms", re.I)
     _SKIP = re.compile(r"^(start|get started|sign ?up|try|contact|learn more|see |choose|buy|upgrade)", re.I)
 
     def _free_block(self, slug: str) -> tuple[list[str], str]:
@@ -796,12 +809,13 @@ class Site:
                 break
             if self._PAID_HEAD.match(ln) and got:
                 break
-            if self._SKIP.match(ln) or not (6 <= len(ln) <= 90) or ln in got:
+            if self._SKIP.match(ln) or self._NOISE.search(ln) or not (6 <= len(ln) <= 90) or ln in got:
                 continue
             got.append(ln)
             if len(got) >= 12:
                 break
-        return (got if len(got) >= 3 else []), price
+        limits = sum(1 for ln in got if re.search(r"\d|unlimited", ln, re.I))
+        return (got if len(got) >= 3 and limits >= 2 else []), price
 
     @staticmethod
     def read_time(text: str) -> int:
@@ -1150,13 +1164,11 @@ class Site:
             if sl in self.by_slug
         )
 
-        dark_marks = {"github", "vercel", "resend", "githubcopilot"}
         brand_row = "".join(
-            f'<a class="dz-brand" style="--d:{i * 0.7:.1f}s" href="{self.href("/tool/" + sl + "/")}" aria-label="{e(self.by_slug[sl]["name"])}">'
-            f'<img src="https://cdn.simpleicons.org/{POPULAR[sl]}{"/white" if POPULAR[sl] in dark_marks else ""}" alt="" width="76" height="76" loading="lazy">'
+            f'<a class="dz-brand" style="--d:{(i % 8) * 0.55:.2f}s" href="{self.href("/tool/" + sl + "/")}" aria-label="{e(self.by_slug[sl]["name"])}">'
+            f'<img src="https://cdn.simpleicons.org/{icon_slug}{"/white" if icon_slug in BRAND_DARK else ""}" alt="" width="64" height="64" loading="lazy">'
             f'<span class="mono">{e(self.by_slug[sl]["name"])}</span></a>'
-            for i, sl in enumerate(("supabase", "github-pages", "figma", "discord", "cloudflare-workers"))
-            if sl in self.by_slug and sl in POPULAR)
+            for i, (sl, icon_slug) in enumerate(BRAND_BAND) if sl in self.by_slug)
         body = f"""
 <section class="dz-intro wrap">
 <h2 class="dz-statement" data-words>The future belongs to builders who ship without waiting for a budget.</h2>

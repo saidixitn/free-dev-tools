@@ -1323,3 +1323,6 @@ a.gv-alt:hover{border-color:var(--signal);transform:translateY(-2px)}
   .cat-intro,.ph-row,.tp-detail,.post-page .article-shell.has-toc,.cat-guide .article-shell.has-toc{grid-template-columns:minmax(0,1fr)}
 }
 .table-wrap{max-width:100%;overflow-x:auto}
+.dz-brands-row{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:56px 24px;max-width:1120px;margin-left:auto;margin-right:auto}
+.dz-brand img{width:clamp(36px,4vw,56px);height:clamp(36px,4vw,56px)}
+@media (max-width:900px){.dz-brands-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px}}
