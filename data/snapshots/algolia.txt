@@ -1,4 +1,4 @@
-# Algolia | https://www.algolia.com/pricing | checked 2026-12-08T16:48:30Z
+# Algolia | https://www.algolia.com/pricing | checked 2026-12-09T18:04:18Z
 Build conversational solutions with retrieval augmented generation (RAG).
 Webinars & Events
 Powering the world’s best AI experiences – start for free, grow seamlessly and upgrade anytime

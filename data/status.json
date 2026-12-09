@@ -21,10 +21,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "aiven": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -41,10 +41,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "algolia": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -101,29 +101,29 @@
    }
   },
   "amplitude": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 46,
-   "fingerprint": "87c2ed1335690f17",
+   "lines": 47,
+   "fingerprint": "e7a9c7b928886b74",
    "audit": {
-    "time": "2026-12-08T16:33:26Z",
-    "verdict": "outdated",
-    "provider": "cloudflare",
-    "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "groq",
+    "grounded": false,
+    "confidence": 0.9,
+    "reason": "changed"
    }
   },
   "appwrite-cloud": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -179,10 +179,10 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "axiom": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -261,8 +261,8 @@
   "backblaze-b2": {
    "last_ok": "2026-12-08T16:48:30Z",
    "link": "ok",
-   "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "code": null,
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "robots",
    "plan_via": null,
@@ -727,15 +727,25 @@
    "fingerprint": "e833861326243c1f"
   },
   "codacy": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 49,
-   "fingerprint": "807f2e5812341df0"
+   "fingerprint": "807f2e5812341df0",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "groq",
+    "grounded": true,
+    "confidence": 0.99,
+    "reason": "audit",
+    "evidence": "Free forever for open-source projects"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "codecov": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -824,15 +834,36 @@
    "fingerprint": "371a04019ee83127"
   },
   "datadog": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 300,
-   "fingerprint": "8f56652c1f329ec4"
+   "fingerprint": "4df15f3927d1165a",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "no_free_tier",
+    "provider": "groq",
+    "grounded": true,
+    "confidence": 0.97,
+    "reason": "changed",
+    "evidence": "GET STARTED FREE"
+   },
+   "flag": {
+    "kind": "removed",
+    "since": "2026-12-09",
+    "checks": [
+     {
+      "date": "2026-12-09",
+      "provider": "groq",
+      "evidence": "GET STARTED FREE"
+     }
+    ],
+    "issue": 3
+   }
   },
   "deno-deploy": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -868,37 +899,66 @@
    "fingerprint": "cc1f55c786b22a73"
   },
   "discord": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 21,
-   "fingerprint": "c1e8afac1ce8bd00"
+   "fingerprint": "c1e8afac1ce8bd00",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "cloudflare",
+    "grounded": true,
+    "confidence": 0.0,
+    "reason": "audit",
+    "evidence": "LIVE LIFE WITHOUT LIMITS"
+   }
   },
   "docusaurus": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 18,
-   "fingerprint": "321053d970f59a7c"
+   "fingerprint": "321053d970f59a7c",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.8,
+    "reason": "audit",
+    "evidence": "Docusaurus is a project for building, deploying, and maintaining open source project websites easily."
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "draw-io-diagrams-net": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 3,
-   "fingerprint": "4ca067676a5a1551"
+   "fingerprint": "4ca067676a5a1551",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "cloudflare",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Free forever"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "excalidraw": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -923,37 +983,66 @@
    "fingerprint": "6cb7b03c06c51a75"
   },
   "figma": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 97,
-   "fingerprint": "84e0accbfe3981e4"
+   "fingerprint": "84e0accbfe3981e4",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.95,
+    "reason": "audit",
+    "evidence": "Free limited access to Figma products",
+    "rejected": "evidence has no number"
+   }
   },
   "firebase-authentication": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 113,
-   "fingerprint": "a85fcfff4f4112ed"
+   "fingerprint": "a85fcfff4f4112ed",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.4,
+    "reason": "audit",
+    "evidence": "No-cost usage on Blaze plan is calculated daily. Details differ slightly for Cloud Functions, Phone Auth, and Test Lab."
+   }
   },
   "firebase-firestore": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 113,
-   "fingerprint": "a85fcfff4f4112ed"
+   "fingerprint": "a85fcfff4f4112ed",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "1 GiB total\nNo-cost up to 1 GiB total"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "firebase-hosting": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1066,15 +1155,24 @@
    "fingerprint": "a63c5e80c7c2dfb6"
   },
   "gitlab-pages": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 127,
-   "fingerprint": "a63c5e80c7c2dfb6"
+   "fingerprint": "a63c5e80c7c2dfb6",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.8,
+    "reason": "audit",
+    "evidence": "Free\nFor individuals working on personal projects and open source contributions"
+   }
   },
   "goatcounter": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1088,10 +1186,10 @@
    "fingerprint": "37a533114c7f6192"
   },
   "google-analytics": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "unreadable",
    "plan_via": null,
@@ -1119,15 +1217,24 @@
    "lines": 0
   },
   "google-compute-engine-free-tier": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 252,
-   "fingerprint": "b0bbf9f2eae06034"
+   "fingerprint": "b0bbf9f2eae06034",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.8,
+    "reason": "audit",
+    "evidence": "Get free usage of 20+ popular products, including Compute Engine and AI APIs."
+   }
   },
   "google-fonts": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1243,15 +1350,25 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "hoppscotch": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 10,
-   "fingerprint": "e4a181faebf6ba20"
+   "fingerprint": "e4a181faebf6ba20",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Hoppscotch is free to use for everyone."
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "hugging-face-inference-providers": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1265,37 +1382,67 @@
    "fingerprint": "b239ec40373f2db2"
   },
   "hugging-face-spaces": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 102,
-   "fingerprint": "b239ec40373f2db2"
+   "fingerprint": "b239ec40373f2db2",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.95,
+    "reason": "audit",
+    "evidence": "16 GB FREE"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "iconify": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 11,
-   "fingerprint": "3197fa6e51e8e50c"
+   "fingerprint": "3197fa6e51e8e50c",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.8,
+    "reason": "audit",
+    "evidence": "Find icon you want, select it, copy code sample or SVG to clipboard"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "imagekit": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 67,
-   "fingerprint": "a83c290431dae90b"
+   "fingerprint": "a83c290431dae90b",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "20 GB bandwidth Monthly limit"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "improvmx": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1309,15 +1456,25 @@
    "fingerprint": "43d7cfffc585da2f"
   },
   "inngest": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 108,
-   "fingerprint": "b522efeed532d6d3"
+   "fingerprint": "b522efeed532d6d3",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Free \nGenerous monthly limits to prove it before production. No credit card required. \n$0/mo \nNo credit card required \nStart Free \n5 seats \n50k executions"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "ipinfo-lite": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1331,24 +1488,25 @@
    "fingerprint": "52ba83cfcddb8a59"
   },
   "is-a-dev": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 14,
-   "fingerprint": "d4dc52f2b42dc4f9",
+   "fingerprint": "1f0dd3d5ab48f926",
    "audit": {
-    "time": "2026-12-08T16:48:30Z",
+    "time": "2026-12-09T18:04:18Z",
     "verdict": "matches",
     "provider": "groq",
     "grounded": true,
-    "confidence": 0.99,
-    "reason": "changed"
+    "confidence": 0.97,
+    "reason": "changed",
+    "evidence": "We've launched another free subdomain service! Claim your .is-a.bot subdomain here."
    },
-   "verified": "2026-12-08T16:48:30Z"
+   "verified": "2026-12-09T18:04:18Z"
   },
   "jetbrains-ides-non-commercial": {
    "last_ok": "2026-12-09T03:50:14Z",
@@ -1392,15 +1550,25 @@
    "fingerprint": "34fe8e723f668e1f"
   },
   "kaggle-notebooks": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "reader",
    "lines": 32,
-   "fingerprint": "e1c2608c2bc649c0"
+   "fingerprint": "e1c2608c2bc649c0",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.8,
+    "reason": "audit",
+    "evidence": "Adding a free GPU"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "kinde": {
    "last_ok": "2026-12-09T03:50:14Z",
@@ -1510,15 +1678,25 @@
    "fingerprint": "d8b2de4dac639850"
   },
   "loops": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 31,
-   "fingerprint": "0812256cd0917e88"
+   "fingerprint": "6f8341a1313b89e9",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "outdated",
+    "provider": "groq",
+    "grounded": true,
+    "confidence": 0.99,
+    "reason": "changed",
+    "evidence": "Free stores unlimited contacts and includes 4,000 total marketing and transactional sends per rolling 30 days to your first 1,000."
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "lucide-icons": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1651,15 +1829,25 @@
    "fingerprint": "da76f7dcdb0d2384"
   },
   "modal": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 85,
-   "fingerprint": "28d46a6408670615"
+   "fingerprint": "28d46a6408670615",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.95,
+    "reason": "audit",
+    "evidence": "Workspaces receive a free allotment of compute per month, but usage on the Starter and Team plans is pay-as-you-go"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "mongodb-atlas": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1706,15 +1894,25 @@
    "fingerprint": "0e7c76edd8bc1ef2"
   },
   "netlify": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 123,
-   "fingerprint": "f4b025803d9fdf80"
+   "fingerprint": "f4b025803d9fdf80",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "outdated",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.95,
+    "reason": "audit",
+    "evidence": "300 credit limit"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "netlify-functions": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -1750,15 +1948,25 @@
    "fingerprint": "0b9e72f61ec63132"
   },
   "ngrok": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 97,
-   "fingerprint": "708dc1c3bb7fd398"
+   "fingerprint": "708dc1c3bb7fd398",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "outdated",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "The Free plan costs $0 and comes with a $5 one-time usage credit, 3 online endpoints, and a development domain."
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "notion": {
    "last_ok": "2026-12-09T03:50:14Z",
@@ -1961,22 +2169,23 @@
    "fingerprint": "587d396052397a4c"
   },
   "playwright": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 14,
-   "fingerprint": "74ca0c900b09d511",
+   "fingerprint": "d4133bd32136531a",
    "audit": {
-    "time": "2026-12-08T16:33:26Z",
+    "time": "2026-12-09T18:04:18Z",
     "verdict": "unclear",
     "provider": "groq",
     "grounded": true,
     "confidence": 0.7,
-    "reason": "changed"
+    "reason": "changed",
+    "evidence": "Playwright CLI is a command-line interface for browser automation designed for coding agents."
    }
   },
   "pocketbase": {
@@ -2022,15 +2231,25 @@
    }
   },
   "postman": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 85,
-   "fingerprint": "f681ef48266658b8"
+   "fingerprint": "f681ef48266658b8",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "unclear",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.9,
+    "reason": "audit",
+    "evidence": "Free supports core solo API development and testing for individual developers.",
+    "rejected": "evidence has no number"
+   }
   },
   "postmark": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -2214,10 +2433,10 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "slack": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2245,15 +2464,25 @@
    "fingerprint": "0e0fafb804babb6d"
   },
   "socket": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 26,
-   "fingerprint": "0077e24590a36192"
+   "fingerprint": "0077e24590a36192",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.9,
+    "reason": "audit",
+    "evidence": "Free Stay secure as you build, solo or small team"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "sonarqube-cloud": {
    "last_ok": "2026-12-08T16:48:30Z",
@@ -2342,15 +2571,25 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "surge": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 26,
-   "fingerprint": "e7666b1ca6e31a34"
+   "fingerprint": "e7666b1ca6e31a34",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Unlimited projects and domains"
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "tailscale": {
    "last_ok": "2026-12-09T03:50:14Z",
@@ -2447,15 +2686,25 @@
    "fingerprint": "15a15f0590a37a07"
   },
   "umami-cloud": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 36,
-   "fingerprint": "8ea5a25d7c5f377b"
+   "fingerprint": "8ea5a25d7c5f377b",
+   "audit": {
+    "time": "2026-12-09T18:04:18Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.95,
+    "reason": "audit",
+    "evidence": "The Hobby plan is free for up to 100K events per month. You can also self-host Umami for free."
+   },
+   "verified": "2026-12-09T18:04:18Z"
   },
   "unsplash-api": {
    "last_ok": "2026-12-09T03:50:14Z",
@@ -2564,10 +2813,10 @@
    }
   },
   "uptimerobot": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2597,10 +2846,10 @@
    "fingerprint": "310d3c380c69590d"
   },
   "vercel-web-analytics": {
-   "last_ok": "2026-12-08T16:48:30Z",
+   "last_ok": "2026-12-09T18:04:18Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-08T16:48:30Z",
+   "checked": "2026-12-09T18:04:18Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2653,13 +2902,13 @@
   }
  },
  "meta": {
-  "last_run": "2026-12-09T03:50:14Z",
+  "last_run": "2026-12-09T18:04:18Z",
   "first_run": "2026-12-08T15:56:16Z",
   "last_counts": {
-   "checked": 44,
-   "ok": 43,
-   "verified": 14,
-   "updated": 2,
+   "checked": 36,
+   "ok": 36,
+   "verified": 15,
+   "updated": 3,
    "flagged": 1,
    "removed": 0,
    "dead": 0,

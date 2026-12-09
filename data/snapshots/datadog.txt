@@ -1,4 +1,4 @@
-# Datadog | https://www.datadoghq.com/pricing/ | checked 2026-12-08T16:48:30Z
+# Datadog | https://www.datadoghq.com/pricing/ | checked 2026-12-09T18:04:18Z
 Storage Management
 Build, test, secure and ship quality code faster
 Bits Agent Builder
@@ -74,7 +74,8 @@ Per million events stored,
 Billed annually or $0.075 on-demand
 Per instance-hour,
 Flex Logs Starter
-Bundled Starter Compute for log volumes below 2B per month (10B total stored)
+One simple rate for storage and query compute, with nothing to size or manage
+For log volumes below 2B per month (10B total stored)
 Billed annually or $0.90 on-demand
 Multi-Year/Volume discounts available (3B+ events/mo)
 Per GB outbound,
@@ -298,4 +299,3 @@ Active instances for Azure Functions are measured based on the number of unique 
 Yes, you can control the percentage of Function requests that generate APM data by configuring your tracing settings.
 Yes, you can control the percentage of Cloud Run requests that generate APM data by configuring your tracing settings.
 Unlimited context & evals
-100K LLM spans per month included. Additional spans: $3.50 per 10K LLM spans.
