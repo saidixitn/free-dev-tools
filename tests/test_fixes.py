@@ -564,10 +564,12 @@ class MarkdownAndSiteFixTests(unittest.TestCase):
                 for label, rx in leak_res:
                     self.assertIsNone(rx.search(txt), f"Leak {label} found in {p}")
 
-            # 4. Home UI features: base="", sort control, mobile cat pills, compact collapsible stack builder
+            # 4. Home basics; the directory UI (sort control, cat pills, collapsible stack builder) lives on /tools/
             home = (out_dir / "index.html").read_text()
             self.assertIn('data-base=""', home)
             self.assertIn('href="/assets/style.css', home)
+            self.assertIn('href="/tools/"', home)
+            home = (out_dir / "tools" / "index.html").read_text()
             self.assertIn('id="sort-tools"', home)
             self.assertIn('class="cat-pills"', home)
             self.assertIn('id="stack-builder"', home)
@@ -594,7 +596,7 @@ class MarkdownAndSiteFixTests(unittest.TestCase):
             self.assertEqual(len(cat_dirs), 18)
             for cd in cat_dirs:
                 html_txt = (cd / "index.html").read_text()
-                self.assertIn('class="prose panel pad rv"', html_txt, cd.name)
+                self.assertIn('class="prose cat-lead rv"', html_txt, cd.name)
                 self.assertIn("<table>", html_txt, cd.name)
                 self.assertIn('class="callout', html_txt, cd.name)
 
