@@ -1,4 +1,4 @@
-# cron-job.org | https://cron-job.org/en/faq/ | checked 2026-12-08T16:48:30Z
+# cron-job.org | https://cron-job.org/en/faq/ | checked 2026-12-09T03:50:14Z
 Our service is entirely free of charge.
 Our promise: We do not share user data with third parties, neither your email address nor your name nor other information. Your password will be stored in our database using state-of-the-art encryption/hashing mechanisms.
 Every cronjob can be executed up to 60 times an hour, i.e. every minute.
