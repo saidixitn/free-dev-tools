@@ -1,6 +1,7 @@
-# OpenWeather | https://openweathermap.org/price | checked 2026-12-08T16:48:30Z
+# OpenWeather | https://openweathermap.org/price | checked 2026-12-09T03:50:14Z
 Weather APIs for what you build next
-Subscribe for free
+Monthly Subscriptions
+Free Access for Students
 Automatic subscriptions to weather data: One Call: 1,000 free API calls daily, then pay per call · Fixed-price monthly API subscriptions · Individually priced datasets and services · Free weather data for students
 1,000 free API calls daily · Pay per additional call · No fixed monthly fee
 Pay as you go · No fixed monthly fee

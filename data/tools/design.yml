@@ -91,7 +91,7 @@ tools:
   url: "https://unsplash.com/developers"
   pricing_url: "https://unsplash.com/documentation#rate-limiting"
   description: API for free high-quality photos.
-  free_tier: Free demo apps get 50 requests per hour; production approval raises the limit.
+  free_tier: Free demo apps get 50 requests per hour; production approval raises the limit to 1000 requests per hour
   card_required: false
   tags:
   - images

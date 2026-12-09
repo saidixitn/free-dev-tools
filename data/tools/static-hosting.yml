@@ -18,7 +18,7 @@ tools:
   url: "https://www.netlify.com"
   pricing_url: "https://www.netlify.com/pricing/"
   description: Git-based hosting for static sites and frontend apps with functions, forms and deploy previews.
-  free_tier: Free plan with a monthly credit allowance covering bandwidth, builds, functions and form submissions; sites pause when credits run out.
+  free_tier: Free plan with a 300 credit limit covering production deploys, compute, form submissions, bandwidth, and web requests; hard monthly limits that cannot be exceeded.
   card_required: false
   tags:
   - jamstack

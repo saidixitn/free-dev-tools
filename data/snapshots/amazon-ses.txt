@@ -1,6 +1,6 @@
-# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-08T16:48:30Z
-Build & Deploy AI Agents
-Sign up free, connect your coding agent, and start building
+# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-09T03:50:14Z
+Build with Amazon Ergo
+Register free for 60+ top sessions and live Q&A on December 15
 Storage
 Get production-ready AI that automates, builds, creates, decides, and engages at scale
 The trusted platform to run inference and build agents at scale

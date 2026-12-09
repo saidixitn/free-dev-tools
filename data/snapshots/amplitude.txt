@@ -1,4 +1,4 @@
-# Amplitude | https://amplitude.com/pricing | checked 2026-12-08T16:48:30Z
+# Amplitude | https://amplitude.com/pricing | checked 2026-12-09T18:04:18Z
 Events
 CommunityEventsCustomersPartners
 Free analytics with AI built in. Every plan includes the full platform and unlimited seats.
@@ -40,8 +40,9 @@ Does Amplitude have a free plan?
 What is a monthly tracked user (MTU)?
 An MTU is a unique user who triggers one or more events in your product within a calendar month. One MTU can generate many events, which is why Amplitude's Free plan measures usage by event volume, with 2 million events included per month.
 Does Amplitude's free plan require a credit card?
-You don't need a credit card to get started in Amplitude. The Free plan requires no credit card at all. You only need to add one when you upgrade to Plus and start growing beyond the free limits.
+No. The Free plan doesn't require a credit card. Plus requires a credit card when you sign up, even if your usage is within the first 2 million free monthly events.
 What's the difference between Free and Plus?
+Yes. Qualifying startups with fewer than 20 employees and less than $10 million raised can receive one year of the Growth plan at no cost. Visit the startups page for the current offer, eligibility requirements, and application instructions.
 Amplitude can enter a Business Associate Agreement (BAA) with customers on Growth and Enterprise plans that process protected health information. A BAA is not available on Free or Plus plans. Contact your account team to discuss your requirements and start the process.
 Does Amplitude offer a free trial?
 Free Chart Maker
