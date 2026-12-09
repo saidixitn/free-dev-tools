@@ -1085,3 +1085,33 @@
     document.getElementById('tools')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
   }));
 })();
+
+// Home: logo band reveal, and count-up on the showreel's key figures
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const band = document.querySelector('.dz-brands');
+  if (band) {
+    if (reduce || !('IntersectionObserver' in window)) band.classList.add('is-in');
+    else new IntersectionObserver(([en], o) => { if (en.isIntersecting) { band.classList.add('is-in'); o.disconnect(); } }, { threshold: 0.2 }).observe(band);
+  }
+  const figs = [...document.querySelectorAll('.rc-fig > span')];
+  if (!figs.length || reduce || !('IntersectionObserver' in window)) return;
+  figs.forEach((el) => {
+    const m = el.textContent.match(/^([\d,.]+)(.*)$/);
+    if (!m) return;
+    const target = parseFloat(m[1].replace(/,/g, '')), comma = m[1].includes(','), tail = m[2];
+    const fmt = (v) => (comma ? Math.round(v).toLocaleString('en-US') : String(Math.round(v))) + tail;
+    el.textContent = fmt(0);
+    new IntersectionObserver(([en], o) => {
+      if (!en.isIntersecting) return;
+      o.disconnect();
+      const t0 = performance.now(), dur = 1400;
+      const tick = (t) => {
+        const p = Math.min(1, (t - t0) / dur), eased = 1 - Math.pow(1 - p, 4);
+        el.textContent = fmt(target * eased);
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, { threshold: 0.15 }).observe(el);
+  });
+})();
