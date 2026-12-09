@@ -906,12 +906,13 @@ class Site:
                 rows = "".join(self.ow_card(r, "#f0f0ee") for r in group)
                 secs.append(f'<section class="reads-sec"><div class="ow-sec-head"><h2 class="ow-serif" data-fill>{e(label)}<sup>({len(group):02d})</sup></h2></div>'
                             f'<div class="ow-cards">{rows}</div></section>')
-        hero = self.page_hero("Reads &amp; Field Index",
-                              "Comparisons, category guides, and technical breakdowns of developer free plans.",
-                              [("/", "Index")], tone="rose",
-                              art=self.float_stack([{"href": r["url"], "badge": f'<span class="pf-kind">{e(r["kind"])}</span>',
-                                                     "meta": f'{r["mins"]} min read', "title": r["title"], "dek": r["dek"]} for r in items[:3]]))
-        self.write("/reads/", "".join(secs), hero=hero, bare=False, title="Reads: free developer plan guides and comparisons",
+        first = items[0] if items else None
+        hero = self.ed_hero([("/", "Index")], ["Reads", f"{len(items)} pieces", "Kept current"],
+                            "Comparisons, guides and deep dives", "Everything written about free developer plans, grouped by kind.", "",
+                            self.index_band("rose", f"{len(items)} reads", "Head-to-head comparisons, category guides and weekly reports, each linked to the pricing pages it quotes.",
+                                            [("#reads", "Browse all"), ("/compare/", "Comparisons")],
+                                            {"href": first["url"], "kicker": f'Newest · {first["kind"]}', "title": first["title"], "dek": first["dek"]} if first else None))
+        self.write("/reads/", '<div id="reads">' + "".join(secs) + "</div>", hero=hero, bare=False, title="Reads: free developer plan guides and comparisons",
                    description="Guides and side-by-side comparisons of free developer plans: hosting, databases, auth, AI APIs and more, kept current.")
 
     def timeline(self) -> str:
@@ -1625,30 +1626,34 @@ class Site:
             f'<script id="qc-data" type="application/json">{qc_json}</script>'
             f'</section>'
         ) if qc_cats else ""
-        hero = self.page_hero("Comparisons", "Side-by-side evaluations of free-tier limits, billing requirements, and trade-offs.",
-                              [("/", "Index")], tone="violet",
-                              art=self.float_stack([{"href": f"/compare/{c['slug']}/",
-                                                     "badge": f'<span class="pf-pair">{self.logo(self.by_slug[c["a"]], "sm")}{self.logo(self.by_slug[c["b"]], "sm")}</span>',
-                                                     "meta": "Compare", "title": c["title"], "foot": "Both free plans, side by side"}
-                                                    for c in self.compares[:3] if c["a"] in self.by_slug and c["b"] in self.by_slug]))
+        c0 = next((c for c in self.compares if c["a"] in self.by_slug and c["b"] in self.by_slug), None)
+        hero = self.ed_hero([("/", "Index")], ["Comparisons", f"{len(self.compares)} pairs", "Verified on each plans page"],
+                            "Free plans, side by side", "Two tools, one table: limits, card requirements and what you give up on each free plan.", "",
+                            self.index_band("violet", f"{len(self.compares)} comparisons", "Pick any two tools in a category below, or read one of the written head-to-heads.",
+                                            [("#quick-compare", "Compare two tools"), ("/tools/", "All tools")],
+                                            {"href": f"/compare/{c0['slug']}/", "kicker": "Most read", "title": c0["title"],
+                                             "logo": self.logo(self.by_slug[c0["a"]], "sm") + self.logo(self.by_slug[c0["b"]], "sm"), "go": "Read the comparison"} if c0 else None))
         self.write("/compare/", quick_compare + ("".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way.</p></section>'),
                    hero=hero, title="Free tier comparisons: developer tools side by side",
                    description="Side-by-side comparisons of developer tool free plans (databases, hosting, AI APIs and more), verified against each plans page.")
 
     def changes_page(self) -> None:
-        hero = self.page_hero("Changelog", "Every free plan delta detected across official pricing pages, newest first.",
-                              [("/", "Index")], tone="amber",
-                              art=self.float_stack([{"href": f"/tool/{c['slug']}/", "badge": self.logo(self.by_slug[c["slug"]], "sm") if c["slug"] in self.by_slug else "",
-                                                     "meta": _short(_date_str(c.get("date"))), "title": c["name"],
-                                                     "dek": c.get("new") or c.get("evidence") or "", "foot": EVENT_LABELS[c["type"]], "foot_cls": "is-chg"}
-                                                    for c in [x for x in self.changes if x["type"] in EVENT_LABELS][::-1][:3]]))
+        _ev = [x for x in self.changes if x["type"] in EVENT_LABELS]
+        c1 = _ev[-1] if _ev else None
+        hero = self.ed_hero([("/", "Index")], ["Changelog", f"{len(_ev)} changes", f"{self.checks_per_day}× a day"],
+                            "What changed in free plans", "Every change spotted on an official pricing page, newest first.", "",
+                            self.index_band("amber", f"{len(_ev)} changes", f"Pricing pages are read {self.checks_per_day} times a day. A change shows up here once a second check confirms it.",
+                                            [("#log", "Read the log"), ("/graveyard/", "Graveyard")],
+                                            {"href": f"/tool/{c1['slug']}/", "kicker": f'Latest · {_short(_date_str(c1.get("date")))}', "title": c1["name"],
+                                             "logo": self.logo(self.by_slug[c1["slug"]], "sm") if c1["slug"] in self.by_slug else "",
+                                             "dek": c1.get("new") or EVENT_LABELS[c1["type"]], "go": "See the free plan"} if c1 else None))
         shown = [c for c in self.changes if c["type"] in EVENT_LABELS]
         last = _short(_date_str(shown[-1].get("date"))) if shown else "None yet"
         strip = (f'<dl class="tp-strip rv"><div><dt>Changes recorded</dt><dd data-count="{len(shown)}">{len(shown)}</dd></div>'
                  f'<div><dt>Tools affected</dt><dd data-count="{len({c["slug"] for c in shown})}">{len({c["slug"] for c in shown})}</dd></div>'
                  f'<div><dt>Latest change</dt><dd>{e(last)}</dd></div>'
                  f'<div><dt>Checks per day</dt><dd>{self.checks_per_day}×</dd></div></dl>')
-        body = (f'<div class="wrap page narrow">{strip}<section class="tl-wrap">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section></div>')
+        body = (f'<div class="wrap page narrow"><section class="tl-wrap" id="log">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section></div>')
         self.write("/changes/", body, hero=hero, bare=True, title="Free tier changelog: what changed in free developer plans",
                    description="A live log of free plan changes, removals and corrections for developer tools.")
 
@@ -1673,14 +1678,14 @@ class Site:
                         f'<h2>{e(g["name"])}</h2><p class="gv-what">{e(g["what_happened"])}</p>'
                         + (f'<div class="gv-alts"><span class="gv-label">Use instead</span>{alts}</div>' if alts else "")
                         + f'{src}</div></article>')
-        hero = self.page_hero("The Free Tier Graveyard",
-                              "Free plans that were removed, cut or shut down, archived with sunset dates and free alternatives.",
-                              [("/", "Index")], tone="ember",
-                              art=self.float_stack([{"href": "/graveyard/", "badge": '<span class="pf-kind is-rip">RIP</span>',
-                                                     "meta": _short(_date_str(g.get("date"))), "title": g["name"], "dek": g["what_happened"],
-                                                     "foot": "Use instead: " + ", ".join((g.get("alternatives") or [])[:2]) if g.get("alternatives") else ""}
-                                                    for g in self.graveyard[:3]]))
-        self.write("/graveyard/", f'<div class="wrap page narrow"><section class="gv-list">{"".join(rows)}</section></div>', hero=hero, bare=True,
+        g0 = self.graveyard[0] if self.graveyard else None
+        hero = self.ed_hero([("/", "Index")], ["Graveyard", f"{len(self.graveyard)} plans", "With alternatives"],
+                            "Free plans that are gone", "Free tiers that were removed, cut or shut down, with the date and what to use instead.", "",
+                            self.index_band("ember", f"{len(self.graveyard)} gone", "Each entry links to the official notice and lists free alternatives that are still checked daily.",
+                                            [("#graves", "See the list"), ("/changes/", "Changelog")],
+                                            {"href": "/graveyard/#graves", "kicker": f'Most recent · {_short(_date_str(g0.get("date")))}', "title": g0["name"],
+                                             "dek": g0["what_happened"], "go": "Use instead: " + ", ".join((g0.get("alternatives") or [])[:2])} if g0 else None))
+        self.write("/graveyard/", f'<div class="wrap page narrow"><section class="gv-list" id="graves">{"".join(rows)}</section></div>', hero=hero, bare=True,
                    title="The Free Tier Graveyard: free plans that were removed",
                    description="Every developer free tier that was removed or shut down (Heroku, PlanetScale, GitHub Models and more), with dates and alternatives.")
 
@@ -1717,6 +1722,20 @@ class Site:
         return (f'<section class="ph wrap"><nav class="ph-crumbs mono">{crumb_html}</nav>'
                 f'<div class="ph-kicker">{kick}</div><h1 class="ph-title">{title_html or e(title)}</h1>'
                 f'<div class="ph-row"><p class="ph-dek">{e(dek)}</p><p class="ph-by">{by_html}</p></div>{band_html}</section>')
+
+    def index_band(self, tone: str, big: str, line: str, acts: list[tuple[str, str]], side: dict | None) -> str:
+        """Dark band for folder index pages: one figure, a line, actions and a panel on the newest item."""
+        btns = "".join(f'<a class="ta-btn{" is-main" if i == 0 else ""}" href="{self.href(h) if h.startswith("/") else h}">{e(t)}</a>'
+                       for i, (h, t) in enumerate(acts))
+        panel = ""
+        if side:
+            panel = (f'<a class="ta-r ta-top" href="{self.href(side["href"])}"><span class="mono ta-top-k">{e(side["kicker"])}</span>'
+                     f'<span class="ta-top-n">{side.get("logo", "")}<b>{e(side["title"])}</b></span>'
+                     + (f'<span class="ta-top-p">{e(side["dek"])}</span>' if side.get("dek") else "")
+                     + f'<span class="ta-top-go">{e(side.get("go", "Read it"))} {icon("arrow", 13)}</span></a>')
+        inner = (f'<div class="ta ta-index"><div class="ta-l"><p class="ta-v">{e(big)}</p><p class="ta-plan">{e(line)}</p>'
+                 f'<div class="ta-acts">{btns}</div></div>{panel}</div>')
+        return self.ed_band(TONES[tone], [], "", "", inner)
 
     def ed_band(self, tone: tuple, tools: list[dict], label: str, word: str, inner: str = "") -> str:
         chips = "".join(
@@ -1771,13 +1790,14 @@ class Site:
                 '<button type="button" class="f-chip" data-blog-filter="deep-dive" aria-pressed="false">Deep Dives</button>'
                 '<button type="button" class="f-chip" data-blog-filter="weekly" aria-pressed="false">Weekly</button>'
                 '</div>')
-        hero = self.page_hero("Writing",
-                              "Technical benchmarks, $0 stack architectures, database quota audits, and weekly change reports.",
-                              [("/", "Index")], tone="emerald",
-                              art=self.float_stack([{"href": f"/blog/{p['slug']}/", "badge": f'<span class="pf-kind">{e(POST_KINDS.get(p.get("kind", "guide"), ("Guide", "green"))[0])}</span>',
-                                                     "meta": _short(p["date"]), "title": p["title"], "foot": f"{self.read_time(p['body'])} min read"}
-                                                    for p in self.posts[:3]]))
-        content = (tabs + f'<div class="ow-cards">{"".join(rows)}</div>'
+        p0 = self.posts[0] if self.posts else None
+        hero = self.ed_hero([("/", "Index")], ["Writing", f"{len(self.posts)} posts", "By " + self.author["name"]],
+                            "Writing on free developer plans", "Guides to $0 stacks, free database limits and weekly reports on what changed.", "",
+                            self.index_band("emerald", f"{len(self.posts)} posts", "Long reads built from the same daily checks as the directory. Every limit links to its source.",
+                                            [("#posts", "Read the posts"), ("/reads/", "All reads")],
+                                            {"href": f"/blog/{p0['slug']}/", "kicker": f'Newest · {_short(p0["date"])}', "title": p0["title"],
+                                             "dek": f"{self.read_time(p0['body'])} min read", "go": "Read the post"} if p0 else None))
+        content = (f'<div id="posts">' + tabs + f'<div class="ow-cards">{"".join(rows)}</div></div>'
                    if rows else '<section class="panel pad"><p class="empty">The first guides and weekly reports are on their way.</p></section>')
         self.write("/blog/", content, hero=hero,
                    title="Writing: free developer stacks, limits & weekly reports",
@@ -1907,7 +1927,9 @@ class Site:
             (OUT / f"{key}.txt").write_text(key)
         (OUT / ".nojekyll").write_text("")
         self.write("/404.html", f'<section class="panel pad"><p>Try the <a href="{self.href("/")}">full index of free tools</a>.</p></section>',
-                   hero=self.page_hero("Page not found"), title="Not found | Free Dev Tools", description="Page not found.",
+                   hero=self.ed_hero([("/", "Index")], ["404"], "Page not found", "This page moved or never existed.", "",
+                                     self.index_band("cobalt", "404", "Try the directory or search for the tool you were after.",
+                                                     [("/tools/", "Open the directory"), ("/", "Home")], None)), title="Not found | Free Dev Tools", description="Page not found.",
                    noindex=True)
 
     def build(self) -> int:
