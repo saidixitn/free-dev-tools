@@ -854,10 +854,21 @@ pre{background:#111;color:#F4F4F4;border-radius:6px;padding:18px;overflow:auto}p
   --signal:#4ADE80;--signal-soft:rgba(74,222,128,.14);--amber:#FBBF24;--amber-soft:rgba(251,191,36,.14);--red:#F87171;--red-soft:rgba(248,113,113,.14);
 }
 .pg-band-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-.pg-band-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-.pg-band-bg i:nth-child(1){width:45%;height:90%;left:-10%;top:-40%;background:#3B5BDB}
-.pg-band-bg i:nth-child(2){width:40%;height:90%;right:-8%;top:-30%;background:#10B981;opacity:.4}
-.pg-band-bg i:nth-child(3){width:45%;height:80%;left:35%;bottom:-60%;background:#F97316;opacity:.3}
+.pg-hero-in{background:var(--band,#0E1016)}
+.pg-band-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55}
+.pg-band-bg i:nth-child(1){background:var(--b1,#3B5BDB)}
+.pg-band-bg i:nth-child(2){background:var(--b2,#10B981);opacity:.42}
+.pg-band-bg i:nth-child(3){background:var(--b3,#F97316);opacity:.34}
+/* three compositions so neighbouring pages never share a layout */
+.pg-v0 .pg-band-bg i:nth-child(1){width:45%;height:90%;left:-10%;top:-40%}
+.pg-v0 .pg-band-bg i:nth-child(2){width:40%;height:90%;right:-8%;top:-30%}
+.pg-v0 .pg-band-bg i:nth-child(3){width:45%;height:80%;left:35%;bottom:-60%}
+.pg-v1 .pg-band-bg i:nth-child(1){width:55%;height:110%;right:-15%;top:-30%}
+.pg-v1 .pg-band-bg i:nth-child(2){width:35%;height:80%;left:-6%;bottom:-50%}
+.pg-v1 .pg-band-bg i:nth-child(3){width:30%;height:70%;left:30%;top:-50%}
+.pg-v2 .pg-band-bg i:nth-child(1){width:60%;height:120%;left:20%;bottom:-80%}
+.pg-v2 .pg-band-bg i:nth-child(2){width:35%;height:90%;left:-12%;top:-45%}
+.pg-v2 .pg-band-bg i:nth-child(3){width:35%;height:90%;right:-10%;top:-35%}
 .pg-hero-in .dz-reel-grid-lines{opacity:.12}
 .pg-hero-in:hover .dz-reel-spot{opacity:1}
 .pg-grid-wrap{position:relative;z-index:2}
