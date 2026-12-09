@@ -1778,3 +1778,7 @@ a.gv-alt:hover{border-color:var(--signal);transform:translateY(-2px)}
 .tool-page>*,.cat-v3>*{min-width:0;max-width:100%}
 .cat-v3 .post-body table{display:block;overflow-x:auto}
 .cat-v3 .post-body{min-width:0}
+.ta-index:not(:has(.ta-r)){grid-template-columns:1fr}
+.ta,.ta-l,.ta-r{min-width:0}
+.ta-v{overflow-wrap:anywhere}
+@media (max-width:720px){.ta-v,.cat-v3 .ta-v{font-size:clamp(44px,13vw,64px);line-height:1}.ta-top-n{font-size:17px}}
