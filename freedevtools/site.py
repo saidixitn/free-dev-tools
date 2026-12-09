@@ -139,7 +139,7 @@ def _asset_version() -> str:
 
 ASSET_VERSION = _asset_version()
 FONTS = ("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700"
-         "&family=JetBrains+Mono:wght@400;500&display=swap")
+         "&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap")
 
 STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
               "link_ok": "Link checked", "pending": "Queued"}
@@ -204,6 +204,8 @@ def icon(name: str, size: int = 15, stroke: float = 2.0) -> str:
     paths = {
         "arrow": '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
         "check": '<polyline points="5 12.5 10 17.5 19 7.5"/>',
+        "chevron-left": '<polyline points="15 6 9 12 15 18"/>',
+        "chevron-right": '<polyline points="9 6 15 12 9 18"/>',
         "search": '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>',
         "arrow-up-right": '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/>',
         "rss": '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4"/>',
@@ -1458,15 +1460,21 @@ class Site:
                        f'<aside class="ck panel pad rv"><div class="group-head"><h2>Check log</h2><span class="live-dot" aria-hidden="true"></span></div>'
                        f'<dl class="ck-dl">{log_html}</dl></aside></section>')
         peers = cat["tools"][:9]
-        peer_rows = "".join(
-            f'<tr class="{"is-me" if t["slug"] == tool["slug"] else ""}"><td><a href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}{e(t["name"])}</a></td>'
-            f'<td>{e(re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;"))}</td>'
-            f'<td class="mono">{ {True: "Required", False: "No card", None: "–"}[t.get("card_required")] }</td></tr>'
-            for t in peers)
-        peers_html = (f'<section class="panel pad rv peers"><div class="group-head"><h2>How it compares in {e(cat["name"])}</h2>'
+        def _peer(t: dict, rank: int) -> str:
+            me = t["slug"] == tool["slug"]
+            cr = t.get("card_required")
+            pay = {True: '<span class="c-card is-req"><i></i>Card required</span>',
+                   False: '<span class="c-card is-no"><i></i>No card</span>'}.get(cr, '<span class="c-card"><i></i>Not stated</span>')
+            return (f'<a class="pr-row{" is-me" if me else ""}" href="{self.href("/tool/" + t["slug"] + "/")}"{" aria-current=page" if me else ""}>'
+                    f'<span class="pr-rank mono">{rank:02d}</span>'
+                    f'<span class="pr-name">{self.logo(t)}<span><b>{e(t["name"])}</b><small class="mono">{"You are here" if me else e(domain(t["url"]))}</small></span></span>'
+                    f'<span class="pr-free">{e(re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;"))}</span>'
+                    f'<span class="pr-pay">{pay}</span></a>')
+        peer_rows = "".join(_peer(t, k + 1) for k, t in enumerate(peers))
+        peers_html = (f'<section class="peers rv"><div class="group-head"><h2>How it compares in {e(cat["name"])}</h2>'
                       f'<a class="dz-dash" href="{self.href("/category/" + cat["slug"] + "/")}">— All {len(cat["tools"])}</a></div>'
-                      f'<div class="table-wrap"><table><thead><tr><th>Tool</th><th>Free plan</th><th>Card</th></tr></thead>'
-                      f'<tbody>{peer_rows}</tbody></table></div></section>') if len(peers) > 1 else ""
+                      f'<div class="pr-head mono" aria-hidden="true"><span></span><span>Tool</span><span>Free plan</span><span>Card</span></div>'
+                      f'<div class="pr-list">{peer_rows}</div></section>') if len(peers) > 1 else ""
         faq_items = [(f"Is {tool['name']} free?", answer),
                      (f"Does {tool['name']} need a credit card for the free plan?", card_long),
                      (f"What are the limits of the {tool['name']} free plan?", tool["free_tier"]),
@@ -1760,7 +1768,10 @@ class Site:
                                                  "date": o["date"], "mins": self.read_time(o["body"]), "post": True}, "")
                                    for o in more_posts)
                          + '</div></section>') if more_posts else ""
-            article_html, toc_html = self._with_toc(self._content_html(p["body"]))
+            raw_html = self._content_html(p["body"])
+            if "<h2" not in raw_html:  # posts written with ### sections still get full section titles
+                raw_html = re.sub(r"<(/?)h3([ >])", r"<\1h2\2", raw_html)
+            article_html, toc_html = self._with_toc(raw_html)
             shell_cls = "article-shell has-toc" if toc_html else "article-shell"
             wrap_cls = "wrap page article-page" if toc_html else "wrap page narrow"
             n_h2 = [0]
@@ -1768,8 +1779,18 @@ class Site:
                 n_h2[0] += 1
                 return f'<h2{m.group(1)}><span class="h-n mono">{n_h2[0]:02d}</span>'
             article_html = re.sub(r"<h2([^>]*)>", _num, article_html)
-            body = (f'<div class="wrap page post-page"><div class="{shell_cls}">{toc_html}'
-                    f'<article class="prose post-body">{article_html}</article></div>{more_html}</div>')
+            secs = re.findall(r'<a href="#([^"]+)">(.*?)</a>', toc_html)
+            pill = ""
+            if secs:
+                pill_items = "".join(f'<li><a href="#{hid}"><span class="mono">{i + 1:02d}</span>{txt}</a></li>' for i, (hid, txt) in enumerate(secs))
+                pill = (f'<nav class="toc-pill toc" aria-label="On this page" data-pill>'
+                        f'<ol class="tp-menu" id="tp-menu" hidden>{pill_items}</ol>'
+                        f'<div class="tp-bar"><button type="button" class="tp-arrow" data-pill-prev aria-label="Previous section">{icon("chevron-left", 16, 1.8)}</button>'
+                        f'<button type="button" class="tp-cur" data-pill-toggle aria-expanded="false" aria-controls="tp-menu">'
+                        f'<span class="tp-lines" aria-hidden="true"><i></i><i></i><i></i></span><span data-pill-label>Introduction</span></button>'
+                        f'<button type="button" class="tp-arrow" data-pill-next aria-label="Next section">{icon("chevron-right", 16, 1.8)}</button>'
+                        f'<i class="tp-progress" aria-hidden="true"></i></div></nav>')
+            body = (f'<div class="wrap page post-page"><article class="prose post-body">{article_html}</article>{pill}{more_html}</div>')
             self.write(f"/blog/{p['slug']}/", body, hero=hero, bare=True, title=f"{p['title']} | Free Dev Tools",
                        description=p["description"] or plain(p["body"])[:155],
                        jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],

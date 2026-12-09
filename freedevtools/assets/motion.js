@@ -1011,3 +1011,48 @@
     document.getElementById('tools')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }));
 })();
+
+// Blog post: floating section pill (prev / current section / next, with a section menu)
+(() => {
+  const pill = document.querySelector('[data-pill]');
+  if (!pill) return;
+  const links = [...pill.querySelectorAll('.tp-menu a')];
+  const heads = links.map((a) => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+  const label = pill.querySelector('[data-pill-label]');
+  const menu = pill.querySelector('.tp-menu');
+  const toggle = pill.querySelector('[data-pill-toggle]');
+  const bar = pill.querySelector('.tp-progress');
+  const article = document.querySelector('.post-body');
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  let cur = -1;
+  const setCur = (i) => {
+    if (i === cur) return;
+    cur = i;
+    label.textContent = i < 0 ? 'Introduction' : links[i].textContent.replace(/^\d+/, '').trim();
+    links.forEach((a, k) => a.classList.toggle('is-active', k === i));
+    label.animate?.([{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+  };
+  const go = (i) => {
+    if (i < 0) { article.scrollIntoView({ behavior: smooth, block: 'start' }); return; }
+    heads[Math.min(i, heads.length - 1)]?.scrollIntoView({ behavior: smooth, block: 'start' });
+  };
+  const onScroll = () => {
+    const y = innerHeight * 0.35;
+    let i = -1;
+    heads.forEach((h, k) => { if (h.getBoundingClientRect().top < y) i = k; });
+    setCur(i);
+    const r = article.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight * 0.5 - r.top) / r.height));
+    bar.style.transform = `scaleX(${p})`;
+    pill.classList.toggle('is-shown', r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4);
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+  pill.querySelector('[data-pill-prev]').addEventListener('click', () => go(cur - 1));
+  pill.querySelector('[data-pill-next]').addEventListener('click', () => go(cur + 1));
+  const close = () => { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); };
+  toggle.addEventListener('click', () => { const open = menu.hidden; menu.hidden = !open; toggle.setAttribute('aria-expanded', String(open)); });
+  links.forEach((a) => a.addEventListener('click', close));
+  document.addEventListener('click', (ev) => { if (!pill.contains(ev.target)) close(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') close(); });
+})();
