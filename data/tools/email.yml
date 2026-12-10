@@ -85,7 +85,7 @@ tools:
   url: "https://improvmx.com"
   pricing_url: "https://improvmx.com/pricing"
   description: Email forwarding for custom domains without hosting a mailbox.
-  free_tier: "Free plan: email forwarding for one domain with up to 25 aliases."
+  free_tier: "Free plan: 500 emails forwarded per day with 7-day email log retention."
   card_required: false
   tags:
   - forwarding

@@ -1,7 +1,7 @@
-# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-09T03:50:14Z
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-10T07:43:42Z
 AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
 Our goal continues to be building the best AI engineering platform
-Limit reasoning effort and fast mode in AI Gateway policies
+Use one API key across all your projects
 Get started on the Hobby plan for free. No credit card required.
 Hobby
 Get started, no credit card required. Great for hobby projects and POCs.

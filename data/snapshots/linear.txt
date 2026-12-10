@@ -1,4 +1,4 @@
-# Linear | https://linear.app/pricing | checked 2026-12-08T16:48:30Z
+# Linear | https://linear.app/pricing | checked 2026-12-10T07:43:42Z
 Free
 Free for everyone
 Unlimited members
@@ -13,6 +13,5 @@ Issues, projects, cycles, initiatives
 Customer requests
 API rate limits
 Standard limits
+Usage-based
 Email intake
-Requires AI creditsView docs
-Build

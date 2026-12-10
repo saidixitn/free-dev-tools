@@ -1,4 +1,4 @@
-# Convex | https://www.convex.dev/pricing | checked 2026-12-08T16:48:30Z
+# Convex | https://www.convex.dev/pricing | checked 2026-12-10T07:43:42Z
 ComponentsIndependent, modular, TypeScript building blocks for your backend
 ExamplesWorking apps to start your project from
 Convex for Open SourceSupport for open source projects
@@ -64,9 +64,30 @@ $0.132 per additional GB
 $0.12 per additional GB
 Same as OpenRouter(Starter plan only)
 Free plan has built-in resources. Starter plan is pay-as-you-go beyond free tier limits. Professional includes higher built-in resources and lower per-unit rates. Included amounts are shared across regions.
+Free has hard resource caps. Starter and Professional pay the listed overage rates after the included usage. Included usage is shared across all projects and regions on a team. Storage overages are billed per GB per month.
+Starter
+1M included ($2.86 per additional 1M)
+25M included ($2.60 per additional 1M)
+20 GB-hours included ($0.429 per additional GB-hour)
+250 GB-hours included ($0.39 per additional GB-hour)
+0.5 GB included ($0.286 per additional GB)
+50 GB included ($0.26 per additional GB)
+1 GB included ($0.0429 per additional GB)
+100 GB included ($0.039 per additional GB)
+0.5 GB included ($0.715 per additional GB)
+1 GB included ($0.65 per additional GB)
+1 GB included ($0.286 per additional GB)
+3,000 query-GBs included ($0.143 per additional 1000 query-GBs)
+50,000 query-GBs included ($0.13 per additional 1000 query-GBs)
+1 GB included ($0.1716 per additional GB)
+50 GB included ($0.156 per additional GB)
+Explicit client calls, scheduled executions, subscription updates, and file accesses count as function calls
+Convex queries and mutations do not count against action compute limits.
+Convex queries and mutations do not count against this limit
+Database storage
 Build a production app this afternoon
-Convex project (`convex` in `package.json`): `npx convex ai-files install`
-Any other project: `npm install convex`, add an empty `convex/schema.ts` and a `convex dev` script, then `npx convex ai-files install`. Never `npm create convex` here, it replaces the folder.
+Convex project (`convex` in `package.json`): `npm install`
+Any other project: `npm install convex`, add an empty `convex/schema.ts` and a `convex dev` script. Never `npm create convex` here, it replaces the folder.
 Start a new Convex projectnpm create convex@latest
 Build anything with Convex
 Build a multiplayer YouTube app

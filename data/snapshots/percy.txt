@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-08T16:48:30Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-10T07:43:42Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -96,8 +96,8 @@ Scan multiple files or entire directories at once, and add accessibility as a qu
 Additional test executions
 Reports Across All Projects
 Get QA insights across all projects
-Create custom dashboards for precise monitoring - combining data from multiple projects, use extensive filters and drill down into any data point easily
 Customize, standardize, personalize, and govern agent behavior across every user, project, and team
+Create custom dashboards for precise monitoring - combining data from multiple projects, use extensive filters and drill down into any data point easily
 Custom API Rate Limit
 Custom Data Storage
 Boost productivity with intuitive workflows and unlimited test cases

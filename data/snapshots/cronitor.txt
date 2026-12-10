@@ -1,4 +1,4 @@
-# Cronitor | https://cronitor.io/pricing | checked 2026-12-08T16:48:30Z
+# Cronitor | https://cronitor.io/pricing | checked 2026-12-10T07:43:42Z
 Start for free
 Start free. Pay for the monitors you need.
 $0free forever
@@ -7,14 +7,14 @@ Email and Slack alerts
 Start free
 $2/monitor per month
 Unlimited monitors
+Unlimited users
 Email and chat support
-Unlimited users, SSO and SCIM$100/mo
+SSO and SCIM$100/mo
 Branded status page$25/mo
 Analytics & error events$10/moper 100,000
 Start Free Trial
 14 day free trial, no contract
 from $6,000/yr
-Unlimited users, SSO and SCIM
 Every plan includes cron, heartbeat, website, and API monitoring, plus email and chat alerts. Compare the features and limits that vary by plan.
 100,000events free
 $10/mo per 100,000 events
@@ -24,6 +24,5 @@ Email and chat alertsSlack, Discord, Teams, webhooks
 Unlimited
 $25/mo per page
 $50/mo per page
-Unlimited users, SSO and SCIMover 10 users, or with SAML or SCIM
 $100/mo
 Status Pages in 5 Minutes

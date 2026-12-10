@@ -1,0 +1,8 @@
+# Google Fonts | https://developers.google.com/fonts/faq | checked 2026-12-10T07:43:42Z
+How do I use Material Symbols in my project?
+For real-time issues, reach out to @googlefonts on Instagram, Threads, or Twitter/X. For technical questions, post an issue on our GitHub issue tracker. If you need to send a private message, email fonts@google.com.
+Outdated font: ensure the loaded font is the latest available version. Using the web API prevents this issue. If the font was downloaded, try downloading the font again. Android's Jetpack Compose doesn't yet support Material Symbols.
+Subsetting: ensure the broken icon is present in the &icon_names= parameter of the API request.
+Flash of unstyled content: ensure the API request specifies &display=block to avoid showing ligatures while the icon font is loading.
+Google receives the website visitor’s IP address, which it processes to respond to the visitor's request and for security purposes.
+There is an error in the API URL, or a style that is not supported by the font has been requested.

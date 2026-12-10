@@ -61,7 +61,7 @@ tools:
   url: "https://grafana.com/products/cloud/k6/"
   pricing_url: "https://grafana.com/pricing/"
   description: Load and performance testing with k6, run from the cloud.
-  free_tier: Included in the Grafana Cloud free tier with a monthly virtual-user-hour allowance.
+  free_tier: Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours.
   card_required: false
   tags:
   - load-testing

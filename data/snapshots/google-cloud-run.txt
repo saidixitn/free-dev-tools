@@ -1,4 +1,4 @@
-# Google Cloud Run | https://cloud.google.com/run/pricing | checked 2026-12-08T16:48:30Z
+# Google Cloud Run | https://cloud.google.com/run/pricing | checked 2026-12-10T07:43:42Z
 Cloud Run charges you only for the resources you use, rounded up to the nearest 100 millisecond. Your total Cloud Run bill will be the sum of the resource usage in the pricing table after the free tier is applied.
 When setting concurrency higher than one request at a time, multiple requests can share the allocated CPU and memory of an instance.
 The following pricing tables use the GiB-second unit. A GiB-second means for example running a 1 gibibyte instance for 1 second, or running a 256 mebibyte instance for 4 seconds. The same principle applies for the vCPU-second unit. CUD refers to committed use discounts.
@@ -83,6 +83,7 @@ Start free
 Build on the same infrastructure as Google.
 AI-driven solutions to build and scale games faster.
 Data storage, AI, and analytics solutions for government agencies.
+One universal agent for everyone at work. One governed platform to build on.
 Unlock legacy applications and build new digital channels using APIs and automation.
 Managed services and golden paths to build, manage, and scale internal developer platforms.
 Build and manage agents that live across the entire customer lifecycle.
@@ -93,7 +94,7 @@ Build global, live games with Google Cloud databases.
 Compute, storage, and networking options to support any high-performance workload.
 Build better SaaS products, scale efficiently, and grow your business.
 Storage
-Unified platform for ML models, generative AI, and agent building.
+Unified platform and API for ML models, generative AI, and agent building.
 Cloud Storage
 Object storage that’s secure, durable, and scalable.
 Build conversational AI with both deterministic and gen AI functionality.
@@ -134,3 +135,5 @@ $300 in free credits and 20+ free products.
 Events and webinars
 Browse upcoming and on demand events.
 Work with our experts on cloud projects.
+Builders Hub
+Events

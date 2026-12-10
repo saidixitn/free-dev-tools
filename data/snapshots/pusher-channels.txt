@@ -1,4 +1,4 @@
-# Pusher Channels | https://pusher.com/channels/pricing/ | checked 2026-12-08T16:48:30Z
+# Pusher Channels | https://pusher.com/channels/pricing/ | checked 2026-12-10T07:43:42Z
 Build scalable realtime features
 Explore our tutorials to build apps with Pusher products
 Easy pricing with our pre-built limits. Take control of your spending and upgrade your plan fast from the admin dashboard.

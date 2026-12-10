@@ -106,7 +106,7 @@ tools:
   url: "https://www.prisma.io/postgres"
   pricing_url: "https://www.prisma.io/pricing"
   description: Managed serverless Postgres from the Prisma ORM team, with built-in connection pooling and caching.
-  free_tier: Free plan with a small number of databases, 500 MB storage and 100,000 operations per month.
+  free_tier: Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests.
   card_required: false
   tags:
   - postgres

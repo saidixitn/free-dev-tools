@@ -1,4 +1,4 @@
-# Turso | https://turso.tech/pricing | checked 2026-12-08T16:48:30Z
+# Turso | https://turso.tech/pricing | checked 2026-12-10T07:43:42Z
 LoginTry Cloud free
 Try Cloud freeOpen main menu
 Start free, no credit card required. The same architecture carries you from your first prototype to your ten-millionth customer. When a database is as lightweight as a file, creating one costs almost nothing.

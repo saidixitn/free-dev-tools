@@ -1,4 +1,4 @@
-# LangSmith | https://www.langchain.com/pricing | checked 2026-12-09T03:50:14Z
+# LangSmith | https://www.langchain.com/pricing | checked 2026-12-10T07:43:42Z
 Build and deploy persistent agents
 Build long-running agents for complex tasks
 Build agents with low-level control
@@ -8,12 +8,12 @@ Recorded sessions from Interrupt events
 Connect with other agent builders
 Events
 Find events online and near you
-How to Build a Knowledge Factory
 Expert guidance for building and scaling agents
 $0 / seat per month
 then pay as you go
 Start for free
 1 seat
+Free for new users till end of year
 For teams building and deploying agents.
 $39 / seat per month
 Add unlimited seats

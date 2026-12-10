@@ -1,5 +1,5 @@
-# Neon | https://neon.com/pricing | checked 2026-12-08T16:48:30Z
-Build your first software factory on Neon: here's a template
+# Neon | https://neon.com/pricing | checked 2026-12-10T07:43:42Z
+We ran a software factory for a month and tracked where the tokens went
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation
 StartupsBuild with Neon

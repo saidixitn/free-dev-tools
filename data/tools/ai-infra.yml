@@ -17,7 +17,7 @@ tools:
   url: "https://qdrant.tech"
   pricing_url: "https://qdrant.tech/pricing/"
   description: Open-source vector search engine with a managed cloud.
-  free_tier: Free 1 GB cluster, no card required.
+  free_tier: Free 0.5 vCPU, 1GB RAM, 4GB disk cluster
   card_required: false
   tags:
   - vector-db

@@ -1,11 +1,11 @@
-# Logto Cloud | https://logto.io/pricing | checked 2026-12-08T16:48:30Z
+# Logto Cloud | https://logto.io/pricing | checked 2026-12-10T07:43:42Z
 API resourcesRBACOrg rolesApp-level accessCustom claimsToken validation
 Password policyMFA & step-upBot protectionLockout & limitsAudit logs
 Third-party appsM2M & API keysToken exchangeManagement APIWebhooks & ActionsSecret Vault
 Build
 Build your own auth?CLI AuthMCP AuthAuth Wiki
 Free tools
-Star 15kSign inGet started free
+Star 15.1kSign inGet started free
 Free
 $0/mo
 For starting out and trying Logto, no credit card required.

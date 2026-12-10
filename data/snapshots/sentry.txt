@@ -1,4 +1,4 @@
-# Sentry | https://sentry.io/pricing/ | checked 2026-12-09T03:50:14Z
+# Sentry | https://sentry.io/pricing/ | checked 2026-12-10T07:43:42Z
 Events
 MonthlyAnnually
 Free

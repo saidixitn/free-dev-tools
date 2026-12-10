@@ -1,4 +1,4 @@
-# Mistral AI | https://mistral.ai/pricing | checked 2026-12-08T16:48:30Z
+# Mistral AI | https://mistral.ai/pricing | checked 2026-12-10T07:43:42Z
 Start building
 USD ($)
 EUR (€)
@@ -9,7 +9,6 @@ Start Free
 $14.99
 /mo
 Subject to fair usage limits and Mistral's Terms of Service.
-Valid for a maximum of 12 months for verified students at accredited higher institutions and if you haven't used Vibe (or Le Chat) before. Price not inclusive of taxes.
 Chat and email support.
 Secure, collaborative workspace for teams building with AI.
 $24.99
@@ -32,5 +31,4 @@ For most tasks and coding: Mistral Large 4. For document AI: OCR 4.1. For audio 
 What’s the difference between Mistral Free and Pro plans?
 Does Mistral Vibe have any usage limits?
 Pro has higher ceilings compared to Free (e.g. up to 40x more image generations). Team and Enterprise plans have even higher allowances on certain features. For example, Flash answers: 200 / day on Team vs. 150 / day on Pro.
-Verified students can get Mistral Pro for $5.99 / month (normally $14.99).
 Build with us

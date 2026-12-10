@@ -1,4 +1,4 @@
-# Cloudflare Workers AI | https://developers.cloudflare.com/workers-ai/platform/pricing/ | checked 2026-12-08T16:48:30Z
+# Cloudflare Workers AI | https://developers.cloudflare.com/workers-ai/platform/pricing/ | checked 2026-12-10T07:43:42Z
 OverviewPay with AI Gateway creditsWhat are Neurons?LLM model pricingEmbeddings model pricingImage model pricingAudio model pricingOther model pricing
 Workers AI is included in both the Free and Paid Workers plans and is priced at $0.011 per 1,000 Neurons.
 All limits reset daily at . If you exceed any one of the above limits, further operations will fail with an error.
@@ -183,7 +183,6 @@ $0.0092 per audio minute input
 $0.00033795 per audio minute input
 $0.030 per 1k characters input
 $0.0077 per audio minute
-@cf/cloudflare/clairic costs $0.100 per M input tokens (9091 neurons) until . From , it costs $0.240 per M input tokens (21818 neurons). @cf/cloudflare/clairic-flash stays at $0.100 per M input tokens.
 $0.026 per M input tokens
 2394 neurons per M input tokens
 $0.003 per M input tokens
@@ -197,8 +196,6 @@ $0.240 per M input tokens
 21818 neurons per M input tokens
 $0.038 per M input tokens
 3455 neurons per M input tokens
-$0.100 per M input tokens (promo until ; then $0.240)
-9091 neurons per M input tokens (then 21818)
 Reject busy requests
 Limits
 Choose a data or storage product ↗︎

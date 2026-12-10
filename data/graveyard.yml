@@ -1,6 +1,16 @@
 # Free tiers that were removed or ended. New entries are added automatically
 # once a removal is confirmed by two independent checks on different days.
 entries:
+- name: Orama Cloud
+  category: backend-services
+  date: '2026-12-10'
+  what_happened: "The free plan is no longer offered. The plans page says: \"In a shared region there is no plan to choose and no monthly fee\""
+  alternatives:
+  - Ably
+  - Inngest
+  - cron-job.org
+  - Novu
+  source: "https://orama.com/pricing"
 - name: GitHub Models
   category: ai-apis
   date: '2026-07-30'

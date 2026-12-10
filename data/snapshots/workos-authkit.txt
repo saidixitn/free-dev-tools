@@ -1,4 +1,4 @@
-# WorkOS AuthKit | https://workos.com/pricing | checked 2026-12-08T16:48:30Z
+# WorkOS AuthKit | https://workos.com/pricing | checked 2026-12-10T07:43:42Z
 Build and host secure internal apps with AI
 Pay as you go
 First 1 million active users free

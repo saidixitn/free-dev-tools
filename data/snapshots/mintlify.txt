@@ -1,24 +1,30 @@
-# Mintlify | https://www.mintlify.com/pricing | checked 2026-12-08T16:48:30Z
+# Mintlify | https://www.mintlify.com/pricing | checked 2026-12-10T07:43:42Z
 Start for free and scale as you grow.
+MonthlyAnnual
 Free
 $0/mo
-MonthlyAnnual
+Starter
+$150/mo
+Starter is $150/month billed annually or $180/month billed monthly.
+Everything in Free
+Try for free
 $450/mo
 Pro is $450/month billed annually or $540/month billed monthly.
-Everything in Free
+Everything in Starter
 Unlimited editors
-Try for free
 Join 20,000+ of the world's most ambitious companies building for agents.
 Pages read10,759,862,,Search requests129,951,API requests21,190,Feedback provided2,802,Content updates21,548,
-FreeProEnterprise
-Start with a web editor, Git sync, search, an API playground, and an MCP server on every plan. The Free plan includes five editor seats; Pro and Enterprise include unlimited seats.
+FreeStarterProEnterprise
+Start with a web editor, Git sync, search, an API playground, and an MCP server on every plan. Free includes five editor seats and Starter includes ten; Pro and Enterprise include unlimited seats.
 Editor seats
 Unlimited
 Credits
+5,000 / month$0.01 per credit for overages.
 10,000 / month$0.01 per credit for overages. Credit packs available.
 25 credits / answerFree when the Assistant can't answer.
 250 credits / updateFree when nothing needs updating.
 Custom React components, CSS, and JavaScript are included on every plan, including Free. Build interactive demos and reusable components while Mintlify handles hosting and search.
+Publish on your own domain with SEO, GEO, and agent optimizations on every plan. Starter adds preview deployments, Pro adds grammar and spelling checks and narration, and Enterprise adds instant rollbacks.
 Lovable builds its AI-native coding platform and developer experience on top of Mintlify.
 Polymarket builds clear, AI-native documentation on Mintlify.
 Is Mintlify free?

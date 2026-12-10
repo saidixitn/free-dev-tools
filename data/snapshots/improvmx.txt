@@ -1,4 +1,4 @@
-# ImprovMX | https://improvmx.com/pricing | checked 2026-12-08T16:48:30Z
+# ImprovMX | https://improvmx.com/pricing | checked 2026-12-10T07:43:42Z
 Start forwarding for free, upgrade for advanced features
 Monthly
 Free
@@ -45,7 +45,9 @@ What happens if I hit my daily forwarding or monthly SMTP
 limits?
 We'll notify you via email as you approach your limit, then
 again at your limit. We pause forwarding mail for your account
-until your limit rolls over or you upgrade plans. See sending and receiving limits
+until your limit rolls over or you upgrade plans. On paid
+monthly plans, you can also turn on extra sends to keep sending past your monthly SMTP limit, at $1.80 per 1,000
+emails. See sending and receiving limits
 meets their needs—think higher limits, custom features, and
 Shoot an email to
 [email protected]

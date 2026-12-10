@@ -1,4 +1,4 @@
-# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-08T16:48:30Z
+# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-10T07:43:42Z
 AtlasBuild with the intelligent data platform
 DatabasePower critical apps with real-time dataSearchDeliver fast, relevant search at scaleVector SearchBuild AI apps with accurate contextVoyage AIEmbed meaning and rerank resultsAtlas Agent EngineBuild, deploy, and govern agents in production
 Build with MongoDB Atlas
@@ -25,7 +25,7 @@ Storage: 128TB per HA shard capacityThroughput: 1M + IOPS burst performanceView 
 Build scalable full-text and semantic search apps across any cloud.
 Build event-driven applications with data-in-motion and data-at-rest.
 Tier data automatically to scale storage, reduce costs, and keep it accessible.
-Atlas includes free Basic Support. Upgrade to a paid plan for faster response times, with select security features available as developer add-ons and included with Pro and higher plans.
+Free and Flex include free Basic Support. Dedicated includes free Developer Support starting Jan 2027.
 MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default one hour.
 Free Cluster
 Pay-as-you-go! Clusters are billed hourly with monthly invoices.
@@ -43,34 +43,34 @@ $0.08/hr
 $0.20/hr
 40–512 GB
 8 GB
-$0.54/hr
+$0.58/hr
 80 GB–1 TB
 16 GB
-$1.04/hr
+$1.13/hr
 160 GB–4 TB
 32 GB
-$2.00/hr
+$2.16/hr
 320 GB–4 TB
 64 GB
-$3.95/hr
+$4.29/hr
 750 GB–4 TB
 128 GB
-$7.30/hr
+$7.92/hr
 1–4 TB
 192 GB
-$10.99/hr
+$11.93/hr
 1.5–4 TB
 256 GB
-$14.59/hr
+$15.83/hr
 2–4 TB
 384 GB
-$21.85/hr
+$23.71/hr
 3–4 TB
 488 GB
-$22.40/hr
+$24.30/hr
 4 TB
 768 GB
-$33.26/hr
+$36.08/hr
 Additional hardware configurations available for specialized workloads including Low-CPU and Local NVMe SSD. Scale beyond 4 TB: Sharded clusters offer additional compute and storage through horizontal scaling.
 The pricing provided is based on the default storage listed. Actual pricing can vary based on deployment requirements, configurations, and location. See Atlas Cluster Configuration Costs and Customize Cluster Storage.
 Pay as you go! Clusters are billed hourly with monthly invoices. Flex clusters are priced based on usage and can cost between $8 and $30 for a month’s usage.
@@ -175,19 +175,18 @@ $1.15/hr
 1348 GB
 $2.22/hr
 80 GB
-$0.15/hr
 161 GB
-$0.30/hr
+$0.29/hr
 322 GB
-$0.62/hr
+$0.61/hr
 644 GB
-$1.27/hr
+$1.25/hr
 1288 GB
-$2.29/hr
+$2.26/hr
 1932 GB
-$3.23/hr
+$3.19/hr
 2576 GB
-$4.22/hr
+$4.16/hr
 Transform building event-driven applications that react and respond continuously and unify how you work with data-in-motion and data-at-rest.
 Bandwidth
 Cost Per Hour

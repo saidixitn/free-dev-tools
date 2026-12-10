@@ -1,4 +1,4 @@
-# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-08T16:48:30Z
+# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-10T07:43:42Z
 Build
 Events
 Start Free
@@ -6,11 +6,9 @@ Start free. Scale to production with fully managed vector search. Meet all enter
 Free Tier
 Free forever
 0.5 vCPU / 1GB RAM/ 4 GB Disk.
-Free Cloud Inference With Selected Models
+Free Cloud Inference on All Qdrant-Hosted Models
 Usage-based pricing
-Free Tokens for Paid Inference Models
 Run managed Qdrant clusters on your own infrastructure using your compute, network and storage.
-Only free and external models
 Free
 On Request
 Helpdesk Hours

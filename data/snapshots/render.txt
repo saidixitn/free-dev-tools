@@ -1,4 +1,4 @@
-# Render | https://render.com/pricing | checked 2026-12-09T03:50:14Z
+# Render | https://render.com/pricing | checked 2026-12-10T07:43:42Z
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
 Migration Credits
@@ -101,8 +101,12 @@ $0.00694/minute
 $0.01042/minute
 $0.02315/minute
 Scale up to 8 CPU and 32 GB of RAM
-$0.20 / active CPU hour; $0.05 / active GB hour
+Run state retention for $0.25/GB
+Higher limits on request
+$0.20 / active CPU hour
+$0.05 / active GB hour
 $0.40/hour
+Included in hourly price
 $0.70/hour
 $1.00/hour
 $1.50/hour
@@ -110,7 +114,6 @@ $2.50/hour
 Scale up to 8 CPU and 16 GB of RAM
 Snapshot storage for $0.08/GB per month
 Default limit of 1,000 concurrent sandboxes on Pro, Scale workspaces
-Higher limits on request
 $0.12 / active CPU hour
 $0.038/hour for provisioned memory
 $0.076/hour for provisioned memory
@@ -124,6 +127,7 @@ Expandable storage
 $0.30 per GB
 40,000 GB RAM
 128 GB RAM
+$0.25 per GB
 Up to 5,000 on request
 Up to 10,000 on request
 No limit
