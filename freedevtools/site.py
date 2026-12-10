@@ -643,30 +643,57 @@ class Site:
     def home(self) -> None:
         s = self.stats
         pick = lambda slugs: [self.by_slug[x] for x in slugs if x in self.by_slug]
-        stage = pick(("vercel", "supabase", "cloudflare-workers")) or self.tools[:3]
-        stage_cards = "".join(
-            f'<a class="fc fc-{i}" href="{self.tool_href(t)}"><span class="fc-top">{self.logo(t, "sm")}<span><b>{e(t["name"])}</b>'
-            f'<small class="mono">{e(domain(t["url"]))}</small></span></span>'
-            f'<span class="fc-num">{e(metric(t["free_tier"])[0])}</span><span class="fc-lbl">{e(metric(t["free_tier"])[1])}</span>'
-            f'<span class="fc-free">{e(clip(first_clause(t["free_tier"]), 90))}</span>'
-            f'<span class="fc-foot mono"><i class="dot-ok"></i>{e(self.card_text(t))} · {e(STATE_TEXT.get(self.state(t), "Link checked") if self.state(t) == "verified" else "Link checked")}</span></a>'
-            for i, t in enumerate(stage))
+        # hero receipt: one real stack, every line read off its pricing page, total $0.00
+        stack = [(lbl, self.by_slug[sl]) for lbl, sl in (("Hosting", "vercel"), ("Database", "supabase"), ("Auth", "auth0"),
+                                                         ("Email", "resend"), ("AI API", "groq"), ("Edge", "cloudflare-workers"))
+                 if sl in self.by_slug][:5]
+
+        def limit(t: dict) -> str:
+            num, lbl = metric(t["free_tier"])
+            return f"{num} {lbl}" if num != "$0" else clip(first_clause(t["free_tier"]), 44)
+
+        rc_lines = "".join(
+            f'<li><a href="{self.tool_href(t)}"><span class="rc-cat">{i + 1:02d} · {e(lbl)}</span>'
+            f'<span class="rc-tool">{self.logo(t, "sm")}<b>{e(t["name"])}</b></span>'
+            f'<span class="rc-lim">{e(limit(t))}</span><span class="rc-amt">$0.00</span></a></li>'
+            for i, (lbl, t) in enumerate(stack))
+        need_card = sum(1 for _, t in stack if t.get("card_required"))
+        card_line = "Not required" if not need_card else f"Required for {need_card}"
+        run = _date_str(s["last_run"])
+        seed = hashlib.sha1(run.encode()).digest() * 3
+        bars, x = [], 0
+        for b in seed[:44]:
+            w = 1 + b % 3
+            bars.append(f'<rect x="{x}" width="{w}" height="40"/>')
+            x += w + 1 + (b >> 4) % 3
+        barcode = f'<svg class="rc-bar" viewBox="0 0 {x} 40" preserveAspectRatio="none" aria-hidden="true">{"".join(bars)}</svg>'
         chips = "".join(f'<a class="chip" href="{self.href(h)}">{e(t)}</a>' for h, t in [
             ("/category/databases/", "Postgres & databases"), ("/category/app-hosting/", "Backend hosting"),
             ("/category/ai-apis/", "LLM APIs"), ("/category/email/", "Email APIs"), ("/no-credit-card/", "No credit card")])
-        hero = f"""<section class="hero" data-enter><div class="wrap hero-in">
+        hero = f"""<section class="hero hero-rc" data-enter><div class="wrap hero-in">
 <div class="hero-copy">
-<p class="kicker mono"><span class="live"></span>{s['tools']} free tiers · last read {e(_short(_date_str(s['last_run'])[:10]))}</p>
-<h1 class="hero-h">Free tiers for developers, <span class="soft">checked {self.checks_per_day}× a day</span></h1>
-<p class="hero-lede">Hosting, databases, auth, email and AI APIs you can run for $0, each read straight from its official pricing page. {s['no_card']} of {s['tools']} need no credit card.</p>
+<p class="kicker mono"><span class="live"></span>Developer free tiers · checked {self.checks_per_day}× a day</p>
+<h1 class="hero-h">Ship the whole stack <span class="hero-zero">for&nbsp;$0.</span></h1>
+<p class="hero-lede">Hosting, databases, auth, email and AI APIs with a real free plan, each limit read straight off the official pricing page. {s['no_card']} of {s['tools']} need no credit card.</p>
 <form class="hero-search" action="{self.href('/tools/')}" method="get" role="search">
 <label for="hero-q" class="sr">Search free tools</label>{icon("search", 20)}
 <input id="hero-q" name="q" type="search" placeholder="Try “postgres”, “10 GB” or “no card”" autocomplete="off">
 <button class="btn" type="submit">Search</button></form>
 <nav class="chips" aria-label="Popular searches">{chips}</nav>
+<dl class="hero-stats"><div><dt>Tools tracked</dt><dd>{s['tools']}</dd></div><div><dt>No card needed</dt><dd>{s['no_card']}</dd></div>
+<div><dt>Quoted word for word</dt><dd>{s['verified']}</dd></div></dl>
 </div>
-<div class="stage" data-spot><div class="stage-grid" aria-hidden="true"></div><div class="stage-cards">{stage_cards}</div>
-<p class="stage-foot mono"><span class="live"></span>Last check {e(stamp(s['last_run']))} · {s['verified']} plans quoted word for word</p></div>
+<figure class="rc" aria-label="A full stack on free plans, totalling $0 a month">
+<div class="rc-slot mono"><span class="live"></span>Read {e(stamp(s['last_run']))}<i aria-hidden="true"></i></div>
+<div class="rc-feed"><div class="rc-paper mono">
+<p class="rc-head"><b>freedevtools</b><span>Stack receipt · No. {e(run[:10].replace("-", ""))}</span></p>
+<ol class="rc-lines">{rc_lines}</ol>
+<dl class="rc-sum"><div><dt>Subtotal</dt><dd>$0.00</dd></div><div><dt>Credit card</dt><dd>{card_line}</dd></div>
+<div class="rc-total"><dt>Total / month</dt><dd>$0.00</dd></div></dl>
+{barcode}
+<p class="rc-foot">Limits quoted from {len(stack)} official pricing pages</p>
+</div></div><span class="rc-stamp" aria-hidden="true">Checked<small>{self.checks_per_day}× a day</small></span>
+</figure>
 </div></section>"""
 
         brand_row = "".join(
