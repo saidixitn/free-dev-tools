@@ -472,7 +472,7 @@ class MarkdownAndSiteFixTests(unittest.TestCase):
                 s = site.Site(cats, status, cfg, base="")
                 card_html = s.card(cats[0]["tools"][0])
                 self.assertIn('data-card="unknown"', card_html)
-                self.assertIn('href="/graveyard/"', s.change_list(changes))
+                self.assertIn('href="/graveyard/gone-tool/"', s.change_list(changes))
                 self.assertNotIn('/tool/gone-tool/', s.change_list(changes))
                 tl_html = s.timeline()
                 self.assertIn("May 1, 2026", tl_html)
@@ -596,7 +596,7 @@ class MarkdownAndSiteFixTests(unittest.TestCase):
             self.assertEqual(len(cat_dirs), 18)
             for cd in cat_dirs:
                 html_txt = (cd / "index.html").read_text()
-                self.assertIn('class="prose cat-lead rv"', html_txt, cd.name)
+                self.assertIn('class="lead prose"', html_txt, cd.name)
                 self.assertIn("<table>", html_txt, cd.name)
                 self.assertIn('class="callout', html_txt, cd.name)
 

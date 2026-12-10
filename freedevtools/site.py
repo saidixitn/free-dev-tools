@@ -1,24 +1,34 @@
-"""Static website generator: tool pages, category guides, graveyard, changelog, blog, search index, RSS, sitemap."""
+"""Static website generator.
+
+Pages: home, directory, 18 categories, 181 tools, alternatives per tool, topic pages (/free/…), no-card hub,
+comparisons, guides (blog), changelog + monthly reports, graveyard + one page per ended plan, methodology,
+legal pages, search index, RSS, sitemap index, robots, share images.
+"""
 from __future__ import annotations
 
 import hashlib
 import html
 import json
 import re
-import zlib
 import shutil
+from collections import OrderedDict
 from datetime import date, datetime
 from email.utils import format_datetime
 from pathlib import Path
 
-from .catalog import DATA, ROOT, domain, load_changes, load_graveyard, now_utc, parse_iso
+from . import og
+from .catalog import DATA, ROOT, domain, load_changes, load_graveyard, now_utc, parse_iso, slugify
 from .content import BLOG, COMPARE, EVENT_LABELS, GUIDES
 from .markdown import plain, split_front_matter, to_html
+from .seo import CAT_SEO, TOPICS, clip, describe, first_clause, fit, sentence, short_title
 from .view import short_date, stamp, summary, tool_state
 
 OUT = ROOT / "site"
 ASSETS = Path(__file__).parent / "assets"
 e = html.escape
+
+# Static pages that change only when this file changes.
+STATIC_UPDATED = "2026-12-10"
 
 
 def _date_str(value) -> str:
@@ -48,89 +58,9 @@ def _two_sentences(text: str, limit: int = 210) -> str:
     return out
 
 
-POST_KINDS = {
-    "guide": ("Guide", "green"),
-    "deep-dive": ("Deep dive", "violet"),
-    "weekly": ("Weekly report", "blue"),
-    "report": ("Weekly report", "blue"),
-}
-
-EXPLODE_ART = """<svg class="explode" viewBox="0 0 560 560" fill="none" aria-hidden="true" focusable="false">
-<g class="xl" data-i="3">
-<g transform="matrix(1 .5 -1 .5 230 370)">
-<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
-<rect class="xl-plate" width="150" height="150"/>
-<path class="xl-ln" d="M25 25h100v100H25zM25 58h100M25 91h100M58 25v100M91 25v100"/><rect class="xl-hit" x="58" y="58" width="33" height="33"/>
-</g>
-<path class="xl-lead" d="M310 445h118"/><circle class="xl-node" cx="310" cy="445" r="2.5"/>
-<text class="xl-num" x="436" y="440">04</text><text class="xl-lab" x="436" y="456">ARCHIVE</text><text class="xl-sub" x="436" y="470">public changelog</text>
-</g>
-<g class="xl" data-i="2">
-<g transform="matrix(1 .5 -1 .5 230 260)">
-<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
-<rect class="xl-plate" width="150" height="150"/>
-<rect class="xl-ln" x="24" y="30" width="44" height="90"/><rect class="xl-ln" x="82" y="30" width="44" height="90"/><path class="xl-ln" d="M32 54h28M32 72h28M90 54h28M90 72h16"/><rect class="xl-hit" x="88" y="66" width="32" height="12"/>
-</g>
-<path class="xl-lead" d="M310 335h118"/><circle class="xl-node" cx="310" cy="335" r="2.5"/>
-<text class="xl-num" x="436" y="330">03</text><text class="xl-lab" x="436" y="346">DIFF</text><text class="xl-sub" x="436" y="360">checked twice</text>
-</g>
-<g class="xl" data-i="1">
-<g transform="matrix(1 .5 -1 .5 230 150)">
-<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
-<rect class="xl-plate" width="150" height="150"/>
-<path class="xl-ln" d="M30 40c-12 0-14 18-2 18M54 40c-12 0-14 18-2 18"/><path class="xl-ln" d="M30 86h90M30 104h60"/><rect class="xl-hit" x="26" y="80" width="98" height="12"/>
-</g>
-<path class="xl-lead" d="M310 225h118"/><circle class="xl-node" cx="310" cy="225" r="2.5"/>
-<text class="xl-num" x="436" y="220">02</text><text class="xl-lab" x="436" y="236">QUOTE</text><text class="xl-sub" x="436" y="250">word for word</text>
-</g>
-<g class="xl" data-i="0">
-<g transform="matrix(1 .5 -1 .5 230 40)">
-<path class="xl-edge" d="M0 150v10l150 0v-10M150 0h10v160"/>
-<rect class="xl-plate" width="150" height="150"/>
-<path class="xl-ln" d="M18 22h80M18 40h112M18 58h64M18 76h96M18 94h52M18 112h104"/><rect class="xl-hit" x="14" y="52" width="76" height="12"/>
-</g>
-<path class="xl-lead" d="M310 115h118"/><circle class="xl-node" cx="310" cy="115" r="2.5"/>
-<text class="xl-num" x="436" y="110">01</text><text class="xl-lab" x="436" y="126">PRICING PAGE</text><text class="xl-sub" x="436" y="140">official source</text>
-</g>
-<path class="xl-axis" d="M230 20v520"/>
-</svg>"""
-
-# Brand wall: tool slug -> Simple Icons slug ("" = use the favicon). Shown as monochrome marks, colour on hover.
-BRAND_HEX = {"vercel": "#8a8f98", "github": "#6e7681", "supabase": "#3fcf8e", "cloudflare": "#f38020", "netlify": "#00a8a0",
-             "mongodb": "#47a248", "firebase": "#ff9100", "render": "#6c4ef5", "googlegemini": "#4f7bff", "huggingface": "#ffb400",
-             "mistralai": "#fa520f", "awslambda": "#ff9900", "googlecloud": "#4285f4", "clerk": "#6c47ff", "auth0": "#eb5424",
-             "sentry": "#7553ff", "posthog": "#f54e00", "grafana": "#f46800", "datadog": "#632ca6", "newrelic": "#1ce783",
-             "figma": "#a259ff", "notion": "#8a8a8a", "linear": "#5e6ad2", "slack": "#4a154b", "discord": "#5865f2",
-             "postman": "#ff6c37", "githubcopilot": "#8957e5", "replit": "#f26207", "stackblitz": "#1389fd", "codesandbox": "#8a8a8a",
-             "circleci": "#6e7681", "gitlab": "#fc6d26", "cloudinary": "#3448c5", "upstash": "#00e9a3", "redis": "#ff4438",
-             "mailgun": "#f06b66", "brevo": "#0b996e", "resend": "#8a8a8a", "tailscale": "#6e7681", "ngrok": "#1f1e37",
-             "deno": "#70ffaf", "algolia": "#003dff", "mapbox": "#4264fb", "letsencrypt": "#003a70", "turso": "#4ff8d2",
-             "trello": "#0052cc", "jira": "#0052cc", "jetbrains": "#fe2857"}
-
-POPULAR = {"vercel": "vercel", "github-pages": "github", "supabase": "supabase", "cloudflare-workers": "cloudflare",
-           "netlify": "netlify", "mongodb-atlas": "mongodb", "firebase-firestore": "firebase", "render": "render",
-           "google-gemini-api": "googlegemini", "hugging-face-spaces": "huggingface", "mistral-ai": "mistralai",
-           "aws-lambda": "awslambda", "google-cloud-run": "googlecloud", "clerk": "clerk", "auth0": "auth0",
-           "sentry": "sentry", "posthog": "posthog", "grafana-cloud": "grafana", "datadog": "datadog",
-           "new-relic": "newrelic", "figma": "figma", "notion": "notion", "linear": "linear", "slack": "slack",
-           "discord": "discord", "postman": "postman", "github-copilot-free": "githubcopilot", "replit": "replit",
-           "stackblitz": "stackblitz", "codesandbox": "codesandbox", "circleci": "circleci", "gitlab-ci-cd": "gitlab",
-           "cloudinary": "cloudinary", "upstash-redis": "upstash", "redis-cloud": "redis", "mailgun": "mailgun",
-           "brevo": "brevo", "resend": "resend", "tailscale": "tailscale", "ngrok": "ngrok", "deno-deploy": "deno",
-           "algolia": "algolia", "mapbox": "mapbox", "let-s-encrypt": "letsencrypt", "turso": "turso", "trello": "trello",
-           "jira": "jira", "jetbrains-ides-non-commercial": "jetbrains"}
-
-STACK_PRESETS = [
-    ("saas", "Full-Stack SaaS", "0/mo · No card", ["vercel", "neon", "clerk", "resend", "sentry", "posthog"]),
-    ("ai", "AI App (No Card)", "LLM + Vector + Edge", ["cloudflare-pages", "cloudflare-workers", "groq", "supabase", "langfuse-cloud"]),
-    ("edge", "Static + Edge API", "Global edge", ["cloudflare-pages", "cloudflare-workers", "turso", "upstash-redis", "github-actions"]),
-    ("oss", "Open-Source Core", "Self-host friendly", ["github-pages", "pocketbase", "better-auth", "novu", "umami-cloud"]),
-]
-
-
 def _asset_version() -> str:
     h = hashlib.sha1()
-    for name in ("style.css", "motion.js"):
+    for name in ("style.css", "app.js"):
         path = ASSETS / name
         if path.exists():
             h.update(path.read_bytes())
@@ -138,39 +68,20 @@ def _asset_version() -> str:
 
 
 ASSET_VERSION = _asset_version()
-FONTS = ("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700"
+FONTS = ("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..700"
          "&family=JetBrains+Mono:wght@400;500&display=swap")
 
 STATE_TEXT = {"verified": "Verified", "review": "Under review", "dead": "Unreachable",
               "link_ok": "Link checked", "pending": "Queued"}
 
-PALETTE = ["blue", "violet", "teal", "amber", "pink", "orange", "sky", "green"]
+POST_KINDS = {"guide": "Guide", "deep-dive": "Deep dive", "weekly": "Weekly report", "report": "Weekly report"}
 
-# Header band palettes: three glow colours + base. Each page picks one so no two sections look alike.
-TONES = {
-    "cobalt":  ("#3B5BDB", "#10B981", "#F97316", "#0E1016"),
-    "ember":   ("#B91C1C", "#F97316", "#7C2D12", "#140A09"),
-    "amber":   ("#D97706", "#FBBF24", "#3B5BDB", "#14100A"),
-    "violet":  ("#7C3AED", "#3B82F6", "#EC4899", "#0F0B18"),
-    "emerald": ("#059669", "#14B8A6", "#84CC16", "#08130F"),
-    "sky":     ("#0EA5E9", "#6366F1", "#22D3EE", "#0A1118"),
-    "rose":    ("#E11D48", "#A855F7", "#F59E0B", "#150A10"),
-    "teal":    ("#0D9488", "#2563EB", "#F472B6", "#081214"),
-}
-TONE_ORDER = list(TONES)
-
-
-def _hue_hex(seed: str, s: float = .72, l: float = .52) -> str:
-    import colorsys
-    h = (zlib.crc32(seed.encode()) % 360) / 360
-    r, g, b = colorsys.hls_to_rgb(h, l, s)
-    return "#%02x%02x%02x" % (int(r * 255), int(g * 255), int(b * 255))
-
-
-def _vivid(hexc: str) -> bool:
-    r, g, b = (int(hexc[i:i + 2], 16) for i in (1, 3, 5))
-    return max(r, g, b) - min(r, g, b) > 60
-
+STACK_PRESETS = [
+    ("saas", "Full-stack SaaS", ["vercel", "neon", "clerk", "resend", "sentry", "posthog"]),
+    ("ai", "AI app", ["cloudflare-pages", "cloudflare-workers", "groq", "supabase", "langfuse-cloud"]),
+    ("edge", "Static + edge API", ["cloudflare-pages", "cloudflare-workers", "turso", "upstash-redis", "github-actions"]),
+    ("oss", "Open-source core", ["github-pages", "pocketbase", "better-auth", "novu", "umami-cloud"]),
+]
 
 CAT_ICONS = {
     "static-hosting": '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
@@ -193,257 +104,53 @@ CAT_ICONS = {
     "apis-data": '<path d="M8 3.5H5v17h3M16 3.5h3v17h-3"/>',
 }
 
+ICONS = {
+    "arrow": '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    "up-right": '<path d="M7 17 17 7M8 7h9v9"/>',
+    "check": '<path d="M5 12.5l5 5 9-10"/>',
+    "search": '<circle cx="11" cy="11" r="7"/><path d="M20.5 20.5 16 16"/>',
+    "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    "chev": '<path d="m6 9 6 6 6-6"/>',
+    "menu": '<path d="M4 7h16M4 12h16M4 17h16"/>',
+    "close": '<path d="M6 6l12 12M18 6 6 18"/>',
+    "rss": '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4"/>',
+    "copy": '<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/>',
+    "plus": '<path d="M12 5v14M5 12h14"/>',
+}
 
-def cat_icon(slug: str, size: int = 18) -> str:
+
+def icon(name: str, size: int = 16, stroke: float = 1.8) -> str:
+    return (f'<svg class="i" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="{stroke}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{ICONS[name]}</svg>')
+
+
+def cat_icon(slug: str, size: int = 20) -> str:
     body = CAT_ICONS.get(slug, CAT_ICONS["dev-tools"])
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" '
-            f'stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{body}</svg>')
+    return (f'<svg class="ci" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+            f'stroke-width="1.6" stroke-linecap="square" aria-hidden="true">{body}</svg>')
 
 
-def icon(name: str, size: int = 15, stroke: float = 2.0) -> str:
-    paths = {
-        "arrow": '<line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>',
-        "check": '<polyline points="5 12.5 10 17.5 19 7.5"/>',
-        "chevron-left": '<polyline points="15 6 9 12 15 18"/>',
-        "chevron-right": '<polyline points="9 6 15 12 9 18"/>',
-        "search": '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/>',
-        "arrow-up-right": '<line x1="7" y1="17" x2="17" y2="7"/><polyline points="8 7 17 7 17 16"/>',
-        "rss": '<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1.4"/>',
-        "sun": '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-        "moon": '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
-    }
-    return (f'<svg width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-            f'stroke-width="{stroke}" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">{paths[name]}</svg>')
+MARK = ('<svg class="mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">'
+        '<path d="M4 20V12a8 8 0 0 1 16 0v8" fill="none" stroke="currentColor" stroke-width="3"/>'
+        '<circle cx="12" cy="12" r="2.6" fill="var(--accent)"/></svg>')
 
 
-# Minimalist deztopia-style wordmark
-LOGO = ''
-
-HERO_TOPO = """<svg class="hero-topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-<g stroke="currentColor" stroke-opacity="0.12" stroke-width="1">
-<path d="M0 90h1200M0 180h1200M0 270h1200M0 360h1200M0 450h1200"/>
-<path d="M150 0v520M300 0v520M450 0v520M600 0v520M750 0v520M900 0v520M1050 0v520"/>
-</g>
-<g stroke="currentColor" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="4 6">
-<path d="M620 40c160 30 240 130 340 160s180-20 240 40"/>
-<path d="M560 120c180 40 260 140 380 155s170-10 260 65"/>
-<path d="M520 220c190 50 280 130 410 130s170 10 270 90"/>
-</g>
-<circle cx="960" cy="200" r="56" stroke="currentColor" stroke-opacity="0.18" stroke-width="1"/>
-<circle cx="960" cy="200" r="110" stroke="currentColor" stroke-opacity="0.1" stroke-width="1" stroke-dasharray="3 5"/>
-<path d="M950 200h20M960 190v20" stroke="var(--signal)" stroke-width="1.4"/>
-</svg>"""
-
-# CAD-style schematics for inner pages (dark obsidian & warm stone compatible)
-GRAVE_ART = """<svg viewBox="0 0 420 230" fill="none" aria-hidden="true" focusable="false">
-<path class="d-line" d="M20 180h380M70 40v140M170 40v140M270 40v140M370 40v140" stroke-opacity=".35"/>
-<rect class="d-panel" x="52" y="96" width="84" height="84"/>
-<text class="d-txt-muted" x="94" y="132" text-anchor="middle">SUNSET</text>
-<text class="d-txt-red" x="94" y="152" text-anchor="middle">$0 -> N/A</text>
-<rect class="d-panel" x="158" y="62" width="104" height="118"/>
-<text class="d-txt" x="210" y="102" text-anchor="middle">GRAVEYARD</text>
-<text class="d-txt-red" x="210" y="124" text-anchor="middle">2-DAY DIFF</text>
-<path class="d-red" d="M180 144h60"/>
-<rect class="d-panel" x="284" y="110" width="96" height="70"/>
-<text class="d-txt-sig" x="332" y="142" text-anchor="middle">MIGRATE</text>
-<text class="d-txt-muted" x="332" y="160" text-anchor="middle">ALT INDEX</text>
-<path class="d-line" d="M136 138h22M262 138h22" stroke-dasharray="3 3"/>
-</svg>"""
-
-BLOG_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-<rect class="d-panel" x="14" y="14" width="252" height="152"/>
-<path class="d-line" d="M14 42h252M14 140h252"/>
-<text class="d-txt-muted" x="26" y="32">FIELD NOTES // BENCHMARKS</text>
-<path class="d-ink" d="M32 68h110M32 84h180M32 100h140M32 116h92"/>
-<rect x="200" y="58" width="50" height="58" stroke="var(--signal)" stroke-width="1.2" fill="var(--signal-soft)"/>
-<text class="d-txt-sig" x="225" y="91" text-anchor="middle">$0</text>
-<text class="d-txt-muted" x="26" y="156">EVIDENCE-GROUNDED</text>
-</svg>"""
-
-READS_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-<rect class="d-panel" x="14" y="14" width="252" height="152"/>
-<path class="d-line" d="M140 14v152M14 42h252"/>
-<text class="d-txt-muted" x="26" y="32">GUIDES</text>
-<text class="d-txt-muted" x="152" y="32">COMPARISONS</text>
-<path class="d-ink" d="M28 66h92M28 84h80M28 102h86M154 66h94M154 84h76"/>
-<rect x="154" y="104" width="94" height="38" stroke="var(--signal)" stroke-width="1.2"/>
-<text class="d-txt-sig" x="201" y="127" text-anchor="middle">VERIFIED</text>
-</svg>"""
-
-COMPARE_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-<rect class="d-panel" x="16" y="22" width="102" height="136"/>
-<rect class="d-panel" x="162" y="22" width="102" height="136"/>
-<text class="d-txt" x="30" y="46">PLAN A</text>
-<text class="d-txt" x="176" y="46">PLAN B</text>
-<path class="d-line" d="M30 64h72M30 82h58M30 100h68M176 64h72M176 82h58M176 100h68"/>
-<rect x="122" y="72" width="36" height="36" fill="var(--btn)"/>
-<text x="140" y="94" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--btn-ink)">VS</text>
-</svg>"""
-
-CHANGES_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-<rect class="d-panel" x="14" y="14" width="252" height="152"/>
-<path class="d-line" d="M14 42h252"/>
-<text class="d-txt-muted" x="26" y="32">DIFF STREAM // UTC</text>
-<polyline class="d-sig" points="28,124 68,124 88,82 114,136 138,92 164,112 250,112"/>
-<circle cx="88" cy="82" r="3" class="d-fill-sig"/>
-<circle cx="114" cy="136" r="3" class="d-fill-amb"/>
-<text class="d-txt-sig" x="28" y="152">LIVE PRICING DELTAS</text>
-</svg>"""
-
-GRAVE_HERO_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-<rect class="d-panel" x="14" y="14" width="252" height="152"/>
-<path class="d-line" d="M14 42h252M40 140h200"/>
-<text class="d-txt-red" x="26" y="32">RETIRED TIERS // ARCHIVE</text>
-<rect x="86" y="62" width="108" height="78" stroke="var(--red)" stroke-width="1.3"/>
-<text class="d-txt-red" x="140" y="96" text-anchor="middle">RIP // $0</text>
-<text class="d-txt-muted" x="140" y="116" text-anchor="middle">2-CHECK CONFIRMED</text>
-</svg>"""
-
-ABOUT_ART = """<svg class="hero-svg" viewBox="0 0 280 180" fill="none" aria-hidden="true">
-<rect class="d-panel" x="14" y="14" width="252" height="152"/>
-<path class="d-line" d="M14 42h252M14 78h252M14 114h252"/>
-<text class="d-txt-muted" x="26" y="32">PROTOCOL // 01-04</text>
-<text class="d-txt" x="26" y="64">01 FETCH PRICING URL</text>
-<text class="d-txt-sig" x="26" y="100">02 QUOTE VERBATIM</text>
-<text class="d-txt-amb" x="26" y="136">03 DIFF + 04 ARCHIVE</text>
-</svg>"""
+_UNIT = re.compile(r"(\$?\d[\d,.]*\s?(?:GB|MB|TB|GiB|MiB|K|M|k|hours?|hrs?|ms|vCPU|CPU|GPU))\b\s*([A-Za-z][A-Za-z \-/]{0,28})")
+_BIG = re.compile(r"(\d{1,3}(?:,\d{3})+|\d{3,})\s+([A-Za-z][A-Za-z \-/]{0,28})")
 
 
-def _post_diagram(post: dict) -> str:
-    """Bespoke technical SVG schematic/chart for each editorial article."""
-    slug = post.get("slug", "")
-    if "zero-dollar-saas-stack" in slug:
-        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">STACK TOPOLOGY // $0.00/MO</text>
-<rect class="d-panel" x="22" y="48" width="92" height="36"/><text class="d-txt" x="68" y="70" text-anchor="middle">EDGE / CDN</text>
-<rect class="d-panel" x="134" y="48" width="92" height="36"/><text class="d-txt" x="180" y="70" text-anchor="middle">COMPUTE</text>
-<rect class="d-panel" x="246" y="48" width="92" height="36"/><text class="d-txt-sig" x="292" y="70" text-anchor="middle">AUTH</text>
-<path class="d-line" d="M114 66h20M226 66h20"/>
-<rect class="d-panel" x="22" y="114" width="144" height="44"/><text class="d-txt-sig" x="94" y="140" text-anchor="middle">POSTGRES // 500MB</text>
-<rect class="d-panel" x="194" y="114" width="144" height="44"/><text class="d-txt" x="266" y="140" text-anchor="middle">EMAIL + TELEMETRY</text>
-<path class="d-sig" d="M180 84v15H94v15M180 99h86v15"/>
-<text class="d-txt-sig" x="20" y="212">CARD REQUIRED: NO</text>
-<text class="d-txt-muted" x="340" y="212" text-anchor="end">6 SERVICES</text>
-</svg>"""
-    if "postgres" in slug or "database" in slug:
-        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">STORAGE QUOTA MATRIX // FREE TIER</text>
-<text class="d-txt" x="22" y="64">NEON</text><rect x="108" y="52" width="60" height="16" stroke="var(--line-strong)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="176" y="64">0.5 GB / BRANCHING</text>
-<text class="d-txt" x="22" y="96">SUPABASE</text><rect x="108" y="84" width="60" height="16" stroke="var(--line-strong)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="176" y="96">0.5 GB / 50K MAU</text>
-<text class="d-txt" x="22" y="128">TURSO</text><rect x="108" y="116" width="160" height="16" stroke="var(--signal)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="276" y="128">5.0 GB</text>
-<text class="d-txt" x="22" y="160">COCKROACH</text><rect x="108" y="148" width="190" height="16" stroke="var(--line-strong)"/><text class="d-txt-muted" x="306" y="160">10 GB</text>
-<text class="d-txt-muted" x="20" y="212">METRIC: PERSISTENT DISK</text>
-<text class="d-txt-amb" x="340" y="212" text-anchor="end">SLEEP LIMITS APPLY</text>
-</svg>"""
-    if "llm" in slug:
-        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">INFERENCE ENVELOPE // NO CREDIT CARD</text>
-<path class="d-line" d="M46 48v126h284"/>
-<polyline class="d-sig" points="46,158 102,140 156,110 212,92 268,66 320,58"/>
-<polyline class="d-amb" points="46,166 102,158 156,148 212,138 268,136 320,134" stroke-dasharray="4 3"/>
-<circle cx="268" cy="66" r="3.5" class="d-fill-sig"/>
-<text class="d-txt-sig" x="224" y="60">RPM / RPD QUOTA</text>
-<text class="d-txt-amb" x="210" y="128">TPM CEILING</text>
-<text class="d-txt-sig" x="20" y="212">HARD CAP: $0.00</text>
-<text class="d-txt-muted" x="340" y="212" text-anchor="end">API TIERS</text>
-</svg>"""
-    if "died" in slug or "lock-in" in slug:
-        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">SUNSET FAULT TREE // PORTABILITY</text>
-<rect class="d-panel" x="22" y="54" width="96" height="38"/><text class="d-txt" x="70" y="77" text-anchor="middle">VENDOR FREE</text>
-<rect x="138" y="54" width="92" height="38" stroke="var(--red)" fill="var(--red-soft)"/><text class="d-txt-red" x="184" y="77" text-anchor="middle">DEPRECATED</text>
-<rect x="250" y="54" width="88" height="38" stroke="var(--signal)" fill="var(--signal-soft)"/><text class="d-txt-sig" x="294" y="77" text-anchor="middle">PORTABLE</text>
-<path class="d-red" d="M118 73h20"/>
-<path class="d-sig" d="M230 73h20"/>
-<rect class="d-panel" x="22" y="124" width="316" height="44"/>
-<text class="d-txt-muted" x="36" y="143">MITIGATION LAYER</text>
-<text class="d-txt" x="36" y="159">STANDARD POSTGRES · S3 API · DOCKERFILE</text>
-<text class="d-txt-red" x="20" y="212">ZERO LOCK-IN</text>
-<text class="d-txt-muted" x="340" y="212" text-anchor="end">EXIT PROTOCOL</text>
-</svg>"""
-    if "no-card" in slug or "card-required" in slug:
-        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">BILLING RISK GATE // HARD VS SOFT CAP</text>
-<rect x="22" y="52" width="146" height="114" stroke="var(--signal)" fill="var(--signal-soft)"/>
-<text class="d-txt-sig" x="34" y="76">NO CARD GATE</text>
-<text class="d-txt" x="34" y="104">QUOTA EXHAUSTED</text>
-<text class="d-txt-sig" x="34" y="126">-&gt; 429 / PAUSE</text>
-<text class="d-txt-muted" x="34" y="150">BILL: $0.00 MAX</text>
-<rect x="192" y="52" width="146" height="114" stroke="var(--amber)" fill="var(--amber-soft)"/>
-<text class="d-txt-amb" x="204" y="76">CARD ON FILE</text>
-<text class="d-txt" x="204" y="104">QUOTA EXHAUSTED</text>
-<text class="d-txt-amb" x="204" y="126">-&gt; OVERAGE RATE</text>
-<text class="d-txt-muted" x="204" y="150">BILL: UNBOUNDED</text>
-<text class="d-txt-sig" x="20" y="212">SAFER DEFAULT</text>
-<text class="d-txt-muted" x="340" y="212" text-anchor="end">CARD AUDIT</text>
-</svg>"""
-    if "self-hosted" in slug or "open-source" in slug:
-        return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">HOSTED SAAS VS SELF-HOSTED CORE</text>
-<rect class="d-panel" x="22" y="52" width="144" height="114"/>
-<text class="d-txt" x="34" y="76">MANAGED $0</text>
-<path class="d-line" d="M34 92h116M34 112h96M34 132h108"/>
-<text class="d-txt-sig" x="34" y="152">0 OPS / SEAT CAPS</text>
-<rect class="d-panel" x="194" y="52" width="144" height="114"/>
-<text class="d-txt" x="206" y="76">SELF-HOSTED</text>
-<path class="d-line" d="M206 92h116M206 112h96M206 132h108"/>
-<text class="d-txt-amb" x="206" y="152">VPS COST / NO CAPS</text>
-<text class="d-txt-muted" x="20" y="212">TRADE-OFF MATRIX</text>
-<text class="d-txt-muted" x="340" y="212" text-anchor="end">INFRASTRUCTURE</text>
-</svg>"""
-    return """<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">
-<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>
-<text class="d-txt-muted" x="20" y="24">VERIFICATION TELEMETRY // LOG</text>
-<rect class="d-panel" x="22" y="50" width="316" height="122"/>
-<path class="d-line" d="M22 80h316M22 110h316M22 140h316"/>
-<text class="d-txt-sig" x="36" y="69">[OK] PRICING SNAPSHOT CAPTURED</text>
-<text class="d-txt" x="36" y="99">[DIFF] QUOTA NUMBERS MATCHED</text>
-<text class="d-txt-amb" x="36" y="129">[WARN] THRESHOLD MONITORED</text>
-<text class="d-txt-muted" x="36" y="159">[SYNC] DAILY CADENCE</text>
-<text class="d-txt-muted" x="20" y="212">AUTOMATED AUDIT</text>
-</svg>"""
+def metric(free_tier: str) -> tuple[str, str]:
+    """The headline number of a free plan and the words after it: ("100 GB", "fast data transfer")."""
+    found = [m for m in (_UNIT.search(free_tier), _BIG.search(free_tier)) if m]
+    for m in sorted(found, key=lambda m: m.start())[:1]:
+        if m:
+            words = re.split(r"\b(?:and|with|per|for|on|in|or|plus|of)\b|[,;.]", m.group(2).strip())[0].strip()
+            tail = re.search(r"\bper (day|month|minute|hour|user|project)\b", m.group(2))
+            label = (words + (" / " + tail.group(1) if tail else "")).strip() or "free"
+            return m.group(1).strip(), label[:30]
+    return "$0", "free plan"
 
-
-def _read_diagram(r: dict) -> str:
-    if r.get("post"):
-        return _post_diagram({"slug": r.get("slug", "")})
-    if r.get("vs"):
-        a, b = r["tools"]
-        return (f'<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">'
-                f'<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>'
-                f'<text class="d-txt-muted" x="20" y="24">HEAD-TO-HEAD // FREE TIER</text>'
-                f'<rect class="d-panel" x="22" y="54" width="132" height="114"/>'
-                f'<text class="d-txt" x="34" y="80">{e(a["name"][:14].upper())}</text>'
-                f'<text class="d-txt-sig" x="34" y="112">{"NO CARD" if a.get("card_required") is False else "CARD CHECK"}</text>'
-                f'<rect class="d-panel" x="206" y="54" width="132" height="114"/>'
-                f'<text class="d-txt" x="218" y="80">{e(b["name"][:14].upper())}</text>'
-                f'<text class="d-txt-sig" x="218" y="112">{"NO CARD" if b.get("card_required") is False else "CARD CHECK"}</text>'
-                f'<rect x="164" y="95" width="32" height="32" fill="var(--btn)"/>'
-                f'<text x="180" y="115" text-anchor="middle" font-family="var(--mono)" font-size="11" font-weight="700" fill="var(--btn-ink)">VS</text>'
-                f'</svg>')
-    if r.get("grave"):
-        return GRAVE_ART
-    cat_label = (r.get("cat") or "INDEX").replace("-", " ").upper()[:22]
-    count = r.get("count", "")
-    return (f'<svg viewBox="0 0 360 225" fill="none" aria-hidden="true">'
-            f'<path class="d-line" d="M18 32h324M18 195h324" stroke-opacity=".5"/>'
-            f'<text class="d-txt-muted" x="20" y="24">CATEGORY GUIDE // {e(cat_label)}</text>'
-            f'<rect class="d-panel" x="22" y="52" width="316" height="120"/>'
-            f'<path class="d-line" d="M22 86h316M22 120h316M22 154h316"/>'
-            f'<text class="d-txt-sig" x="36" y="73">VERIFIED FREE LIMITS</text>'
-            f'<text class="d-txt" x="36" y="107">SIDE-BY-SIDE QUOTA MATRIX</text>'
-            f'<text class="d-txt-muted" x="36" y="141">NO-CARD FILTERED PICKS</text>'
-            f'<text class="d-txt-muted" x="20" y="212">{e(str(count))} LISTED TOOLS</text>'
-            f'</svg>')
-
-
-# Logos for the home brand band: (tool slug, Simple Icons slug). Rows of eight, colours mixed.
 BRAND_BAND = (
     ("supabase", "supabase"), ("github-pages", "github"), ("figma", "figma"), ("discord", "discord"),
     ("cloudflare-workers", "cloudflare"), ("vercel", "vercel"), ("mongodb-atlas", "mongodb"), ("netlify", "netlify"),
@@ -453,6 +160,8 @@ BRAND_BAND = (
     ("mistral-ai", "mistralai"), ("notion", "notion"), ("grafana-cloud", "grafana"), ("replit", "replit"),
 )
 BRAND_DARK = {"github", "vercel", "render", "sentry", "notion", "posthog", "resend", "deno", "circleci", "codesandbox", "betterstack", "koyeb"}
+SIMPLE = dict(BRAND_BAND) | {"resend": "resend", "upstash-redis": "upstash", "turso": "turso", "auth0": "auth0",
+                             "cloudflare-pages": "cloudflarepages", "github-actions": "githubactions", "brevo": "brevo", "mailgun": "mailgun"}
 
 
 class Site:
@@ -465,19 +174,25 @@ class Site:
         self.author = cfg["author"]
         self.tools = [t for c in categories for t in c["tools"]]
         self.by_slug = {t["slug"]: t for t in self.tools}
+        self.by_name = {t["name"].lower(): t for t in self.tools}
+        self.cat_by_slug = {c["slug"]: c for c in categories}
         self.changes = load_changes()
         self.graveyard = load_graveyard()
-        self.pages: list[tuple[str, str]] = []
+        for g in self.graveyard:
+            g.setdefault("slug", slugify(g.get("name") or ""))
+        self.pages: list[tuple[str, str, str]] = []   # (path, lastmod, sitemap group)
+        self.meta: list[tuple[str, str, str]] = []    # (path, title, description) for checks
         self.now = now_utc()
+        self.year = self.now.year
         self.stats = summary(categories, status)
         self.posts = self._load_posts()
         self.compares = self._load_compares()
         self.cat_names = {c["slug"]: c["name"] for c in categories}
-        self.cat_color = {c["slug"]: PALETTE[i % len(PALETTE)] for i, c in enumerate(categories)}
         checks = cfg["checks"]
         self.run_every = int(checks.get("every_hours", 6))
-        self.run_minute = int(checks.get("cron_minute", 23))
         self.checks_per_day = max(1, 24 // (self.run_every * checks["shards"]))
+        self.topics = self._topics()
+        self.og_ok = og.available()
 
     # --- helpers ------------------------------------------------------------------------------
     def href(self, path: str) -> str:
@@ -489,305 +204,380 @@ class Site:
     def st(self, tool: dict) -> dict:
         return self.status["tools"].get(tool["slug"], {})
 
+    def state(self, tool: dict) -> str:
+        return tool_state(self.st(tool))
+
     def _content_html(self, md: str) -> str:
         return to_html(md).replace('href="/', f'href="{self.base}/')
 
     def _load_posts(self) -> list[dict]:
         posts = []
         for path in sorted(BLOG.glob("*.md"), reverse=True) if BLOG.exists() else []:
-            meta, body = split_front_matter(path.read_text())
-            d_str = _date_str(meta.get("date"))
+            meta, body = split_front_matter(path.read_text(encoding="utf-8"))
             default_kind = "weekly" if "weekly-report" in path.stem else "guide"
-            kind = str(meta.get("kind") or default_kind).lower()
             tags = meta.get("tags") or []
             if not isinstance(tags, list):
                 tags = [str(tags)]
-            posts.append({"slug": path.stem, "title": str(meta.get("title") or path.stem), "date": d_str,
-                          "kind": kind, "tags": [str(t) for t in tags],
-                          "description": str(meta.get("description") or ""), "body": body})
+            posts.append({"slug": path.stem, "title": str(meta.get("title") or path.stem),
+                          "date": _date_str(meta.get("date")), "kind": str(meta.get("kind") or default_kind).lower(),
+                          "tags": [str(t) for t in tags], "description": str(meta.get("description") or ""), "body": body})
         return sorted(posts, key=lambda p: p["date"], reverse=True)
 
     def _load_compares(self) -> list[dict]:
         out = []
         for path in sorted(COMPARE.glob("*.md")) if COMPARE.exists() else []:
-            meta, body = split_front_matter(path.read_text())
+            meta, body = split_front_matter(path.read_text(encoding="utf-8"))
             if meta.get("a") in self.by_slug and meta.get("b") in self.by_slug:
                 out.append({"slug": path.stem, "title": str(meta.get("title") or path.stem),
-                            "date": _date_str(meta.get("date")),
-                            "description": str(meta.get("description") or ""), "a": meta["a"], "b": meta["b"],
-                            "category": str(meta.get("category") or ""), "body": body})
+                            "date": _date_str(meta.get("date")), "description": str(meta.get("description") or ""),
+                            "a": meta["a"], "b": meta["b"], "category": str(meta.get("category") or ""), "body": body})
         return sorted(out, key=lambda c: c["date"], reverse=True)
+
+    def _topics(self) -> list[dict]:
+        out = []
+        for slug, (tags, kw, h1, lead) in TOPICS.items():
+            tools = [t for t in self.tools if tags & {x.lower() for x in t.get("tags") or []}]
+            if len(tools) >= 3:
+                out.append({"slug": slug, "kw": kw, "h1": h1, "lead": lead, "tools": tools})
+        return out
 
     def guide(self, cat: dict) -> tuple[dict, str]:
         path = GUIDES / f"{cat['slug']}.md"
-        return split_front_matter(path.read_text()) if path.exists() else ({}, "")
+        return split_front_matter(path.read_text(encoding="utf-8")) if path.exists() else ({}, "")
 
     def person(self) -> dict:
         a = self.author
         return {"@type": "Person", "name": a["name"], "url": a["url"], "sameAs": a.get("same_as", []),
                 "description": " ".join(a.get("bio", "").split())}
 
-    def brand(self, tool: dict) -> str:
-        """Monochrome brand mark: Simple Icons SVG when known, otherwise the site's favicon."""
-        fav = f"https://www.google.com/s2/favicons?domain={domain(tool['url'])}&amp;sz=128"
-        si = POPULAR.get(tool["slug"])
-        src, kind = (f"https://cdn.simpleicons.org/{si}", "si") if si else (fav, "fav")
-        return (f'<img class="bm {kind}" src="{src}" data-fb="{fav}" alt="" loading="lazy" width="32" height="32" '
-                f'onerror="if(this.dataset.fb&&!this.classList.contains(\'fav\')){{this.classList.replace(\'si\',\'fav\');this.src=this.dataset.fb.replace(/&amp;/g,\'&\')}}else{{this.remove()}}">')
-
-    def float_stack(self, cards: list[dict]) -> str:
-        """Up to three floating cards of real page content for the header band (tilt, float, fan out on hover)."""
-        out = []
-        for i, c in enumerate(cards[:3]):
-            out.append(
-                f'<a class="pg-float pg-f{i}" href="{self.href(c["href"])}" tabindex="-1">'
-                f'<span class="pf-top">{c.get("badge", "")}<span class="pf-meta mono">{e(c.get("meta", ""))}</span></span>'
-                f'<strong>{e(c["title"])}</strong>'
-                + (f'<span class="pf-dek">{e(c["dek"])}</span>' if c.get("dek") else "")
-                + (f'<span class="pf-foot mono {c.get("foot_cls", "")}">{e(c["foot"])}</span>' if c.get("foot") else "")
-                + '</a>')
-        return f'<div class="pg-stack">{"".join(out)}</div>' if out else ""
-
-    def tool_float(self, t: dict) -> dict:
-        st = self.st(t)
-        first = re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;")
-        return {"href": f"/tool/{t['slug']}/", "badge": self.logo(t, "sm"), "meta": domain(t["url"]), "title": t["name"],
-                "dek": first, "foot": ("No card · " if t.get("card_required") is False else "") + STATE_TEXT[tool_state(st)],
-                "foot_cls": "is-ok"}
-
-    def cat_tone(self, slug: str) -> tuple:
-        i = next((k for k, c in enumerate(self.categories) if c["slug"] == slug), 0)
-        return TONES[TONE_ORDER[i % len(TONE_ORDER)]]
-
-    def tool_tone(self, tool: dict) -> tuple:
-        b1, b2, b3, bg = self.cat_tone(tool["category"])
-        brand = BRAND_HEX.get(POPULAR.get(tool["slug"], ""), "")
-        lead = brand if brand and _vivid(brand) else _hue_hex(tool["slug"])
-        return (lead, b2, b1, bg)
-
     def logo(self, tool: dict, size: str = "") -> str:
         d = domain(tool["url"])
-        return (f'<span class="logo {size}" data-l="{e(tool["name"][:1].upper())}" aria-hidden="true">'
-                f'<img src="https://www.google.com/s2/favicons?domain={e(d)}&amp;sz=64" alt="" width="64" height="64" '
-                f'loading="lazy" decoding="async" onerror="this.remove()"></span>')
+        return (f'<span class="lg{" lg-" + size if size else ""}" data-l="{e(tool["name"][:1].upper())}" aria-hidden="true">'
+                f'<img src="https://www.google.com/s2/favicons?domain={e(d)}&amp;sz=64" alt="" width="32" height="32" '
+                f'loading="lazy" decoding="async" onload="this.parentNode.classList.add(&quot;ok&quot;)" onerror="this.remove()"></span>')
 
-    def cat_tile(self, slug: str, size: str = "") -> str:
-        return f'<span class="cat-ico {size}" aria-hidden="true">{cat_icon(slug)}</span>'
+    def brand(self, tool: dict, white: bool = False) -> str:
+        """Full-colour brand mark from Simple Icons when known, else the favicon on a white tile."""
+        si = SIMPLE.get(tool["slug"])
+        if not si:
+            return self.logo(tool, "xl")
+        tint = "-white" if white else ""
+        return (f'<img class="bm" src="{self.href(f"/assets/brands/{si}{tint}.svg")}" alt="" width="64" height="64" loading="lazy" decoding="async">')
 
-    # --- page shell ---------------------------------------------------------------------------
-    def write(self, path: str, body: str, *, title: str, description: str, jsonld: list | None = None,
-              lastmod: str | None = None, noindex: bool = False, hero: str = "", bare: bool = False) -> None:
-        if not bare:
-            body = f'<div class="wrap page narrow">{body}</div>'
-        target = OUT / path.lstrip("/")
-        if path.endswith("/"):
-            target = target / "index.html"
-        target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(self.layout(path, body, title, description, jsonld or [], noindex, hero))
-        if not noindex:
-            self.pages.append((path, (lastmod or self.now.strftime("%Y-%m-%d"))[:10]))
+    def tool_href(self, tool: dict) -> str:
+        return self.href(f"/tool/{tool['slug']}/")
 
-    def page_hero(self, title: str, lead: str = "", crumbs: list[tuple[str, str]] | None = None, extra: str = "",
-                  icon_html: str = "", ghost: str = "", art: str = "", tone: str | tuple = "cobalt",
-                  seed: str = "") -> str:
-        trail = ""
-        if crumbs:
-            parts = [f'<a href="{self.href(p)}">{e(n)}</a>' for p, n in crumbs]
-            trail = f'<p class="crumbs">{" <span>/</span> ".join(parts)}</p>'
-        copy_html = (f'{trail}<div class="title-row">{icon_html}<h1 class="pg-title" data-split>{title}</h1></div>'
-                     + (f'<p class="pg-lede">{lead}</p>' if lead else "") + extra)
-        art_html = (f'<div class="pg-art{" has-stack" if "pg-stack" in art else ""}"'
-                    f'{"" if "pg-stack" in art else " aria-hidden=\"true\""}>{art}</div>') if art else ""
-        b1, b2, b3, bg = TONES[tone] if isinstance(tone, str) else tone
-        variant = zlib.crc32((seed or title).encode()) % 3
-        band = f"--b1:{b1};--b2:{b2};--b3:{b3};--band:{bg}"
-        return (f'<section class="pg-hero"><div class="pg-hero-in pg-v{variant}" style="{band}">'
-                f'<div class="pg-band-bg" aria-hidden="true"><i></i><i></i><i></i></div>'
-                f'<div class="dz-reel-grid-lines" aria-hidden="true"></div><div class="dz-reel-spot" aria-hidden="true"></div>'
-                f'<div class="pg-grid-wrap"><div class="pg-copy">{copy_html}</div>{art_html}</div></div></section>')
+    def card_text(self, tool: dict) -> str:
+        return {True: "Card required", False: "No card", None: "Card not stated"}[tool.get("card_required")]
 
-    def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool, hero: str) -> str:
-        site, a = self.cfg["site"], self.author
-        canonical = self.abs(path)
-        verification = self.cfg.get("seo", {}).get("google_site_verification")
-        ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": self.url + "/",
-               "description": site["description"], "inLanguage": site.get("language", "en"),
-               "author": self.person(), "publisher": self.person()}] + jsonld
-        nav = [("/tools/", "Directory"), ("/blog/", "Writing"), ("/compare/", "Comparisons"),
-               ("/graveyard/", "Graveyard"), ("/changes/", "Changelog"), ("/about/", "Methodology")]
-        nav_html = "".join(f'<a href="{self.href(p)}"{" aria-current=page" if p == path else ""}>{n}</a>' for p, n in nav)
-        og = (f'<meta property="og:image" content="{self.abs("/assets/og.png")}">'
-              f'<meta name="twitter:image" content="{self.abs("/assets/og.png")}">'
-              if (ASSETS / "og.png").exists() else "")
-        v = ASSET_VERSION
-        return f"""<!doctype html>
-<html lang="{site.get('language', 'en')}">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)}</title>
-<meta name="description" content="{e(description)}">
-<meta name="author" content="{e(a['name'])}">
-<meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"><meta name="theme-color" content="#f3f1eb" media="(prefers-color-scheme: light)"><meta name="color-scheme" content="dark light">
-{'<meta name="robots" content="noindex">' if noindex else '<meta name="robots" content="index, follow, max-image-preview:large">'}
-{f'<meta name="google-site-verification" content="{e(verification)}">' if verification else ''}
-<link rel="canonical" href="{canonical}">
-<link rel="alternate" type="application/rss+xml" title="{e(site['name'])}" href="{self.abs('/feed.xml')}">
-<link rel="icon" href="{self.href('/assets/favicon.svg')}" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://www.google.com">
-<link rel="stylesheet" href="{FONTS}">
-<link rel="stylesheet" href="{self.href('/assets/style.css')}?v={v}">
-<script>(function(d){{try{{var t=localStorage.getItem('theme')}}catch(e){{}}d.dataset.theme=t||'light'}})(document.documentElement)</script>
-<script>(function(d){{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){{d.classList.add('mo-on');setTimeout(function(){{if(!window.__mo)d.classList.add('mo-done')}},3500)}}}})(document.documentElement)</script>
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="{e(site['name'])}">
-<meta property="og:title" content="{e(title)}">
-<meta property="og:description" content="{e(description)}">
-<meta property="og:url" content="{canonical}">
-{og}
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:creator" content="@{e(a.get('twitter', 'SaiDixitNaidu'))}">
-<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
-</head>
-<body data-base="{self.base}"{' class="is-home"' if path == "/" else ""}>
-<div class="scroll-progress" aria-hidden="true"></div>
-<div class="loadbar" aria-hidden="true"></div>
-<div class="arch-guides" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-<header class="topbar" id="navigation"><nav class="wrap nav" aria-label="Main">
-<a class="brand" href="{self.href('/')}">freedevtools</a>
-<div class="links">{nav_html}</div>
-<div class="nav-actions">
-<button class="nav-search" type="button" data-cmdk aria-label="Search">{icon("search", 14, 1.8)}<span>Search</span><kbd>⌘K</kbd></button>
-<button class="theme" type="button" data-theme-toggle aria-label="Switch light or dark theme"><span class="i-sun">{icon("sun", 15, 1.8)}</span><span class="i-moon">{icon("moon", 15, 1.8)}</span></button>
-</div>
-</nav></header>
-{hero}
-<main>
-{body}
-</main>
-<footer class="dz-foot"><div class="wrap">
-<div class="dz-foot-wordmark" data-letters>freedevtools</div>
-<div class="dz-foot-blocks">
-<div class="dz-foot-block"><p class="muted">From $0 to production.</p><a href="{self.href('/tools/')}">Explore {len(self.tools)} tools</a></div>
-<div class="dz-foot-block"><p class="muted">Or compare plans</p><a href="{self.href('/compare/')}">Side-by-side comparisons</a></div>
-</div>
-<div class="dz-foot-bottom">
-<div class="dz-foot-rule"><span>Verified {self.checks_per_day}× daily</span><i></i><span class="mono">{self.now.year}</span></div>
-<div class="dz-foot-links">
-<nav><a href="{self.href('/tools/')}">Directory</a><a href="{self.href('/compare/')}">Comparisons</a><a href="{self.href('/graveyard/')}">Graveyard</a><a href="{self.href('/about/')}">Methodology</a></nav>
-<a href="#navigation" class="dz-top">Back to top</a>
-</div>
-</div>
-</div></footer>
-<div class="cmdk" id="cmdk" hidden><div class="cmdk-backdrop" data-close></div>
-<div class="cmdk-panel ticks" role="dialog" aria-modal="true" aria-label="Search">
-<label class="cmdk-input">{icon("search", 18, 2)}<input id="cmdk-q" type="text" placeholder="Search {len(self.tools)} tools, writing, comparisons or &quot;no card&quot;…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list"><kbd>esc</kbd></label>
-<ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>
-<div class="cmdk-foot mono"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
-</div></div>
-<script src="{self.href('/assets/motion.js')}?v={v}" defer></script>
-</body>
-</html>
-"""
+    def pill_card(self, tool: dict) -> str:
+        c = tool.get("card_required")
+        cls = {True: "pill-warn", False: "pill-ok", None: "pill-mute"}[c]
+        return f'<span class="pill {cls}">{e(self.card_text(tool))}</span>'
 
-    # --- building blocks ----------------------------------------------------------------------
     def status_tag(self, tool: dict, long: bool = False) -> str:
         st = self.st(tool)
         state = tool_state(st)
         text = STATE_TEXT[state]
         if state == "verified" and st.get("verified") and long:
             text = f"Verified {short_date(st['verified'])}"
-        mark = icon("check", 11, 2.5) if state == "verified" else "<i></i>"
-        return f'<span class="status {state}">{mark}{e(text)}</span>'
+        cls = {"verified": "pill-ok", "review": "pill-warn", "dead": "pill-bad"}.get(state, "pill-mute")
+        mark = icon("check", 12, 2.4) if state == "verified" else '<i class="dot"></i>'
+        return f'<span class="pill {cls}">{mark}{e(text)}</span>'
 
-    def card(self, tool: dict, i: int = 0) -> str:
+    def checked_date(self, tool: dict) -> str:
         st = self.st(tool)
-        state = tool_state(st)
+        return _short(_date_str(st.get("verified") or st.get("checked"))[:10])
+
+    def compare_for(self, a: str, b: str) -> dict | None:
+        return next((c for c in self.compares if {c["a"], c["b"]} == {a, b}), None)
+
+    def grave_for(self, name: str) -> dict | None:
+        return next((g for g in self.graveyard if g["name"].lower() == name.lower()), None)
+
+    # --- page shell ---------------------------------------------------------------------------
+    def write(self, path: str, body: str, *, title: str, description: str, jsonld: list | None = None,
+              lastmod: str | None = None, noindex: bool = False, crumbs: list[tuple[str, str]] | None = None,
+              share: dict | None = None, group: str = "pages", hero: str = "", bare: bool = True) -> None:
+        jsonld = list(jsonld or [])
+        if crumbs:
+            jsonld.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                {"@type": "ListItem", "position": i + 1, "name": n, "item": self.abs(p)} for i, (p, n) in enumerate(crumbs)]})
+        image = self.abs("/assets/og.png")
+        if share and self.og_ok and not noindex:
+            name = og.name_for(path)
+            if og.draw(OUT / "og" / name, share.get("kicker", ""), share.get("title", title), share.get("answer", ""),
+                       share.get("tone", "ok"), share.get("footer", "")):
+                image = self.abs(f"/og/{name}")
+        target = OUT / path.lstrip("/")
+        if path.endswith("/"):
+            target = target / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(self.layout(path, hero + body, title, description, jsonld, noindex, image), encoding="utf-8")
+        if not noindex:
+            self.pages.append((path, (lastmod or self.now.strftime("%Y-%m-%d"))[:10], group))
+            self.meta.append((path, title, description))
+
+    def layout(self, path: str, body: str, title: str, description: str, jsonld: list, noindex: bool, image: str) -> str:
+        site, a = self.cfg["site"], self.author
+        canonical = self.abs(path)
+        verification = self.cfg.get("seo", {}).get("google_site_verification")
+        ld = [{"@context": "https://schema.org", "@type": "WebSite", "name": site["name"], "url": self.url + "/",
+               "description": site["description"], "inLanguage": site.get("language", "en"),
+               "publisher": self.person(),
+               "potentialAction": {"@type": "SearchAction", "target": f"{self.url}/tools/?q={{search_term_string}}",
+                                   "query-input": "required name=search_term_string"}}] + jsonld
+        v = ASSET_VERSION
+        robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large, max-snippet:-1"
+        return f"""<!doctype html>
+<html lang="{site.get('language', 'en')}" data-type="software" data-radius="sharp">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{e(description)}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{canonical}">
+<meta name="page-type" content="software"><meta name="site-kind" content="software">
+<meta name="author" content="{e(a['name'])}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#eef0f3" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)">
+{f'<meta name="google-site-verification" content="{e(verification)}">' if verification else ''}
+<link rel="alternate" type="application/rss+xml" title="{e(site['name'])}: free tier changes" href="{self.abs('/feed.xml')}">
+<link rel="icon" href="{self.href('/assets/favicon.svg')}" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://www.google.com">
+<link rel="stylesheet" href="{FONTS}">
+<link rel="stylesheet" href="{self.href('/assets/style.css')}?v={v}">
+<script>(function(d){{var t;try{{t=localStorage.getItem('theme')}}catch(e){{}}d.dataset.theme=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')}})(document.documentElement)</script>
+<meta property="og:type" content="{'article' if path.startswith(('/blog/', '/compare/')) and path.count('/') > 2 else 'website'}">
+<meta property="og:site_name" content="{e(site['name'])}">
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{e(description)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{image}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@{e(a.get('twitter', 'SaiDixitNaidu'))}">
+<meta name="twitter:image" content="{image}">
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")}</script>
+</head>
+<body data-base="{self.base}">
+<a class="skip" href="#main">Skip to content</a>
+{self.header(path)}
+<main id="main">
+{body}
+</main>
+{self.footer()}
+{self.cmdk()}
+<script src="{self.href('/assets/app.js')}?v={v}" defer></script>
+</body>
+</html>
+"""
+
+    NAV = [("/tools/", "Directory"), ("/compare/", "Compare"), ("/blog/", "Guides"), ("/graveyard/", "Graveyard")]
+
+    def header(self, path: str) -> str:
+        def cur(p: str) -> str:
+            return ' aria-current="page"' if path == p or (p != "/" and path.startswith(p)) else ""
+        links = "".join(f'<a class="nl" href="{self.href(p)}"{cur(p)}>{n}</a>' for p, n in self.NAV)
+        mega = "".join(
+            f'<a class="mg-item" href="{self.href("/category/" + c["slug"] + "/")}">{cat_icon(c["slug"], 18)}'
+            f'<span>{e(c["name"])}</span><small>{len(c["tools"])}</small></a>' for c in self.categories)
+        topics = "".join(f'<a href="{self.href("/free/" + t["slug"] + "/")}">{e(t["h1"].replace("Free ", "").capitalize())}</a>'
+                         for t in self.topics[:8])
+        sheet_cats = "".join(f'<a href="{self.href("/category/" + c["slug"] + "/")}">{e(c["name"])}<small>{len(c["tools"])}</small></a>'
+                             for c in self.categories)
+        sheet_links = "".join(f'<a class="sh-big" href="{self.href(p)}"{cur(p)}>{n}</a>' for p, n in
+                              self.NAV + [("/no-credit-card/", "No credit card"), ("/changes/", "Changelog")])
+        return f"""<header class="hd" id="top"><div class="wrap hd-in">
+<a class="brand" href="{self.href('/')}" aria-label="freedevtools home">{MARK}<span>freedevtools</span></a>
+<nav class="hd-nav" aria-label="Main">
+<div class="mega"><button class="nl" type="button" aria-expanded="false" aria-controls="mega" data-mega>Categories{icon("chev", 14)}</button>
+<div class="mg-panel" id="mega" hidden><div class="mg-grid">{mega}</div>
+<div class="mg-foot"><span class="mono">Popular</span>{topics}<a class="mg-all" href="{self.href('/tools/')}">All {self.stats['tools']} tools {icon("arrow", 14)}</a></div></div></div>
+{links}
+</nav>
+<div class="hd-acts">
+<button class="kbtn" type="button" data-cmdk aria-label="Search tools">{icon("search", 15)}<span>Search</span><kbd>/</kbd></button>
+<button class="ibtn" type="button" data-theme-toggle aria-label="Switch between light and dark theme"><span class="i-sun">{icon("sun")}</span><span class="i-moon">{icon("moon")}</span></button>
+<a class="btn btn-sm hd-cta" href="{self.href('/submit/')}">Submit a tool</a>
+<button class="ibtn menu-btn" type="button" aria-expanded="false" aria-controls="sheet" data-menu aria-label="Open menu"><span class="i-open">{icon("menu", 20)}</span><span class="i-x">{icon("close", 20)}</span></button>
+</div></div></header>
+<div class="sheet" id="sheet" hidden><div class="wrap">
+<button class="sh-search" type="button" data-cmdk>{icon("search", 18)}Search {self.stats['tools']} tools</button>
+<nav class="sh-nav" aria-label="Mobile">{sheet_links}</nav>
+<p class="sh-label mono">Categories</p><nav class="sh-cats" aria-label="Categories">{sheet_cats}</nav>
+<a class="btn sh-cta" href="{self.href('/submit/')}">Submit a tool</a>
+</div></div>"""
+
+    def footer(self) -> str:
+        s = self.stats
+        cats = "".join(f'<li><a href="{self.href("/category/" + c["slug"] + "/")}">{e(c["name"])}</a></li>' for c in self.categories)
+        popular_slugs = ("supabase", "vercel", "neon", "cloudflare-workers", "netlify", "render", "groq", "resend")
+        popular = "".join(f'<li><a href="{self.tool_href(self.by_slug[x])}">Is {e(self.by_slug[x]["name"])} free?</a></li>'
+                          for x in popular_slugs if x in self.by_slug)
+        popular += "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(self.by_slug[c["a"]]["name"])} vs {e(self.by_slug[c["b"]]["name"])}</a></li>'
+                           for c in self.compares[:4])
+        res = [("/tools/", "Directory"), ("/no-credit-card/", "No credit card needed"), ("/compare/", "Comparisons"),
+               ("/blog/", "Guides"), ("/changes/", "Changelog"), ("/graveyard/", "Free Tier Graveyard"), ("/feed.xml", "RSS feed")]
+        about = [("/about/", "Methodology"), ("/editorial-policy/", "Editorial policy"), ("/submit/", "Submit a tool"),
+                 ("/contact/", "Contact"), ("/privacy/", "Privacy"), ("/terms/", "Terms")]
+        col = lambda items: "".join(f'<li><a href="{self.href(p)}">{n}</a></li>' for p, n in items)  # noqa: E731
+        topics = "".join(f'<li><a href="{self.href("/free/" + t["slug"] + "/")}">{e(t["h1"])}</a></li>' for t in self.topics)
+        return f"""<footer class="ft"><div class="wrap">
+<div class="ft-top"><p class="ft-say">Ship on $0. Hear about it first when a free tier changes.</p>
+<div class="ft-acts"><a class="btn btn-inv" href="{self.href('/tools/')}">Browse {s['tools']} tools</a>
+<a class="btn btn-ghost-inv" href="{self.href('/feed.xml')}">{icon("rss", 15)}RSS feed</a></div></div>
+<div class="ft-cols">
+<div><h2 class="ft-h">Categories</h2><ul class="ft-list ft-two">{cats}</ul></div>
+<div><h2 class="ft-h">Popular</h2><ul class="ft-list">{popular}</ul></div>
+<div><h2 class="ft-h">Topics</h2><ul class="ft-list">{topics}</ul></div>
+<div><h2 class="ft-h">Resources</h2><ul class="ft-list">{col(res)}</ul><h2 class="ft-h ft-h2">About</h2><ul class="ft-list">{col(about)}</ul></div>
+</div>
+<div class="ft-base"><span>© {self.year} freedevtools · by <a href="{e(self.author['url'])}" rel="author">{e(self.author['name'])}</a></span>
+<span class="mono">{s['tools']} free tiers · read {self.checks_per_day}× a day · last check {e(stamp(s['last_run']))}</span>
+<span>Not affiliated with any listed company. Names and logos belong to their owners.</span>
+<a class="ft-top-link" href="#top">Back to top</a></div>
+</div></footer>"""
+
+    def cmdk(self) -> str:
+        return (f'<div class="cmdk" id="cmdk" hidden><div class="cmdk-bg" data-close></div>'
+                f'<div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="Search">'
+                f'<label class="cmdk-in">{icon("search", 18)}<span class="sr">Search</span>'
+                f'<input id="cmdk-q" type="search" placeholder="Search {self.stats["tools"]} tools: postgres, email, no card…" '
+                f'autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cmdk-list">'
+                f'<kbd>esc</kbd></label><ul class="cmdk-list" id="cmdk-list" role="listbox"></ul>'
+                f'<p class="cmdk-foot mono"><span>↑↓ move</span><span>↵ open</span><span>esc close</span></p></div></div>')
+
+    # --- building blocks ----------------------------------------------------------------------
+    def crumbs_html(self, crumbs: list[tuple[str, str]]) -> str:
+        items = "".join((f'<li><a href="{self.href(p)}">{e(n)}</a></li>' if i < len(crumbs) - 1
+                         else f'<li aria-current="page">{e(n)}</li>') for i, (p, n) in enumerate(crumbs))
+        return f'<nav class="crumbs" aria-label="Breadcrumb"><ol>{items}</ol></nav>'
+
+    def phead(self, crumbs: list[tuple[str, str]] | None, kicker: list[str], h1: str, lede: str = "",
+              extra: str = "", aside: str = "", cls: str = "") -> str:
+        kick = '<span class="sep">·</span>'.join(f"<span>{e(k)}</span>" for k in kicker if k)
+        return (f'<section class="ph {cls}" data-enter><div class="wrap ph-in"><div class="ph-main">'
+                + (self.crumbs_html(crumbs) if crumbs else "")
+                + (f'<p class="kicker mono">{kick}</p>' if kick else "")
+                + f'<h1 class="ph-h">{h1}</h1>'
+                + (f'<p class="ph-lede">{lede}</p>' if lede else "") + extra + "</div>"
+                + (f'<div class="ph-aside">{aside}</div>' if aside else "") + "</div></section>")
+
+    def card(self, tool: dict, i: int = 0, me: bool = False) -> str:
+        """One tool as a list row (directory, categories, alternatives)."""
+        state = self.state(tool)
         card = tool.get("card_required")
         card_attr = "yes" if card is True else "no" if card is False else "unknown"
         tags = tool.get("tags") or []
         search = " ".join([tool["name"], tool["description"], tool["free_tier"], " ".join(tags),
-                           self.cat_names.get(tool["category"], ""),
-                           "no card no credit card" if card is False else ""]).lower()
-        pay = {True: '<span class="c-card is-req"><i></i>Card req.</span>', False: '<span class="c-card is-no"><i></i>No card</span>'}.get(card, "")
-        pill = self.status_tag(tool) if state in ("verified", "review", "dead") else ""
-        tool_href = self.href("/tool/" + tool["slug"] + "/")
-        cat_name = self.cat_names.get(tool["category"], tool["category"])
-        return (f'<article class="card ticks" style="--i:{min(i, 11)}" data-slug="{e(tool["slug"])}" data-name="{e(tool["name"])}" '
-                f'data-cat="{e(tool["category"])}" data-cat-name="{e(cat_name)}" '
-                f'data-tags="{e(",".join(t.lower() for t in tags))}" data-search="{e(search)}" '
-                f'data-card="{card_attr}" data-state="{state}" data-free="{e(tool["free_tier"])}" data-url="{e(tool["url"])}">'
-                f'<a class="c-link" href="{tool_href}">'
-                f'<span class="c-top">{self.logo(tool)}<span class="c-name"><strong>{e(tool["name"])}</strong>'
-                f'<small>{e(domain(tool["url"]))}</small></span>{pill}</span>'
-                f'<span class="c-free">{e(tool["free_tier"])}</span></a>'
-                f'<span class="c-foot">{pay}'
-                f'<span class="c-acts">'
-                f'<button class="c-mini" type="button" data-copy-free title="Copy free tier summary">Copy</button>'
-                f'<button class="c-mini" type="button" data-stack-toggle title="Add to $0 Stack">+ Stack</button>'
-                f'</span>'
-                f'<a class="c-go" href="{tool_href}">Details {icon("arrow", 12)}</a></span></article>')
+                           self.cat_names.get(tool["category"], ""), "no card no credit card" if card is False else ""]).lower()
+        status = self.status_tag(tool) if state in ("verified", "review", "dead") else ""
+        return (f'<article class="row{" is-me" if me else ""}" data-slug="{e(tool["slug"])}" data-name="{e(tool["name"])}" '
+                f'data-cat="{e(tool["category"])}" data-cat-name="{e(self.cat_names.get(tool["category"], ""))}" '
+                f'data-search="{e(search)}" data-card="{card_attr}" data-state="{state}" data-rank="{i}" '
+                f'data-free="{e(tool["free_tier"])}" data-url="{e(tool["url"])}">'
+                f'<a class="row-name" href="{self.tool_href(tool)}">{self.logo(tool)}<span><b>{e(tool["name"])}</b>'
+                f'<small class="mono">{"You are here" if me else e(domain(tool["url"]))}</small></span></a>'
+                f'<p class="row-free">{e(tool["free_tier"])}</p>'
+                f'<p class="row-meta">{self.pill_card(tool)}{status}</p>'
+                f'<p class="row-acts"><button class="mini" type="button" data-copy-free aria-label="Copy the {e(tool["name"])} free plan">{icon("copy", 14)}</button>'
+                f'<button class="mini" type="button" data-stack-toggle aria-label="Add {e(tool["name"])} to your $0 stack">{icon("plus", 14)}</button></p>'
+                f'</article>')
 
-    def cat_card(self, t: dict, i: int) -> str:
-        st = self.st(t)
-        state = tool_state(st)
-        card = t.get("card_required")
-        pay = {True: '<span class="c-card is-req"><i></i>Card required</span>',
-               False: '<span class="c-card is-no"><i></i>No card</span>'}.get(card, '<span class="c-card"><i></i>Not stated</span>')
-        pill = self.status_tag(t) if state in ("verified", "review", "dead") else ""
-        return (f'<a class="cc rv" style="--i:{min(i, 6)}" href="{self.href("/tool/" + t["slug"] + "/")}">'
-                f'<span class="cc-rank mono">{i + 1:02d}</span>'
-                f'<span class="cc-top">{self.logo(t)}<span class="cc-name"><b>{e(t["name"])}</b>'
-                f'<small class="mono">{e(domain(t["url"]))}</small></span></span>'
-                f'<span class="cc-free">{e(t["free_tier"])}</span>'
-                f'<span class="cc-foot">{pay}{pill}<span class="cc-go">Details {icon("arrow", 12)}</span></span></a>')
+    def rows(self, tools: list[dict], me: str = "", head: bool = True) -> str:
+        top = ('<div class="rows-head mono" aria-hidden="true"><span>Tool</span><span>Free plan</span><span>Card · status</span><span></span></div>'
+               if head else "")
+        return f'<div class="rows">{top}{"".join(self.card(t, i, t["slug"] == me) for i, t in enumerate(tools))}</div>'
 
-    def grid(self, cat: dict, tools: list[dict] | None = None, heading: str | None = None, link: bool = True) -> str:
-        tools = tools if tools is not None else cat["tools"]
-        more = (f'<a class="more" href="{self.href("/category/" + cat["slug"] + "/")}">Best free {e(cat["name"].lower())} {icon("arrow", 13)}</a>'
-                if link else "")
-        return (f'<section class="group rv" id="{cat["slug"]}"><div class="group-head"><h2>{e(heading or cat["name"])}</h2>'
-                f'<span class="count">{len(tools)}</span>{more}</div>'
-                f'<div class="cards">{"".join(self.card(t, i) for i, t in enumerate(tools))}</div></section>')
+    def tile(self, tool: dict) -> str:
+        return (f'<a class="tile" href="{self.tool_href(tool)}"><span class="tile-top">{self.logo(tool)}'
+                f'<span><b>{e(tool["name"])}</b><small class="mono">{e(self.cat_names.get(tool["category"], ""))}</small></span></span>'
+                f'<span class="tile-free">{e(first_clause(tool["free_tier"]))}</span>'
+                f'<span class="tile-foot">{self.pill_card(tool)}<span class="go">{icon("arrow", 15)}</span></span></a>')
+
+    def link_list(self, items: list[tuple[str, str, str]]) -> str:
+        """(href, title, meta) rows with an arrow."""
+        return '<ul class="links">' + "".join(
+            f'<li><a href="{self.href(h)}"><span>{e(t)}</span><small class="mono">{e(m)}</small>{icon("arrow", 15)}</a></li>'
+            for h, t, m in items) + "</ul>"
+
+    def faq(self, items: list[tuple[str, str]], heading: str = "Questions") -> tuple[str, dict]:
+        html_out = (f'<section class="sec" id="faq"><div class="wrap narrow"><h2 class="h2">{e(heading)}</h2><div class="faq">'
+                    + "".join(f'<details><summary>{e(q)}{icon("plus", 18)}</summary><p>{e(a)}</p></details>' for q, a in items)
+                    + "</div></div></section>")
+        ld = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
+        return html_out, ld
 
     def change_list(self, events: list[dict], limit: int | None = None) -> str:
-        """Timeline of free-plan changes: date rail, before -> after diff and the quoted pricing-page line."""
+        """Free-plan changes: date, tool, label, before -> after and the quoted pricing-page line."""
         items = []
         for ev in events:
             if ev["type"] not in EVENT_LABELS:
                 continue
             tool = self.by_slug.get(ev["slug"])
-            target = "/graveyard/" if ev["type"] == "removed" or not tool else f"/tool/{ev['slug']}/"
-            logo = self.logo(tool, "sm") if tool else ""
+            grave = self.grave_for(ev.get("name", ""))
+            if ev["type"] == "removed" or not tool:
+                target = f"/graveyard/{grave['slug']}/" if grave else "/graveyard/"
+            else:
+                target = f"/tool/{ev['slug']}/"
             d_str = _date_str(ev.get("date"))
             if ev.get("old") and ev.get("new"):
-                detail = (f'<div class="tl-diff"><p class="tl-old"><i aria-hidden="true">−</i><span>{e(ev["old"])}</span></p>'
-                          f'<p class="tl-new"><i aria-hidden="true">+</i><span>{e(ev["new"])}</span></p></div>')
+                detail = (f'<div class="diff"><p class="diff-old"><i aria-hidden="true">−</i><span>{e(ev["old"])}</span></p>'
+                          f'<p class="diff-new"><i aria-hidden="true">+</i><span>{e(ev["new"])}</span></p></div>')
             elif ev.get("new"):
-                detail = f'<p class="tl-now">Now: {e(ev["new"])}</p>'
+                detail = f'<p class="log-now">Now: {e(ev["new"])}</p>'
             else:
                 detail = ""
             if ev.get("evidence"):
                 src = domain(tool["pricing_url"]) if tool and tool.get("pricing_url") else "the pricing page"
-                detail += (f'<figure class="tl-quote"><blockquote>{e(" ".join(ev["evidence"].split()))}</blockquote>'
-                           f'<figcaption class="mono">Quoted from {e(src)}</figcaption></figure>')
-            items.append(f'<li class="tl-item rv ev-{ev["type"]}" style="--i:{min(len(items), 6)}">'
-                         f'<time class="tl-date mono">{e(_short(d_str) or d_str)}</time>'
-                         f'<div class="tl-card"><div class="tl-head">{logo}<a href="{self.href(target)}">{e(ev["name"])}</a>'
-                         f'<span class="ev {ev["type"]}">{EVENT_LABELS[ev["type"]]}</span></div>{detail}</div></li>')
+                detail += (f'<blockquote class="quote"><p>“{e(" ".join(ev["evidence"].split()))}”</p>'
+                           f'<cite class="mono">{e(src)}</cite></blockquote>')
+            kind_cls = {"reduced": "bad", "removed": "bad", "flagged": "warn", "link_dead": "warn",
+                        "improved": "ok", "added": "ok", "link_recovered": "ok", "flag_cleared": "ok"}.get(ev["type"], "mute")
+            items.append(f'<li class="log-item" id="{e(ev.get("time", ""))}"><time class="mono" datetime="{e(d_str)}">{e(_short(d_str) or d_str)}</time>'
+                         f'<div class="log-body"><p class="log-head">{self.logo(tool, "sm") if tool else ""}'
+                         f'<a href="{self.href(target)}">{e(ev["name"])}</a><span class="pill pill-{kind_cls}">{EVENT_LABELS[ev["type"]]}</span></p>'
+                         f'{detail}</div></li>')
             if limit and len(items) >= limit:
                 break
-        return f'<ol class="tl">{"".join(items)}</ol>' if items else ""
+        return f'<ol class="log">{"".join(items)}</ol>' if items else ""
 
-    def _snapshot_lines(self, slug: str, limit: int = 7) -> list[str]:
-        path = DATA / "snapshots" / f"{slug}.txt"
-        if not path.exists():
-            return []
-        lines = [ln.strip() for ln in path.read_text().splitlines()[1:] if 8 <= len(ln.strip()) <= 64]
-        useful = [ln for ln in lines if re.search(r"\d|free", ln, re.I)]
-        return useful[:limit]
+    def timeline(self) -> str:
+        dated = sorted(((g, _date_str(g.get("date"))) for g in self.graveyard if g.get("date")), key=lambda p: p[1])
+        dated = [(g, d) for g, d in dated if re.match(r"^\d{4}", d)]
+        if not dated:
+            return ""
+        start = min(int(d[:4]) for _, d in dated)
+        end = max(int(d[:4]) for _, d in dated) + 1
+        span = (end - start) * 12
+
+        def x(d_str: str) -> float:
+            p = d_str.split("-")
+            m = int(p[1]) if len(p) > 1 and p[1].isdigit() else 1
+            return round(((int(p[0]) - start) * 12 + m - 1) / span * 100, 2)
+
+        years = "".join(f'<span style="left:{(y - start) * 12 / span * 100:.2f}%">{y}</span>' for y in range(start, end + 1))
+        pins = "".join(f'<a class="tl-pin{" up" if i % 2 else ""}" style="--x:{x(d)}%" href="{self.href("/graveyard/" + g["slug"] + "/")}">'
+                       f'<b>{e(g["name"])}</b><time class="mono">{e(_short(d) or d)}</time></a>' for i, (g, d) in enumerate(dated))
+        return (f'<div class="tl" role="img" aria-label="Timeline of ended free tiers, {start} to {end - 1}">'
+                f'<div class="tl-track">{pins}</div><div class="tl-years mono">{years}</div></div>')
+
+    @staticmethod
+    def _hhmm(value: str | date | datetime | None) -> str:
+        if isinstance(value, datetime):
+            dt = value
+        elif isinstance(value, date):
+            return f"{value.strftime('%b')} {value.day}, {value.year}"
+        else:
+            dt = parse_iso(value)
+        return f"{dt.strftime('%b')} {dt.day}, {dt.strftime('%H:%M UTC')}" if dt else "not yet"
+
+    @staticmethod
+    def read_time(text: str) -> int:
+        return max(2, round(len(text.split()) / 200) + 1)
 
     _FREE_HEAD = re.compile(r"^(free|hobby|free plan|free tier|free forever|spark|sandbox|personal|community|developer free)\b.{0,18}$", re.I)
     _PAID_HEAD = re.compile(r"^(pro|team|teams|business|enterprise|scale|growth|plus|premium|launch|startup)\b.{0,14}$", re.I)
@@ -799,7 +589,7 @@ class Site:
         path = DATA / "snapshots" / f"{slug}.txt"
         if not path.exists():
             return [], ""
-        lines = [ln.strip() for ln in path.read_text().splitlines()[1:] if ln.strip()]
+        lines = [ln.strip() for ln in path.read_text(encoding="utf-8").splitlines()[1:] if ln.strip()]
         start = next((i for i, ln in enumerate(lines) if self._FREE_HEAD.match(ln)), None)
         if start is None:
             return [], ""
@@ -819,1085 +609,911 @@ class Site:
         limits = sum(1 for ln in got if re.search(r"\d|unlimited", ln, re.I))
         return (got if len(got) >= 3 and limits >= 2 else []), price
 
-    @staticmethod
-    def read_time(text: str) -> int:
-        return max(2, round(len(text.split()) / 200) + 1)
-
-    def reads(self) -> list[dict]:
-        out = []
-        for c in self.compares:
-            a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
-            dek = _two_sentences(c["body"])
-            out.append({"kind": "Compare", "title": f"{a['name']} vs {b['name']}: which free plan is better?",
-                        "dek": dek, "url": f"/compare/{c['slug']}/", "date": c["date"], "mins": self.read_time(c["body"]),
-                        "tools": [a, b], "vs": True})
-        month = self.now.strftime("%B %Y")
-        for cat in self.categories:
-            meta, md = self.guide(cat)
-            out.append({"kind": "Guide", "title": meta.get("title") or f"Best free {cat['name'].lower()} for developers ({month})",
-                        "dek": cat["description"], "url": f"/category/{cat['slug']}/",
-                        "date": _date_str(meta.get("updated")) or _date_str(self.stats.get("last_run"))[:10],
-                        "mins": self.read_time(md + " ".join(t["free_tier"] for t in cat["tools"])),
-                        "tools": cat["tools"][:3], "cat": cat["slug"], "count": len(cat["tools"])})
-        if self.graveyard:
-            out.append({"kind": "Story", "title": f"The Free Tier Graveyard: {len(self.graveyard)} free plans that disappeared",
-                        "dek": "Heroku, PlanetScale and more: when each free plan ended, why, and what developers moved to.",
-                        "url": "/graveyard/", "date": _date_str(self.graveyard[0].get("date")),
-                        "mins": self.read_time(" ".join(g["what_happened"] for g in self.graveyard)),
-                        "tools": [], "grave": True})
-        for p in self.posts:
-            pk = p.get("kind", "guide")
-            kind = "Report" if pk in ("weekly", "report") else "Deep dive" if pk == "deep-dive" else "Guide"
-            out.append({"kind": kind, "title": p["title"], "dek": p["description"] or _two_sentences(p["body"]),
-                        "url": f"/blog/{p['slug']}/", "date": p["date"], "mins": self.read_time(p["body"]),
-                        "tools": [], "post": True, "slug": p["slug"]})
-        rank = {"Compare": 0, "Deep dive": 1, "Story": 1, "Report": 2, "Guide": 3}
-
-        def sort_key(r):
-            digits = re.sub(r"\D", "", _date_str(r.get("date")))[:8]
-            return (rank.get(r["kind"], 3), -int(digits or "0"))
-
-        return sorted(out, key=sort_key)
-
-    def _writing_row(self, item: dict, diagram_svg: str, *, extra_attrs: str = "", tags_html: str = "") -> str:
-        when = _short(item.get("date")) or _date_str(item.get("date"))
-        return (f'<article class="writing-row"{extra_attrs}>'
-                f'<a class="diagram-frame ticks" href="{self.href(item["url"])}" tabindex="-1" aria-hidden="true">{diagram_svg}</a>'
-                f'<div class="w-copy">'
-                f'<div class="w-meta"><span class="w-kind">{e(item["kind"])}</span>'
-                f'<span>{e(when)}</span><span>{item["mins"]} min read</span></div>'
-                f'<a class="w-title" href="{self.href(item["url"])}">{e(item["title"])} ↗</a>'
-                f'<p class="w-dek">{e(item["dek"])}</p>'
-                + (f'<div class="w-tags">{tags_html}</div>' if tags_html else "")
-                + '</div></article>')
-
-    def ow_cover(self, r: dict, bg: str) -> str:
-        if r.get("vs"):
-            a, b = r["tools"]
-            art = f'<span class="oc-pair"><span class="oc-chip">{self.brand(a)}</span><i>vs</i><span class="oc-chip">{self.brand(b)}</span></span>'
-        elif r.get("grave"):
-            art = '<span class="oc-rip">RIP</span>'
-        elif r.get("cat"):
-            art = (f'<span class="oc-ico">{cat_icon(r["cat"], 38)}</span>'
-                   f'<span class="oc-stack">{"".join(f"<span class=oc-chip>{self.brand(t)}</span>" for t in r["tools"])}</span>')
-        else:
-            head = re.split(r"[:(]| in 20\d\d| \u2014 ", r["title"])[0].strip()
-            words = head.split()
-            head = " ".join(words[:6]) + ("…" if len(words) > 6 else "")
-            art = f'<span class="oc-word">{e(head)}</span>'
-        return f'<span class="oc" style="--bg:{bg}" aria-hidden="true"><span class="oc-dots"></span>{art}</span>'
-
-    def ow_card(self, r: dict, bg: str, big: bool = False) -> str:
-        when = _short(r.get("date")) if r.get("date") else ""
-        return (f'<a class="ow-card{" big" if big else ""} rv" href="{self.href(r["url"])}">{self.ow_cover(r, bg)}'
-                f'<span class="ow-card-body"><span class="ow-card-meta"><span class="ow-tag">{e(r["kind"])}</span>'
-                f'<span>{e(when)}{" · " if when else ""}{r["mins"]} min read</span></span>'
-                f'<span class="ow-card-title">{e(r["title"])}</span><span class="ow-card-dek">{e(r["dek"])}</span>'
-                f'<span class="ow-card-go">Read ↗</span></span></a>')
-
-    def reads_page(self) -> None:
-        items = self.reads()
-        kinds = [("Compare", "Head-to-Head Comparisons"), ("Deep dive", "Deep Dives"), ("Guide", "Category Guides"),
-                 ("Story", "Archives"), ("Report", "Weekly Reports")]
-        secs = []
-        for k, label in kinds:
-            group = [r for r in items if r["kind"] == k]
-            if group:
-                rows = "".join(self.ow_card(r, "#f0f0ee") for r in group)
-                secs.append(f'<section class="reads-sec"><div class="ow-sec-head"><h2 class="ow-serif" data-fill>{e(label)}<sup>({len(group):02d})</sup></h2></div>'
-                            f'<div class="ow-cards">{rows}</div></section>')
-        first = items[0] if items else None
-        hero = self.ed_hero([("/", "Index")], ["Reads", f"{len(items)} pieces", "Kept current"],
-                            "Comparisons, guides and deep dives", "Everything written about free developer plans, grouped by kind.", "",
-                            self.index_band("rose", f"{len(items)} reads", "Head-to-head comparisons, category guides and weekly reports, each linked to the pricing pages it quotes.",
-                                            [("#reads", "Browse all"), ("/compare/", "Comparisons")],
-                                            {"href": first["url"], "kicker": f'Newest · {first["kind"]}', "title": first["title"], "dek": first["dek"]} if first else None))
-        self.write("/reads/", '<div id="reads">' + "".join(secs) + "</div>", hero=hero, bare=False, title="Reads: free developer plan guides and comparisons",
-                   description="Guides and side-by-side comparisons of free developer plans: hosting, databases, auth, AI APIs and more, kept current.")
-
-    def timeline(self) -> str:
-        dated = sorted(
-            ((g, _date_str(g.get("date"))) for g in self.graveyard if g.get("date")),
-            key=lambda pair: pair[1],
-        )
-        dated = [(g, d_str) for g, d_str in dated if re.match(r"^\d{4}", d_str)]
-        if not dated:
-            return ""
-        start_year = min(int(d_str[:4]) for _, d_str in dated)
-        end_year = max(int(d_str[:4]) for _, d_str in dated) + 1
-        span = (end_year - start_year) * 12
-
-        def x(d_str: str) -> float:
-            parts = d_str.split("-")
-            y = int(parts[0])
-            m = int(parts[1]) if len(parts) > 1 and parts[1].isdigit() else 1
-            d = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else 1
-            return round(((y - start_year) * 12 + (m - 1) + d / 31) / span * 100, 2)
-
-        years = "".join(f'<span style="left:{(y - start_year) * 12 / span * 100:.2f}%">{y}</span>' for y in range(start_year, end_year + 1))
-        levels = ["up", "down", "up tall", "down tall"]
-        pins = "".join(
-            f'<a class="tl-pin {levels[i % 4]}{" edge-r" if x(d_str) > 82 else ""}{" edge-l" if x(d_str) < 10 else ""}" '
-            f'style="--x:{x(d_str)}%;--i:{i}" href="{self.href("/graveyard/")}" title="{e(g["what_happened"])}">'
-            f'<span class="tl-tag"><b>{e(g["name"])}</b><time class="mono">{e(_short(d_str) or d_str)}</time></span>'
-            f'<span class="tl-stem"></span><span class="tl-dot"></span></a>'
-            for i, (g, d_str) in enumerate(dated))
-        return (f'<div class="tl ticks rv" role="img" aria-label="Timeline of removed free tiers, {start_year} to {end_year - 1}">'
-                f'<div class="tl-track"><svg class="tl-line" viewBox="0 0 1000 4" preserveAspectRatio="none"><path d="M0 2H1000" pathLength="1"/></svg>'
-                f'{pins}</div><div class="tl-years mono">{years}</div></div>')
-
-    # --- homepage -----------------------------------------------------------------------------
-    def home(self) -> None:
-        s = self.stats
-        arrow = icon("arrow", 14, 2)
-
-        def key(t):
-            st = self.st(t)
-            return (bool(st.get("verified")), st.get("verified") or "", st.get("checked") or "")
-
-        recent = sorted(self.tools, key=key, reverse=True)[:5]
-        log_rows = "".join(
-            f'<div class="diff-row"><i></i><b>{e(t["name"])}</b><span>{e(t["free_tier"][:42])}</span>'
-            f'<time class="mono">{e(_short(self.st(t).get("verified") or self.st(t).get("checked")))}</time></div>'
-            for t in recent)
-
-        demo = next((t for t in self.tools if (self.st(t).get("audit") or {}).get("evidence")), None) \
-            or self.by_slug.get("supabase") or (self.tools[0] if self.tools else None)
-        if demo:
-            demo_lines = self._snapshot_lines(demo["slug"]) or [demo["free_tier"]]
-            nums = set(re.findall(r"\d[\d,.]*", demo["free_tier"]))
-
-            def score(ln):
-                shared = nums & set(re.findall(r"\d[\d,.]*", ln))
-                return (len(shared), sum(len(n) for n in shared), bool(re.search(r"\d", ln)))
-
-            quote = (self.st(demo).get("audit") or {}).get("evidence") or max(demo_lines, key=score)
-            page_lines = "".join(f'<li{" class=hit" if ln in quote or quote in ln else ""}>{e(ln)}</li>' for ln in demo_lines)
-            demo_pricing = demo["pricing_url"].split("//", 1)[-1].rstrip("/")
-            demo_domain = domain(demo["pricing_url"])
-        else:
-            quote = "Free tier tracked daily"
-            page_lines = '<li class="hit">Free tier verified daily</li>'
-            demo_pricing = "example.com/pricing"
-            demo_domain = "example.com"
-
-        g1 = self.graveyard[0]["name"] if self.graveyard else "Deprecated plan"
-        latest = self.graveyard[0] if self.graveyard else None
-        announce = (f'<a class="announce" href="{self.href("/graveyard/")}"><span class="badge">GRAVEYARD</span>'
-                    f'<span>{e(latest["name"])} ended its free plan · {e(_short(latest["date"]))}</span>{icon("arrow", 12)}</a>') if latest else ""
-
-        # Featured Writing rows (top 4 posts)
-        writing_rows = "".join(
-            self._writing_row(
-                {"kind": POST_KINDS.get(p.get("kind", "guide"), ("Guide", "green"))[0],
-                 "title": p["title"],
-                 "dek": p["description"] or _two_sentences(p["body"]),
-                 "url": f"/blog/{p['slug']}/",
-                 "date": p["date"],
-                 "mins": self.read_time(p["body"])},
-                _post_diagram(p),
-                tags_html="".join(f'<span class="tag">{e(t)}</span>' for t in (p.get("tags") or [])[:3]),
-            )
-            for p in self.posts[:4]
-        )
-
-        # Selected comparisons strip (top 4)
-        cmp_cells = "".join(
-            f'<a class="cmp-cell" href="{self.href("/compare/" + c["slug"] + "/")}">'
-            f'<span class="mono">COMPARE // {e(self.cat_names.get(c["category"], c["category"]))}</span>'
-            f'<strong>{e(c["title"])}</strong>'
-            f'<span class="mono">{icon("arrow", 12)} Read breakdown</span></a>'
-            for c in self.compares[:4]
-        )
-
-        # 18 Categories architectural index
-        cat_rows = "".join(
-            f'<div class="cat-row"><span class="cat-num">{i + 1:02d}</span>'
-            f'<div class="cat-info"><a href="{self.href("/category/" + c["slug"] + "/")}"><strong>{e(c["name"])}</strong></a>'
-            f'<p>{e(c["description"])}</p></div>'
-            f'<div class="cat-row-acts"><span class="mono">{len(c["tools"])} tools</span>'
-            f'<a class="cat-jump" href="#{c["slug"]}">Directory ↓</a></div></div>'
-            for i, c in enumerate(self.categories)
-        )
-
-        cat_pills = "".join(
-            f'<a href="#{c["slug"]}" class="cat-pill"><i class="dot"></i><span>{e(c["name"])}</span><span class="mono">{len(c["tools"])}</span></a>'
-            for c in self.categories
-        )
-
-
-        featured_slugs = ("vercel", "supabase", "cloudflare-workers", "groq", "resend")
-        featured = [self.by_slug[x] for x in featured_slugs if x in self.by_slug]
-        if len(featured) < 5:
-            featured = (featured + [t for t in self.tools if t not in featured])[:5]
-
-        def dz_card(t: dict, idx: int) -> str:
-            cat_n = self.cat_names.get(t["category"], t["category"]).split(",")[0].split("&")[0].strip()
-            card_note = "No card" if t.get("card_required") is False else "Card req." if t.get("card_required") is True else "Free tier"
-            first = re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;")
-            wide = " is-wide" if idx == 3 else ""
-            if idx == 0:
-                scene = (
-                    f'<div class="dz-scene dz-sc-0"><div class="dz-beam"></div><div class="dz-grid-floor"></div>'
-                    f'<span class="dz-media-tile">{self.brand(t)}</span>'
-                    f'<span class="dz-float-pill mono"><i class="live-dot"></i> Hobby plan · $0/mo</span></div>'
-                )
-            elif idx == 1:
-                scene = (
-                    f'<div class="dz-scene dz-sc-1"><div class="dz-orb"></div>'
-                    f'<div class="dz-glass-prism"><span class="dz-media-tile">{self.brand(t)}</span>'
-                    f'<span class="mono">Postgres · 50K MAU</span></div></div>'
-                )
-            elif idx == 2:
-                scene = (
-                    f'<div class="dz-scene dz-sc-2">'
-                    f'<div class="dz-ui-float"><div class="dz-ui-row">{self.brand(t)}'
-                    f'<div><b>{e(t["name"])}</b><span class="mono">100k req / day</span></div>'
-                    f'<strong class="dz-ui-price">$0</strong></div>'
-                    f'<div class="dz-ui-bars"><i></i><i></i><i></i></div></div></div>'
-                )
-            elif idx == 3:
-                bars = "".join(f'<i style="--h:{h}%;--k:{k}"></i>' for k, h in enumerate((30, 52, 41, 68, 85, 60, 92, 74, 55, 80, 46, 63, 38, 28)))
-                scene = (
-                    f'<div class="dz-scene dz-sc-3"><div class="dz-wave">{bars}</div>'
-                    f'<span class="dz-media-tile">{self.brand(t)}</span>'
-                    f'<span class="dz-float-pill mono">Free API · {card_note}</span></div>'
-                )
-            else:
-                scene = (
-                    f'<div class="dz-scene dz-sc-4">'
-                    f'<div class="dz-paper-back"></div>'
-                    f'<div class="dz-paper-front"><span class="dz-media-tile">{self.brand(t)}</span>'
-                    f'<span class="mono">3,000 emails / mo · $0</span></div></div>'
-                )
-            return (
-                f'<a class="dz-card{wide}" href="{self.href("/tool/" + t["slug"] + "/")}">'
-                f'<div class="dz-media dz-curtain" aria-hidden="true">{scene}</div>'
-                f'<h3>{e(t["name"])}</h3>'
-                f'<p class="dz-dek">{e(first)}</p>'
-                f'<p class="dz-meta">{e(cat_n)} · {card_note}</p>'
-                f'</a>'
-            )
-
-        work_grid = "".join(dz_card(t, i) for i, t in enumerate(featured))
-
-        first_cat = self.categories[0] if self.categories else None
-        first_cat_name = first_cat["name"] if first_cat else "Catalog"
-        cat_pills_btns = "".join(
-            f'<a href="#{c["slug"]}" data-cat-select="{c["slug"]}" class="cat-pill{" on" if i == 0 else ""}">'
-            f'<span>{e(c["name"])}</span><span class="cat-n mono">{len(c["tools"])}</span></a>'
-            for i, c in enumerate(self.categories)
-        ) + f'<a href="#tools" data-cat-select="all" class="cat-pill cat-pill-all"><span>All {s["tools"]}</span></a>'
-
-        stack_preset_cards = "".join(
-            f'<button type="button" class="s-preset" data-preset="{pid}">'
-            f'<b>{e(pname)}</b><span class="mono">{e(pnote)}</span>'
-            f'</button>'
-            for pid, pname, pnote, _ in STACK_PRESETS
-        )
-
-        rd = self.reads()
-        disp_items = [r for r in rd if r.get("vs")][:2] + ([
-            {"kind": "Graveyard", "title": f"{latest['name']} ended its free plan",
-             "dek": latest["what_happened"], "url": "/graveyard/", "date": latest.get("date"), "mins": 2, "grave": True}
-        ] if latest else [])
-        disp_html = "".join(self.ow_card(r, "") for r in disp_items)
-        def _key(t: dict) -> tuple[str, str]:
-            pat = r"\s+([A-Za-z][A-Za-z -]{2,28}?)(?=[,;.]| per | and | with |$)"
-            m = (re.search(r"(\d[\d,.]*\s?(?:TB|GB|MB)|\d{1,3}(?:,\d{3})+|\d+[KM])" + pat, t["free_tier"])
-                 or re.search(r"(\d[\d,.]*)" + pat, t["free_tier"]))
-            return (m.group(1).strip(), m.group(2).strip()) if m else ("$0", "per month")
-        reel_cards = "".join(
-            f'<a class="dz-reel-card dz-reel-c{i}" href="{self.href("/tool/" + t["slug"] + "/")}">'
-            f'<div class="dz-rc-top">{self.logo(t)}<span class="rc-name"><b>{e(t["name"])}</b><small class="mono">{e(domain(t["url"]))}</small></span></div>'
-            f'<p class="rc-fig"><span>{e(_key(t)[0])}</span><small>{e(_key(t)[1])}</small></p>'
-            f'<p class="rc-plan">{e(re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;"))}</p>'
-            f'<span class="dz-rc-foot mono"><i class="live-dot"></i>{"No card · " if t.get("card_required") is False else ""}{e(STATE_TEXT[tool_state(self.st(t))])}</span>'
-            f'</a>'
-            for i, t in enumerate([self.by_slug[sl] for sl in ("vercel", "supabase", "cloudflare-workers") if sl in self.by_slug])
-        )
-        hero = f"""
-<section class="dz-hero wrap">
-<div class="dz-h1" aria-label="Every free tool for builders ships for $0">
-<div class="dz-row dz-row-1"><span>Every free tool</span></div>
-<div class="dz-row dz-row-2">
-<span class="dz-r2-text">for builders</span>
-<div class="dz-hero-thumb" aria-hidden="true"><div class="dz-prism"></div></div>
-<ul class="dz-disciplines"><li>Hosting</li><li>Databases</li><li>AI &amp; Auth</li></ul>
-</div>
-<div class="dz-row dz-row-3">
-<p class="dz-hero-blurb">freedevtools reads {s['tools']} official developer pricing pages {self.checks_per_day}× daily. No credit-card traps, no stale lists.</p>
-<span class="dz-r3-text">ships for <span class="dz-zero">$0<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9 C 30 3, 70 3, 117 8"/></svg></span>.</span>
-</div>
-</div>
-<div class="dz-showreel dz-curtain">
-<div class="dz-reel-spot" aria-hidden="true"></div>
-<div class="dz-reel-stage">{reel_cards}</div>
-<p class="dz-reel-caption mono"><i class="live-dot"></i>Last check {e(stamp(s['last_run']))} · {s['verified']} plans quoted word for word</p>
-</div>
-</section>"""
-
-        track_tabs_html = "".join(
-            f'<button type="button" class="dz-tab{" on" if i == 0 else ""}" data-track-tab="{c["slug"]}">'
-            f'<span>{e(c["name"])}</span><span class="dz-tab-n mono">{len(c["tools"])}</span></button>'
-            for i, c in enumerate(self.categories)
-        )
-        track_data = {
-            c["slug"]: {
-                "name": c["name"],
-                "desc": c.get("description", ""),
-                "count": len(c["tools"]),
-                "href": self.href(f"/category/{c['slug']}/"),
-                "tools": [{"name": t["name"], "href": self.href(f"/tool/{t['slug']}/"), "logo": self.brand(t)} for t in c["tools"][:4]],
-            }
-            for c in self.categories
-        }
-        track_json = json.dumps(track_data, ensure_ascii=False).replace("</", "<\\/")
-        first_top_links = "".join(
-            f'<a href="{self.href("/tool/" + t["slug"] + "/")}">{e(t["name"])}</a>'
-            for t in (first_cat["tools"][:4] if first_cat else [])
-        )
-        first_media_logos = "".join(
-            f'<span class="dz-track-chip">{self.brand(t)}<span>{e(t["name"])}</span></span>'
-            for t in (first_cat["tools"][:4] if first_cat else [])
-        )
-        logo_strip = "".join(
-            f'<a class="dz-logo-cell" href="{self.href("/tool/" + sl + "/")}">{self.brand(self.by_slug[sl])}<span>{e(self.by_slug[sl]["name"])}</span></a>'
-            for sl in ("vercel", "supabase", "cloudflare-workers", "netlify", "mongodb-atlas", "firebase-firestore", "render", "figma")
-            if sl in self.by_slug
-        )
-
-        brand_row = "".join(
-            f'<a class="dz-brand" style="--d:{(i % 8) * 0.55:.2f}s;--k:{i}" href="{self.href("/tool/" + sl + "/")}" aria-label="{e(self.by_slug[sl]["name"])}">'
-            f'<img src="https://cdn.simpleicons.org/{icon_slug}{"/white" if icon_slug in BRAND_DARK else ""}" alt="" width="64" height="64" loading="lazy">'
-            f'<span class="mono">{e(self.by_slug[sl]["name"])}</span></a>'
-            for i, (sl, icon_slug) in enumerate(BRAND_BAND) if sl in self.by_slug)
-        body = f"""
-<section class="dz-brands" aria-labelledby="dz-brands-h">
-<div class="dz-brands-row">{brand_row}</div>
-<h2 id="dz-brands-h" class="dz-brands-h">Every free plan you already use, in one list</h2>
-<p class="dz-brands-dek">{s['tools']} tools across hosting, databases, auth, email and AI, each linked to its official pricing page.</p>
-<div class="dz-brands-acts"><a class="dz-brands-btn" href="{self.href('/tools/')}">Browse all tools {icon("arrow-up-right", 14, 2)}</a>
-<button type="button" class="dz-brands-link" data-cmdk>Search {icon("arrow-up-right", 14, 2)}</button></div>
-</section>
-
-<section class="dz-intro wrap">
-<h2 class="dz-statement" data-words>The future belongs to builders who ship without waiting for a budget.</h2>
-<div class="dz-intro-acts">
-<a class="dz-dash" href="{self.href('/tools/')}">— Explore {s['tools']} tools</a>
-<a class="dz-dash" href="{self.href('/compare/')}">— Compare free plans</a>
-</div>
-<dl class="dz-facts rv">
-<div><dt>Tools tracked</dt><dd data-count="{s['tools']}">{s['tools']}</dd></div>
-<div><dt>No card needed</dt><dd data-count="{s['no_card']}">{s['no_card']}</dd></div>
-<div><dt>Quoted and verified</dt><dd data-count="{s['verified']}">{s['verified']}</dd></div>
-<div><dt>Free plans ended</dt><dd data-count="{len(self.graveyard)}">{len(self.graveyard)}</dd></div>
-</dl>
-</section>
-
-<section class="dz-work wrap">
-<div class="dz-grid">{work_grid}</div>
-</section>
-
-<section class="dz-track wrap" id="what-we-track">
-<div class="dz-track-left">
-<h2 class="dz-sec-h">What we track</h2>
-<a class="dz-dash" href="{self.href('/tools/')}">— Explore all {s['tools']} tools</a>
-</div>
-<div class="dz-track-center">
-<div class="dz-track-media" id="dz-track-media" aria-hidden="true">{first_media_logos}</div>
-<p class="dz-track-dek" id="dz-track-dek">{e(first_cat.get("description", "") if first_cat else "")}</p>
-<div class="dz-track-top" id="dz-track-top">{first_top_links}</div>
-<a class="dz-dash" id="dz-track-link" href="{self.href('/category/' + (first_cat['slug'] if first_cat else '') + '/')}">— View {e(first_cat_name)} ({len(first_cat['tools']) if first_cat else 0})</a>
-</div>
-<div class="dz-track-tabs" role="tablist" aria-label="Tracked categories">{track_tabs_html}</div>
-</section>
-
-
-
-<section class="dz-dispatches wrap">
-<div class="dir-head"><h2 class="dz-sec-h">Comparisons &amp; Graveyard</h2><a class="dz-dash" href="{self.href('/reads/')}">— All {len(rd)} reads</a></div>
-<div class="ow-cards dz-disp-cards">{disp_html}</div>
-</section>
-
-<script id="track-data" type="application/json">{track_json}</script>"""
-        self.write("/", body, hero=hero, bare=True,
-                   title=f"{self.cfg['site']['name']}: {s['tools']} free developer tools, verified daily",
-                   description=self.cfg["site"]["description"],
-                   jsonld=[{"@context": "https://schema.org", "@type": "ItemList", "name": "Free developer tools",
-                            "numberOfItems": s["tools"],
-                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"],
-                                                 "url": self.abs(f"/tool/{t['slug']}/")}
-                                                for i, t in enumerate(self.tools)]}])
-
-    def directory(self) -> None:
-        s = self.stats
-        first_cat = self.categories[0] if self.categories else None
-        first_cat_name = first_cat["name"] if first_cat else "Catalog"
-        cat_pills_btns = "".join(
-            f'<a href="#{c["slug"]}" data-cat-select="{c["slug"]}" class="cat-pill{" on" if i == 0 else ""}">'
-            f'{self.cat_tile(c["slug"])}<span>{e(c["name"])}</span><span class="cat-n mono">{len(c["tools"])}</span></a>'
-            for i, c in enumerate(self.categories)
-        ) + f'<a href="#tools" data-cat-select="all" class="cat-pill cat-pill-all"><span>All {s["tools"]}</span></a>'
-        stack_preset_cards = "".join(
-            f'<button type="button" class="s-preset" data-preset="{pid}">'
-            f'<b>{e(pname)}</b><span class="mono">{e(pnote)}</span>'
-            f'</button>'
-            for pid, pname, pnote, _ in STACK_PRESETS
-        )
-        presets_data = {
-            pid: [
-                {"slug": t["slug"], "name": t["name"], "cat": self.cat_names.get(t["category"], t["category"]),
-                 "free": t["free_tier"], "url": t["url"],
-                 "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown"}
-                for sl in slugs if (t := self.by_slug.get(sl))
-            ]
-            for pid, _, _, slugs in STACK_PRESETS
-        }
-        presets_json = json.dumps(presets_data, ensure_ascii=False).replace("</", "<\\/")
-        picks = [t for t in self.tools if tool_state(self.st(t)) == "verified"][:3] or self.tools[:3]
-        tiles = "".join(
-            f'<a class="dir-tile" href="#tools" data-cat-pick="{e(c["slug"])}">{self.cat_tile(c["slug"])}'
-            f'<span><b>{e(c["name"])}</b><small class="mono">{len(c["tools"])} tools</small></span></a>'
-            for c in self.categories)
-        finder = (f'<div class="df">'
-                  f'<label class="df-search">{icon("search", 20, 2)}<input id="q" type="search" placeholder="Search {s["tools"]} free plans: postgres, 10 GB, llm…" aria-label="Search tools" autocomplete="off"></label>'
-                  f'<div class="df-opts" role="group" aria-label="Filters">'
-                  f'<label class="df-tog"><input type="checkbox" id="f-card"><span>No credit card</span></label>'
-                  f'<label class="df-tog"><input type="checkbox" id="f-verified"><span>Quoted and verified</span></label>'
-                  f'<label class="df-sort"><select id="sort-tools" aria-label="Sort tools"><option value="recommended">Recommended</option>'
-                  f'<option value="name">Name A–Z</option><option value="verified">Verified first</option></select></label></div></div>')
-        hero = self.ed_hero([("/", "Index")], ["Directory", f"{s['tools']} tools", f"Checked {_short(s['last_run'])}"],
-                            "Every free developer plan, in one list",
-                            f"{s['tools']} free plans across {len(self.categories)} categories, each linked to its official pricing page.",
-                            f'<span class="mono">{s["no_card"]} need no card · {s["verified"]} quoted</span>',
-                            self.ed_band(TONES["cobalt"], [], "", "", finder))
-        body = f"""<section id="tools" class="dir dir-page dir-v3 wrap">
-<nav class="cat-pills" data-dv aria-label="Browse by category">{cat_pills_btns}</nav>
-<div class="dv-bar">
-<span class="dir-scope" id="scope-label">Viewing <b>{e(first_cat_name)}</b> · <button type="button" class="textlink" data-cat-select="all">Show all {s['tools']}</button></span>
-<button type="button" class="f-clear mono" id="clear-filters" hidden>Clear filters ×</button>
-<span id="count" class="count-line mono" aria-live="polite">{s['tools']} tools</span>
-</div>
-<div class="dv-list">
-{''.join(self.grid(c) for c in self.categories)}
-<p id="none" class="empty" hidden>No tools match. <button type="button" class="textlink" id="none-reset">Clear filters</button></p>
-</div>
-<section class="stack-box is-collapsed stack-dock" id="stack-builder" aria-label="$0 Stack Builder">
-<div class="stack-bar">
-<div class="stack-title"><span class="badge">$0 Stack</span><span class="stack-count mono" id="stack-count">0 tools · $0/mo</span></div>
-<div class="stack-presets" role="group" aria-label="Starter stack presets">{stack_preset_cards}</div>
-<button type="button" class="stack-toggle-btn" id="stack-expand" aria-expanded="false" aria-controls="stack-drawer"><span>Open</span><span class="chev" aria-hidden="true">▾</span></button>
-</div>
-<div class="stack-drawer" id="stack-drawer" hidden>
-<div class="stack-slots" id="stack-slots"><span class="stack-empty muted">Pick a preset above or click <b>+ Stack</b> on any tool below to assemble a $0 stack.</span></div>
-<div class="stack-foot">
-<span class="stack-summary mono" id="stack-summary">0 tools selected · $0/mo</span>
-<div class="stack-btns">
-<button type="button" class="c-mini" id="stack-copy" hidden>Copy Markdown</button>
-<button type="button" class="c-mini" id="stack-clear" hidden>Clear</button>
-</div>
-</div>
-</div>
-</section>
-</section>
-<script id="stack-presets" type="application/json">{presets_json}</script>"""
-        self.write("/tools/", body, hero=hero, bare=True,
-                   title=f"All {s['tools']} free developer tools: searchable directory | Free Dev Tools",
-                   description=f"Search and filter {s['tools']} free developer plans by category, credit card requirement and verification status.")
-
-    @staticmethod
-    def _hhmm(value: str | date | datetime | None) -> str:
-        if isinstance(value, datetime):
-            dt = value
-        elif isinstance(value, date):
-            return f"{value.strftime('%b')} {value.day}, {value.year}"
-        else:
-            dt = parse_iso(value)
-        return f"{dt.strftime('%b')} {dt.day}, {dt.strftime('%H:%M UTC')}" if dt else "not yet"
-
-    def category(self, cat: dict) -> None:
-        meta, md = self.guide(cat)
-        month = self.now.strftime("%B %Y")
-        title = meta.get("title") or f"Best free {cat['name'].lower()} for developers ({month})"
-        intro_md, _, rest_md = md.partition("## ")
-        rest_md = ("## " + rest_md) if rest_md else ""
-        lead = e(cat["description"])
-        intro = self._content_html(intro_md) if intro_md.strip() else ""
-        updated = _short(meta.get("updated")) or _short(self.stats["last_run"]) or month
-        tools = cat["tools"]
-        no_card = sum(1 for t in tools if t.get("card_required") is False)
-        verified_n = sum(1 for t in tools if tool_state(self.st(t)) == "verified")
-        guide_html, pill = self.reading(self._content_html(rest_md)) if rest_md.strip() else ("", "")
-        acts = (f'<a class="ta-btn is-main" href="#cat-tools">Browse the list {icon("arrow", 13)}</a>'
-                + (f'<a class="ta-btn" href="#guide">Read the guide</a>' if guide_html else ""))
-        top = tools[0]
-        top_line = re.split(r"(?<=[.;])\s", top["free_tier"])[0].rstrip(".;")
-        answer_band = (f'<div class="ta"><div class="ta-l"><p class="ta-v">{len(tools)} free plans</p>'
-                       f'<p class="ta-plan">{e(cat["name"])}, ranked by how much you get for $0. '
-                       f'{no_card} need no credit card, {verified_n} are quoted word for word.</p>'
-                       f'<div class="ta-acts">{acts}</div></div>'
-                       f'<a class="ta-r ta-top" href="{self.href("/tool/" + top["slug"] + "/")}"><span class="mono ta-top-k">Top pick</span>'
-                       f'<span class="ta-top-n">{self.logo(top, "sm")}<b>{e(top["name"])}</b></span>'
-                       f'<span class="ta-top-p">{e(top_line)}</span><span class="ta-top-go">Read the free plan {icon("arrow", 13)}</span></a></div>')
-        hero = self.ed_hero([("/", "Index"), ("/tools/", "Directory")],
-                            ["Category", f"{len(tools)} tools", f"Updated {updated}"],
-                            title, cat["description"], self.cat_tile(cat["slug"], "lg"),
-                            self.ed_band(self.cat_tone(cat["slug"]), [], "", "", answer_band))
-        body = (f'<div class="wrap page tool-page cat-v3">'
-                + (f'<div class="ts-col"><div class="prose cat-lead rv">{intro}</div></div>' if intro else "")
-                + f'<section class="dir dir-v3 cat-list" id="cat-tools">'
-                + self.grid(cat, heading=f"All {len(tools)} {cat['name']}, ranked", link=False)
-                + '</section>'
-                + (f'<section class="cat-guide" id="guide"><p class="cg-head mono">The guide · how to choose</p>'
-                   f'<article class="prose post-body">{guide_html}</article>{pill}</section>' if guide_html else "")
-                + "</div>")
-        self.write(f"/category/{cat['slug']}/", body, hero=hero, bare=True, title=f"{title} | Free Dev Tools",
-                   description=meta.get("description") or cat["description"],
-                   jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": title,
-                            "author": self.person(), "dateModified": _date_str(meta.get("updated")) or str(self.now.date()),
-                            "mainEntity": {"@type": "ItemList", "itemListElement": [
-                                {"@type": "ListItem", "position": i + 1, "name": t["name"],
-                                 "url": self.abs(f"/tool/{t['slug']}/")} for i, t in enumerate(cat["tools"])]}}],
-                   lastmod=_date_str(meta.get("updated")) or None)
-
-    def tool(self, cat: dict, tool: dict) -> None:
-        st = self.st(tool)
-        state = tool_state(st)
-        verified = st.get("verified")
-        month = (parse_iso(_date_str(verified)) or self.now).strftime("%B %Y")
-        short = {"verified": "Yes", "review": "Possibly not anymore", "dead": "Unknown"}.get(state, "Yes")
-        answer = {
-            "verified": f"Yes. {tool['name']} has a free plan: {tool['free_tier']}",
-            "review": f"Possibly not anymore. Our latest check could not find {tool['name']}'s free plan and it is under review. Last listed free plan: {tool['free_tier']}",
-            "dead": f"Unknown. {tool['name']}'s website has been unreachable during recent checks. Last listed free plan: {tool['free_tier']}",
-        }.get(state, f"Yes, {tool['name']} lists a free plan: {tool['free_tier']}")
-        sub = {
-            "verified": f"Confirmed against {tool['name']}'s own plans page on {_short(verified)}.",
-            "review": "Our latest check could not find the free plan on the plans page. A second check on another day decides.",
-            "dead": "The website was unreachable in recent checks. This is often temporary.",
-        }.get(state, f"Listed from {tool['name']}'s plans page. Its link was last checked on {_short(st.get('checked')) or 'the next run'}; a full check of the free plan is scheduled.")
-        card_val = tool.get("card_required")
-        card = {True: "Required to sign up", False: "Not needed", None: "Not stated"}[card_val]
-        card_long = {True: "Yes, a credit card is required to sign up.", False: "No credit card is needed.",
-                     None: "Not stated."}[card_val]
-        card_attr = "yes" if card_val is True else "no" if card_val is False else "unknown"
-        card_pill = {
-            False: '<span class="card-badge is-free">✓ No credit card required</span>',
-            True: '<span class="card-badge is-req">Credit card required</span>',
-            None: '<span class="card-badge is-unk">Card requirement not stated</span>',
-        }[card_val]
-        history = [c for c in self.changes if c.get("slug") == tool["slug"]][::-1]
-        alts = [t for t in cat["tools"] if t["slug"] != tool["slug"]][:6]
-        checks_list = (st.get("flag") or {}).get("checks") or []
-        evidence = (checks_list[-1].get("evidence") if checks_list else None) or (st.get("audit") or {}).get("evidence")
-        if evidence and self._NOISE.search(evidence):  # licence or footer text is not a plan quote
-            evidence = None
-        pricing_host = tool["pricing_url"].split("//", 1)[-1].rstrip("/")
-        side_rows = [("Status", self.status_tag(tool, long=True)), ("Credit card", e(card)),
-                     ("Last checked", f'<span class="mono">{e(stamp(st.get("checked")))}</span>'),
-                     ("Category", f'<a href="{self.href("/category/" + cat["slug"] + "/")}">{e(cat["name"])}</a>')]
-        side = "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in side_rows)
-        tags = " ".join(f'<span class="tag">{e(t)}</span>' for t in tool.get("tags", []))
-        title = f"Is {tool['name']} free? Free plan limits ({month})"
-        vs = [c for c in self.compares if tool["slug"] in (c["a"], c["b"])][:8]
-        vs_html = (f'<section class="panel pad rv"><div class="group-head"><h2>{e(tool["name"])} compared</h2></div><ul class="link-list">'
-                   + "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in vs)
-                   + "</ul></section>") if vs else ""
-        tool_needle = f"/tool/{tool['slug']}/"
-        guides_ref = [p for p in self.posts if tool_needle in p["body"]][:4]
-        guides_html = (f'<section class="panel pad rv"><div class="group-head"><h2>Writing mentioning {e(tool["name"])}</h2></div><ul class="link-list">'
-                       + "".join(f'<li><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a></li>' for p in guides_ref)
-                       + "</ul></section>") if guides_ref else ""
-        alts_grid = (
-            f'<section class="dz-alts"><div class="group-head"><h2>Free alternatives to {e(tool["name"])}</h2></div>'
-            f'<div class="dz-alts-grid">' + "".join(
-                f'<a class="dz-card" href="{self.href("/tool/" + a["slug"] + "/")}">'
-                f'<div class="dz-media dz-curtain {("is-dark","is-emerald","is-slate","is-cobalt","is-warm")[i % 5]}" aria-hidden="true">'
-                f'<span class="dz-media-tile">{self.brand(a)}</span></div>'
-                f'<h3>{e(a["name"])}</h3>'
-                f'<p class="dz-dek">{e(re.split(r"(?<=[.;])\\s", a["free_tier"])[0].rstrip(".;"))}</p>'
-                f'<p class="dz-meta">{e(domain(a["url"]))}</p></a>'
-                for i, a in enumerate(alts[:3])
-            ) + "</div></section>"
-        ) if alts else ""
-
-        facts_html = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in side_rows)
-        block, next_price = self._free_block(tool["slug"])
-        main_part, _, caveat = tool["free_tier"].partition(";")
-        if block:
-            limits = "".join(f'<li class="fl-q">{e(ln)}</li>' for ln in block)
-            limits_note = f'Lines as they appear on {e(pricing_host.split("/")[0])}, read on {e(_short(st.get("checked")) or "the last check")}.'
-        else:
-            parts = [x.strip(" .") for x in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=\S*\d)", main_part) if x.strip(" .")]
-            limits = "".join(f'<li>{e(x[:1].upper() + x[1:])}</li>' for x in parts)
-            limits_note = "From our listing of the free plan."
-        caveat_html = (f'<p class="fl-catch"><b>Watch for</b> {e(caveat.strip(" .").capitalize())}.</p>') if caveat.strip() else ""
-        outgrow = (f'<div class="fl-next"><span class="muted">Next plan up</span><b>{e(next_price)}<small>/month</small></b>'
-                   f'<a href="{e(tool["pricing_url"])}" rel="nofollow noopener">See what it adds {icon("arrow-up-right", 12)}</a></div>') if next_price else ""
-        code = st.get("code")
-        log_rows = [
-            ("Pricing page", f'<a href="{e(tool["pricing_url"])}" rel="nofollow noopener" class="mono">{e(pricing_host)}</a>'),
-            ("Last read", f'<span class="mono">{e(stamp(st.get("checked")))}</span>'),
-            ("Response", f'<span class="mono">{"HTTP " + str(code) if code else "–"}{" · OK" if st.get("link") == "ok" else ""}</span>'),
-            ("Free plan found", {"ok": "Yes, on the page", "missing": "Not found on last read"}.get(st.get("plan"), "Not checked yet")),
-            ("Lines read", f'<span class="mono">{st.get("lines") or "–"}</span>'),
-            ("Checks per day", f'<span class="mono">{self.checks_per_day}×</span>'),
-            ("Changes recorded", f'<span class="mono">{len(history)}</span>'),
-        ]
-        log_html = "".join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k, v in log_rows)
-        detail_html = (f'<section class="tp-detail">'
-                       f'<div class="fl panel pad rv"><div class="group-head"><h2>What the free plan includes</h2></div>'
-                       f'<ul class="fl-list">{limits}</ul><p class="fl-note mono">{limits_note}</p>{caveat_html}{outgrow}</div>'
-                       f'<aside class="ck panel pad rv"><div class="group-head"><h2>Check log</h2><span class="live-dot" aria-hidden="true"></span></div>'
-                       f'<dl class="ck-dl">{log_html}</dl></aside></section>')
-        peers = cat["tools"][:9]
-        def _peer(t: dict, rank: int) -> str:
-            me = t["slug"] == tool["slug"]
-            cr = t.get("card_required")
-            pay = {True: '<span class="c-card is-req"><i></i>Card required</span>',
-                   False: '<span class="c-card is-no"><i></i>No card</span>'}.get(cr, '<span class="c-card"><i></i>Not stated</span>')
-            return (f'<a class="pr-row{" is-me" if me else ""}" href="{self.href("/tool/" + t["slug"] + "/")}"{" aria-current=page" if me else ""}>'
-                    f'<span class="pr-rank mono">{rank:02d}</span>'
-                    f'<span class="pr-name">{self.logo(t)}<span><b>{e(t["name"])}</b><small class="mono">{"You are here" if me else e(domain(t["url"]))}</small></span></span>'
-                    f'<span class="pr-free">{e(re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;"))}</span>'
-                    f'<span class="pr-pay">{pay}</span></a>')
-        peer_rows = "".join(_peer(t, k + 1) for k, t in enumerate(peers))
-        peers_html = (f'<section class="peers rv"><div class="group-head"><h2>How it compares in {e(cat["name"])}</h2>'
-                      f'<a class="dz-dash" href="{self.href("/category/" + cat["slug"] + "/")}">— All {len(cat["tools"])}</a></div>'
-                      f'<div class="pr-head mono" aria-hidden="true"><span></span><span>Tool</span><span>Free plan</span><span>Card</span></div>'
-                      f'<div class="pr-list">{peer_rows}</div></section>') if len(peers) > 1 else ""
-        faq_items = [(f"Is {tool['name']} free?", answer),
-                     (f"Does {tool['name']} need a credit card for the free plan?", card_long),
-                     (f"What are the limits of the {tool['name']} free plan?", tool["free_tier"]),
-                     (f"How do you know this is current?",
-                      f"A bot re-reads {pricing_host} {self.checks_per_day} times a day and compares it with this listing. "
-                      f"When the free plan changes, the change and the quoted line appear in the change history above.")]
-        faq_html = ('<section class="panel pad rv faq"><div class="group-head"><h2>Questions</h2></div>'
-                    + "".join(f'<details><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>' for q, a in faq_items)
-                    + "</section>")
-        verdict_word = {"verified": "Yes.", "review": "Maybe not.", "dead": "Unknown."}.get(state, "Yes.")
-        acts = (f'<a class="ta-btn is-main" href="{e(tool["url"])}" rel="nofollow noopener">Visit {e(domain(tool["url"]))} {icon("arrow-up-right", 14, 2)}</a>'
-                f'<a class="ta-btn" href="{e(tool["pricing_url"])}" rel="nofollow noopener">Pricing page {icon("arrow-up-right", 14, 2)}</a>'
-                f'<button class="ta-btn" type="button" data-stack-toggle data-slug="{e(tool["slug"])}" data-name="{e(tool["name"])}" '
-                f'data-cat-name="{e(cat["name"])}" data-free="{e(tool["free_tier"])}" data-url="{e(tool["url"])}" data-card="{card_attr}">+ Add to $0 Stack</button>')
-        answer_band = (f'<div class="ta ta-{state}"><div class="ta-l"><p class="ta-v">{e(verdict_word)}</p>'
-                       f'<p class="ta-plan">{e(tool["free_tier"])}</p><div class="ta-acts">{acts}</div></div>'
-                       f'<div class="ta-r"><p class="ta-price">$0<small>/month</small></p><ul class="ta-facts">'
-                       f'<li>{ {True: "Card required to sign up", False: "No credit card", None: "Card requirement not stated"}[card_val] }</li><li>{e(STATE_TEXT[state])}</li><li>{e(cat["name"])}</li></ul></div></div>')
-        hero = self.ed_hero([("/", "Index"), (f"/category/{cat['slug']}/", cat["name"])],
-                            ["Free plan", f"Checked {_short(st.get('checked')) or 'soon'}", domain(tool["url"])],
-                            f"Is {tool['name']} free?", tool["description"],
-                            f'{self.logo(tool, "lg")}',
-                            self.ed_band(self.tool_tone(tool), [], "", "", answer_band))
-        sec_n = [0]
-
-        def sec(title: str, inner: str, extra: str = "") -> str:
-            sec_n[0] += 1
-            return (f'<section class="ts rv"><header class="ts-h"><span class="mono">{sec_n[0]:02d}</span><h2>{title}</h2>{extra}</header>{inner}</section>')
-        code = st.get("code")
-        check_line = (f'Read {e(stamp(st.get("checked")))}' + (f' · HTTP {code}' if code else "")
-                      + (f' · {st.get("lines")} lines' if st.get("lines") else "") + f' · {self.checks_per_day}× a day')
-        parts = [
-            sec("What you get for $0", f'<ul class="ts-list">{limits}</ul>{caveat_html}{outgrow}<p class="ts-note mono">{limits_note}</p>'),
-        ]
-        if evidence:
-            parts.append(sec("From the pricing page",
-                             f'<figure class="ts-quote"><blockquote>“{e(evidence)}”</blockquote>'
-                             f'<figcaption class="mono"><a href="{e(tool["pricing_url"])}" rel="nofollow noopener">{e(pricing_host)}</a> · {check_line}</figcaption></figure>'))
-        else:
-            parts.append(sec("How it is checked", f'<p class="ts-p">{e(sub)}</p><p class="ts-note mono">{check_line}</p>'))
-        if len(peers) > 1:
-            parts.append(sec(f"Against other {e(cat['name'].lower())}", f'<div class="pr-list">{peer_rows}</div>',
-                             f'<a class="ts-more" href="{self.href("/category/" + cat["slug"] + "/")}">All {len(cat["tools"])} {icon("arrow", 12)}</a>'))
-        if history:
-            parts.append(sec("Change history", f'<div class="tl-wrap">{self.change_list(history)}</div>'))
-        rel = "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in vs) + \
-              "".join(f'<li><a href="{self.href("/blog/" + p["slug"] + "/")}">{e(p["title"])}</a></li>' for p in guides_ref)
-        if rel:
-            parts.append(sec("Read next", f'<ul class="link-list">{rel}</ul>'))
-        parts.append(sec("Questions", "".join(f'<details><summary>{e(q)}<span aria-hidden="true">+</span></summary><p>{e(a)}</p></details>'
-                                               for q, a in faq_items), ""))
-        body = (f'<div class="wrap page tool-page"><div class="ts-col">{"".join(parts)}</div>{alts_grid}'
-                f'<p class="note">We re-read {e(tool["name"])}\'s official pricing page {self.checks_per_day} times a day. '
-                f'<a href="{self.href("/about/")}">How verification works →</a></p></div>')
-        faq = [{"@type": "Question", "name": f"Is {tool['name']} free?",
-                "acceptedAnswer": {"@type": "Answer", "text": answer}},
-               {"@type": "Question", "name": f"Does {tool['name']} need a credit card for the free plan?",
-                "acceptedAnswer": {"@type": "Answer", "text": card_long}}]
-        jsonld = [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq},
-                  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": tool["name"],
-                   "url": tool["url"], "applicationCategory": "DeveloperApplication", "description": tool["description"],
-                   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": tool["free_tier"]}},
-                  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
-                      {"@type": "ListItem", "position": 1, "name": "Free Dev Tools", "item": self.url + "/"},
-                      {"@type": "ListItem", "position": 2, "name": cat["name"], "item": self.abs(f"/category/{cat['slug']}/")},
-                      {"@type": "ListItem", "position": 3, "name": tool["name"], "item": self.abs(f"/tool/{tool['slug']}/")}]}]
-        self.write(f"/tool/{tool['slug']}/", body, hero=hero, bare=True, title=f"{title} | Free Dev Tools",
-                   description=f"{answer[:150]}. Verified daily against {tool['name']}'s plans page.",
-                   jsonld=jsonld, lastmod=_date_str(verified or st.get("checked"))[:10] or None)
-
-    def compare_pages(self) -> None:
-        cats = {c["slug"]: c for c in self.categories}
-        for c in self.compares:
-            a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
-            sa, sb = self.st(a), self.st(b)
-            card = {True: "Required", False: "Not needed", None: "Not stated"}
-            rows = [("Free plan", e(a["free_tier"]), e(b["free_tier"])),
-                    ("Credit card", card[a.get("card_required")], card[b.get("card_required")]),
-                    ("Status", self.status_tag(a, long=True), self.status_tag(b, long=True)),
-                    ("Last checked", e(stamp(sa.get("checked"))), e(stamp(sb.get("checked")))),
-                    ("Plans page", f'<a href="{e(a["pricing_url"])}" rel="nofollow noopener">{e(domain(a["pricing_url"]))} ↗</a>',
-                     f'<a href="{e(b["pricing_url"])}" rel="nofollow noopener">{e(domain(b["pricing_url"]))} ↗</a>')]
-            head = "".join(f'<th scope="col"><a class="vs-name" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t)}{e(t["name"])}</a></th>' for t in (a, b))
-            table = ('<div class="vs-wrap"><table class="vs-table"><thead><tr><th></th>' + head + "</tr></thead><tbody>"
-                     + "".join(f'<tr><th scope="row">{k}</th><td>{va}</td><td>{vb}</td></tr>' for k, va, vb in rows)
-                     + "</tbody></table></div>")
-            cat = cats.get(c["category"])
-            crumbs = [("/", "Index"), ("/compare/", "Comparisons")]
-            vs_inner = ('<div class="vs-band">' + f'<span class="vs-band-x mono">vs</span>'.join(
-                f'<a class="vs-band-card" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "lg")}<b>{e(t["name"])}</b>'
-                f'<span>{e(re.split(r"(?<=[.;])\s", t["free_tier"])[0].rstrip(".;"))}</span>'
-                f'<small class="mono">{"No card" if t.get("card_required") is False else "Card required" if t.get("card_required") else "Card not stated"} · {e(STATE_TEXT[tool_state(self.st(t))])}</small></a>'
-                for t in (a, b)) + '</div>')
-            hero = self.ed_hero(crumbs, ["Compare", _short(c["date"]), f'{self.read_time(c["body"])} min read'],
-                                f"{a['name']} vs {b['name']}", c["description"] or "Free plans compared against both official pricing pages.",
-                                f'By <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>',
-                                self.ed_band((self.tool_tone(a)[0], self.tool_tone(b)[0], self.cat_tone(a["category"])[0], "#0E1016"), [], "", "", vs_inner))
-            more = [o for o in self.compares if o is not c and ({o["a"], o["b"]} & {c["a"], c["b"]})][:6]
-            more_html = "".join(f'<li><a href="{self.href("/compare/" + o["slug"] + "/")}">{e(o["title"])}</a></li>' for o in more)
-            article_html, pill = self.reading(self._content_html(c["body"]))
-            body = (f'<div class="wrap page post-page">'
-                    f'<section class="vs-sheet rv"><div class="group-head"><h2>At a glance</h2></div>{table}</section>'
-                    f'<article class="prose post-body">{article_html}'
-                    f'<p class="post-src mono">Written {e(_short(c["date"]))} from both official pricing pages.</p></article>{pill}'
-                    + (f'<section class="panel pad rv"><div class="group-head"><h2>Related comparisons</h2>'
-                       + (f'<a class="dz-dash" href="{self.href("/category/" + cat["slug"] + "/")}">— All free {e(cat["name"].lower())}</a>' if cat else "")
-                       + f'</div><ul class="link-list">{more_html}</ul></section>' if more_html else "")
-                    + "</div>")
-            faq = [{"@type": "Question", "name": f"Is {t['name']} free?",
-                    "acceptedAnswer": {"@type": "Answer", "text": f"Yes. {t['name']} has a free plan: {t['free_tier']}"}} for t in (a, b)]
-            self.write(f"/compare/{c['slug']}/", body, hero=hero, bare=True, title=f"{c['title']} | Free Dev Tools",
-                       description=c["description"], lastmod=c["date"],
-                       jsonld=[{"@context": "https://schema.org", "@type": "Article", "headline": c["title"],
-                                "datePublished": c["date"], "author": self.person(),
-                                "mainEntityOfPage": self.abs(f"/compare/{c['slug']}/")},
-                               {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": faq}])
-
-        groups = []
-        for cat in self.categories:
-            items = [c for c in self.compares if c["category"] == cat["slug"]]
-            if items:
-                lis = "".join(f'<li><a href="{self.href("/compare/" + c["slug"] + "/")}">{e(c["title"])}</a></li>' for c in items)
-                groups.append(f'<section class="panel pad rv"><div class="group-head"><h2>{e(cat["name"])}</h2></div><ul class="link-list">{lis}</ul></section>')
-        qc_cats = [c for c in self.categories if len(c["tools"]) >= 2]
-        qc_data = {
-            "cats": [
-                {"slug": c["slug"], "name": c["name"],
-                 "tools": [{"slug": t["slug"], "name": t["name"], "free": t["free_tier"],
-                            "domain": domain(t["url"]),
-                            "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown",
-                            "state": tool_state(self.st(t))}
-                           for t in c["tools"]]}
-                for c in qc_cats
-            ],
-            "pairs": {
-                **{f"{c['a']}|{c['b']}": c["slug"] for c in self.compares},
-                **{f"{c['b']}|{c['a']}": c["slug"] for c in self.compares},
-            },
-        }
-        qc_json = json.dumps(qc_data, ensure_ascii=False).replace("</", "<\\/")
-        cat_opts = "".join(f'<option value="{e(c["slug"])}">{e(c["name"])}</option>' for c in qc_cats)
-        first_tools = qc_cats[0]["tools"] if qc_cats else []
-        a_opts = "".join(f'<option value="{e(t["slug"])}"{" selected" if i == 0 else ""}>{e(t["name"])}</option>' for i, t in enumerate(first_tools))
-        b_opts = "".join(f'<option value="{e(t["slug"])}"{" selected" if i == 1 else ""}>{e(t["name"])}</option>' for i, t in enumerate(first_tools))
-        quick_compare = (
-            f'<section class="panel pad quick-compare ticks rv" id="quick-compare" aria-label="Quick compare any two tools">'
-            f'<div class="qc-head"><div><h2>Quick compare</h2>'
-            f'<p class="muted small">Pick any category and two tools to compare free-tier limits side by side.</p></div>'
-            f'<a class="qc-essay" id="qc-essay" href="#" hidden>Read full comparison {icon("arrow", 13)}</a></div>'
-            f'<div class="qc-controls">'
-            f'<select id="qc-cat" class="sort-select" aria-label="Category">{cat_opts}</select>'
-            f'<select id="qc-a" class="sort-select" aria-label="First tool">{a_opts}</select>'
-            f'<span class="qc-vs mono" aria-hidden="true">vs</span>'
-            f'<select id="qc-b" class="sort-select" aria-label="Second tool">{b_opts}</select>'
-            f'</div>'
-            f'<div class="qc-result" id="qc-result"></div>'
-            f'<script id="qc-data" type="application/json">{qc_json}</script>'
-            f'</section>'
-        ) if qc_cats else ""
-        c0 = next((c for c in self.compares if c["a"] in self.by_slug and c["b"] in self.by_slug), None)
-        hero = self.ed_hero([("/", "Index")], ["Comparisons", f"{len(self.compares)} pairs", "Verified on each plans page"],
-                            "Free plans, side by side", "Two tools, one table: limits, card requirements and what you give up on each free plan.", "",
-                            self.index_band("violet", f"{len(self.compares)} comparisons", "Pick any two tools in a category below, or read one of the written head-to-heads.",
-                                            [("#quick-compare", "Compare two tools"), ("/tools/", "All tools")],
-                                            {"href": f"/compare/{c0['slug']}/", "kicker": "Most read", "title": c0["title"],
-                                             "logo": self.logo(self.by_slug[c0["a"]], "sm") + self.logo(self.by_slug[c0["b"]], "sm"), "go": "Read the comparison"} if c0 else None))
-        self.write("/compare/", quick_compare + ("".join(groups) or '<section class="panel pad"><p class="empty">The first comparisons are on their way.</p></section>'),
-                   hero=hero, title="Free tier comparisons: developer tools side by side",
-                   description="Side-by-side comparisons of developer tool free plans (databases, hosting, AI APIs and more), verified against each plans page.")
-
-    def changes_page(self) -> None:
-        _ev = [x for x in self.changes if x["type"] in EVENT_LABELS]
-        c1 = _ev[-1] if _ev else None
-        hero = self.ed_hero([("/", "Index")], ["Changelog", f"{len(_ev)} changes", f"{self.checks_per_day}× a day"],
-                            "What changed in free plans", "Every change spotted on an official pricing page, newest first.", "",
-                            self.index_band("amber", f"{len(_ev)} changes", f"Pricing pages are read {self.checks_per_day} times a day. A change shows up here once a second check confirms it.",
-                                            [("#log", "Read the log"), ("/graveyard/", "Graveyard")],
-                                            {"href": f"/tool/{c1['slug']}/", "kicker": f'Latest · {_short(_date_str(c1.get("date")))}', "title": c1["name"],
-                                             "logo": self.logo(self.by_slug[c1["slug"]], "sm") if c1["slug"] in self.by_slug else "",
-                                             "dek": c1.get("new") or EVENT_LABELS[c1["type"]], "go": "See the free plan"} if c1 else None))
-        shown = [c for c in self.changes if c["type"] in EVENT_LABELS]
-        last = _short(_date_str(shown[-1].get("date"))) if shown else "None yet"
-        strip = (f'<dl class="tp-strip rv"><div><dt>Changes recorded</dt><dd data-count="{len(shown)}">{len(shown)}</dd></div>'
-                 f'<div><dt>Tools affected</dt><dd data-count="{len({c["slug"] for c in shown})}">{len({c["slug"] for c in shown})}</dd></div>'
-                 f'<div><dt>Latest change</dt><dd>{e(last)}</dd></div>'
-                 f'<div><dt>Checks per day</dt><dd>{self.checks_per_day}×</dd></div></dl>')
-        body = (f'<div class="wrap page narrow"><section class="tl-wrap" id="log">{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes recorded yet. Every change shows up here within hours.</p>"}</section></div>')
-        self.write("/changes/", body, hero=hero, bare=True, title="Free tier changelog: what changed in free developer plans",
-                   description="A live log of free plan changes, removals and corrections for developer tools.")
-
-    def graveyard_page(self) -> None:
-        by_name = {t["name"].lower(): t for t in self.tools}
-        rows = []
-        for i, g in enumerate(self.graveyard):
-            alts = "".join(
-                (f'<a class="gv-alt" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}{e(a)}</a>'
-                 if (t := by_name.get(a.lower())) else f'<span class="gv-alt">{e(a)}</span>')
-                for a in g.get("alternatives") or [])
-            src = f'<a class="gv-src" href="{e(g["source"])}" rel="nofollow noopener">Official notice ↗</a>' if g.get("source") else ""
-            d_str = _date_str(g.get("date"))
-            try:
-                d = datetime.strptime(d_str[:10], "%Y-%m-%d")
-            except ValueError:
-                d = None
-            when = (f'<span class="gv-day">{d.strftime("%d")}</span><span class="gv-my">{d.strftime("%b %Y")}</span>'
-                    if d else f'<span class="gv-my">{e(d_str)}</span>')
-            rows.append(f'<article class="grave rv" style="--i:{min(i, 6)}"><time class="gv-date">{when}</time>'
-                        f'<div class="gv-body"><p class="gv-cat mono">{e(self.cat_names.get(g.get("category"), g.get("category", "")))}</p>'
-                        f'<h2>{e(g["name"])}</h2><p class="gv-what">{e(g["what_happened"])}</p>'
-                        + (f'<div class="gv-alts"><span class="gv-label">Use instead</span>{alts}</div>' if alts else "")
-                        + f'{src}</div></article>')
-        g0 = self.graveyard[0] if self.graveyard else None
-        hero = self.ed_hero([("/", "Index")], ["Graveyard", f"{len(self.graveyard)} plans", "With alternatives"],
-                            "Free plans that are gone", "Free tiers that were removed, cut or shut down, with the date and what to use instead.", "",
-                            self.index_band("ember", f"{len(self.graveyard)} gone", "Each entry links to the official notice and lists free alternatives that are still checked daily.",
-                                            [("#graves", "See the list"), ("/changes/", "Changelog")],
-                                            {"href": "/graveyard/#graves", "kicker": f'Most recent · {_short(_date_str(g0.get("date")))}', "title": g0["name"],
-                                             "dek": g0["what_happened"], "go": "Use instead: " + ", ".join((g0.get("alternatives") or [])[:2])} if g0 else None))
-        self.write("/graveyard/", f'<div class="wrap page narrow"><section class="gv-list" id="graves">{"".join(rows)}</section></div>', hero=hero, bare=True,
-                   title="The Free Tier Graveyard: free plans that were removed",
-                   description="Every developer free tier that was removed or shut down (Heroku, PlanetScale, GitHub Models and more), with dates and alternatives.")
-
     def _with_toc(self, html_str: str) -> tuple[str, str]:
         used: dict[str, int] = {}
         found: list[tuple[int, str, str]] = []
 
         def repl(m: re.Match) -> str:
-            lvl = int(m.group(1))
-            inner = m.group(2)
+            lvl, inner = int(m.group(1)), m.group(2)
             txt = html.unescape(re.sub(r"<[^>]+>", "", inner)).strip()
             base = re.sub(r"[^a-z0-9]+", "-", txt.lower()).strip("-") or "section"
-            n = used.get(base, 0) + 1
-            used[base] = n
-            hid = base if n == 1 else f"{base}-{n}"
+            used[base] = used.get(base, 0) + 1
+            hid = base if used[base] == 1 else f"{base}-{used[base]}"
             found.append((lvl, hid, txt))
             return f'<h{lvl} id="{hid}">{inner}</h{lvl}>'
 
+        if "<h2" not in html_str:
+            html_str = re.sub(r"<(/?)h3([ >])", r"<\1h2\2", html_str)
         updated = re.sub(r"<h([234])>(.*?)</h\1>", repl, html_str, flags=re.S)
-        h2s = [item for item in found if item[0] == 2]
-        h3s = [item for item in found if item[0] == 3]
-        toc_items = h2s if len(h2s) >= 2 else h3s if len(h3s) >= 2 else []
-        if len(toc_items) < 2:
+        h2s = [x for x in found if x[0] == 2]
+        if len(h2s) < 2:
             return updated, ""
-        lis = "".join(f'<li><a href="#{hid}">{e(txt)}</a></li>' for _, hid, txt in toc_items)
-        toc = (f'<aside class="toc-wrap"><nav class="toc ticks" aria-label="On this page">'
-               f'<p class="toc-title mono">On this page</p><ol>{lis}</ol></nav></aside>')
-        return updated, toc
+        lis = "".join(f'<li><a href="#{hid}">{e(re.sub(r"^[0-9]+[.)] +", "", txt))}</a></li>' for _, hid, txt in h2s)
+        return updated, (f'<nav class="toc" aria-label="On this page"><p class="toc-h mono">On this page</p><ol>{lis}</ol></nav>')
 
-    def ed_hero(self, crumbs: list[tuple[str, str]], kicker: list[str], title: str, dek: str, by_html: str, band_html: str, title_html: str = "") -> str:
-        """Editorial page header: crumbs, kicker, very large title, dek with byline, then a dark band."""
-        crumb_html = '<span>/</span>'.join(f'<a href="{self.href(u)}">{e(t)}</a>' for u, t in crumbs)
-        kick = "".join(f'<span class="{"w-kind " if i == 0 else ""}mono">{e(k)}</span>' for i, k in enumerate(kicker) if k)
-        return (f'<section class="ph wrap"><nav class="ph-crumbs mono">{crumb_html}</nav>'
-                f'<div class="ph-kicker">{kick}</div><h1 class="ph-title">{title_html or e(title)}</h1>'
-                f'<div class="ph-row"><p class="ph-dek">{e(dek)}</p><p class="ph-by">{by_html}</p></div>{band_html}</section>')
+    def article(self, raw_html: str, aside_extra: str = "") -> str:
+        body, toc = self._with_toc(raw_html)
+        return (f'<div class="wrap read"><aside class="read-side">{toc}{aside_extra}</aside>'
+                f'<article class="prose">{body}</article></div>')
 
-    def index_band(self, tone: str, big: str, line: str, acts: list[tuple[str, str]], side: dict | None) -> str:
-        """Dark band for folder index pages: one figure, a line, actions and a panel on the newest item."""
-        btns = "".join(f'<a class="ta-btn{" is-main" if i == 0 else ""}" href="{self.href(h) if h.startswith("/") else h}">{e(t)}</a>'
-                       for i, (h, t) in enumerate(acts))
-        panel = ""
-        if side:
-            panel = (f'<a class="ta-r ta-top" href="{self.href(side["href"])}"><span class="mono ta-top-k">{e(side["kicker"])}</span>'
-                     f'<span class="ta-top-n">{side.get("logo", "")}<b>{e(side["title"])}</b></span>'
-                     + (f'<span class="ta-top-p">{e(side["dek"])}</span>' if side.get("dek") else "")
-                     + f'<span class="ta-top-go">{e(side.get("go", "Read it"))} {icon("arrow", 13)}</span></a>')
-        inner = (f'<div class="ta ta-index"><div class="ta-l"><p class="ta-v">{e(big)}</p><p class="ta-plan">{e(line)}</p>'
-                 f'<div class="ta-acts">{btns}</div></div>{panel}</div>')
-        return self.ed_band(TONES[tone], [], "", "", inner)
+    def band(self, inner: str, cls: str = "") -> str:
+        return f'<section class="band {cls}"><div class="wrap">{inner}</div></section>'
 
-    def ed_band(self, tone: tuple, tools: list[dict], label: str, word: str, inner: str = "") -> str:
-        chips = "".join(
-            f'<a class="ph-chip" style="--d:{i * 0.6:.1f}s" href="{self.href("/tool/" + t["slug"] + "/")}">{self.logo(t, "sm")}<span>{e(t["name"])}</span></a>'
-            for i, t in enumerate(tools[:10]))
-        content = inner or ((f'<p class="ph-band-label mono">{e(label)} · {len(tools)}</p><div class="ph-chips">{chips}</div>') if chips
-                            else f'<p class="ph-band-word">{e(word)}</p>')
-        return (f'<div class="ph-band dz-curtain" style="--b1:{tone[0]};--b2:{tone[1]};--b3:{tone[2]};--band:{tone[3]}">'
-                f'<div class="pg-band-bg" aria-hidden="true"><i></i><i></i><i></i></div><div class="dz-reel-grid-lines" aria-hidden="true"></div>'
-                f'<div class="dz-reel-spot" aria-hidden="true"></div>{content}</div>')
+    # --- home ---------------------------------------------------------------------------------
+    def home(self) -> None:
+        s = self.stats
+        pick = lambda slugs: [self.by_slug[x] for x in slugs if x in self.by_slug]
+        stage = pick(("vercel", "supabase", "cloudflare-workers")) or self.tools[:3]
+        stage_cards = "".join(
+            f'<a class="fc fc-{i}" href="{self.tool_href(t)}"><span class="fc-top">{self.logo(t, "sm")}<span><b>{e(t["name"])}</b>'
+            f'<small class="mono">{e(domain(t["url"]))}</small></span></span>'
+            f'<span class="fc-num">{e(metric(t["free_tier"])[0])}</span><span class="fc-lbl">{e(metric(t["free_tier"])[1])}</span>'
+            f'<span class="fc-free">{e(clip(first_clause(t["free_tier"]), 90))}</span>'
+            f'<span class="fc-foot mono"><i class="dot-ok"></i>{e(self.card_text(t))} · {e(STATE_TEXT.get(self.state(t), "Link checked") if self.state(t) == "verified" else "Link checked")}</span></a>'
+            for i, t in enumerate(stage))
+        chips = "".join(f'<a class="chip" href="{self.href(h)}">{e(t)}</a>' for h, t in [
+            ("/category/databases/", "Postgres & databases"), ("/category/app-hosting/", "Backend hosting"),
+            ("/category/ai-apis/", "LLM APIs"), ("/category/email/", "Email APIs"), ("/no-credit-card/", "No credit card")])
+        hero = f"""<section class="hero" data-enter><div class="wrap hero-in">
+<div class="hero-copy">
+<p class="kicker mono"><span class="live"></span>{s['tools']} free tiers · last read {e(_short(_date_str(s['last_run'])[:10]))}</p>
+<h1 class="hero-h">Free tiers for developers, <span class="soft">checked {self.checks_per_day}× a day</span></h1>
+<p class="hero-lede">Hosting, databases, auth, email and AI APIs you can run for $0, each read straight from its official pricing page. {s['no_card']} of {s['tools']} need no credit card.</p>
+<form class="hero-search" action="{self.href('/tools/')}" method="get" role="search">
+<label for="hero-q" class="sr">Search free tools</label>{icon("search", 20)}
+<input id="hero-q" name="q" type="search" placeholder="Try “postgres”, “10 GB” or “no card”" autocomplete="off">
+<button class="btn" type="submit">Search</button></form>
+<nav class="chips" aria-label="Popular searches">{chips}</nav>
+</div>
+<div class="stage" data-spot><div class="stage-grid" aria-hidden="true"></div><div class="stage-cards">{stage_cards}</div>
+<p class="stage-foot mono"><span class="live"></span>Last check {e(stamp(s['last_run']))} · {s['verified']} plans quoted word for word</p></div>
+</div></section>"""
 
-    def reading(self, raw_html: str) -> tuple[str, str]:
-        """Book-style article: numbered centred section titles and a floating section pill."""
-        if "<h2" not in raw_html:  # pieces written with ### sections still get full section titles
-            raw_html = re.sub(r"<(/?)h3([ >])", r"<\1h2\2", raw_html)
-        article_html, toc_html = self._with_toc(raw_html)
-        n_h2 = [0]
+        brand_row = "".join(
+            f'<a class="dz-brand" href="{self.tool_href(self.by_slug[sl])}" aria-label="{e(self.by_slug[sl]["name"])}">'
+            f'<img src="{self.href("/assets/brands/" + ic + ("-white" if ic in BRAND_DARK else "") + ".svg")}" alt="" width="64" height="64" loading="lazy">'
+            f'<span class="mono">{e(self.by_slug[sl]["name"])}</span></a>'
+            for sl, ic in BRAND_BAND if sl in self.by_slug)
 
-        def _num(m):
-            n_h2[0] += 1
-            return f'<h2{m.group(1)}><span class="h-n mono">{n_h2[0]:02d}</span>'
-        article_html = re.sub(r"(<h2[^>]*>)\s*\d+[.)]\s+", r"\1", article_html)  # our own numbers replace "1." style ones
-        article_html = re.sub(r"<h2([^>]*)>", _num, article_html)
-        secs = [(h, re.sub(r"^\d+[.)]\s+", "", t)) for h, t in re.findall(r'<a href="#([^"]+)">(.*?)</a>', toc_html)]
-        if not secs:
-            return article_html, ""
-        pill_items = "".join(f'<li><a href="#{hid}"><span class="mono">{i + 1:02d}</span>{txt}</a></li>' for i, (hid, txt) in enumerate(secs))
-        pill = (f'<nav class="toc-pill toc" aria-label="On this page" data-pill>'
-                f'<ol class="tp-menu" id="tp-menu" hidden>{pill_items}</ol>'
-                f'<div class="tp-bar"><button type="button" class="tp-arrow" data-pill-prev aria-label="Previous section">{icon("chevron-left", 16, 1.8)}</button>'
-                f'<button type="button" class="tp-cur" data-pill-toggle aria-expanded="false" aria-controls="tp-menu">'
-                f'<span class="tp-lines" aria-hidden="true"><i></i><i></i><i></i></span><span data-pill-label>Introduction</span></button>'
-                f'<button type="button" class="tp-arrow" data-pill-next aria-label="Next section">{icon("chevron-right", 16, 1.8)}</button>'
-                f'<i class="tp-progress" aria-hidden="true"></i></div></nav>')
-        return article_html, pill
+        covers = ("cv-dark", "cv-cobalt", "cv-warm", "cv-plum", "cv-emerald")
+        feat = pick(("vercel", "supabase", "cloudflare-workers", "groq", "resend"))
+        feat = (feat + [t for t in self.tools if t not in feat])[:5]
+
+        def scene(t: dict, i: int) -> str:
+            num, lbl = metric(t["free_tier"])
+            pill = f"{num} {lbl} · $0" if num != "$0" else f"Free plan · {self.card_text(t)}"
+            return (f'<a class="sc{" sc-wide" if i == 3 else ""}" href="{self.tool_href(t)}">'
+                    f'<span class="sc-media {covers[i % 5]}" aria-hidden="true"><span class="sc-in"><span class="sc-tile">{self.brand(t)}</span>'
+                    f'<span class="sc-pill mono"><i class="dot-ok"></i>{e(pill)}</span></span></span>'
+                    f'<span class="sc-body"><b>{e(t["name"])}</b><span>{e(clip(first_clause(t["free_tier"]), 120))}</span>'
+                    f'<small class="mono">{e(self.cat_names.get(t["category"], ""))} · {e(self.card_text(t))}</small></span></a>')
+
+        feat_html = "".join(scene(t, i) for i, t in enumerate(feat))
+
+        cat_cards = "".join(
+            f'<a class="cat" href="{self.href("/category/" + c["slug"] + "/")}">'
+            f'<span class="cat-top">{cat_icon(c["slug"], 22)}<small class="mono">{len(c["tools"])}</small></span>'
+            f'<b>{e(c["name"])}</b><span class="cat-logos">{"".join(self.logo(t, "sm") for t in c["tools"][:4])}</span></a>'
+            for c in self.categories)
+        steps = [("01", "Read the pricing page", f"Each tool's official plans page is fetched {self.checks_per_day} times a day. No third-party reviews."),
+                 ("02", "Quote the limit", "A plan is marked verified only when its key limit can be quoted word for word from that page."),
+                 ("03", "Confirm a change twice", "A cut or removal is published only after two checks on different days agree."),
+                 ("04", "Keep the record", "Every change lands in the public changelog. Ended plans move to the Graveyard.")]
+        step_html = "".join(f'<li><span class="mono">{n}</span><h3>{t}</h3><p>{d}</p></li>' for n, t, d in steps)
+        log = self.change_list(self.changes[::-1], limit=4)
+        g0 = self.graveyard[0] if self.graveyard else None
+        grave = (f'<a class="grave-card" href="{self.href("/graveyard/" + g0["slug"] + "/")}"><span class="grave-cover" aria-hidden="true">RIP</span>'
+                 f'<span class="kicker mono">Latest in the Graveyard · {e(_short(_date_str(g0.get("date"))))}</span>'
+                 f'<b>{e(g0["name"])}</b><span>{e(g0["what_happened"])}</span><span class="go">Free alternatives {icon("arrow", 15)}</span></a>') if g0 else ""
+
+        def cmp_card(c: dict, i: int) -> str:
+            a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
+            return (f'<a class="sc" href="{self.href("/compare/" + c["slug"] + "/")}"><span class="sc-media sc-short {covers[(i + 1) % 5]}" aria-hidden="true">'
+                    f'<span class="sc-in sc-vs"><span class="sc-tile">{self.brand(a)}</span><i>vs</i><span class="sc-tile">{self.brand(b)}</span></span></span>'
+                    f'<span class="sc-body"><small class="mono">Comparison · {e(self.cat_names.get(c["category"], ""))}</small>'
+                    f'<b>{e(a["name"])} vs {e(b["name"])}: which free plan is better?</b><span>{e(clip(c.get("description") or "", 130))}</span></span></a>')
+
+        cmp_html = "".join(cmp_card(c, i) for i, c in enumerate(self.compares[:3]))
+        reads = [(f"/blog/{p['slug']}/", p["title"], POST_KINDS.get(p["kind"], "Guide")) for p in self.posts[:5]]
+        body = f"""<section class="dz-brands" aria-labelledby="dz-brands-h">
+<div class="dz-brands-row">{brand_row}</div>
+<h2 id="dz-brands-h" class="dz-brands-h">Every free plan you already use, in one list</h2>
+<p class="dz-brands-dek">{s['tools']} tools across hosting, databases, auth, email and AI, each linked to its official pricing page.</p>
+<div class="dz-brands-acts"><a class="dz-brands-btn" href="{self.href('/tools/')}">Browse all tools {icon("up-right", 14, 2)}</a>
+<button type="button" class="dz-brands-link" data-cmdk>Search {icon("up-right", 14, 2)}</button></div>
+</section>
+
+<section class="dz-intro wrap">
+<h2 class="dz-statement">Ship the host, the database, auth and email <span class="soft">before you pay for any of it.</span></h2>
+<div class="dz-intro-acts"><a class="dz-dash" href="{self.href('/tools/')}">— Explore {s['tools']} tools</a><a class="dz-dash" href="{self.href('/compare/')}">— Compare free plans</a></div>
+<dl class="dz-facts"><div><dt>Tools tracked</dt><dd>{s['tools']}</dd></div><div><dt>No card needed</dt><dd>{s['no_card']}</dd></div>
+<div><dt>Quoted and verified</dt><dd>{s['verified']}</dd></div><div><dt>Free plans ended</dt><dd>{len(self.graveyard)}</dd></div></dl>
+</section>
+
+<section class="sec" id="popular"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Free tiers developers start with</h2><a class="more" href="{self.href('/tools/')}">All {s['tools']} tools {icon("arrow", 15)}</a></div>
+<div class="scenes">{feat_html}</div></div></section>
+
+<section class="sec" id="categories"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Pick what you are building on</h2><a class="more" href="{self.href('/tools/')}">Open the directory {icon("arrow", 15)}</a></div>
+<div class="cats">{cat_cards}</div></div></section>
+
+<section class="sec sec-band"><div class="wrap"><div class="band-card" data-spot>
+<div class="band-grid"><div><p class="kicker mono">Method</p><h2 class="h2">How a listing stays true</h2>
+<p class="band-lede">Free plans change without notice. These four rules decide what appears here.</p>
+<a class="btn btn-inv" href="{self.href('/about/')}">Read the methodology</a></div>
+<ol class="steps">{step_html}</ol></div></div></div></section>
+
+<section class="sec"><div class="wrap split">
+<div><div class="sec-head"><h2 class="h2">What changed this week</h2><a class="more" href="{self.href('/changes/')}">Full changelog {icon("arrow", 15)}</a></div>{log}</div>
+<div class="split-side">{grave}<div class="sec-head sm"><h2 class="h3">Latest guides</h2><a class="more" href="{self.href('/blog/')}">All guides {icon("arrow", 15)}</a></div>{self.link_list(reads)}</div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+<div class="sec-head"><h2 class="h2">Comparisons</h2><a class="more" href="{self.href('/compare/')}">All comparisons {icon("arrow", 15)}</a></div>
+<div class="scenes scenes-3">{cmp_html}</div></div></section>
+
+<section class="close"><div class="wrap close-in"><p class="close-word" aria-hidden="true">$0</p>
+<div><h2 class="h2">Build the whole stack before you pay for any of it</h2>
+<p>{s['no_card']} tools on this list start without a credit card. Pick a host, a database, auth and email, then check what each free plan stops at.</p>
+<div class="acts"><a class="btn" href="{self.href('/tools/')}">Open the directory</a><a class="btn btn-ghost" href="{self.href('/no-credit-card/')}">See no-card tools</a></div></div></div></section>"""
+        self.write("/", body, hero=hero, group="pages",
+                   title=fit(f"Free Developer Tools: {s['tools']} Free Tiers, Checked Daily",
+                             "Free Developer Tools, Checked Daily"),
+                   description=describe("", f"{s['tools']} free tiers for hosting, databases, auth, email and AI APIs. "
+                                            f"Limits re-checked against each pricing page {self.checks_per_day}× a day",
+                                        f"{s['no_card']} need no card."),
+                   lastmod=_date_str(s["last_run"])[:10] or None,
+                   share={"kicker": f"{s['tools']} free tiers · checked {self.checks_per_day}× a day",
+                          "title": "Free tiers for developers, checked against the pricing page",
+                          "answer": f"{s['no_card']} need no credit card. Hosting, databases, auth, email, AI APIs.",
+                          "footer": "free developer tools"},
+                   jsonld=[{"@context": "https://schema.org", "@type": "ItemList", "name": "Free developer tool categories",
+                            "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": c["name"],
+                                                 "url": self.abs(f"/category/{c['slug']}/")} for i, c in enumerate(self.categories)]}])
+
+    # --- directory ----------------------------------------------------------------------------
+    def directory(self) -> None:
+        s = self.stats
+        pills = (f'<a href="#tools" data-cat-select="all" class="cpill on" aria-pressed="true">All <small>{s["tools"]}</small></a>'
+                 + "".join(f'<a href="#{c["slug"]}" data-cat-select="{c["slug"]}" class="cpill" aria-pressed="false">'
+                           f'{e(c["name"])} <small>{len(c["tools"])}</small></a>' for c in self.categories))
+        presets = "".join(f'<button type="button" class="chip s-preset" data-preset="{pid}">{e(name)}</button>'
+                          for pid, name, _ in STACK_PRESETS)
+        presets_data = {pid: [{"slug": t["slug"], "name": t["name"], "cat": self.cat_names.get(t["category"], ""),
+                               "free": t["free_tier"], "url": t["url"],
+                               "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown"}
+                              for sl in slugs if (t := self.by_slug.get(sl))] for pid, _, slugs in STACK_PRESETS}
+        groups = "".join(f'<section class="group" id="{c["slug"]}" data-group="{c["slug"]}"><div class="group-head">'
+                         f'<h2 class="h3">{cat_icon(c["slug"])}{e(c["name"])} <small class="mono">{len(c["tools"])}</small></h2>'
+                         f'<a class="more" href="{self.href("/category/" + c["slug"] + "/")}">Category guide {icon("arrow", 14)}</a></div>'
+                         f'{self.rows(c["tools"])}</section>' for c in self.categories)
+        finder = (f'<div class="finder"><label class="finder-q">{icon("search", 20)}<span class="sr">Search tools</span>'
+                  f'<input id="q" type="search" placeholder="Search {s["tools"]} free plans: postgres, 10 GB, llm…" autocomplete="off"></label>'
+                  f'<div class="finder-opts" role="group" aria-label="Filters">'
+                  f'<label class="tog"><input type="checkbox" id="f-card"><span>No credit card</span></label>'
+                  f'<label class="tog"><input type="checkbox" id="f-verified"><span>Quoted and verified</span></label>'
+                  f'<label class="sel"><span class="sr">Sort</span><select id="sort-tools"><option value="recommended">Recommended order</option>'
+                  f'<option value="name">Name A–Z</option><option value="verified">Verified first</option></select></label></div></div>')
+        hero = self.phead([("/", "Home"), ("/tools/", "Directory")], ["Directory", f"Checked {_short(_date_str(s['last_run'])[:10])}"],
+                          "Every free developer plan, in one list",
+                          f"{s['tools']} free plans across {len(self.categories)} categories. {s['no_card']} need no credit card, "
+                          f"{s['verified']} are quoted word for word from the pricing page.", finder)
+        body = f"""<section class="sec sec-tight" id="tools"><div class="wrap">
+<nav class="cat-pills" aria-label="Filter by category">{pills}</nav>
+<p class="dir-bar"><span id="count" class="mono" aria-live="polite">{s['tools']} tools</span>
+<button type="button" class="linkbtn" id="clear-filters" hidden>Clear filters</button></p>
+{groups}
+<p id="none" class="empty" hidden>No tools match. <button type="button" class="linkbtn" id="none-reset">Clear filters</button></p>
+</div></section>
+<aside class="stack-box is-collapsed" id="stack-builder" aria-label="$0 stack builder">
+<div class="stack-bar"><p class="stack-title"><b>$0 stack</b><span class="mono" id="stack-count">0 tools · $0/mo</span></p>
+<div class="stack-presets" role="group" aria-label="Starter stacks">{presets}</div>
+<button type="button" class="btn btn-sm" id="stack-expand" aria-expanded="false" aria-controls="stack-drawer">Open</button></div>
+<div class="stack-drawer" id="stack-drawer" hidden><div class="stack-slots" id="stack-slots"><p class="muted">Pick a starter stack or press + on any tool.</p></div>
+<p class="stack-foot"><span class="mono" id="stack-summary">0 tools · $0/mo</span>
+<button type="button" class="mini-text" id="stack-copy" hidden>Copy as Markdown</button><button type="button" class="mini-text" id="stack-clear" hidden>Clear</button></p></div>
+</aside>
+<script id="stack-presets" type="application/json">{json.dumps(presets_data, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+        self.write("/tools/", body, hero=hero, crumbs=[("/", "Home"), ("/tools/", "Directory")],
+                   title=fit(f"All {s['tools']} Free Developer Tools, Searchable ({self.year})",
+                             f"All {s['tools']} Free Developer Tools, Searchable"),
+                   description=describe(f"Search and filter {s['tools']} free developer plans", "by category, credit card requirement and verification status",
+                                        f"{s['no_card']} need no card."),
+                   lastmod=_date_str(s["last_run"])[:10] or None,
+                   share={"kicker": "Directory", "title": f"All {s['tools']} free developer tools",
+                          "answer": f"Filter by category, no credit card ({s['no_card']}) and verified ({s['verified']}).",
+                          "footer": "searchable directory"})
+
+    # --- category -----------------------------------------------------------------------------
+    def category(self, cat: dict) -> None:
+        meta, md = self.guide(cat)
+        kw, h1, noun = CAT_SEO.get(cat["slug"], (f"Free {cat['name']}", f"Free {cat['name'].lower()}", cat["name"].lower()))
+        tools = cat["tools"]
+        n = len(tools)
+        no_card = [t for t in tools if t.get("card_required") is False]
+        verified = [t for t in tools if self.state(t) == "verified"]
+        updated = _date_str(meta.get("updated")) or _date_str(self.stats["last_run"])[:10]
+        intro_md, _, rest_md = md.partition("## ")
+        rest_md = ("## " + rest_md) if rest_md else ""
+        intro = self._content_html(intro_md) if intro_md.strip() else ""
+        top = next((t for t in tools if self.state(t) == "verified" and t.get("card_required") is False), tools[0])
+        aside = (f'<a class="pick" href="{self.tool_href(top)}"><span class="kicker mono">Top pick</span>'
+                 f'<span class="pick-name">{self.logo(top)}<b>{e(top["name"])}</b></span>'
+                 f'<span class="pick-free">{e(first_clause(top["free_tier"]))}</span>'
+                 f'<span class="pick-foot">{self.pill_card(top)}{self.status_tag(top)}</span></a>')
+        hero = self.phead([("/", "Home"), ("/tools/", "Directory"), (f"/category/{cat['slug']}/", cat["name"])],
+                          ["Category", f"{n} tools", f"Updated {_short(updated)}"],
+                          f"{e(h1)} <span class=\"muted-h\">({self.year})</span>",
+                          e(cat["description"]),
+                          f'<p class="facts mono"><span>{len(no_card)} need no card</span><span>{len(verified)} quoted word for word</span>'
+                          f'<span>Ranked by what you get for $0</span></p>', aside)
+        topics = [t for t in self.topics if any(x["category"] == cat["slug"] for x in t["tools"])]
+        compares = [c for c in self.compares if c["category"] == cat["slug"]]
+        related = ([(f"/compare/{c['slug']}/", f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}", "Comparison") for c in compares]
+                   + [(f"/free/{t['slug']}/", t["h1"], f"{len(t['tools'])} tools") for t in topics[:4]]
+                   + [(f"/alternatives/{t['slug']}/", f"Free {t['name']} alternatives", "Alternatives") for t in tools[:3]])
+        guide_html = self.article(self._content_html(rest_md)) if rest_md.strip() else ""
+        faq_items = [(f"What is the best free {noun.rstrip('s') if noun.endswith('s') else noun} for developers?",
+                      f"{top['name']} is our top pick: {sentence(top['free_tier'])} "
+                      f"It is {'verified against its pricing page' if self.state(top) == 'verified' else 'listed from its pricing page'} "
+                      f"and {'needs no credit card' if top.get('card_required') is False else 'may ask for a card'}."),
+                     (f"Which free {noun} need no credit card?",
+                      (", ".join(t["name"] for t in no_card) + "." if no_card else "Every tool here asks for a card or does not say.")),
+                     (f"How often are these {noun} checked?",
+                      f"Each pricing page is re-read {self.checks_per_day} times a day. Changes appear in the changelog once a second check confirms them.")]
+        faq_html, faq_ld = self.faq(faq_items)
+        body = (f'<section class="sec sec-tight" id="cat-tools"><div class="wrap">'
+                + (f'<div class="lead prose">{intro}</div>' if intro else "")
+                + f'<div class="sec-head"><h2 class="h2">All {n} {e(noun)}, ranked</h2></div>{self.rows(tools)}</div></section>'
+                + (f'<section class="sec sec-guide" id="guide"><div class="wrap"><h2 class="h2">How to choose</h2></div>{guide_html}</section>' if guide_html else "")
+                + (f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Related</h2>{self.link_list(related)}</div></section>' if related else "")
+                + faq_html)
+        title = fit(f"{n} {kw} ({self.year})", f"{kw} ({self.year})", kw)
+        self.write(f"/category/{cat['slug']}/", body, hero=hero, group="categories",
+                   crumbs=[("/", "Home"), ("/tools/", "Directory"), (f"/category/{cat['slug']}/", cat["name"])],
+                   title=title,
+                   description=describe("", f"{n} free {noun} compared: " + ", ".join(t["name"] for t in tools[:4]),
+                                        f"{len(no_card)} need no card. Checked {_short(updated)}."),
+                   share={"kicker": f"Category · {n} tools", "title": h1, "footer": f"updated {_short(updated)}",
+                          "answer": f"Top pick: {top['name']}. {len(no_card)} of {n} need no credit card."},
+                   lastmod=updated,
+                   jsonld=[{"@context": "https://schema.org", "@type": "CollectionPage", "name": h1, "dateModified": updated,
+                            "author": self.person(), "mainEntity": {"@type": "ItemList", "itemListElement": [
+                                {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": self.abs(f"/tool/{t['slug']}/")}
+                                for i, t in enumerate(tools)]}}, faq_ld])
+
+    # --- tool ---------------------------------------------------------------------------------
+    def tool(self, cat: dict, tool: dict) -> None:
+        st = self.st(tool)
+        state = tool_state(st)
+        name = tool["name"]
+        verified = st.get("verified")
+        checked = _short(_date_str(verified or st.get("checked"))[:10]) or "the next run"
+        month = (parse_iso(_date_str(verified)) or self.now).strftime("%b %Y")
+        card_val = tool.get("card_required")
+        answer = {
+            "verified": f"Yes. {name} has a free plan: {sentence(tool['free_tier'])}",
+            "review": f"Possibly not anymore. Our latest check could not find {name}'s free plan and it is under review. Last listed free plan: {sentence(tool['free_tier'])}",
+            "dead": f"Unknown. {name}'s website was unreachable in recent checks. Last listed free plan: {sentence(tool['free_tier'])}",
+        }.get(state, f"Yes, {name} lists a free plan: {sentence(tool['free_tier'])}")
+        card_long = {True: "Yes, a credit card is required to sign up.", False: "No credit card is needed.",
+                     None: "The pricing page does not say."}[card_val]
+        verdict = {"verified": "Yes.", "review": "Maybe not.", "dead": "Unknown."}.get(state, "Yes.")
+        pricing_host = tool["pricing_url"].split("//", 1)[-1].rstrip("/")
+        history = [c for c in self.changes if c.get("slug") == tool["slug"]][::-1]
+        block, next_price = self._free_block(tool["slug"])
+        main_part, _, caveat = tool["free_tier"].partition(";")
+        if block:
+            limits = "".join(f'<li>{e(ln)}</li>' for ln in block)
+            limits_note = f'Lines as they appear on {e(pricing_host.split("/")[0])}, read {e(checked)}.'
+        else:
+            parts = [x.strip(" .") for x in re.split(r",\s*(?:and\s+)?|\s+and\s+(?=\S*\d)", main_part) if x.strip(" .")]
+            limits = "".join(f'<li>{e(x[:1].upper() + x[1:])}</li>' for x in parts)
+            limits_note = "From our listing of the free plan."
+        checks_list = (st.get("flag") or {}).get("checks") or []
+        evidence = (checks_list[-1].get("evidence") if checks_list else None) or (st.get("audit") or {}).get("evidence")
+        if evidence and self._NOISE.search(evidence):
+            evidence = None
+        facts = [("Price", "$0 / month"), ("Credit card", self.card_text(tool).replace("No card", "Not needed")),
+                 ("Status", self.status_tag(tool, long=True)), ("Last checked", f'<span class="mono">{e(stamp(st.get("checked")))}</span>'),
+                 ("Category", f'<a href="{self.href("/category/" + cat["slug"] + "/")}">{e(cat["name"])}</a>')]
+        if next_price:
+            facts.insert(1, ("Next plan up", f"{e(next_price)} / month"))
+        fact_html = "".join(f"<div><dt>{k}</dt><dd>{v if k in ('Status', 'Last checked', 'Category') else e(v)}</dd></div>" for k, v in facts)
+        acts = (f'<a class="btn btn-inv" href="{e(tool["url"])}" rel="nofollow noopener">Visit {e(domain(tool["url"]))} {icon("up-right", 15)}</a>'
+                f'<a class="btn btn-ghost-inv" href="{e(tool["pricing_url"])}" rel="nofollow noopener">Pricing page {icon("up-right", 15)}</a>'
+                f'<button class="btn btn-ghost-inv" type="button" data-stack-toggle data-slug="{e(tool["slug"])}" data-name="{e(name)}" '
+                f'data-cat-name="{e(cat["name"])}" data-free="{e(tool["free_tier"])}" data-url="{e(tool["url"])}" '
+                f'data-card="{"yes" if card_val is True else "no" if card_val is False else "unknown"}">{icon("plus", 15)}Add to $0 stack</button>')
+        caveat_html = f'<p class="watch"><b>Watch for:</b> {e(sentence(caveat.strip(" .").capitalize()))}</p>' if caveat.strip() else ""
+        answer_band = (f'<div class="ans ans-{state}"><div class="ans-l"><p class="ans-v">{e(verdict)}</p>'
+                       f'<p class="ans-plan">{e(sentence(main_part if caveat.strip() else tool["free_tier"]))}</p>{caveat_html}<div class="acts">{acts}</div></div>'
+                       f'<dl class="ans-facts">{fact_html}</dl></div>')
+        crumbs = [("/", "Home"), (f"/category/{cat['slug']}/", cat["name"]), (f"/tool/{tool['slug']}/", name)]
+        hero = (self.phead(crumbs, ["Free plan", f"Checked {checked}", domain(tool["url"])], f"Is {e(name)} free?",
+                           e(tool["description"]), aside=self.logo(tool, "xl"), cls="ph-tool")
+                + self.band(answer_band, "band-ans"))
+        alts = [t for t in cat["tools"] if t["slug"] != tool["slug"]]
+        alt_pick = sorted(alts, key=lambda t: (self.state(t) != "verified", t.get("card_required") is not False))[:3]
+        vs = [c for c in self.compares if tool["slug"] in (c["a"], c["b"])]
+        guides_ref = [p for p in self.posts if f"/tool/{tool['slug']}/" in p["body"]][:4]
+        secs = [f'<section class="sec sec-tight"><div class="wrap two">'
+                f'<div><h2 class="h2">What you get for $0</h2><ul class="limits">{limits}</ul><p class="note mono">{limits_note}</p></div>'
+                + (f'<div><h2 class="h2">From the pricing page</h2><blockquote class="quote big"><p>“{e(evidence)}”</p>'
+                   f'<cite class="mono"><a href="{e(tool["pricing_url"])}" rel="nofollow noopener">{e(pricing_host)}</a> · read {e(checked)}</cite></blockquote></div>'
+                   if evidence else
+                   f'<div><h2 class="h2">How this is checked</h2><p class="body">We re-read {e(pricing_host)} {self.checks_per_day} times a day '
+                   f'and compare it with this listing. {"The free plan was last confirmed " + e(checked) + "." if state == "verified" else "A full check of the free plan is queued; until then this listing comes from the pricing page as written."}</p>'
+                   f'<p class="note"><a href="{self.href("/about/")}">How verification works {icon("arrow", 14)}</a></p></div>')
+                + '</div></section>']
+        if alt_pick:
+            secs.append(f'<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h2">Free alternatives to {e(name)}</h2>'
+                        f'<a class="more" href="{self.href("/alternatives/" + tool["slug"] + "/")}">All {len(alts)} alternatives {icon("arrow", 15)}</a></div>'
+                        f'<div class="tiles">{"".join(self.tile(t) for t in alt_pick)}</div></div></section>')
+        secs.append(f'<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h2">How {e(name)} compares in {e(cat["name"])}</h2>'
+                    f'<a class="more" href="{self.href("/category/" + cat["slug"] + "/")}">All {len(cat["tools"])} {icon("arrow", 15)}</a></div>'
+                    f'{self.rows(cat["tools"][:8] if tool in cat["tools"][:8] else cat["tools"][:7] + [tool], me=tool["slug"])}</div></section>')
+        if history:
+            secs.append(f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Change history</h2>{self.change_list(history)}</div></section>')
+        rel = ([(f"/compare/{c['slug']}/", f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}: free plans compared", "Comparison") for c in vs]
+               + [(f"/blog/{p['slug']}/", p["title"], "Guide") for p in guides_ref])
+        if rel:
+            secs.append(f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Read next</h2>{self.link_list(rel)}</div></section>')
+        faq_items = [(f"Is {name} free?", answer), (f"Does {name} need a credit card for the free plan?", card_long),
+                     (f"What are the limits of the {name} free plan?", sentence(tool["free_tier"]))]
+        if alt_pick:
+            faq_items.append((f"What is a free alternative to {name}?",
+                              f"{alt_pick[0]['name']}: {sentence(first_clause(alt_pick[0]['free_tier']))} "
+                              f"Also see {', '.join(t['name'] for t in alt_pick[1:3])}." if len(alt_pick) > 1 else
+                              f"{alt_pick[0]['name']}: {sentence(first_clause(alt_pick[0]['free_tier']))}"))
+        faq_items.append(("How do you know this is current?",
+                          f"We re-read {pricing_host} {self.checks_per_day} times a day and compare it with this listing. "
+                          "When the free plan changes, the change and the quoted line appear in the change history."))
+        faq_html, faq_ld = self.faq(faq_items)
+        title = (fit(f"Is {name} Still Free? Free Plan Status ({month})", f"Is {name} Still Free? ({self.year})", f"Is {name} Free?")
+                 if state in ("review", "dead") else
+                 fit(f"{name} Free Tier: Limits & Pricing ({month})", f"{name} Free Tier Limits ({self.year})",
+                     f"{name} Free Tier ({self.year})", f"{name} Free Tier"))
+        card_bit = {True: "Card required.", False: "No card needed.", None: ""}[card_val]
+        if state == "verified":
+            desc = describe(f"Yes, {name} is free:", tool["free_tier"], f"{card_bit} Verified {checked}.".strip())
+        elif state == "review":
+            desc = describe(f"{name}'s free plan may have changed. Last listed:", tool["free_tier"], f"Under review since {checked}.")
+        elif state == "dead":
+            desc = describe(f"{name}'s site was unreachable in recent checks. Last listed free plan:", tool["free_tier"], "")
+        else:
+            desc = describe(f"{name} lists a free plan:", tool["free_tier"], f"{card_bit} Link checked {checked}.".strip())
+        self.write(f"/tool/{tool['slug']}/", "".join(secs) + faq_html, hero=hero, group="tools", crumbs=crumbs,
+                   title=title, description=desc,
+                   share={"kicker": f"{cat['name']} · checked {checked}", "title": f"Is {name} free?",
+                          "answer": f"{verdict} {first_clause(tool['free_tier'])}",
+                          "tone": {"verified": "ok", "review": "warn", "dead": "warn"}.get(state, "ok"),
+                          "footer": self.card_text(tool).lower()},
+                   lastmod=_date_str(verified or st.get("checked"))[:10] or None,
+                   jsonld=[faq_ld, {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": name,
+                                    "url": tool["url"], "applicationCategory": "DeveloperApplication", "operatingSystem": "Web",
+                                    "description": tool["description"],
+                                    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD", "description": tool["free_tier"]}}])
+
+    # --- alternatives -------------------------------------------------------------------------
+    def alternatives(self, cat: dict, tool: dict) -> None:
+        name = tool["name"]
+        alts = [t for t in cat["tools"] if t["slug"] != tool["slug"]]
+        if len(alts) < 3:
+            return
+        ranked = sorted(alts, key=lambda t: (self.state(t) != "verified", t.get("card_required") is not False))
+        no_card = [t for t in alts if t.get("card_required") is False]
+        best = ranked[0]
+        _, _, noun = CAT_SEO.get(cat["slug"], ("", "", cat["name"].lower()))
+        path = f"/alternatives/{tool['slug']}/"
+        crumbs = [("/", "Home"), (f"/category/{cat['slug']}/", cat["name"]), (f"/tool/{tool['slug']}/", name), (path, "Alternatives")]
+        hero = self.phead(crumbs, ["Alternatives", f"{len(alts)} free options", f"Checked {_short(_date_str(self.stats['last_run'])[:10])}"],
+                          f"Free {e(name)} alternatives",
+                          f"{len(alts)} other {e(noun)} with a permanent free plan, compared with what {e(name)} gives you for $0.",
+                          aside=(f'<a class="pick" href="{self.tool_href(tool)}"><span class="kicker mono">{e(name)} today</span>'
+                                 f'<span class="pick-name">{self.logo(tool)}<b>{e(name)}</b></span>'
+                                 f'<span class="pick-free">{e(first_clause(tool["free_tier"]))}</span>'
+                                 f'<span class="pick-foot">{self.pill_card(tool)}{self.status_tag(tool)}</span></a>'))
+        vs = [c for c in self.compares if tool["slug"] in (c["a"], c["b"])]
+        vs_html = (f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Head-to-head</h2>'
+                   + self.link_list([(f"/compare/{c['slug']}/", f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}", "Comparison") for c in vs])
+                   + "</div></section>") if vs else ""
+        faq_items = [(f"What is the best free alternative to {name}?",
+                      f"{best['name']}: {sentence(best['free_tier'])} {'No credit card needed.' if best.get('card_required') is False else ''}".strip()),
+                     (f"Is there a free {name} alternative without a credit card?",
+                      (f"Yes: {', '.join(t['name'] for t in no_card[:6])}." if no_card else "Every alternative listed asks for a card or does not say.")),
+                     (f"Is {name} itself free?", f"{name} has a free plan: {sentence(tool['free_tier'])}")]
+        faq_html, faq_ld = self.faq(faq_items)
+        body = (f'<section class="sec sec-tight"><div class="wrap"><div class="sec-head"><h2 class="h2">{len(alts)} free alternatives, best first</h2></div>'
+                f'{self.rows(ranked)}</div></section>{vs_html}{faq_html}')
+        self.write(path, body, hero=hero, crumbs=crumbs, group="alternatives",
+                   title=fit(f"{len(alts)} Free {name} Alternatives ({self.year})", f"Free {name} Alternatives ({self.year})",
+                             f"Free {name} Alternatives"),
+                   description=describe(f"{len(alts)} free alternatives to {name}:", ", ".join(t["name"] for t in ranked[:5]),
+                                        f"{len(no_card)} need no card. Limits checked daily."),
+                   share={"kicker": f"{cat['name']} · alternatives", "title": f"Free {name} alternatives",
+                          "answer": f"Best pick: {best['name']}. {len(no_card)} of {len(alts)} need no credit card."},
+                   lastmod=_date_str(self.stats["last_run"])[:10] or None,
+                   jsonld=[faq_ld, {"@context": "https://schema.org", "@type": "ItemList", "name": f"Free {name} alternatives",
+                                    "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": t["name"],
+                                                         "url": self.abs(f"/tool/{t['slug']}/")} for i, t in enumerate(ranked)]}])
+
+    # --- topics and no-card hub ---------------------------------------------------------------
+    def topic_pages(self) -> None:
+        for tp in self.topics:
+            tools = tp["tools"]
+            path = f"/free/{tp['slug']}/"
+            no_card = [t for t in tools if t.get("card_required") is False]
+            crumbs = [("/", "Home"), ("/tools/", "Directory"), (path, tp["h1"])]
+            hero = self.phead(crumbs, ["Topic", f"{len(tools)} tools", f"{len(no_card)} need no card"],
+                              f"{e(tp['h1'])} <span class=\"muted-h\">({self.year})</span>", e(tp["lead"]),
+                              aside=self.thumb(sorted(tools, key=lambda t: t["slug"] not in SIMPLE)[:4], self.cover_for(tp["slug"]), f"{len(tools)} tools"),
+                              cls="ph-post")
+            others = [t for t in self.topics if t is not tp][:6]
+            body = (f'<section class="sec sec-tight"><div class="wrap">{self.rows(tools)}</div></section>'
+                    f'<section class="sec"><div class="wrap"><h2 class="h2">More topics</h2><div class="scenes scenes-3">'
+                    + "".join(self.post_card(f"/free/{t['slug']}/", "Topic", t["h1"], t["lead"], f"{len(t['tools'])} tools", "topic",
+                                             sorted(t["tools"], key=lambda x: x["slug"] not in SIMPLE)[:4], self.cover_for(t["slug"])) for t in others)
+                    + "</div></div></section>")
+            self.write(path, body, hero=hero, crumbs=crumbs, group="topics",
+                       title=fit(f"{len(tools)} {tp['kw']} ({self.year})", f"{tp['kw']} ({self.year})", tp["kw"]),
+                       description=describe(f"{len(tools)} {tp['h1'].lower()} options:", ", ".join(t["name"] for t in tools[:5]),
+                                            f"{len(no_card)} need no card. Checked daily."),
+                       share={"kicker": f"Topic · {len(tools)} tools", "title": tp["h1"], "answer": tp["lead"]},
+                       lastmod=_date_str(self.stats["last_run"])[:10] or None,
+                       jsonld=[{"@context": "https://schema.org", "@type": "ItemList", "name": tp["h1"], "itemListElement": [
+                           {"@type": "ListItem", "position": i + 1, "name": t["name"], "url": self.abs(f"/tool/{t['slug']}/")}
+                           for i, t in enumerate(tools)]}])
+
+    def no_card_page(self) -> None:
+        tools = [t for t in self.tools if t.get("card_required") is False]
+        path = "/no-credit-card/"
+        crumbs = [("/", "Home"), ("/tools/", "Directory"), (path, "No credit card")]
+        groups = "".join(f'<section class="group" id="{c["slug"]}"><div class="group-head"><h2 class="h3">{cat_icon(c["slug"])}{e(c["name"])} '
+                         f'<small class="mono">{len(ts)}</small></h2></div>{self.rows(ts)}</section>'
+                         for c in self.categories if (ts := [t for t in c["tools"] if t.get("card_required") is False]))
+        hero = self.phead(crumbs, ["No credit card", f"{len(tools)} of {self.stats['tools']} tools"],
+                          "Free developer tools that need no credit card",
+                          "Sign up with an email address and nothing else. When you hit the limit, these plans stop or pause instead of billing you.",
+                          aside=self.thumb(sorted(tools, key=lambda t: t["slug"] not in SIMPLE)[:4], "cv-emerald", "No card"), cls="ph-post")
+        self.write(path, f'<section class="sec sec-tight"><div class="wrap">{groups}</div></section>', hero=hero, crumbs=crumbs, group="topics",
+                   title=fit(f"{len(tools)} Free Dev Tools With No Credit Card ({self.year})", f"Free Dev Tools With No Credit Card ({self.year})"),
+                   description=describe(f"{len(tools)} free developer tools you can sign up for without a credit card:",
+                                        "hosting, databases, auth, email and AI APIs", "Hard limits, no surprise bills."),
+                   share={"kicker": "No credit card", "title": f"{len(tools)} free dev tools, no card needed",
+                          "answer": "Hosting, databases, auth, email and AI APIs. Hard limits, no surprise bills."},
+                   lastmod=_date_str(self.stats["last_run"])[:10] or None)
+
+    # --- comparisons --------------------------------------------------------------------------
+    def compare_pages(self) -> None:
+        for c in self.compares:
+            a, b = self.by_slug[c["a"]], self.by_slug[c["b"]]
+            path = f"/compare/{c['slug']}/"
+            rows = [("Free plan", e(a["free_tier"]), e(b["free_tier"])),
+                    ("Credit card", e(self.card_text(a)), e(self.card_text(b))),
+                    ("Status", self.status_tag(a, long=True), self.status_tag(b, long=True)),
+                    ("Last checked", e(stamp(self.st(a).get("checked"))), e(stamp(self.st(b).get("checked")))),
+                    ("Pricing page", f'<a href="{e(a["pricing_url"])}" rel="nofollow noopener">{e(domain(a["pricing_url"]))}</a>',
+                     f'<a href="{e(b["pricing_url"])}" rel="nofollow noopener">{e(domain(b["pricing_url"]))}</a>')]
+            head = "".join(f'<th scope="col"><a class="vs-name" href="{self.tool_href(t)}">{self.logo(t)}{e(t["name"])}</a></th>' for t in (a, b))
+            table = ('<div class="table-wrap"><table class="vs"><thead><tr><th scope="col"><span class="sr">Item</span></th>' + head + "</tr></thead><tbody>"
+                     + "".join(f'<tr><th scope="row">{k}</th><td>{va}</td><td>{vb}</td></tr>' for k, va, vb in rows) + "</tbody></table></div>")
+            cat = self.cat_by_slug.get(c["category"])
+            crumbs = [("/", "Home"), ("/compare/", "Compare"), (path, f"{a['name']} vs {b['name']}")]
+            vs_cards = ('<div class="vs-cards">' + '<span class="vs-x mono" aria-hidden="true">vs</span>'.join(
+                f'<a class="vs-card" href="{self.tool_href(t)}">{self.logo(t, "lg")}<b>{e(t["name"])}</b>'
+                f'<span>{e(first_clause(t["free_tier"]))}</span><span class="pick-foot">{self.pill_card(t)}{self.status_tag(t)}</span></a>'
+                for t in (a, b)) + "</div>")
+            hero = self.phead(crumbs, ["Comparison", _short(c["date"]), f"{self.read_time(c['body'])} min read"],
+                              f"{e(a['name'])} vs {e(b['name'])}: free plans compared",
+                              e(c["description"] or "Free plans compared against both official pricing pages."), vs_cards)
+            more = [o for o in self.compares if o is not c and ({o["a"], o["b"]} & {c["a"], c["b"]} or o["category"] == c["category"])][:6]
+            more_html = self.link_list([(f"/compare/{o['slug']}/", f"{self.by_slug[o['a']]['name']} vs {self.by_slug[o['b']]['name']}", "Comparison") for o in more]
+                                       + [(f"/alternatives/{t['slug']}/", f"Free {t['name']} alternatives", "Alternatives") for t in (a, b)]
+                                       + ([(f"/category/{cat['slug']}/", CAT_SEO.get(cat['slug'], (cat['name'],))[1], "Category")] if cat else []))
+            faq_items = [(f"Is {t['name']} free?", f"Yes. {t['name']} has a free plan: {sentence(t['free_tier'])}") for t in (a, b)]
+            faq_items.append((f"Which needs a credit card, {a['name']} or {b['name']}?",
+                              f"{a['name']}: {self.card_text(a).lower()}. {b['name']}: {self.card_text(b).lower()}."))
+            faq_html, faq_ld = self.faq(faq_items)
+            body = (f'<section class="sec sec-tight"><div class="wrap"><h2 class="h2">At a glance</h2>{table}</div></section>'
+                    f'<section class="sec">{self.article(self._content_html(c["body"]))}</section>'
+                    f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Related</h2>{more_html}</div></section>{faq_html}')
+            self.write(path, body, hero=hero, crumbs=crumbs, group="compare",
+                       title=fit(f"{a['name']} vs {b['name']} Free Tier ({self.year}): Limits Compared",
+                                 f"{a['name']} vs {b['name']} Free Tier ({self.year})", f"{a['name']} vs {b['name']} Free Tier",
+                                 f"{a['name']} vs {b['name']}"),
+                       description=describe(f"{a['name']} vs {b['name']} free tier:",
+                                            f"{first_clause(a['free_tier'])} vs {first_clause(b['free_tier'])}",
+                                            f"Checked {_short(c['date'])}."),
+                       share={"kicker": f"Comparison · {_short(c['date'])}", "title": f"{a['name']} vs {b['name']}",
+                              "answer": f"{a['name']}: {self.card_text(a).lower()}. {b['name']}: {self.card_text(b).lower()}."},
+                       lastmod=c["date"] or None,
+                       jsonld=[faq_ld, {"@context": "https://schema.org", "@type": "Article", "headline": f"{a['name']} vs {b['name']}: free plans compared",
+                                        "datePublished": c["date"], "dateModified": c["date"], "author": self.person(),
+                                        "mainEntityOfPage": self.abs(path)}])
+
+        qc_cats = [c for c in self.categories if len(c["tools"]) >= 2]
+        qc_data = {"cats": [{"slug": c["slug"], "name": c["name"], "tools": [
+            {"slug": t["slug"], "name": t["name"], "free": t["free_tier"], "domain": domain(t["url"]),
+             "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown",
+             "state": self.state(t)} for t in c["tools"]]} for c in qc_cats],
+            "pairs": {**{f"{c['a']}|{c['b']}": c["slug"] for c in self.compares}, **{f"{c['b']}|{c['a']}": c["slug"] for c in self.compares}}}
+        first = qc_cats[0]["tools"] if qc_cats else []
+        opts = lambda sel: "".join(f'<option value="{e(t["slug"])}"{" selected" if i == sel else ""}>{e(t["name"])}</option>' for i, t in enumerate(first))  # noqa: E731
+        quick = (f'<section class="sec sec-tight" id="quick-compare"><div class="wrap"><div class="qc">'
+                 f'<div class="qc-controls"><label><span class="mono">Category</span><select id="qc-cat">'
+                 + "".join(f'<option value="{e(c["slug"])}">{e(c["name"])}</option>' for c in qc_cats)
+                 + f'</select></label><label><span class="mono">Tool A</span><select id="qc-a">{opts(0)}</select></label>'
+                 f'<label><span class="mono">Tool B</span><select id="qc-b">{opts(1)}</select></label></div>'
+                 f'<div class="qc-result" id="qc-result" aria-live="polite"></div>'
+                 f'<a class="more" id="qc-essay" href="#" hidden>Read the full comparison {icon("arrow", 15)}</a></div>'
+                 f'<script id="qc-data" type="application/json">{json.dumps(qc_data, ensure_ascii=False).replace("</", "<\\/")}</script></div></section>')
+        groups = "".join(self.post_card(f"/compare/{c['slug']}/", self.cat_names.get(c["category"], "Comparison"),
+                                        f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}", c["description"], _short(c["date"]),
+                                        "compare", [self.by_slug[c["a"]], self.by_slug[c["b"]]], self.cover_for(c["slug"]), vs=True)
+                         for cat in self.categories for c in self.compares if c["category"] == cat["slug"])
+        hero = self.phead([("/", "Home"), ("/compare/", "Compare")], ["Compare", f"{len(self.compares)} written comparisons"],
+                          "Free plans, side by side",
+                          "Pick two tools in any category for an instant table, or read a written head-to-head.")
+        self.write("/compare/", quick + f'<section class="sec"><div class="wrap"><h2 class="h2">Written comparisons</h2><div class="scenes scenes-3 posts-grid">{groups}</div></div></section>',
+                   hero=hero, crumbs=[("/", "Home"), ("/compare/", "Compare")], group="compare",
+                   title=fit("Free Tier Comparisons: Developer Tools Side by Side"),
+                   description=describe("Compare any two developer tools' free plans side by side:", "limits, credit card rules and status",
+                                        f"{len(self.compares)} written head-to-heads."),
+                   share={"kicker": "Compare", "title": "Free plans, side by side", "answer": "Limits, credit card rules and status for any two tools."},
+                   lastmod=self.compares[0]["date"] if self.compares else None)
+
+    # --- changes ------------------------------------------------------------------------------
+    def changes_page(self) -> None:
+        shown = [c for c in self.changes if c["type"] in EVENT_LABELS]
+        months: OrderedDict[str, list] = OrderedDict()
+        for ev in sorted(shown, key=lambda x: x.get("time", ""), reverse=True):
+            months.setdefault(_date_str(ev.get("date"))[:7], []).append(ev)
+        month_links = self.link_list([(f"/changes/{m}/", datetime.strptime(m, "%Y-%m").strftime("Free tier changes, %B %Y"), f"{len(evs)} changes")
+                                      for m, evs in months.items() if re.match(r"^\d{4}-\d{2}$", m)])
+        last = _short(_date_str(shown[-1].get("date"))) if shown else "none yet"
+        hero = self.phead([("/", "Home"), ("/changes/", "Changelog")], ["Changelog", f"{len(shown)} changes", f"Latest {last}"],
+                          "What changed in free plans",
+                          f"Every change spotted on an official pricing page, newest first. Pages are read {self.checks_per_day} times a day.",
+                          f'<p class="facts mono"><a href="{self.href("/feed.xml")}">{icon("rss", 14)} Subscribe by RSS</a></p>')
+        body = (f'<section class="sec sec-tight"><div class="wrap split"><div>{self.change_list(self.changes[::-1][:500]) or "<p class=empty>No changes yet.</p>"}</div>'
+                f'<aside class="split-side"><h2 class="h3">Monthly reports</h2>{month_links}</aside></div></section>')
+        self.write("/changes/", body, hero=hero, crumbs=[("/", "Home"), ("/changes/", "Changelog")], group="changes",
+                   title=fit("Free Tier Changelog: Developer Plan Changes, Live"),
+                   description=describe(f"{len(shown)} changes to developer free tiers, newest first:", "cuts, upgrades, removals and corrections, each with the quoted line",
+                                        f"Latest {last}."),
+                   share={"kicker": "Changelog", "title": "What changed in free plans", "answer": f"{len(shown)} changes, each quoted from the pricing page."},
+                   lastmod=_date_str(shown[-1].get("date")) if shown else None)
+        for m, evs in months.items():
+            if not re.match(r"^\d{4}-\d{2}$", m):
+                continue
+            label = datetime.strptime(m, "%Y-%m").strftime("%B %Y")
+            counts = {}
+            for ev in evs:
+                counts[ev["type"]] = counts.get(ev["type"], 0) + 1
+            cut = counts.get("reduced", 0) + counts.get("removed", 0)
+            up = counts.get("improved", 0) + counts.get("added", 0)
+            path = f"/changes/{m}/"
+            crumbs = [("/", "Home"), ("/changes/", "Changelog"), (path, label)]
+            summary_line = ", ".join(f"{n} {EVENT_LABELS[k].lower()}" for k, n in sorted(counts.items(), key=lambda x: -x[1]))
+            hero = self.phead(crumbs, ["Monthly report", f"{len(evs)} changes"], f"Free tier changes, {e(label)}",
+                              e(f"{len(evs)} changes to developer free plans in {label}: {summary_line}."))
+            self.write(path, f'<section class="sec sec-tight"><div class="wrap narrow">{self.change_list(evs)}</div></section>',
+                       hero=hero, crumbs=crumbs, group="changes",
+                       title=fit(f"Free Tier Changes, {label}: {cut} Cuts, {up} Upgrades", f"Free Tier Changes, {label}"),
+                       description=describe(f"Every developer free tier change in {label}:", summary_line, "Quoted from each pricing page."),
+                       share={"kicker": "Monthly report", "title": f"Free tier changes, {label}", "answer": f"{len(evs)} changes: {summary_line}."},
+                       lastmod=max(_date_str(x.get("date")) for x in evs) or None)
+
+    # --- graveyard ----------------------------------------------------------------------------
+    def _grave_alts(self, g: dict) -> list[dict]:
+        return [t for a in g.get("alternatives") or [] if (t := self.by_name.get(a.lower()))]
+
+    def graveyard_page(self) -> None:
+        rows = []
+        for g in self.graveyard:
+            d_str = _date_str(g.get("date"))
+            alts = ", ".join(a for a in (g.get("alternatives") or [])[:4])
+            rows.append((f"/graveyard/{g['slug']}/", g["name"], f"Ended {_short(d_str) or d_str}"))
+        hero = self.phead([("/", "Home"), ("/graveyard/", "Graveyard")], ["Graveyard", f"{len(self.graveyard)} plans ended"],
+                          "The Free Tier Graveyard",
+                          "Free plans that were removed, cut or shut down, with the date, the official notice and what to use instead.")
+        cards = "".join(
+            self.post_card(f"/graveyard/{g['slug']}/", f"Ended {_short(_date_str(g.get('date')))}", g["name"], g["what_happened"],
+                           "Use instead: " + ", ".join((g.get("alternatives") or [])[:3]), "grave",
+                           sorted(self._grave_alts(g), key=lambda t: t["slug"] not in SIMPLE)[:4], ("cv-dark", "cv-plum", "cv-emerald")[i % 3])
+            for i, g in enumerate(self.graveyard))
+        _old_cards = "".join(
+            f'<a class="grave-card" href="{self.href("/graveyard/" + g["slug"] + "/")}"><span class="kicker mono">{e(self.cat_names.get(g.get("category"), ""))} · {e(_short(_date_str(g.get("date"))))}</span>'
+            f'<b>{e(g["name"])}</b><span>{e(g["what_happened"])}</span><span class="go">Use instead: {e(", ".join((g.get("alternatives") or [])[:3]))} {icon("arrow", 15)}</span></a>'
+            for g in self.graveyard)
+        body = (f'<section class="sec sec-tight"><div class="wrap">{self.timeline()}<div class="scenes scenes-3 posts-grid">{cards}</div></div></section>')
+        self.write("/graveyard/", body, hero=hero, crumbs=[("/", "Home"), ("/graveyard/", "Graveyard")], group="graveyard",
+                   title=fit("Free Tier Graveyard: Every Developer Free Plan That Ended", "Free Tier Graveyard: Ended Developer Free Plans"),
+                   description=describe(f"{len(self.graveyard)} developer free tiers that were removed or shut down:",
+                                        ", ".join(g["name"] for g in self.graveyard[:4]), "With dates and free alternatives."),
+                   share={"kicker": "Graveyard", "title": "The Free Tier Graveyard", "tone": "warn",
+                          "answer": f"{len(self.graveyard)} free plans that ended, with free alternatives."},
+                   lastmod=_date_str(self.graveyard[0].get("date")) if self.graveyard else None)
+        for g in self.graveyard:
+            d_str = _date_str(g.get("date"))
+            path = f"/graveyard/{g['slug']}/"
+            alts = self._grave_alts(g)
+            named = g.get("alternatives") or []
+            crumbs = [("/", "Home"), ("/graveyard/", "Graveyard"), (path, g["name"])]
+            src = (f'<p class="facts mono"><a href="{e(g["source"])}" rel="nofollow noopener">Official notice {icon("up-right", 14)}</a></p>'
+                   if g.get("source") else "")
+            hero = self.phead(crumbs, ["Ended", _short(d_str) or d_str, self.cat_names.get(g.get("category"), "")],
+                              f"{e(g['name'])}: free tier ended", e(g["what_happened"]), src,
+                              aside=self.thumb(sorted(alts, key=lambda t: t["slug"] not in SIMPLE)[:4], "cv-dark", "Use instead") if alts else "",
+                              cls="ph-grave ph-post")
+            unlisted = [a for a in named if a.lower() not in self.by_name]
+            body = (f'<section class="sec sec-tight"><div class="wrap"><div class="sec-head"><h2 class="h2">What to use instead</h2></div>'
+                    + (self.rows(alts) if alts else "")
+                    + (f'<p class="note">Also suggested: {e(", ".join(unlisted))}.</p>' if unlisted else "")
+                    + "</div></section>")
+            cat = self.cat_by_slug.get(g.get("category"))
+            if cat:
+                body += (f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Every free option in {e(cat["name"])}</h2>'
+                         + self.link_list([(f"/category/{cat['slug']}/", CAT_SEO.get(cat['slug'], (cat['name'],))[1], f"{len(cat['tools'])} tools"),
+                                           ("/graveyard/", "All ended free plans", f"{len(self.graveyard)} entries")]) + "</div></section>")
+            faq_items = [(f"Does {g['name']} still have a free tier?", f"No. {g['what_happened']} This happened on {_short(d_str) or d_str}."),
+                         (f"What is the best free alternative to {g['name']}?",
+                          (f"{alts[0]['name']}: {sentence(alts[0]['free_tier'])}" if alts else
+                           (f"{', '.join(named[:3])}." if named else "See the category list for current free plans.")))]
+            faq_html, faq_ld = self.faq(faq_items)
+            self.write(path, body + faq_html, hero=hero, crumbs=crumbs, group="graveyard",
+                       title=fit(f"{g['name']} Free Tier Ended: Free Alternatives", f"{g['name']} Free Tier Ended", g["name"]),
+                       description=describe(f"{g['name']} ended its free plan on {_short(d_str) or d_str}.",
+                                            g["what_happened"], f"Free alternatives: {', '.join(named[:3])}." if named else ""),
+                       share={"kicker": f"Graveyard · {_short(d_str)}", "title": f"{g['name']}: free tier ended", "tone": "warn",
+                              "answer": f"Use instead: {', '.join(named[:3])}" if named else g["what_happened"]},
+                       lastmod=d_str or None, jsonld=[faq_ld])
+
+    # --- guides (blog) ------------------------------------------------------------------------
+    COVERS = ("cv-dark", "cv-cobalt", "cv-warm", "cv-plum", "cv-emerald")
+
+    def cover_for(self, key: str) -> str:
+        return self.COVERS[sum(map(ord, key)) % len(self.COVERS)]
+
+    def mentions(self, text: str, limit: int = 4) -> list[dict]:
+        """Tools a piece of writing is about: linked tools first, then names in the text; known brand marks first."""
+        found: list[dict] = []
+        for sl in re.findall(r"/tool/([a-z0-9-]+)/", text):
+            t = self.by_slug.get(sl)
+            if t and t not in found:
+                found.append(t)
+        if len(found) < limit:
+            low = text.lower()
+            hits = sorted(((low.find(t["name"].lower()), t) for t in self.tools if len(t["name"]) > 3
+                           and re.search(r"\b" + re.escape(t["name"].lower()) + r"\b", low)), key=lambda x: x[0])
+            found += [t for _, t in hits if t not in found]
+        known = [t for t in found if t["slug"] in SIMPLE]
+        return (known + [t for t in found if t not in known])[:limit]
+
+    def thumb(self, tools: list[dict], cover: str, label: str, vs: bool = False, big: bool = False) -> str:
+        if vs and len(tools) == 2:
+            inner = f'<span class="sc-in sc-vs"><span class="sc-tile">{self.brand(tools[0])}</span><i>vs</i><span class="sc-tile">{self.brand(tools[1])}</span></span>'
+        else:
+            inner = '<span class="sc-in th-stack">' + "".join(
+                f'<span class="sc-tile th-t th-{i}">{self.brand(t)}</span>' for i, t in enumerate(tools[:4])) + "</span>"
+        return (f'<span class="sc-media {"" if big else "sc-short "}{cover}" aria-hidden="true">{inner}'
+                f'<span class="th-label mono">{e(label)}</span></span>')
+
+    def post_card(self, href: str, kind: str, title: str, dek: str, meta: str, filt: str, tools: list[dict],
+                  cover: str, vs: bool = False, wide: bool = False) -> str:
+        return (f'<a class="sc{" sc-wide" if wide else ""}" href="{self.href(href)}" data-blog-kind="{filt}">'
+                f'{self.thumb(tools, cover, kind, vs, big=wide)}'
+                f'<span class="sc-body"><small class="mono">{e(kind)} · {e(meta)}</small><b>{e(title)}</b><span>{e(clip(dek, 150))}</span></span></a>')
 
     def blog(self) -> None:
-        rows = []
+        def pkind(p: dict) -> str:
+            return "weekly" if p["kind"] in ("weekly", "report") else "deep-dive" if p["kind"] == "deep-dive" else "guides"
+
+        posts = "".join(self.post_card(f"/blog/{p['slug']}/", POST_KINDS.get(p["kind"], "Guide"), p["title"],
+                                       p["description"] or _two_sentences(p["body"]), f"{_short(p['date'])} · {self.read_time(p['body'])} min",
+                                       pkind(p), self.mentions(p["title"] + " " + p["body"]), self.cover_for(p["slug"]), wide=(i == 0))
+                        for i, p in enumerate(self.posts))
+        cmps = "".join(self.post_card(f"/compare/{c['slug']}/", "Comparison", f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}",
+                                      c["description"], _short(c["date"]), "compare", [self.by_slug[c["a"]], self.by_slug[c["b"]]],
+                                      self.cover_for(c["slug"]), vs=True) for c in self.compares)
+        cats = "".join(self.post_card(f"/category/{c['slug']}/", "Category guide", CAT_SEO.get(c["slug"], ("", c["name"]))[1],
+                                      c["description"], f"{len(c['tools'])} tools", "category",
+                                      sorted(c["tools"], key=lambda t: t["slug"] not in SIMPLE)[:4], self.cover_for(c["slug"])) for c in self.categories)
+        tabs = ('<div class="tabs" role="group" aria-label="Filter guides">'
+                + "".join(f'<button type="button" class="chip{" on" if k == "all" else ""}" data-blog-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{n}</button>'
+                          for k, n in [("all", "All"), ("guides", "Guides"), ("compare", "Comparisons"), ("category", "Category guides"), ("weekly", "Weekly")])
+                + "</div>")
+        hero = self.phead([("/", "Home"), ("/blog/", "Guides")], ["Guides", f"{len(self.posts)} posts", f"{len(self.compares)} comparisons"],
+                          "Guides to building on free tiers",
+                          "Long reads, head-to-head comparisons and category guides, built from the same daily checks as the directory.")
+        self.write("/blog/", f'<section class="sec sec-tight" id="posts"><div class="wrap">{tabs}<div class="scenes scenes-3 posts-grid">{posts}{cmps}{cats}</div></div></section>',
+                   hero=hero, crumbs=[("/", "Home"), ("/blog/", "Guides")], group="guides",
+                   title=fit("Guides: Free Developer Stacks, Limits & Comparisons"),
+                   description=describe("Guides to $0 developer stacks, free database and LLM API limits,",
+                                        f"{len(self.compares)} comparisons and 18 category guides", "Every number is sourced."),
+                   share={"kicker": "Guides", "title": "Guides to building on free tiers", "answer": "Stacks, limits and comparisons, sourced."},
+                   lastmod=self.posts[0]["date"] if self.posts else None)
         for p in self.posts:
-            pk = p.get("kind", "guide")
-            label, _ = POST_KINDS.get(pk, ("Guide", "green"))
-            group = "weekly" if pk in ("weekly", "report") else "deep-dive" if pk == "deep-dive" else "guides"
-            mins = self.read_time(p["body"])
-            tags_html = "".join(f'<span class="tag">{e(t)}</span>' for t in (p.get("tags") or [])[:4])
-            rows.append(self.ow_card(
-                {"kind": label, "title": p["title"], "dek": p["description"] or _two_sentences(p["body"]),
-                 "url": f"/blog/{p['slug']}/", "date": p["date"], "mins": mins, "post": True},
-                "#f0f0ee", big=not rows).replace('<a class="ow-card', f'<a data-blog-kind="{group}" class="ow-card', 1))
-        tabs = ('<div class="blog-tabs" role="group" aria-label="Filter writing">'
-                '<button type="button" class="f-chip on" data-blog-filter="all" aria-pressed="true">All</button>'
-                '<button type="button" class="f-chip" data-blog-filter="guides" aria-pressed="false">Guides</button>'
-                '<button type="button" class="f-chip" data-blog-filter="deep-dive" aria-pressed="false">Deep Dives</button>'
-                '<button type="button" class="f-chip" data-blog-filter="weekly" aria-pressed="false">Weekly</button>'
-                '</div>')
-        p0 = self.posts[0] if self.posts else None
-        hero = self.ed_hero([("/", "Index")], ["Writing", f"{len(self.posts)} posts", "By " + self.author["name"]],
-                            "Writing on free developer plans", "Guides to $0 stacks, free database limits and weekly reports on what changed.", "",
-                            self.index_band("emerald", f"{len(self.posts)} posts", "Long reads built from the same daily checks as the directory. Every limit links to its source.",
-                                            [("#posts", "Read the posts"), ("/reads/", "All reads")],
-                                            {"href": f"/blog/{p0['slug']}/", "kicker": f'Newest · {_short(p0["date"])}', "title": p0["title"],
-                                             "dek": f"{self.read_time(p0['body'])} min read", "go": "Read the post"} if p0 else None))
-        content = (f'<div id="posts">' + tabs + f'<div class="ow-cards">{"".join(rows)}</div></div>'
-                   if rows else '<section class="panel pad"><p class="empty">The first guides and weekly reports are on their way.</p></section>')
-        self.write("/blog/", content, hero=hero,
-                   title="Writing: free developer stacks, limits & weekly reports",
-                   description="Practical guides on $0 developer stacks, free database limits, and weekly reports on free-tier changes.")
-        for p in self.posts:
-            pk = p.get("kind", "guide")
-            label, _ = POST_KINDS.get(pk, ("Guide", "green"))
-            mins = self.read_time(p["body"])
-            when = _short(p["date"]) or p["date"]
-            tags_html = "".join(f'<span class="tag">{e(t)}</span>' for t in p.get("tags") or [])
-            extra = f'<div class="post-meta-row"><span class="w-kind mono">{e(label)}</span>' + (f'<div class="tags">{tags_html}</div>' if tags_html else '') + '</div>'
+            path = f"/blog/{p['slug']}/"
+            crumbs = [("/", "Home"), ("/blog/", "Guides"), (path, short_title(p["title"], 48))]
             mentioned = []
             for sl in re.findall(r"/tool/([a-z0-9-]+)/", p["body"]):
                 if sl in self.by_slug and self.by_slug[sl] not in mentioned:
                     mentioned.append(self.by_slug[sl])
-            hero = self.ed_hero(
-                [("/", "Index"), ("/blog/", "Writing")], [label, when, f"{mins} min read"], p["title"],
-                p["description"] or _two_sentences(p["body"]),
-                f'By <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>' + (f'<span class="tags">{tags_html}</span>' if tags_html else ""),
-                self.ed_band(TONES[TONE_ORDER[zlib.crc32(p["slug"].encode()) % len(TONE_ORDER)]], mentioned, "Tools in this post", label))
-            more_posts = [o for o in self.posts if o["slug"] != p["slug"]][:3]
-            more_html = (f'<section class="panel pad rv"><div class="group-head"><h2>More from Writing</h2>'
-                         f'<a class="more" href="{self.href("/blog/")}">All posts {icon("arrow", 13)}</a></div><div class="ow-cards">'
-                         + "".join(self.ow_card({"kind": POST_KINDS.get(o.get("kind", "guide"), ("Guide", "green"))[0], "title": o["title"],
-                                                 "dek": o["description"] or _two_sentences(o["body"]), "url": f"/blog/{o['slug']}/",
-                                                 "date": o["date"], "mins": self.read_time(o["body"]), "post": True}, "")
-                                   for o in more_posts)
-                         + '</div></section>') if more_posts else ""
-            article_html, pill = self.reading(self._content_html(p["body"]))
-            body = (f'<div class="wrap page post-page"><article class="prose post-body">{article_html}</article>{pill}{more_html}</div>')
-            self.write(f"/blog/{p['slug']}/", body, hero=hero, bare=True, title=f"{p['title']} | Free Dev Tools",
-                       description=p["description"] or plain(p["body"])[:155],
+            tags = "".join(f'<span class="tag">{e(t)}</span>' for t in p.get("tags") or [])
+            hero = self.phead(crumbs, [POST_KINDS.get(p["kind"], "Guide"), _short(p["date"]), f"{self.read_time(p['body'])} min read"],
+                              e(p["title"]), e(p["description"] or _two_sentences(p["body"])),
+                              f'<p class="byline">By <a href="{self.href("/about/")}" rel="author">{e(self.author["name"])}</a>{tags}</p>',
+                              aside=self.thumb(self.mentions(p["title"] + " " + p["body"]), self.cover_for(p["slug"]), POST_KINDS.get(p["kind"], "Guide")),
+                              cls="ph-post")
+            side = ('<div class="side-tools"><p class="toc-h mono">Tools in this post</p>'
+                    + "".join(f'<a href="{self.tool_href(t)}">{self.logo(t, "sm")}{e(t["name"])}</a>' for t in mentioned[:10]) + "</div>") if mentioned else ""
+            more = [o for o in self.posts if o["slug"] != p["slug"]][:3]
+            more_html = (f'<section class="sec"><div class="wrap"><h2 class="h2">Keep reading</h2><div class="scenes scenes-3">'
+                         + "".join(self.post_card(f"/blog/{o['slug']}/", POST_KINDS.get(o["kind"], "Guide"), o["title"],
+                                                  o["description"] or _two_sentences(o["body"]), f"{_short(o['date'])} · {self.read_time(o['body'])} min",
+                                                  "guides", self.mentions(o["title"] + " " + o["body"]), self.cover_for(o["slug"])) for o in more)
+                         + "</div></div></section>") if more else ""
+            self.write(path, f'<section class="sec sec-tight">{self.article(self._content_html(p["body"]), side)}</section>{more_html}',
+                       hero=hero, crumbs=crumbs, group="guides",
+                       title=short_title(p["title"]),
+                       description=describe("", p["description"] or plain(p["body"]), ""),
+                       share={"kicker": f"{POST_KINDS.get(p['kind'], 'Guide')} · {_short(p['date'])}", "title": p["title"]},
+                       lastmod=p["date"] or None,
                        jsonld=[{"@context": "https://schema.org", "@type": "BlogPosting", "headline": p["title"],
-                                "datePublished": p["date"], "author": self.person(),
-                                "mainEntityOfPage": self.abs(f"/blog/{p['slug']}/")}], lastmod=p["date"] or None)
+                                "description": p["description"], "datePublished": p["date"], "dateModified": p["date"],
+                                "author": self.person(), "publisher": self.person(), "mainEntityOfPage": self.abs(path),
+                                "keywords": ", ".join(p.get("tags") or [])}])
+
+    def reads_redirect(self) -> None:
+        """/reads/ merged into /blog/ (Guides). Keep the old URL working."""
+        target = self.abs("/blog/")
+        (OUT / "reads").mkdir(parents=True, exist_ok=True)
+        (OUT / "reads" / "index.html").write_text(
+            f'<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Moved to Guides</title>'
+            f'<meta name="robots" content="noindex"><link rel="canonical" href="{target}">'
+            f'<meta http-equiv="refresh" content="0; url={target}"></head><body><p>This page moved to '
+            f'<a href="{target}">Guides</a>.</p></body></html>', encoding="utf-8")
+
+    # --- about and legal ----------------------------------------------------------------------
+    def prose_page(self, path: str, crumb: str, kicker: list[str], h1: str, lede: str, md_html: str, title: str, desc: str,
+                   jsonld: list | None = None) -> None:
+        crumbs = [("/", "Home"), (path, crumb)]
+        self.write(path, f'<section class="sec sec-tight">{self.article(md_html)}</section>',
+                   hero=self.phead(crumbs, kicker, h1, lede), crumbs=crumbs, group="pages", title=title, description=desc,
+                   lastmod=STATIC_UPDATED, jsonld=jsonld,
+                   share={"kicker": crumb, "title": re.sub(r"<[^>]+>", "", h1)})
+
+    def contact_links(self) -> str:
+        return "".join(f'<li><a href="{e(u)}" rel="me noopener">{e(u.split("//")[1].split("/")[0].removeprefix("www."))}</a></li>'
+                       for u in self.author.get("same_as", []))
 
     def about(self) -> None:
-        a, site = self.author, self.cfg["site"]
-        links = "".join(f'<a class="chip" href="{e(u)}" rel="me">{e(u.split("//")[1].split("/")[0].removeprefix("www."))}</a>'
-                        for u in a.get("same_as", []))
-        stats_inner = ('<dl class="ab-stats">'
-                       f'<div><dt>Free plans tracked</dt><dd>{self.stats["tools"]}</dd></div>'
-                       f'<div><dt>Pricing pages read</dt><dd>{self.checks_per_day}× a day</dd></div>'
-                       f'<div><dt>Quoted word for word</dt><dd>{self.stats["verified"]}</dd></div>'
-                       f'<div><dt>Free plans ended</dt><dd>{len(self.graveyard)}</dd></div></dl>')
-        hero = self.ed_hero([("/", "Index")], ["Methodology", f"Updated {_short(self.stats['last_run'])}"], "How every free plan here is checked",
-                            site["description"], f'Maintained by <a href="#steward">{e(a["name"])}</a>',
-                            self.ed_band(TONES["sky"], [], "", "", stats_inner))
-        body = f"""<article class="prose post-body" id="steward">
-<h2>Editorial stewardship</h2>
-<p><strong>{e(a['name'])}</strong>. {e(' '.join(a.get('bio', '').split()))}</p>
-<div class="chips">{links}</div>
-<h2>How verification works</h2>
+        a, s = self.author, self.stats
+        md = f"""<h2>How verification works</h2>
 <ol>
-<li>Every tool's official pricing page is re-read {self.checks_per_day} times a day. Listings never rely on third-party reviews or stale blog posts.</li>
-<li>A free plan is only marked as verified when the key limit can be quoted, word for word, directly from that official pricing page.</li>
-<li>When a plan changes, the listing is updated and logged in the <a href="{self.href('/changes/')}">changelog</a>.</li>
-<li>A free plan is only retired after two independent checks on different days agree. Then it moves to the <a href="{self.href('/graveyard/')}">Graveyard</a>.</li>
-<li>A site that is slow or temporarily returns an error is never marked dead. Only repeated “page not found” responses across separate days count.</li>
+<li>Every tool's official pricing page is re-read {self.checks_per_day} times a day. Listings never rely on third-party reviews or old blog posts.</li>
+<li>A free plan is marked <strong>verified</strong> only when its key limit can be quoted, word for word, from that page. Today {s['verified']} of {s['tools']} are.</li>
+<li>Tools still waiting for that quote say <strong>link checked</strong>: the page loads and lists a free plan, but the exact limit has not been matched yet.</li>
+<li>When a plan changes, the listing updates and the change goes in the <a href="{self.href('/changes/')}">changelog</a> with the quoted line.</li>
+<li>A free plan is retired only after two independent checks on different days agree. It then moves to the <a href="{self.href('/graveyard/')}">Graveyard</a>.</li>
+<li>A site that is slow or briefly returns an error is never marked dead. Only repeated "not found" responses across separate days count.</li>
 </ol>
-<h2>What we publish</h2>
-<p>Alongside the directory we publish <a href="{self.href('/blog/')}">writing</a> and <a href="{self.href('/reads/')}">reads</a>: side-by-side comparisons, practical guides, and category breakdowns. Every number is checked against official pricing pages before publication.</p>
-<h2>Independent and free</h2>
-<p>No sponsored listings, no affiliate links, no sign-up wall. A tool is listed because its free plan is real and useful.</p>
-</article>"""
-        art, pill = self.reading(body.split(">", 1)[1].rsplit("</article>", 1)[0])
-        body = f'<div class="wrap page post-page"><article class="prose post-body" id="steward">{art}</article>{pill}</div>'
-        self.write("/about/", body, hero=hero, bare=True, title=f"Methodology & About Free Dev Tools ({a['name']})",
-                   description=f"Free Dev Tools is built and maintained by {a['name']}. How daily pricing verification works.",
-                   jsonld=[{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": self.person()}])
+<h2>What gets listed</h2>
+<p>A tool is listed when it has a permanent free plan (not a time-limited trial), serves developers directly, and states its free plan on a public pricing page. The full rules are in the <a href="{self.href('/editorial-policy/')}">editorial policy</a>.</p>
+<h2>Where AI is used</h2>
+<p>Language models read pricing pages and suggest when a listing no longer matches. A suggestion is applied only when the quoted number is found on the page itself; an answer that cannot be grounded in the page text is thrown away.</p>
+<h2>Who runs it</h2>
+<p><strong>{e(a['name'])}</strong>. {e(' '.join(a.get('bio', '').split()))}</p>
+<ul>{self.contact_links()}</ul>
+<h2>Independent</h2>
+<p>No sponsored listings, no affiliate links, no sign-up wall. A tool is listed because its free plan is real and useful.</p>"""
+        self.prose_page("/about/", "Methodology", ["Methodology", f"Updated {_short(STATIC_UPDATED)}"], "How every free plan here is checked",
+                        f"{s['tools']} pricing pages, read {self.checks_per_day} times a day, with every change on the public record.", md,
+                        fit("How We Verify Free Tiers: Methodology"),
+                        describe("How freedevtools checks free tiers:", f"pricing pages read {self.checks_per_day}× a day, limits quoted word for word, removals confirmed twice",
+                                 f"By {a['name']}."),
+                        jsonld=[{"@context": "https://schema.org", "@type": "AboutPage", "mainEntity": self.person()}])
 
+    def legal_pages(self) -> None:
+        s = self.stats
+        self.prose_page("/editorial-policy/", "Editorial policy", ["Editorial policy"], "Editorial policy",
+                        "What gets listed, how it is ranked and how mistakes are fixed.", f"""<h2>Listing rules</h2>
+<ul><li>The free plan is permanent. Trials, credits that expire and student-only offers are not listed.</li>
+<li>The tool serves developers directly: hosting, data, APIs, tooling, monitoring, design or collaboration.</li>
+<li>The free plan is described on a public pricing or plans page we can re-read.</li></ul>
+<h2>Ranking</h2>
+<p>Within a category, tools are ordered by how much a developer can build on the free plan, then by whether a credit card is needed and whether the limit is verified. Nobody can pay for position.</p>
+<h2>Money</h2>
+<p>There are no sponsored listings and no affiliate links. Outbound links to tools are marked <code>nofollow</code>.</p>
+<h2>Corrections</h2>
+<p>Pricing pages are re-read {self.checks_per_day} times a day, so most errors fix themselves within hours. If you spot one sooner, <a href="{self.href('/contact/')}">get in touch</a>. Every correction is logged in the <a href="{self.href('/changes/')}">changelog</a>.</p>
+<h2>Removals</h2>
+<p>A tool leaves the directory when two checks on different days agree its free plan is gone. It then moves to the <a href="{self.href('/graveyard/')}">Graveyard</a> with the date and alternatives.</p>""",
+                        fit("Editorial Policy: How Free Tools Are Listed"),
+                        describe("How freedevtools lists and ranks free developer tools:", "permanent free plans only, no paid placement, corrections within hours",
+                                 f"{s['tools']} tools today."))
+        self.prose_page("/privacy/", "Privacy", ["Privacy", f"Updated {_short(STATIC_UPDATED)}"], "Privacy",
+                        "This site has no accounts, no ads and no analytics cookies.", f"""<h2>What this site stores</h2>
+<ul><li><strong>Theme choice</strong> (light or dark) in your browser's local storage.</li>
+<li><strong>Your $0 stack</strong>, if you build one, in local storage. It never leaves your browser.</li></ul>
+<p>No cookies are set and no analytics or advertising scripts run.</p>
+<h2>Third parties your browser contacts</h2>
+<ul><li><strong>Google Fonts</strong> (fonts.googleapis.com, fonts.gstatic.com) serves the typefaces.</li>
+<li><strong>Google's favicon service</strong> (www.google.com) serves the small tool logos.</li>
+<li><strong>GitHub Pages</strong> hosts the site and may keep standard server logs.</li></ul>
+<p>Each of these sees your IP address and browser details as part of serving the file.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: see the <a href="{self.href('/contact/')}">contact page</a>.</p>""",
+                        fit("Privacy Policy | freedevtools"),
+                        describe("freedevtools sets no cookies and runs no analytics.", "Your theme and $0 stack stay in your browser's local storage",
+                                 f"Updated {_short(STATIC_UPDATED)}."))
+        self.prose_page("/terms/", "Terms", ["Terms", f"Updated {_short(STATIC_UPDATED)}"], "Terms of use",
+                        "Free plans change. Check the provider's own page before you depend on one.", f"""<h2>Information, not advice</h2>
+<p>Listings describe free plans as published on each provider's pricing page at the time of the last check. Providers can change or end a plan at any moment. Always confirm on the provider's own site before building on it.</p>
+<h2>No affiliation</h2>
+<p>freedevtools is independent and is not affiliated with, endorsed by or sponsored by any company listed. Product names, logos and trademarks belong to their owners and are used only to identify the products.</p>
+<h2>Quotes</h2>
+<p>Short quotations from pricing pages are shown to document a free plan's limits, with a link to the source.</p>
+<h2>No warranty</h2>
+<p>The site is provided as it is, without warranty of any kind. We are not liable for decisions made from the information here.</p>
+<h2>Changes</h2>
+<p>These terms may be updated; the date above shows the latest version.</p>""",
+                        fit("Terms of Use | freedevtools"),
+                        describe("Terms for using freedevtools:", "listings are informational, providers can change free plans at any time, no affiliation with listed companies",
+                                 f"Updated {_short(STATIC_UPDATED)}."))
+        self.prose_page("/contact/", "Contact", ["Contact"], "Contact",
+                        "Spotted a wrong limit, a dead free plan or a tool that belongs here?", f"""<h2>Reach the maintainer</h2>
+<p>freedevtools is run by {e(self.author['name'])}. The fastest way to reach them:</p>
+<ul>{self.contact_links()}</ul>
+<h2>Reporting a wrong listing</h2>
+<p>Include the tool name and the line on its pricing page that shows the correct limit. Pricing pages are also re-read {self.checks_per_day} times a day, so many errors are fixed before a message arrives.</p>""",
+                        fit("Contact freedevtools"),
+                        describe("Contact the maintainer of freedevtools", "to report a wrong limit, a removed free plan or a tool to add",
+                                 f"Listings re-checked {self.checks_per_day}× a day."))
+        self.prose_page("/submit/", "Submit a tool", ["Submit a tool"], "Submit a free developer tool",
+                        "Know a tool with a real free plan that is missing here?", f"""<h2>What qualifies</h2>
+<ul><li>A <strong>permanent</strong> free plan, not a trial or expiring credits.</li>
+<li>Made for developers: hosting, databases, APIs, auth, email, monitoring, CI, design or collaboration.</li>
+<li>The free plan is stated on a public pricing page.</li></ul>
+<h2>How to send it</h2>
+<p>Send the tool's name and its pricing page through any channel on the <a href="{self.href('/contact/')}">contact page</a>. New tools are checked against the pricing page before they go live, usually within a day.</p>
+<h2>What happens next</h2>
+<p>Once listed, the tool gets its own page, appears in its category and the directory, and is re-checked {self.checks_per_day} times a day like every other listing.</p>""",
+                        fit("Submit a Free Developer Tool | freedevtools"),
+                        describe("Suggest a developer tool with a permanent free plan.", "We check it against the pricing page before it goes live",
+                                 "Usually within a day."))
+
+    # --- machine files ------------------------------------------------------------------------
     def search_index(self) -> None:
         index = {"tools": [{"n": t["name"], "u": f"/tool/{t['slug']}/", "d": domain(t["url"]), "c": self.cat_names.get(t["category"], ""),
-                            "cc": self.cat_color.get(t["category"], "green"), "f": t["free_tier"][:120],
-                            "v": tool_state(self.st(t)) == "verified",
+                            "f": t["free_tier"][:120], "v": self.state(t) == "verified",
                             "card": "yes" if t.get("card_required") is True else "no" if t.get("card_required") is False else "unknown",
                             "k": " ".join(t.get("tags", []))} for t in self.tools],
-                 "cats": [{"n": c["name"], "u": f"/category/{c['slug']}/", "cc": self.cat_color[c["slug"]], "i": cat_icon(c["slug"]),
-                           "count": len(c["tools"])} for c in self.categories],
+                 "cats": [{"n": c["name"], "u": f"/category/{c['slug']}/", "count": len(c["tools"])} for c in self.categories],
                  "posts": [{"n": p["title"], "u": f"/blog/{p['slug']}/", "d": (p["description"] or plain(p["body"]))[:140],
-                            "k": " ".join(p.get("tags", [])), "kind": p.get("kind", "guide"), "date": p["date"]} for p in self.posts],
-                 "compares": [{"n": c["title"], "u": f"/compare/{c['slug']}/", "d": c["description"][:140],
-                               "cc": self.cat_color.get(c["category"], "green")} for c in self.compares],
-                 "pages": [{"n": n, "u": u} for n, u in [("Reads", "/reads/"), ("Graveyard", "/graveyard/"), ("Comparisons", "/compare/"), ("Changelog", "/changes/"),
-                                                          ("Methodology", "/about/"), ("Writing", "/blog/")]]}
-        (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+                            "k": " ".join(p.get("tags", []))} for p in self.posts],
+                 "compares": [{"n": f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}", "u": f"/compare/{c['slug']}/",
+                               "d": c["description"][:140]} for c in self.compares],
+                 "pages": [{"n": n, "u": u} for n, u in [("No credit card needed", "/no-credit-card/"), ("Graveyard", "/graveyard/"),
+                                                          ("Comparisons", "/compare/"), ("Changelog", "/changes/"), ("Methodology", "/about/"),
+                                                          ("Guides", "/blog/"), ("Submit a tool", "/submit/")]]
+                 + [{"n": t["h1"], "u": f"/free/{t['slug']}/"} for t in self.topics]}
+        (OUT / "search.json").write_text(json.dumps(index, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     def feed(self) -> None:
         items = []
         for p in self.posts[:20]:
-            link = self.abs(f"/blog/{p['slug']}/")
-            items.append((p["date"], p["title"], link, p["description"] or plain(p["body"])[:300]))
+            items.append((p["date"], p["title"], self.abs(f"/blog/{p['slug']}/"), p["description"] or plain(p["body"])[:300]))
         for c in self.compares[:20]:
             items.append((c["date"], c["title"], self.abs(f"/compare/{c['slug']}/"), c["description"]))
         for ev in self.changes[::-1][:40]:
             if ev["type"] in ("removed", "reduced", "improved", "flagged", "added"):
                 path = "/graveyard/" if ev["type"] == "removed" or ev["slug"] not in self.by_slug else f"/tool/{ev['slug']}/"
-                link = self.abs(path)
-                desc = ev.get("new") or ev.get("evidence") or ""
-                items.append((ev["time"], f"{ev['name']}: {EVENT_LABELS[ev['type']]}", link + f"#{ev['time']}", desc))
+                items.append((ev["time"], f"{ev['name']}: {EVENT_LABELS[ev['type']]}", self.abs(path) + f"#{ev['time']}",
+                              ev.get("new") or ev.get("evidence") or ""))
         items.sort(key=lambda i: i[0], reverse=True)
 
         def rfc(value):
@@ -1906,50 +1522,67 @@ class Site:
             return format_datetime(dt)
 
         xml_items = "".join(f"<item><title>{e(t)}</title><link>{e(l)}</link><guid>{e(l)}</guid>"
-                            f"<pubDate>{rfc(d)}</pubDate><description>{e(desc)}</description></item>"
-                            for d, t, l, desc in items[:50])
+                            f"<pubDate>{rfc(d)}</pubDate><description>{e(desc)}</description></item>" for d, t, l, desc in items[:50])
         site = self.cfg["site"]
         (OUT / "feed.xml").write_text(
-            f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>{e(site["name"])}</title>'
-            f'<link>{self.url}/</link><description>{e(site["tagline"])}</description><language>en</language>'
-            f'<lastBuildDate>{format_datetime(self.now)}</lastBuildDate>{xml_items}</channel></rss>\n')
+            f'<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f'<title>{e(site["name"])}: free tier changes</title><link>{self.url}/</link>'
+            f'<atom:link href="{self.abs("/feed.xml")}" rel="self" type="application/rss+xml"/>'
+            f'<description>{e(site["tagline"])}</description><language>en</language>'
+            f'<lastBuildDate>{format_datetime(self.now)}</lastBuildDate>{xml_items}</channel></rss>\n', encoding="utf-8")
 
     def seo_files(self) -> None:
-        urls = "".join(f"<url><loc>{self.abs(p)}</loc><lastmod>{d}</lastmod></url>" for p, d in self.pages)
-        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
-                                         f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {self.abs('/sitemap.xml')}\n")
+        self.write("/404.html", f'<section class="sec"><div class="wrap narrow"><p class="body">Try the <a href="{self.href("/tools/")}">directory</a> '
+                                f'or press <kbd>/</kbd> to search {self.stats["tools"]} tools.</p></div></section>',
+                   hero=self.phead(None, ["404"], "Page not found", "This page moved or never existed."),
+                   title="Page not found | freedevtools", description="Page not found.", noindex=True)
+        groups: OrderedDict[str, list] = OrderedDict()
+        for p, d, g in self.pages:
+            groups.setdefault(g, []).append((p, d))
+        index = []
+        for g, urls in groups.items():
+            body = "".join(f"<url><loc>{self.abs(p)}</loc><lastmod>{d}</lastmod></url>" for p, d in urls)
+            (OUT / f"sitemap-{g}.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>'
+                                                  f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}</urlset>\n', encoding="utf-8")
+            index.append((f"/sitemap-{g}.xml", max(d for _, d in urls)))
+        (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?><sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                         + "".join(f"<sitemap><loc>{self.abs(p)}</loc><lastmod>{d}</lastmod></sitemap>" for p, d in index)
+                                         + "</sitemapindex>\n", encoding="utf-8")
+        (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: {self.base}/search.json\nDisallow: {self.base}/reads/\n\n"
+                                        f"Sitemap: {self.abs('/sitemap.xml')}\n", encoding="utf-8")
         gfile = self.cfg.get("seo", {}).get("google_verification_file")
         if gfile:
-            (OUT / gfile).write_text(f"google-site-verification: {gfile}")
+            (OUT / gfile).write_text(f"google-site-verification: {gfile}", encoding="utf-8")
         key = self.cfg.get("seo", {}).get("indexnow_key")
         if key:
-            (OUT / f"{key}.txt").write_text(key)
-        (OUT / ".nojekyll").write_text("")
-        self.write("/404.html", f'<section class="panel pad"><p>Try the <a href="{self.href("/")}">full index of free tools</a>.</p></section>',
-                   hero=self.ed_hero([("/", "Index")], ["404"], "Page not found", "This page moved or never existed.", "",
-                                     self.index_band("cobalt", "404", "Try the directory or search for the tool you were after.",
-                                                     [("/tools/", "Open the directory"), ("/", "Home")], None)), title="Not found | Free Dev Tools", description="Page not found.",
-                   noindex=True)
+            (OUT / f"{key}.txt").write_text(key, encoding="utf-8")
+        (OUT / ".nojekyll").write_text("", encoding="utf-8")
 
     def build(self) -> int:
         if OUT.exists():
             shutil.rmtree(OUT)
         (OUT / "assets").mkdir(parents=True)
         for f in ASSETS.iterdir():
-            shutil.copy(f, OUT / "assets" / f.name)
+            if f.is_file():
+                shutil.copy(f, OUT / "assets" / f.name)
+            elif f.is_dir():
+                shutil.copytree(f, OUT / "assets" / f.name)
         self.home()
         self.directory()
         for cat in self.categories:
             self.category(cat)
             for tool in cat["tools"]:
                 self.tool(cat, tool)
+                self.alternatives(cat, tool)
+        self.topic_pages()
+        self.no_card_page()
         self.changes_page()
         self.graveyard_page()
         self.blog()
+        self.reads_redirect()
         self.compare_pages()
-        self.reads_page()
         self.about()
+        self.legal_pages()
         self.search_index()
         self.feed()
         self.seo_files()
