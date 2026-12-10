@@ -838,7 +838,8 @@ class Site:
         rest_md = ("## " + rest_md) if rest_md else ""
         intro = self._content_html(intro_md) if intro_md.strip() else ""
         top = next((t for t in tools if self.state(t) == "verified" and t.get("card_required") is False), tools[0])
-        aside = (f'<a class="pick" href="{self.tool_href(top)}"><span class="kicker mono">Top pick</span>'
+        aside = (self.thumb(sorted(tools, key=lambda t: t["slug"] not in SIMPLE)[:4], self.cover_for(cat["slug"]), f"{n} tools", big=True)
+                 + f'<a class="pick" href="{self.tool_href(top)}"><span class="kicker mono">Top pick</span>'
                  f'<span class="pick-name">{self.logo(top)}<b>{e(top["name"])}</b></span>'
                  f'<span class="pick-free">{e(first_clause(top["free_tier"]))}</span>'
                  f'<span class="pick-foot">{self.pill_card(top)}{self.status_tag(top)}</span></a>')
@@ -847,12 +848,18 @@ class Site:
                           f"{e(h1)} <span class=\"muted-h\">({self.year})</span>",
                           e(cat["description"]),
                           f'<p class="facts mono"><span>{len(no_card)} need no card</span><span>{len(verified)} quoted word for word</span>'
-                          f'<span>Ranked by what you get for $0</span></p>', aside)
+                          f'<span>Ranked by what you get for $0</span></p>', aside, cls="ph-post ph-cat")
         topics = [t for t in self.topics if any(x["category"] == cat["slug"] for x in t["tools"])]
         compares = [c for c in self.compares if c["category"] == cat["slug"]]
-        related = ([(f"/compare/{c['slug']}/", f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}", "Comparison") for c in compares]
-                   + [(f"/free/{t['slug']}/", t["h1"], f"{len(t['tools'])} tools") for t in topics[:4]]
-                   + [(f"/alternatives/{t['slug']}/", f"Free {t['name']} alternatives", "Alternatives") for t in tools[:3]])
+        lead = lambda ts: sorted(ts, key=lambda x: x["slug"] not in SIMPLE)[:4]
+        related = ([self.post_card(f"/compare/{c['slug']}/", "Comparison", f"{self.by_slug[c['a']]['name']} vs {self.by_slug[c['b']]['name']}",
+                                   c["description"], _short(c["date"]), "compare", [self.by_slug[c["a"]], self.by_slug[c["b"]]], self.cover_for(c["slug"]), vs=True)
+                    for c in compares]
+                   + [self.post_card(f"/free/{t['slug']}/", "Topic", t["h1"], t["lead"], f"{len(t['tools'])} tools", "topic",
+                                     lead(t["tools"]), self.cover_for(t["slug"])) for t in topics[:4]]
+                   + [self.post_card(f"/alternatives/{t['slug']}/", "Alternatives", f"Free {t['name']} alternatives",
+                                     f"Other free {noun} compared with what {t['name']} gives you for $0.", f"{n - 1} options", "alt",
+                                     [t] + lead([x for x in tools if x is not t])[:3], self.cover_for("alt-" + t["slug"])) for t in tools[:3]])[:6]
         guide_html = self.article(self._content_html(rest_md)) if rest_md.strip() else ""
         faq_items = [(f"What is the best free {noun.rstrip('s') if noun.endswith('s') else noun} for developers?",
                       f"{top['name']} is our top pick: {sentence(top['free_tier'])} "
@@ -867,7 +874,7 @@ class Site:
                 + (f'<div class="lead prose">{intro}</div>' if intro else "")
                 + f'<div class="sec-head"><h2 class="h2">All {n} {e(noun)}, ranked</h2></div>{self.rows(tools)}</div></section>'
                 + (f'<section class="sec sec-guide" id="guide"><div class="wrap"><h2 class="h2">How to choose</h2></div>{guide_html}</section>' if guide_html else "")
-                + (f'<section class="sec"><div class="wrap narrow"><h2 class="h2">Related</h2>{self.link_list(related)}</div></section>' if related else "")
+                + (f'<section class="sec"><div class="wrap"><h2 class="h2">Related guides and comparisons</h2><div class="scenes scenes-3">{"".join(related)}</div></div></section>' if related else "")
                 + faq_html)
         title = fit(f"{n} {kw} ({self.year})", f"{kw} ({self.year})", kw)
         self.write(f"/category/{cat['slug']}/", body, hero=hero, group="categories",
@@ -932,7 +939,7 @@ class Site:
                        f'<dl class="ans-facts">{fact_html}</dl></div>')
         crumbs = [("/", "Home"), (f"/category/{cat['slug']}/", cat["name"]), (f"/tool/{tool['slug']}/", name)]
         hero = (self.phead(crumbs, ["Free plan", f"Checked {checked}", domain(tool["url"])], f"Is {e(name)} free?",
-                           e(tool["description"]), aside=self.logo(tool, "xl"), cls="ph-tool")
+                           e(tool["description"]), aside=self.tool_thumb(tool, big=True), cls="ph-tool ph-post")
                 + self.band(answer_band, "band-ans"))
         alts = [t for t in cat["tools"] if t["slug"] != tool["slug"]]
         alt_pick = sorted(alts, key=lambda t: (self.state(t) != "verified", t.get("card_required") is not False))[:3]
@@ -950,7 +957,7 @@ class Site:
         if alt_pick:
             secs.append(f'<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h2">Free alternatives to {e(name)}</h2>'
                         f'<a class="more" href="{self.href("/alternatives/" + tool["slug"] + "/")}">All {len(alts)} alternatives {icon("arrow", 15)}</a></div>'
-                        f'<div class="tiles">{"".join(self.tile(t) for t in alt_pick)}</div></div></section>')
+                        f'<div class="scenes scenes-3">{"".join(self.tool_card(t) for t in alt_pick)}</div></div></section>')
         secs.append(f'<section class="sec"><div class="wrap"><div class="sec-head"><h2 class="h2">How {e(name)} compares in {e(cat["name"])}</h2>'
                     f'<a class="more" href="{self.href("/category/" + cat["slug"] + "/")}">All {len(cat["tools"])} {icon("arrow", 15)}</a></div>'
                     f'{self.rows(cat["tools"][:8] if tool in cat["tools"][:8] else cat["tools"][:7] + [tool], me=tool["slug"])}</div></section>')
@@ -1011,7 +1018,9 @@ class Site:
         hero = self.phead(crumbs, ["Alternatives", f"{len(alts)} free options", f"Checked {_short(_date_str(self.stats['last_run'])[:10])}"],
                           f"Free {e(name)} alternatives",
                           f"{len(alts)} other {e(noun)} with a permanent free plan, compared with what {e(name)} gives you for $0.",
-                          aside=(f'<a class="pick" href="{self.tool_href(tool)}"><span class="kicker mono">{e(name)} today</span>'
+                          cls="ph-post ph-cat",
+                          aside=(self.thumb(sorted(ranked, key=lambda t: t["slug"] not in SIMPLE)[:4], self.cover_for("alt-" + tool["slug"]), f"{len(alts)} alternatives", big=True)
+                                 + f'<a class="pick" href="{self.tool_href(tool)}"><span class="kicker mono">{e(name)} today</span>'
                                  f'<span class="pick-name">{self.logo(tool)}<b>{e(name)}</b></span>'
                                  f'<span class="pick-free">{e(first_clause(tool["free_tier"]))}</span>'
                                  f'<span class="pick-foot">{self.pill_card(tool)}{self.status_tag(tool)}</span></a>'))
@@ -1300,6 +1309,18 @@ class Site:
                 f'<span class="sc-tile th-t th-{i}">{self.brand(t)}</span>' for i, t in enumerate(tools[:4])) + "</span>"
         return (f'<span class="sc-media {"" if big else "sc-short "}{cover}" aria-hidden="true">{inner}'
                 f'<span class="th-label mono">{e(label)}</span></span>')
+
+    def tool_thumb(self, t: dict, big: bool = False) -> str:
+        num, lbl = metric(t["free_tier"])
+        pill = f"{num} {lbl} · $0" if num != "$0" else f"Free plan · {self.card_text(t)}"
+        return (f'<span class="sc-media {"" if big else "sc-short "}{self.cover_for(t["slug"])}" aria-hidden="true">'
+                f'<span class="sc-in"><span class="sc-tile">{self.brand(t)}</span>'
+                f'<span class="sc-pill mono"><i class="dot-ok"></i>{e(pill)}</span></span></span>')
+
+    def tool_card(self, t: dict) -> str:
+        return (f'<a class="sc" href="{self.tool_href(t)}">{self.tool_thumb(t)}'
+                f'<span class="sc-body"><small class="mono">{e(self.cat_names.get(t["category"], ""))} · {e(self.card_text(t))}</small>'
+                f'<b>{e(t["name"])}</b><span>{e(clip(first_clause(t["free_tier"]), 120))}</span></span></a>')
 
     def post_card(self, href: str, kind: str, title: str, dek: str, meta: str, filt: str, tools: list[dict],
                   cover: str, vs: bool = False, wide: bool = False) -> str:
