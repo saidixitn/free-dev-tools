@@ -1,4 +1,4 @@
-# Modal | https://modal.com/pricing | checked 2026-12-09T18:04:18Z
+# Modal | https://modal.com/pricing | checked 2026-12-11T02:01:17Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
 Per hourPer second
@@ -19,19 +19,19 @@ Volumes $0.09 0.09 / GiB / mo
 includes 1 TiB / mo free
 Network Egress $0.04 0.04 / GiB
 / 1M tokens
-Prompt:$3.00 Cached prompt:$0.30 Completion:$15.00per 1M tokens. Try model
-Prompt:$2.00 Cached prompt:$0.20 Completion:$10.00per 1M tokens. Try model
-Prompt:$2.00 Cached prompt:$0.25 Completion:$6.00per 1M tokens. Try model
-Prompt:$1.20 Cached prompt:$0.27 Completion:$5.00per 1M tokens. Try model
-Prompt:$1.40 Cached prompt:$0.26 Completion:$4.40per 1M tokens. Try model
-Prompt:$1.25 Cached prompt:$0.15 Completion:$4.25per 1M tokens. Try model
-Prompt:$0.50 Cached prompt:$0.01 Completion:$2.00per 1M tokens. Try model
-Prompt:$0.375 Cached prompt:$0.0075 Completion:$1.50per 1M tokens. Try model
-Prompt:$0.45 Cached prompt:$0.09 Completion:$1.50per 1M tokens. Try model
 Prompt:$0.30 Cached prompt:$0.03 Completion:$1.20per 1M tokens. Try model
 Prompt:$0.25 Cached prompt:$0.005 Completion:$1.00per 1M tokens. Try model
-Prompt:$0.30 Cached prompt:$0.03 Completion:$1.00per 1M tokens. Try model
+Prompt:$0.375 Cached prompt:$0.0075 Completion:$1.50per 1M tokens. Try model
+Prompt:$0.50 Cached prompt:$0.01 Completion:$2.00per 1M tokens. Try model
+Prompt:$1.40 Cached prompt:$0.26 Completion:$4.40per 1M tokens. Try model
+Prompt:$0.45 Cached prompt:$0.09 Completion:$1.50per 1M tokens. Try model
 Prompt:$0.15 Cached prompt:$0.03 Completion:$0.50per 1M tokens. Try model
+Prompt:$0.30 Cached prompt:$0.03 Completion:$1.00per 1M tokens. Try model
+Prompt:$1.20 Cached prompt:$0.27 Completion:$5.00per 1M tokens. Try model
+Prompt:$3.00 Cached prompt:$0.30 Completion:$15.00per 1M tokens. Try model
+Prompt:$2.00 Cached prompt:$0.20 Completion:$10.00per 1M tokens. Try model
+Prompt:$1.25 Cached prompt:$0.15 Completion:$4.25per 1M tokens. Try model
+Prompt:$2.00 Cached prompt:$0.25 Completion:$6.00per 1M tokens. Try model
 Prompt:$0.06 Cached prompt:$0.003 Completion:$0.36per 1M tokens. Try model
 Starter
 $0 + compute / month

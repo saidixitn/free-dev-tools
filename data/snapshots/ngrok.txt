@@ -1,4 +1,4 @@
-# ngrok | https://ngrok.com/pricing | checked 2026-12-09T18:04:18Z
+# ngrok | https://ngrok.com/pricing | checked 2026-12-11T02:01:17Z
 Build & test
 MiniMax M4, GLM-5.4, and Qwen4 are in AI Gateway, from $0.06 per 1M tokens
 Start self-serve in minutes, or talk with us for contracts, compliance, and scale.

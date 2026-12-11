@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-180-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-71-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-180-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-72-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 10, 2026** · 71 of 180 free plans verified against the tool's own plans page · 173 need no credit card.
+Last check: **Dec 11, 2026** · 72 of 180 free plans verified against the tool's own plans page · 173 need no credit card.
 
 ## Contents
 
@@ -264,7 +264,7 @@ Web analytics, product analytics, heatmaps and session recordings with free plan
 | [Umami Cloud](https://saidixitn.github.io/free-dev-tools/tool/umami-cloud/) | Free hobby plan with a monthly event allowance and a few websites; self-hosting is free. | No | ✅ Dec 9, 2026 |
 | [Mixpanel](https://saidixitn.github.io/free-dev-tools/tool/mixpanel/) | Free plan with up to 1 million monthly events. | No | 🔗 Link checked, free plan not yet verified |
 | [Amplitude](https://saidixitn.github.io/free-dev-tools/tool/amplitude/) | Starter plan free with a monthly tracked user allowance. | No | 🔗 Link checked, free plan not yet verified |
-| [Vercel Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/vercel-web-analytics/) | Hobby plan includes a monthly allowance of analytics events. | No | 🔗 Link checked, free plan not yet verified |
+| [Vercel Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/vercel-web-analytics/) | Hobby plan includes a monthly allowance of analytics events. | No | ✅ Dec 11, 2026 |
 | [GoatCounter](https://saidixitn.github.io/free-dev-tools/tool/goatcounter/) | Free for non-commercial use with a reasonable monthly pageview allowance. | No | 🔗 Link checked, free plan not yet verified |
 
 <a id="dev-tools"></a>
@@ -315,7 +315,7 @@ Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects
 | [Cloudflare DNS](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-dns/) | Free plan: unlimited DNS queries and records for your domains. | No | 🔗 Link checked, free plan not yet verified |
 | [Let's Encrypt](https://saidixitn.github.io/free-dev-tools/tool/let-s-encrypt/) | Completely free TLS certificates, automated with ACME clients. | No | 🔗 Link checked, free plan not yet verified |
 | [deSEC](https://saidixitn.github.io/free-dev-tools/tool/desec/) | Free DNS hosting for your domains, run by a non-profit. | No | 🔗 Link checked, free plan not yet verified |
-| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 9, 2026 |
+| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 11, 2026 |
 | [Cloudflare Tunnel](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-tunnel/) | Free to use with a Cloudflare account. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare Zero Trust](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-zero-trust/) | Free plan for up to 50 users. | No | 🔗 Link checked, free plan not yet verified |
 | [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 9, 2026 |
