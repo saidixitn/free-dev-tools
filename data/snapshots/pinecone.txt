@@ -1,7 +1,8 @@
-# Pinecone | https://www.pinecone.io/pricing/ | checked 2026-12-10T07:43:42Z
+# Pinecone | https://www.pinecone.io/pricing/ | checked 2026-12-11T18:41:57Z
 ContactLog inStart for free
 Start free, scale effortlessly
 Pinecone runs on fully managed infrastructure that scales with you. Start building today with product and support plans tailored to your needs.
+StarterBuilderStandardEnterprise
 Starter
 Builder
 Start for free

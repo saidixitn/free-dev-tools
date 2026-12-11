@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-180-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-72-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-87-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,13 +12,13 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 11, 2026** · 72 of 180 free plans verified against the tool's own plans page · 173 need no credit card.
+Last check: **Dec 11, 2026** · 87 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
 - [🌐 Frontend & Static Hosting](#static-hosting) (10)
 - [🚀 Backend, Serverless & App Hosting](#app-hosting) (13)
-- [🗄️ Databases](#databases) (14)
+- [🗄️ Databases](#databases) (13)
 - [🔐 Authentication & User Management](#auth) (10)
 - [🤖 AI & LLM APIs](#ai-apis) (8)
 - [🧠 Vector Databases, ML & AI Infrastructure](#ai-infra) (9)
@@ -52,7 +52,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 | [Cloudflare Pages](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-pages/) | Unlimited sites, unlimited static requests and bandwidth, 500 builds per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitHub Pages](https://saidixitn.github.io/free-dev-tools/tool/github-pages/) | Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitLab Pages](https://saidixitn.github.io/free-dev-tools/tool/gitlab-pages/) | Included in GitLab Free: static sites from any project with custom domains and HTTPS. | No | 🔗 Link checked, free plan not yet verified |
-| [Firebase Hosting](https://saidixitn.github.io/free-dev-tools/tool/firebase-hosting/) | Spark plan: 10 GB storage and 360 MB/day data transfer. | No | 🔗 Link checked, free plan not yet verified |
+| [Firebase Hosting](https://saidixitn.github.io/free-dev-tools/tool/firebase-hosting/) | Spark plan: 10 GB storage and 360 MB/day data transfer. | No | ✅ Dec 11, 2026 |
 | [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Static sites are free, with a monthly bandwidth allowance included on the Hobby workspace. | No | ✅ Dec 10, 2026 |
 | [Azure Static Web Apps](https://saidixitn.github.io/free-dev-tools/tool/azure-static-web-apps/) | Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size. | No | 🔗 Link checked, free plan not yet verified |
 | [Surge](https://saidixitn.github.io/free-dev-tools/tool/surge/) | Free: unlimited publishing with custom domains and basic SSL on surge.sh subdomains. | No | ✅ Dec 9, 2026 |
@@ -67,10 +67,10 @@ Run APIs, backends, containers and serverless functions without paying, from edg
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [Cloudflare Workers](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-workers/) | 100,000 requests per day and 10 ms CPU time per invocation. | No | 🔗 Link checked, free plan not yet verified |
-| [Render](https://saidixitn.github.io/free-dev-tools/tool/render/) | Free web services that spin down after 15 minutes of inactivity, with 750 instance hours per month. | No | 🔗 Link checked, free plan not yet verified |
+| [Render](https://saidixitn.github.io/free-dev-tools/tool/render/) | Free web services that spin down after 15 minutes of inactivity, with 750 instance hours per month. | No | ✅ Dec 11, 2026 |
 | [Koyeb](https://saidixitn.github.io/free-dev-tools/tool/koyeb/) | One free web service (512 MB RAM, 0.1 vCPU) and one free Postgres database, scaling to zero when idle. | No | 🔗 Link checked, free plan not yet verified |
 | [Deno Deploy](https://saidixitn.github.io/free-dev-tools/tool/deno-deploy/) | Free plan: 1M requests and 100 GB egress per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Google Cloud Run](https://saidixitn.github.io/free-dev-tools/tool/google-cloud-run/) | Always free: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month. | 💳 | ✅ Dec 10, 2026 |
+| [Google Cloud Run](https://saidixitn.github.io/free-dev-tools/tool/google-cloud-run/) | Always free: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month. | 💳 | ✅ Dec 11, 2026 |
 | [AWS Lambda](https://saidixitn.github.io/free-dev-tools/tool/aws-lambda/) | Always free: 1 million requests and 400,000 GB-seconds of compute per month. | 💳 | ✅ Dec 10, 2026 |
 | [Azure Functions](https://saidixitn.github.io/free-dev-tools/tool/azure-functions/) | Consumption plan grant: 1 million executions and 400,000 GB-s per month. | 💳 | ✅ Dec 8, 2026 |
 | [Oracle Cloud Always Free](https://saidixitn.github.io/free-dev-tools/tool/oracle-cloud-always-free/) | Always free: Arm Ampere A1 compute up to 4 OCPUs and 24 GB RAM, 2 AMD micro VMs, 200 GB block storage. | 💳 | 🔗 Link checked, free plan not yet verified |
@@ -90,11 +90,10 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 |---|---|:---:|---|
 | [Supabase](https://saidixitn.github.io/free-dev-tools/tool/supabase/) | 2 free projects with 500 MB database, 1 GB file storage and 50,000 monthly active users; projects pause after 1 week of inactivity. | No | ✅ Dec 9, 2026 |
 | [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with multiple projects, 0.5 GB storage per project and a monthly compute-hour allowance; scales to zero when idle. | No | 🔗 Link checked, free plan not yet verified |
-| [MongoDB Atlas](https://saidixitn.github.io/free-dev-tools/tool/mongodb-atlas/) | Free M0 cluster with 512 MB storage, shared vCPU and RAM. | No | ✅ Dec 10, 2026 |
+| [MongoDB Atlas](https://saidixitn.github.io/free-dev-tools/tool/mongodb-atlas/) | Free M0 cluster with 512 MB storage, shared vCPU and RAM. | No | ✅ Dec 11, 2026 |
 | [Turso](https://saidixitn.github.io/free-dev-tools/tool/turso/) | Free plan with up to 100 databases, 5 GB total storage and generous monthly row reads. | No | 🔗 Link checked, free plan not yet verified |
 | [Upstash Redis](https://saidixitn.github.io/free-dev-tools/tool/upstash-redis/) | Free database with 256 MB data and 500,000 commands per month. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare D1](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-d1/) | 5 GB total storage, 5 million rows read and 100,000 rows written per day. | No | ✅ Dec 8, 2026 |
-| [CockroachDB Cloud](https://saidixitn.github.io/free-dev-tools/tool/cockroachdb-cloud/) | Basic plan with a free monthly allowance of storage and request units. | No | ⚠️ Under review |
 | [Firebase Firestore](https://saidixitn.github.io/free-dev-tools/tool/firebase-firestore/) | Spark plan: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes per day. | No | ✅ Dec 9, 2026 |
 | [Aiven](https://saidixitn.github.io/free-dev-tools/tool/aiven/) | Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node). | No | ✅ Dec 8, 2026 |
 | [Redis Cloud](https://saidixitn.github.io/free-dev-tools/tool/redis-cloud/) | Free database with 30 MB memory. | No | 🔗 Link checked, free plan not yet verified |
@@ -120,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users. | No | 🔗 Link checked, free plan not yet verified |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 10, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 11, 2026 |
 
 <a id="ai-apis"></a>
 
@@ -130,7 +129,7 @@ Call large language models and other AI models through free API tiers, ideal for
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [Groq](https://saidixitn.github.io/free-dev-tools/tool/groq/) | Free tier with per-model rate limits (requests per minute and per day), no card required. | No | 🔗 Link checked, free plan not yet verified |
+| [Groq](https://saidixitn.github.io/free-dev-tools/tool/groq/) | Free tier with per-model rate limits (requests per minute and per day), no card required. | No | ✅ Dec 11, 2026 |
 | [Google Gemini API](https://saidixitn.github.io/free-dev-tools/tool/google-gemini-api/) | Free tier for Flash and Flash-Lite models with per-project daily request limits; Pro models are paid. | No | 🔗 Link checked, free plan not yet verified |
 | [OpenRouter Free Models](https://saidixitn.github.io/free-dev-tools/tool/openrouter-free-models/) | Free models are limited to 20 requests per minute and 50 requests per day (1,000 per day after a one-time $10 credit purchase). | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare Workers AI](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-workers-ai/) | 10,000 Neurons per day free. | No | ✅ Dec 10, 2026 |
@@ -152,7 +151,7 @@ Vector search, LLM observability, notebooks and GPU compute you can start using 
 | [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Upstash Vector](https://saidixitn.github.io/free-dev-tools/tool/upstash-vector/) | Free plan with a daily query and update allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Langfuse Cloud](https://saidixitn.github.io/free-dev-tools/tool/langfuse-cloud/) | Hobby plan with a monthly allowance of observation units and 2 users; self-hosting is free. | No | 🔗 Link checked, free plan not yet verified |
-| [LangSmith](https://saidixitn.github.io/free-dev-tools/tool/langsmith/) | Developer plan for one seat with a monthly allowance of base traces. | No | ✅ Dec 10, 2026 |
+| [LangSmith](https://saidixitn.github.io/free-dev-tools/tool/langsmith/) | Developer plan for one seat with a monthly allowance of base traces. | No | ✅ Dec 11, 2026 |
 | [Google Colab](https://saidixitn.github.io/free-dev-tools/tool/google-colab/) | Free notebooks with access to GPUs when available, subject to usage limits. | No | 🔗 Link checked, free plan not yet verified |
 | [Kaggle Notebooks](https://saidixitn.github.io/free-dev-tools/tool/kaggle-notebooks/) | Free weekly GPU and TPU quota (around 30 GPU hours per week). | No | ✅ Dec 9, 2026 |
 | [Modal](https://saidixitn.github.io/free-dev-tools/tool/modal/) | Starter plan includes free compute credits every month. | No | ✅ Dec 9, 2026 |
@@ -169,7 +168,7 @@ Send transactional email, receive inbound mail and forward custom-domain address
 | [Brevo](https://saidixitn.github.io/free-dev-tools/tool/brevo/) | Free plan: 300 emails per day. | No | ✅ Dec 8, 2026 |
 | [Mailgun](https://saidixitn.github.io/free-dev-tools/tool/mailgun/) | Free plan: 100 emails per day with one custom sending domain. | No | 🔗 Link checked, free plan not yet verified |
 | [Postmark](https://saidixitn.github.io/free-dev-tools/tool/postmark/) | Developer plan: 100 emails per month, free forever. | No | 🔗 Link checked, free plan not yet verified |
-| [Amazon SES](https://saidixitn.github.io/free-dev-tools/tool/amazon-ses/) | Free tier allowance of outbound messages per month for the first 12 months for new AWS customers. | 💳 | 🔗 Link checked, free plan not yet verified |
+| [Amazon SES](https://saidixitn.github.io/free-dev-tools/tool/amazon-ses/) | Free tier allowance of outbound messages per month for the first 12 months for new AWS customers. | 💳 | ⚠️ Under review |
 | [MailerSend](https://saidixitn.github.io/free-dev-tools/tool/mailersend/) | Free plan with a monthly email allowance and one domain. | No | 🔗 Link checked, free plan not yet verified |
 | [Mailtrap](https://saidixitn.github.io/free-dev-tools/tool/mailtrap/) | Free sandbox for testing emails and a free sending plan with a monthly email allowance. | No | ✅ Dec 9, 2026 |
 | [Cloudflare Email Routing](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-email-routing/) | Free for domains on Cloudflare: custom addresses, catch-all and routing to verified inboxes. | No | ✅ Dec 8, 2026 |
@@ -202,13 +201,13 @@ Plug-in backend services for forms, realtime messaging, background jobs, notific
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [Formspree](https://saidixitn.github.io/free-dev-tools/tool/formspree/) | Free plan with 50 submissions per month. | No | 🔗 Link checked, free plan not yet verified |
+| [Formspree](https://saidixitn.github.io/free-dev-tools/tool/formspree/) | Free plan with 50 submissions per month. | No | ✅ Dec 11, 2026 |
 | [Web3Forms](https://saidixitn.github.io/free-dev-tools/tool/web3forms/) | Free plan with 250 submissions per month. | No | 🔗 Link checked, free plan not yet verified |
 | [Pusher Channels](https://saidixitn.github.io/free-dev-tools/tool/pusher-channels/) | Sandbox plan: 200,000 messages per day and 100 concurrent connections. | No | 🔗 Link checked, free plan not yet verified |
 | [Ably](https://saidixitn.github.io/free-dev-tools/tool/ably/) | Free plan with 1K monthly active users and community & email support. | No | ✅ Dec 8, 2026 |
 | [Upstash QStash](https://saidixitn.github.io/free-dev-tools/tool/upstash-qstash/) | Free plan with a daily message allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 9, 2026 |
-| [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with monthly usage credit included. | No | 🔗 Link checked, free plan not yet verified |
+| [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with monthly usage credit included. | No | ✅ Dec 11, 2026 |
 | [cron-job.org](https://saidixitn.github.io/free-dev-tools/tool/cron-job-org/) | Completely free, with jobs as often as every minute. | No | ✅ Dec 9, 2026 |
 | [Novu](https://saidixitn.github.io/free-dev-tools/tool/novu/) | Free plan with a monthly allowance of workflow runs. | No | ✅ Dec 9, 2026 |
 | [Algolia](https://saidixitn.github.io/free-dev-tools/tool/algolia/) | Build plan: 10,000 search requests and up to 1 GB index size per month. | No | ✅ Dec 8, 2026 |
@@ -222,8 +221,8 @@ Build, test and deploy automatically on every push with free CI minutes.
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [GitHub Actions](https://saidixitn.github.io/free-dev-tools/tool/github-actions/) | Free and unlimited on standard GitHub-hosted runners for public repositories; 2,000 minutes per month for private repositories on the Free plan. | No | 🔗 Link checked, free plan not yet verified |
-| [GitLab CI/CD](https://saidixitn.github.io/free-dev-tools/tool/gitlab-ci-cd/) | GitLab Free: 400 compute minutes per month on GitLab-hosted runners. | No | 🔗 Link checked, free plan not yet verified |
+| [GitHub Actions](https://saidixitn.github.io/free-dev-tools/tool/github-actions/) | Free and unlimited on standard GitHub-hosted runners for public repositories; 2,000 minutes per month for private repositories on the Free plan. | No | ✅ Dec 11, 2026 |
+| [GitLab CI/CD](https://saidixitn.github.io/free-dev-tools/tool/gitlab-ci-cd/) | GitLab Free: 400 compute minutes per month on GitLab-hosted runners. | No | ✅ Dec 11, 2026 |
 | [CircleCI](https://saidixitn.github.io/free-dev-tools/tool/circleci/) | Free plan with a monthly allowance of credits (several thousand build minutes on small Linux machines). | No | ✅ Dec 8, 2026 |
 | [Bitbucket Pipelines](https://saidixitn.github.io/free-dev-tools/tool/bitbucket-pipelines/) | Free plan: 50 build minutes per month for up to 5 users. | No | ✅ Dec 8, 2026 |
 | [Azure Pipelines](https://saidixitn.github.io/free-dev-tools/tool/azure-pipelines/) | Free Microsoft-hosted parallel job with 1,800 minutes per month for private projects (public projects can request more). | No | ✅ Dec 8, 2026 |
@@ -244,7 +243,7 @@ Uptime checks, logs, metrics, traces and error tracking so you hear about proble
 | [New Relic](https://saidixitn.github.io/free-dev-tools/tool/new-relic/) | Free tier with 100 GB of data ingest per month and one full platform user. | No | 🔗 Link checked, free plan not yet verified |
 | [Datadog](https://saidixitn.github.io/free-dev-tools/tool/datadog/) | Free plan for infrastructure monitoring of up to 5 hosts with 1-day metric retention. | No | ⚠️ Under review |
 | [Axiom](https://saidixitn.github.io/free-dev-tools/tool/axiom/) | Free personal plan with a monthly data ingest allowance and 30-day retention. | No | ✅ Dec 8, 2026 |
-| [Healthchecks.io](https://saidixitn.github.io/free-dev-tools/tool/healthchecks-io/) | Free hobbyist plan with 20 checks. | No | 🔗 Link checked, free plan not yet verified |
+| [Healthchecks.io](https://saidixitn.github.io/free-dev-tools/tool/healthchecks-io/) | Free hobbyist plan with 20 checks. | No | ✅ Dec 11, 2026 |
 | [Cronitor](https://saidixitn.github.io/free-dev-tools/tool/cronitor/) | Free plan with 5 monitors. | No | 🔗 Link checked, free plan not yet verified |
 | [Honeybadger](https://saidixitn.github.io/free-dev-tools/tool/honeybadger/) | Free developer plan with a monthly error allowance. | No | ✅ Dec 9, 2026 |
 | [Checkly](https://saidixitn.github.io/free-dev-tools/tool/checkly/) | Hobby plan with monthly API and browser check runs. | No | 🔗 Link checked, free plan not yet verified |
@@ -276,8 +275,8 @@ Code editors, cloud dev environments, AI coding assistants and API clients you c
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [GitHub Codespaces](https://saidixitn.github.io/free-dev-tools/tool/github-codespaces/) | Personal accounts get 120 core hours and 15 GB storage per month. | No | 🔗 Link checked, free plan not yet verified |
-| [GitHub Copilot Free](https://saidixitn.github.io/free-dev-tools/tool/github-copilot-free/) | Copilot Free: a monthly allowance of code completions and chat requests. | No | 🔗 Link checked, free plan not yet verified |
-| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | 🔗 Link checked, free plan not yet verified |
+| [GitHub Copilot Free](https://saidixitn.github.io/free-dev-tools/tool/github-copilot-free/) | Copilot Free: a monthly allowance of code completions and chat requests. | No | ✅ Dec 11, 2026 |
+| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Dec 11, 2026 |
 | [CodeSandbox](https://saidixitn.github.io/free-dev-tools/tool/codesandbox/) | Free plan with monthly VM credits and unlimited browser sandboxes. | No | 🔗 Link checked, free plan not yet verified |
 | [Firebase Studio](https://saidixitn.github.io/free-dev-tools/tool/firebase-studio/) | Free with a limited number of workspaces. | No | 🔗 Link checked, free plan not yet verified |
 | [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | 🔗 Link checked, free plan not yet verified |
@@ -299,10 +298,10 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 9, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 8, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 11, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 10, 2026 |
-| [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | 🔗 Link checked, free plan not yet verified |
+| [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
 
 <a id="networking-security"></a>
 
@@ -320,7 +319,7 @@ Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects
 | [Cloudflare Zero Trust](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-zero-trust/) | Free plan for up to 50 users. | No | 🔗 Link checked, free plan not yet verified |
 | [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 9, 2026 |
 | [Tailscale](https://saidixitn.github.io/free-dev-tools/tool/tailscale/) | Personal plan free for up to 3 users and 100 devices. | No | 🔗 Link checked, free plan not yet verified |
-| [Snyk](https://saidixitn.github.io/free-dev-tools/tool/snyk/) | Free plan with a monthly allowance of open-source, code and container tests. | No | 🔗 Link checked, free plan not yet verified |
+| [Snyk](https://saidixitn.github.io/free-dev-tools/tool/snyk/) | Free plan with limits of 200 open-source tests, 100 code tests, 300 IaC tests, and 100 container tests. | No | ✅ Dec 11, 2026 |
 | [GitGuardian](https://saidixitn.github.io/free-dev-tools/tool/gitguardian/) | Free for individual developers and small teams (up to 25 developers). | No | 🔗 Link checked, free plan not yet verified |
 | [Socket](https://saidixitn.github.io/free-dev-tools/tool/socket/) | Free plan for open source and small teams with GitHub app integration. | No | ✅ Dec 9, 2026 |
 
@@ -334,7 +333,7 @@ Design tools, diagramming, icons, fonts and images that are free to use in your 
 |---|---|:---:|---|
 | [Figma](https://saidixitn.github.io/free-dev-tools/tool/figma/) | Starter plan with a limited number of design and FigJam files. | No | 🔗 Link checked, free plan not yet verified |
 | [Penpot](https://saidixitn.github.io/free-dev-tools/tool/penpot/) | Free cloud plan for individuals and teams; open source and self-hostable. | No | 🔗 Link checked, free plan not yet verified |
-| [Excalidraw](https://saidixitn.github.io/free-dev-tools/tool/excalidraw/) | Free and open source, with live collaboration and end-to-end encryption. | No | 🔗 Link checked, free plan not yet verified |
+| [Excalidraw](https://saidixitn.github.io/free-dev-tools/tool/excalidraw/) | Free solo plan with unlimited collaborators and 10 requests a day of generative AI. | No | ✅ Dec 11, 2026 |
 | [tldraw](https://saidixitn.github.io/free-dev-tools/tool/tldraw/) | Free whiteboard app with collaboration. | No | 🔗 Link checked, free plan not yet verified |
 | [draw.io (diagrams.net)](https://saidixitn.github.io/free-dev-tools/tool/draw-io-diagrams-net/) | Completely free, in the browser or as a desktop app. | No | ✅ Dec 9, 2026 |
 | [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 10, 2026 |
@@ -355,7 +354,7 @@ Documentation sites, issue tracking, wikis and team chat with free plans.
 | [Linear](https://saidixitn.github.io/free-dev-tools/tool/linear/) | Free plan for small teams with a limit on active issues. | No | 🔗 Link checked, free plan not yet verified |
 | [Jira](https://saidixitn.github.io/free-dev-tools/tool/jira/) | Free for up to 10 users. | No | 🔗 Link checked, free plan not yet verified |
 | [Trello](https://saidixitn.github.io/free-dev-tools/tool/trello/) | Free plan with unlimited cards and up to 10 collaborators per Workspace | No | ✅ Dec 9, 2026 |
-| [GitBook](https://saidixitn.github.io/free-dev-tools/tool/gitbook/) | Free plan for one user, with a public documentation site. | No | 🔗 Link checked, free plan not yet verified |
+| [GitBook](https://saidixitn.github.io/free-dev-tools/tool/gitbook/) | Free plan for one user, with a public documentation site. | No | ✅ Dec 11, 2026 |
 | [Mintlify](https://saidixitn.github.io/free-dev-tools/tool/mintlify/) | Free Hobby plan for a docs site on a custom domain. | No | ✅ Dec 10, 2026 |
 | [Read the Docs](https://saidixitn.github.io/free-dev-tools/tool/read-the-docs/) | Free for open-source projects (Community plan, ad-supported). | No | 🔗 Link checked, free plan not yet verified |
 | [Docusaurus](https://saidixitn.github.io/free-dev-tools/tool/docusaurus/) | Open source (MIT); host free on GitHub Pages, Netlify or Cloudflare Pages. | No | ✅ Dec 9, 2026 |
@@ -375,7 +374,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [MapTiler](https://saidixitn.github.io/free-dev-tools/tool/maptiler/) | Free plan for non-commercial use with 100,000 requests per month. | No | 🔗 Link checked, free plan not yet verified |
 | [Mapbox](https://saidixitn.github.io/free-dev-tools/tool/mapbox/) | Free monthly allowance, including 50,000 web map loads. | No | 🔗 Link checked, free plan not yet verified |
 | [IPinfo Lite](https://saidixitn.github.io/free-dev-tools/tool/ipinfo-lite/) | Lite API and database free with unlimited requests for country and ASN data. | No | 🔗 Link checked, free plan not yet verified |
-| [ExchangeRate-API](https://saidixitn.github.io/free-dev-tools/tool/exchangerate-api/) | Free plan with 1,500 requests per month and daily updates; an open no-key endpoint is also available. | No | 🔗 Link checked, free plan not yet verified |
+| [ExchangeRate-API](https://saidixitn.github.io/free-dev-tools/tool/exchangerate-api/) | Free plan with 1,500 requests per month and daily updates; an open no-key endpoint is also available. | No | ✅ Dec 11, 2026 |
 | [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | 🔗 Link checked, free plan not yet verified |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | 🔗 Link checked, free plan not yet verified |
 | [The Movie Database (TMDB) API](https://saidixitn.github.io/free-dev-tools/tool/the-movie-database-tmdb-api/) | Free for non-commercial use with attribution. | No | 🔗 Link checked, free plan not yet verified |
@@ -385,6 +384,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 
 Free plans that were removed or shut down.
 
+- **CockroachDB Cloud** (2026-12-11): The free plan is no longer offered. The plans page says: "Every new Cloud organization gets a 30-day free trial with $400 in credit." Try instead: Supabase, MongoDB Atlas, Cloudflare D1, Firebase Firestore.
 - **Orama Cloud** (2026-12-10): The free plan is no longer offered. The plans page says: "In a shared region there is no plan to choose and no monthly fee" Try instead: Ably, Inngest, cron-job.org, Novu.
 - **GitHub Models** (2026-07-30): GitHub Models (playground and free inference API) was fully retired. Try instead: Groq, Google Gemini API, OpenRouter Free Models, Cloudflare Workers AI.
 - **Cirrus CI** (2026-06-01): Cirrus CI stopped running jobs after the Cirrus Labs team joined OpenAI, ending its free CI for open-source projects. Try instead: GitHub Actions, GitLab CI/CD, CircleCI, Azure Pipelines.
@@ -398,6 +398,10 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-11 · **Excalidraw**: Listing corrected → Free solo plan with unlimited collaborators and 10 requests a day of generative AI.
+- 2026-12-11 · **Snyk**: Listing corrected → Free plan with limits of 200 open-source tests, 100 code tests, 300 IaC tests, and 100 container tests.
+- 2026-12-11 · **Amazon SES**: Possible removal (under review)
+- 2026-12-11 · **CockroachDB Cloud**: Moved to the Graveyard
 - 2026-12-10 · **CockroachDB Cloud**: Possible removal (under review)
 - 2026-12-10 · **Qdrant Cloud**: Listing corrected → Free 0.5 vCPU, 1GB RAM, 4GB disk cluster
 - 2026-12-10 · **Prisma Postgres**: Listing corrected → Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests.
@@ -406,10 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-10 · **Orama Cloud**: Moved to the Graveyard
 - 2026-12-09 · **ngrok**: Listing corrected → Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit.
 - 2026-12-09 · **Netlify**: Listing corrected → Free plan with a 300 credit limit covering production deploys, compute, form submissions, bandwidth, and web requests; hard monthly limits that cannot be exceeded.
-- 2026-12-09 · **Loops**: Listing corrected → Unlimited contacts and up to 4,000 total marketing and transactional sends per rolling 30‑day window.
-- 2026-12-09 · **Datadog**: Possible removal (under review)
-- 2026-12-09 · **Unsplash API**: Listing corrected → Free demo apps get 50 requests per hour; production approval raises the limit to 1000 requests per hour
-- 2026-12-09 · **Trello**: Listing corrected → Free plan with unlimited cards and up to 10 collaborators per Workspace
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

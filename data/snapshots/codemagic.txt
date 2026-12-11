@@ -1,4 +1,5 @@
-# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-10T07:43:42Z
+# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-11T18:41:57Z
+Individuals get 500 free build minutes per month. For faster machines or teams, pay as you go or pick a fixed plan.
 Pay as you go
 Only pay for what you use, billed monthly.
 Mac mini M2 minutes $0.095/minute

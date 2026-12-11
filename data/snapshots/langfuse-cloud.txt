@@ -1,4 +1,4 @@
-# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-10T07:43:42Z
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-11T18:41:57Z
 AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
 Our goal continues to be building the best AI engineering platform
 Use one API key across all your projects

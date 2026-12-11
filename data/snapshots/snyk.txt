@@ -1,4 +1,4 @@
-# Snyk | https://snyk.io/plans/ | checked 2026-12-10T07:43:42Z
+# Snyk | https://snyk.io/plans/ | checked 2026-12-11T18:41:57Z
 Application SecurityBuild secure, stay secure
 Code CheckerWrite better code for free
 AI Security EngineersJoin the community to help build secure AI
@@ -18,6 +18,8 @@ $25 / month
 Free plan, plus:
 Increased test limits per product
 Compare Free vs. Team plan
+Free$0 / monthStart free
+Team$25 / monthBuy now
 Projects
 Currently, Snyk Evo capabilities are not available via the Free or Team plan. Access to these capabilities, such as AI Pentesting or Coding Agent security, requires an Enterprise Platform Subscription - book a demo here to contact sales
 What are the test limits under the ‘Free’ plan?

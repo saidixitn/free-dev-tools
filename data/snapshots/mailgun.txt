@@ -1,4 +1,4 @@
-# Mailgun | https://www.mailgun.com/pricing/ | checked 2026-12-10T07:43:42Z
+# Mailgun | https://www.mailgun.com/pricing/ | checked 2026-12-11T18:41:57Z
 Sinch Email
 Email on Acid
 Email API & SMTP services to send, receive, and track emails
@@ -25,13 +25,12 @@ $ USD
 £ GBP
 Free
 $0/mo
-emails/day included
+emails/mo included
 Try for free
 100 emails per day
 RESTful email APIs and SMTP relay
 Email analytics and reporting
 $15/mo
-emails/mo included
 No daily email limit
 Monthly email overage options
 Extra emails & validations

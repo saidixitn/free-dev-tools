@@ -1,4 +1,4 @@
-# CockroachDB Cloud | https://www.cockroachlabs.com/pricing/ | checked 2026-12-10T07:43:42Z
+# CockroachDB Cloud | https://www.cockroachlabs.com/pricing/ | checked 2026-12-11T18:41:57Z
 Try for Free
 With Cockroach Continuum, pay only for what you use. New Cloud organizations get a 30-day free trial with $400 in credit.
 Start free with a $400 credit today
@@ -8,9 +8,22 @@ Usage-based storage
 $0.162 per vCPU-hour* ≈ $1,528/mo based on 12 vCPU · 100 GB
 Provisioned storage, or usage-based storage (preview)
 Rates shown are for AWS us-east-1; compute and storage vary by region. Compare all features.
+Both editions are billed per vCPU-hour on the vCPUs your cluster runs.
+100 GiB
+Storage
+Provisioned reserves disk with your cluster. Usage-based bills only what you store (single-region, in preview).
+ProvisionedUsage-basedpreview
+Monthly estimate
+$1,528 /month
+ComputeStorageBackups
+Compute — N. Virginia (us-east-1)$1,420
+12 vCPUs × $0.162/vCPU-hr
+Storage — provisioned$70
+100 GiB × 4.5× durability = 450 GiB × $0.155/GiB-mo
+Backups$38
+default policy · hourly · 30-day retention
 from $0.057 / vCPU-hr
 from $0.162 / vCPU-hr
-Storage
 Usage-based
 Provisioned or usage-based (in preview)
 $0.006 / vCPU-hr
@@ -35,16 +48,3 @@ Provisioned storage means you allocate a fixed amount of storage capacity up fro
 Availability depends on edition: Standard edition uses usage-based storage. Mission Critical uses provisioned storage today; usage-based storage is in single-region preview for Mission Critical, so it has feature limitations and isn’t recommended for production environments.
 Compute, storage, backups, and data transfer track the underlying cloud provider's costs, which differ by region. Rates are generally higher in Asia-Pacific and South America than in North America and Europe.
 Events
-Both editions are billed per vCPU-hour on the vCPUs your cluster runs.
-100 GiB
-Provisioned reserves disk with your cluster. Usage-based bills only what you store (single-region, in preview).
-ProvisionedUsage-basedpreview
-Monthly estimate
-$1,528 /month
-ComputeStorageBackups
-Compute — N. Virginia (us-east-1)$1,420
-12 vCPUs × $0.162/vCPU-hr
-Storage — provisioned$70
-100 GiB × 4.5× durability = 450 GiB × $0.155/GiB-mo
-Backups$38
-default policy · hourly · 30-day retention

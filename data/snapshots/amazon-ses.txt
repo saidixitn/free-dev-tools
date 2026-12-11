@@ -1,4 +1,4 @@
-# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-10T07:43:42Z
+# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-11T18:41:57Z
 Build with Amazon Ergo
 Register free for 60+ top sessions and live Q&A on December 15
 Storage
@@ -44,7 +44,7 @@ An inbound endpoint that requires senders to authenticate (SMTP password, secret
 An inbound endpoint that accepts mail without authentication, typically set as your domain's MX record to receive email.
 Email Add-Ons 10
 Specialized security tools from SES-approved providers, activated in Mail Manager on a metered basis to scan and enforce policies on inbound email.
-Outbound sending & Inbound processing and Email routing (Mail Manager)
+Turn one-way email into conversations your AI agents answer
 Stores sent and received email in secure, long-term storage with advanced search and export for compliance and retention.
 3. Pro includes 1 domain, 1 DIPs and 5 seedlist tests; Enterprise includes 5 domains, 12 DIPs, and 25 seed list tests; Essentials plan customers pay $1,250 per month (includes 5 domains, 12 DIPs, and 25 seed list tests).
 4. Includes Auto Validation for all emails sent. Pro plan includes 2,500 API validations/account/region/month and Enterprise plan includes 5,000 API validations/account/region/month; Extra API validations at $0.01/validation.

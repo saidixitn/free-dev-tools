@@ -64,15 +64,6 @@ tools:
   - sqlite
   - edge
   - workers
-- name: CockroachDB Cloud
-  url: "https://www.cockroachlabs.com/product/cloud/"
-  pricing_url: "https://www.cockroachlabs.com/pricing/"
-  description: Distributed SQL database, Postgres-compatible, with serverless scaling.
-  free_tier: Basic plan with a free monthly allowance of storage and request units.
-  card_required: false
-  tags:
-  - postgres-compatible
-  - distributed-sql
 - name: Firebase Firestore
   url: "https://firebase.google.com/products/firestore"
   pricing_url: "https://firebase.google.com/pricing"

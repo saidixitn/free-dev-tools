@@ -1,4 +1,4 @@
-# Neon | https://neon.com/pricing | checked 2026-12-10T07:43:42Z
+# Neon | https://neon.com/pricing | checked 2026-12-11T18:41:57Z
 We ran a software factory for a month and tracked where the tokens went
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation

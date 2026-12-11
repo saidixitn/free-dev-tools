@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-10T07:43:42Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-11T18:41:57Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -26,7 +26,7 @@ Includes Requestly Pro (HTTP Interceptor)
 24/5 Support with 6 hour response times SLA
 Freelancer Plan
 Billed Annually. $19 month-to-month.
-100 minutes of Live - Desktop & Mobile.
+100 minutes of Live - Desktop & Mobile. Only 1 user/account.
 “If we have a critical bug, our end-to-end time to get a fix out the door with BrowserStack is now just a couple of hours. That is a big, big drop in turnaround time”
 Reddit slashes regression cycles from 5 days to hours with BrowserStack App Automate
 “Mastercard accelerates releases, saving 9 hours per iteration with AI-powered Percy”
@@ -68,7 +68,7 @@ Unlimited Interactive App Testing
 Direct and URL uploads, beta distribution tool integrations, build tool integrations or App Store/Play Store installation, Test Flight or App Centre
 Troubleshoot and pinpoint frontend app performance issues with a hassle-free setup & intuitive workflow
 Email Support
-100 minutes of App Live.
+100 minutes of App Live. Only 1 user/account.
 Unlimited Users & testing minutes
 Multi-Project Customisable Dashboards with Pluggable Widgets
 Upload directly or via URL, build tool integrations or use App Store/Play Store installation
@@ -84,7 +84,7 @@ Retain 1 month of Build History
 App Percy determines the optimal base build for comparison on every build you create and maintains your baselines
 View comprehensive reports on review efficiency, time saved, and ROI from your App Percy builds
 Unlimited Figma file scans
-Continuous build monitoring to prevent compliance regressions
+Monitor build health
 Unlimited website accessibility scans for up to 5 pages
 Accessibility Design Toolkit (upto 20 frames/month)
 Report Notifications via Email
@@ -96,8 +96,8 @@ Scan multiple files or entire directories at once, and add accessibility as a qu
 Additional test executions
 Reports Across All Projects
 Get QA insights across all projects
-Customize, standardize, personalize, and govern agent behavior across every user, project, and team
 Create custom dashboards for precise monitoring - combining data from multiple projects, use extensive filters and drill down into any data point easily
+Customize, standardize, personalize, and govern agent behavior across every user, project, and team
 Custom API Rate Limit
 Custom Data Storage
 Boost productivity with intuitive workflows and unlimited test cases

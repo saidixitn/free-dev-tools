@@ -26,7 +26,7 @@ tools:
   url: "https://excalidraw.com"
   pricing_url: "https://plus.excalidraw.com/pricing"
   description: Hand-drawn style virtual whiteboard for diagrams and sketches.
-  free_tier: Free and open source, with live collaboration and end-to-end encryption.
+  free_tier: Free solo plan with unlimited collaborators and 10 requests a day of generative AI.
   card_required: false
   tags:
   - diagrams

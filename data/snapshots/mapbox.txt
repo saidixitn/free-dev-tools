@@ -1,6 +1,7 @@
-# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-10T07:43:42Z
+# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-11T18:41:57Z
 Build agents, apps, and vehicles that understand the physical world
 Events
+Sign up for free
 Flexible pricing options so you can build without friction.
 Sign up and start building with meaningful free tiers for most products.
 Unlimited trips
@@ -118,9 +119,7 @@ $0.007
 Custom Data Tileset Processing: monthly compute unit pricing
 Monthly compute units (CUs)
 The number of custom tilesets multiplied by the days per month you host each tileset. For example, 3 tilesets hosted for 15 days is 45 tileset hosting days.
-Monthly hosted tilesets
 Monthly tileset hosting days
-Days hosted per month
 Custom Data Tileset Hosting: monthly tileset hosting day pricing
 $0.01370
 $0.01096
@@ -133,7 +132,6 @@ Monthly cost per tileset (30 days)
 $0.41
 $0.33
 $0.16
-Monthly cost
 A Commercial Application License provides clear commercial terms and predictable pricing. A Commercial Application License consists of an annual subscription and, where applicable, a per-user or seat-based component.
 $50
 of monthly spend

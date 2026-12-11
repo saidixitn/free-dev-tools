@@ -1,4 +1,4 @@
-# Mintlify | https://www.mintlify.com/pricing | checked 2026-12-10T07:43:42Z
+# Mintlify | https://www.mintlify.com/pricing | checked 2026-12-11T18:41:57Z
 Start for free and scale as you grow.
 MonthlyAnnual
 Free
@@ -32,5 +32,4 @@ When should we upgrade from Free to Pro?
 How does the free trial work?
 Can startups or open source projects get Mintlify Pro for free?
 Build vs Buy
-Feature requests
 Events

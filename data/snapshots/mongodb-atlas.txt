@@ -1,4 +1,4 @@
-# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-10T07:43:42Z
+# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-11T18:41:57Z
 AtlasBuild with the intelligent data platform
 DatabasePower critical apps with real-time dataSearchDeliver fast, relevant search at scaleVector SearchBuild AI apps with accurate contextVoyage AIEmbed meaning and rerank resultsAtlas Agent EngineBuild, deploy, and govern agents in production
 Build with MongoDB Atlas
@@ -27,69 +27,6 @@ Build event-driven applications with data-in-motion and data-at-rest.
 Tier data automatically to scale storage, reduce costs, and keep it accessible.
 Free and Flex include free Basic Support. Dedicated includes free Developer Support starting Jan 2027.
 MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default one hour.
-Free Cluster
-Pay-as-you-go! Clusters are billed hourly with monthly invoices.
-Storage
-512 MB
-Free forever
-2 GB
-$9/mo
-5 GB
-$25/mo
-10–128 GB
-$0.08/hr
-20–256 GB
-4 GB
-$0.20/hr
-40–512 GB
-8 GB
-$0.58/hr
-80 GB–1 TB
-16 GB
-$1.13/hr
-160 GB–4 TB
-32 GB
-$2.16/hr
-320 GB–4 TB
-64 GB
-$4.29/hr
-750 GB–4 TB
-128 GB
-$7.92/hr
-1–4 TB
-192 GB
-$11.93/hr
-1.5–4 TB
-256 GB
-$15.83/hr
-2–4 TB
-384 GB
-$23.71/hr
-3–4 TB
-488 GB
-$24.30/hr
-4 TB
-768 GB
-$36.08/hr
-Additional hardware configurations available for specialized workloads including Low-CPU and Local NVMe SSD. Scale beyond 4 TB: Sharded clusters offer additional compute and storage through horizontal scaling.
-The pricing provided is based on the default storage listed. Actual pricing can vary based on deployment requirements, configurations, and location. See Atlas Cluster Configuration Costs and Customize Cluster Storage.
-Pay as you go! Clusters are billed hourly with monthly invoices. Flex clusters are priced based on usage and can cost between $8 and $30 for a month’s usage.
-Total Hourly Cost
-Total Monthly Cost
-$0.0110
-$8.00
-$0.0205
-$15.00
-$0.0288
-$21.00
-$0.0356
-$26.00
-$0.0411
-$30.00
-Atlas SQL Interface (Dedicated Cluster) is billed as a simple daily uplift based on your cluster tier size and on your cluster spend, not a per query bill.
-$5 per TB with a 10MB minimum per query
-Atlas Data Lake is a fully managed storage solution optimized for analytical queries at the cost of cloud object storage. The pricing for storing and accessing data varies based on the AWS region. The prices are as follows:
-Price per GB per Month
 Is there a free tier available for MongoDB Atlas? What does it include?
 Get started with a free tier →
 Atlas Free tier features and limitations →
@@ -103,6 +40,7 @@ Backup services: Costs are based on the region and the monthly storage consumed 
 Add-on tools and services: Additional add-on tools and services contribute to the overall cost. Examples include but are not limited to:
 Right-size clusters: Pause development or testing clusters when not in use. Alternatively, terminate them if no longer required. For Dedicated clusters, use auto-scaling to adjust cluster storage and/or tier based on real-time CPU and memory utilization.
 Use query projections to only retrieve necessary fields.
+Storage
 Cost by project: A high-level overview of cost distribution across Atlas projects
 MongoDB Atlas offers discounts through free credits for startups, educators, and students.
 MongoDB for Startups: Designed for founders ready to build and scale fast, our program provides:
@@ -114,94 +52,4 @@ Be an educator, faculty member, or researcher at an accredited educational insti
 Have a verifiable school-issued email address or upload documents that prove your school affiliation
 $50 in Atlas Credits
 Have a verifiable school-issued email or documents proving your student status
-Automate data tiering with MongoDB Atlas Online Archive. Scale your storage and optimize costs while keeping data accessible.
-Data Storage
-Time Series Data Storage
-$5 per TB Processed
-1 auto-refresh every 4 hours
-Unlimited
-Email reports
-Dashboard and chart refresh limit applies
-No refresh limits
-Limit does not apply to chart builder, dashboard filters, natural language charts, or the embedding SDK.
-Reports are limited to one per week.
-Request
-$10/500 hours of request runtime Excluding Sync
-$0.08/1M minutes of Sync runtime
-$2.00/1M application requests
-$0.12/GB for egress
-$0.000000005/ms
-$0.00000008/min
-$0.000002/request
-100 GB
-$0.13/hr
-200 GB
-$0.24/hr
-380 GB
-$0.46/hr
-760 GB
-$0.91/hr
-1600 GB
-$1.64/hr
-3200 GB
-$2.47/hr
-6400 GB
-$3.27/hr
-Build engaging, modern applications with dedicated architecture for full-text and semantic search use cases, delivering better performance at scale and higher availability. Available on AWS, Google Cloud and Microsoft Azure.
-Storage-Optimized Nodes
-Storage (GB)
-RAM (GB)
-106 GB
-$0.12/hr
-213 GB
-426 GB
-$0.48/hr
-855 GB
-$0.99/hr
-1710 GB
-$1.77/hr
-2564 GB
-96 GB
-$2.50/hr
-3420 GB
-$3.26/hr
-$0.14/hr
-337 GB
-$0.27/hr
-362 GB
-$0.57/hr
-674 GB
-$1.15/hr
-1348 GB
-$2.22/hr
-80 GB
-161 GB
-$0.29/hr
-322 GB
-$0.61/hr
-644 GB
-$1.25/hr
-1288 GB
-$2.26/hr
-1932 GB
-$3.19/hr
-2576 GB
-$4.16/hr
-Transform building event-driven applications that react and respond continuously and unify how you work with data-in-motion and data-at-rest.
-Bandwidth
-Cost Per Hour
-$0.06 to $0.08
-1 GB
-$0.11 to $0.17
-$0.19 to $0.30
-$0.39 to $0.62
-$1.56 to $2.49
-$0.088/hr
-$0.227/hr
-$0.677/hr
-$1.354/hr
-$2.709/hr
-$5.417/hr
-Storage (consumed)
-$0.30 per GB per month
 Build

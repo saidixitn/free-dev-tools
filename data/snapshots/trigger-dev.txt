@@ -1,4 +1,4 @@
-# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-10T07:43:42Z
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-11T18:41:57Z
 Build and deploy invincible AI agents.
 See what we're building next.
 Building an AI agent that warns API customers about breaking changes
@@ -49,7 +49,7 @@ A simple task triggering using APIs will take about 5 minutes to create.
 Yes. You can use any API either by using their SDK or through web requests using fetch or your preferred alternative.
 Yes. Trigger.dev is open source using the Apache 2.0 license. We are committed to open source software and working with our community to build a great product.
 What happens when I use up my monthly credits?
-The Free plan includes $5 of compute credits every month and 20 concurrent runs. Once those credits are used, you'll need to upgrade to keep running tasks. On paid plans, your tasks keep running and compute past your included credits is billed at our compute usage rates .
+The Free plan includes $5 of usage credits every month and 20 concurrent runs. Once those credits are used, you'll need to upgrade to keep running tasks. On paid plans, your tasks keep running and usage past your included credits is billed at our compute usage rates .
 Can I set spend limits or billing alerts?
 Yes. Configure billing alerts in your dashboard's organization settings. Standard alerts fire at 75%, 90%, 100%, 200%, and 500% of your monthly budget, and spike alerts catch runaway usage at up to 100x. See the billing alerts docs .
 Yes. A signed Business Associate Agreement is available as a $500/month add-on, so you can run tasks that process Protected Health Information on Trigger.dev Cloud. Request a BAA .

@@ -1,4 +1,4 @@
-# Grafana Cloud | https://grafana.com/pricing/ | checked 2026-12-10T07:43:42Z
+# Grafana Cloud | https://grafana.com/pricing/ | checked 2026-12-11T18:41:57Z
 free
 Always free
 Perfect for personal projects, exploring new ideas, and early-stage startups. No charges ever.
@@ -95,3 +95,4 @@ $20/ active IRM useri
 What's in the free tier?
 Our Projects
 Events
+Grafana Pricing | Free, Pro, Enterprise | Grafana Labs

@@ -86,7 +86,7 @@ tools:
   url: "https://snyk.io"
   pricing_url: "https://snyk.io/plans/"
   description: Security scanning for dependencies, code, containers and IaC.
-  free_tier: Free plan with a monthly allowance of open-source, code and container tests.
+  free_tier: Free plan with limits of 200 open-source tests, 100 code tests, 300 IaC tests, and 100 container tests.
   card_required: false
   tags:
   - sca
