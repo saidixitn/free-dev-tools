@@ -1,16 +1,14 @@
-# Render | https://render.com/pricing | checked 2026-12-11T18:41:57Z
+# Render | https://render.com/pricing | checked 2026-12-11T19:44:54Z
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
 Migration Credits
 Build
-Start for free
-Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting.
-Deploy for freeDeploy for free
 Hobby
 For individuals building personal projects and prototypes.
 $0/mo
 $25/mo
 $499/mo
+Deploy for freeDeploy for free
 5 GB of bandwidth included
 All Hobby features, plus:
 Unlimited users & services

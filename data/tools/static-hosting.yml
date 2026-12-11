@@ -67,7 +67,7 @@ tools:
   url: "https://render.com/docs/static-sites"
   pricing_url: "https://render.com/pricing"
   description: Static site hosting on Render with a global CDN, pull request previews and custom domains.
-  free_tier: Static sites are free, with a monthly bandwidth allowance included on the Hobby workspace.
+  free_tier: Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace.
   card_required: false
   tags:
   - static

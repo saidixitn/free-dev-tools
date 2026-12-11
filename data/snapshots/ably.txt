@@ -1,4 +1,4 @@
-# Ably | https://ably.com/pricing | checked 2026-12-11T18:41:57Z
+# Ably | https://ably.com/pricing | checked 2026-12-11T19:44:54Z
 LoginStart free
 How many monthly active users (MAUs)?
 1K monthly active users. Free: $0. Pro: $29. Business: $349. Enterprise: Let’s talk

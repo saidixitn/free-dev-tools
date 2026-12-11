@@ -1,4 +1,4 @@
-# Trello | https://trello.com/pricing | checked 2026-12-11T18:41:57Z
+# Trello | https://trello.com/pricing | checked 2026-12-11T19:44:54Z
 Capture every vital detail from emails, Slack, and more directly into your Trello Inbox.
 Trello makes it easy for your team to get work done. No matter the project, workflow, or type of team, Trello can help keep things organized. It’s simple – sign-up, create a board, and you’re off! Productivity awaits.
 Use Trello’s management boards and roadmap features to simplify complex projects and processes.
@@ -14,6 +14,7 @@ Our easy to follow workflow guide will take you from project set-up to Trello ex
 Enjoy our free Trello webinars and become a productivity professional.
 The sky's the limit in what you can deliver to Trello users in your Power-Up!
 Get Trello for freeLog in
+Keep the boards, lists, and cards you love, and let AI do the busywork. Upgrade to unlock our new AI features, starting at $5 a month. Upgrade now
 Free
 $0USD
 Free for up to 10 collaborators per Workspace
@@ -55,6 +56,7 @@ Premium and Enterprise teams can use Board Collections to easily group boards to
 Observers are a Premium security setting that limit a user’s actions within a board.
 Unlimited command runs
 Atlassian Guard is a separate subscription that your company can enable across all your Atlassian products and starts at $4/month/user.
+Local Business Hours
 +Does Trello offer a Premium free trial?
 We sure do. All users can enroll their Workspace in a free trial of Trello Premium. With that trial your Workspace will get access to create unlimited Trello boards, automate as much as you’d like, take advantage of Timeline, Dashboard, and other new views, and much more!
 You can purchase a monthly or annual Trello Standard or Premium subscription with any major credit card. We offer more options for Enterprise customers, if you’re interested in learning more about Trello Enterprise contact our sales team.
