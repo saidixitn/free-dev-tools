@@ -1,4 +1,4 @@
-# Socket | https://socket.dev/pricing | checked 2026-12-11T18:41:57Z
+# Socket | https://socket.dev/pricing | checked 2026-12-12T10:35:12Z
 Events
 Billing cycleMonthlyYearly (save 20%)
 Free

@@ -1,4 +1,4 @@
-# Slack | https://slack.com/pricing | checked 2026-12-11T18:41:57Z
+# Slack | https://slack.com/pricing | checked 2026-12-12T10:35:12Z
 ListsManage projects in Slack
 Slack CodeNewBuild with people and agents
 BUILD
@@ -22,8 +22,6 @@ $18$9USD
 $15 USD per user / month, when paying annually
 Build workflows from a single prompt with the power of Slack AI and Workflow Builder.
 Get a daily digest of what’s happening across all of your teams and projects.
-Add Slack CRMFree
-A conversational CRM in Slack, with Slackbot as an AI agent to keep deals up to date. Track pipeline, collaborate in deal channels and stay on top of next steps. Free with Business+. Built on Salesforce.
 Slackbot with no weekly message limits
 No weekly message limits for your whole team, subject to our usage guidelines. Inclusion of advanced capabilities may be subject to advanced feature limits.
 FreeGet Started
@@ -37,7 +35,9 @@ AI steps in Workflow Builder
 Enhance workflows with AI-powered steps like channel summaries for daily or weekly recaps.
 Instantly understand acronyms, projects, or jargon with clear explanations drawn from your team’s conversations.
 Upon Request
-Use Slackbot skills like Meeting Prep, Lead or Account Research for more personalized customer interactions. Slackbot’s Pipeline Updates reviews your CRM data, connected email or calendar, and Slack to flag stale records and suggest next steps.
+Manage support emails
+Slack CRM: Turn support emails into cases and manage them in Slack channels. Slackbot summarizes issues and helps draft replies.
+Slack CRM: Ask Slackbot to research accounts, draft emails, and keep customer records up to date.
 Workflow Builder
 Conditional branching in Workflow Builder
 Defend against risks by automatically ending user sessions on anomalous events.
@@ -54,8 +54,6 @@ How can I pay for Slack? Can I pay by credit card, or can you invoice me?
 You can use a credit card to pay for any plan. If you choose to pay annually, you may be eligible to be invoiced and pay by ACH or wire transfer. Visit our Help Center for more details, or contact us to start the process.
 If you choose to pay by credit card, you’ll see the first credit card charge from Slack on the day you purchase a paid plan. Here are some other times you’ll see charges:
 On your monthly renewal date if you pay monthly.
-Can I try Slack CRM for free?
-Slack CRM is a simple way for small businesses to get started with a CRM. It’s included in Business+ at no extra cost. Not ready to buy? Try Business+ free for 30 days. Slack CRM is built on Salesforce, the world’s #1 AI CRM.
 Existing Salesforce customers on Slack Free and Pro invoice plans can get access to Slackbot, and Slack Business+ customers on invoice plans can unlock higher message limits by purchasing Flex Credits through Salesforce.
 Please reach out to your sales executive to buy Flex Credits.
 Get more information on billing at Slack and Slackbot Plan limits.

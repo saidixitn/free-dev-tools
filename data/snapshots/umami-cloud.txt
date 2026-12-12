@@ -1,4 +1,4 @@
-# Umami Cloud | https://umami.is/pricing | checked 2026-12-11T18:41:57Z
+# Umami Cloud | https://umami.is/pricing | checked 2026-12-12T10:35:12Z
 Hobby
 $0/ month
 Up to 100K events per month
@@ -20,6 +20,8 @@ $0.00003 per event
 $0.00002 per event
 $0.005 per replay
 Unlimited
+$10 / month per 20
+$10 / month per 10
 Custom events
 Realtime events
 Email reports
@@ -29,7 +31,7 @@ What happens if I exceed my event limit?
 On Pro and Business, additional events are billed at your plan's per-event rate. Data collection continues unless you reach a budget you've set. On Hobby, data collection pauses until next month or until you upgrade.
 Can I set a spending limit?
 Yes. On Pro and Business, you can set a monthly budget. If your estimated cost goes over it, data collection pauses until the next billing period, or until you raise or remove the budget.
-No. Your included events are shared across all your websites. Pro includes up to 20 websites and 10 team members, and Business has no limit on either.
+Only if you need more than Pro includes. Your included events are shared across all your websites. Pro includes up to 20 websites and 10 members per team, and an additional 20 websites or 10 team members costs $10 per month. Business has no limit on either.
 How does the free trial work?
 Umami Cloud's free trial will last for 14 days from the purchase date. The trial gives you full access to all features in that plan. At the end of the trial, you will be billed the regular amount. You can cancel your trial at any time within the trial period for no cost.
 Pro and Business are billed monthly and you can cancel at any time. Annual billing is available on Enterprise contracts. If you upgraded to a paid plan via a trial, your first invoice will arrive after your trial period ends.

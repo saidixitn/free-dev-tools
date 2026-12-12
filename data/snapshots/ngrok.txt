@@ -1,6 +1,9 @@
-# ngrok | https://ngrok.com/pricing | checked 2026-12-11T18:41:57Z
+# ngrok | https://ngrok.com/pricing | checked 2026-12-12T10:35:12Z
 Build & test
+Inspect, replay, and verify requests while you build
+Route, authenticate, and protect requests through an API gateway
 MiniMax M4, GLM-5.4, and Qwen4 are in AI Gateway, from $0.06 per 1M tokens
+Log inSign upStart Building
 Start self-serve in minutes, or talk with us for contracts, compliance, and scale.
 Free
 Get it online fast and free

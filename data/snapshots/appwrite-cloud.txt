@@ -1,4 +1,4 @@
-# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-11T18:41:57Z
+# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-12T10:35:12Z
 Build, deploy, secure, and observe your app from one platform, all under one subscription.
 Build
 Choose serverless or dedicated compute for each database. Pay for usage when traffic is variable, or pick a fixed monthly tier when you need reserved resources and predictable costs.

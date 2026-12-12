@@ -260,7 +260,7 @@ Web analytics, product analytics, heatmaps and session recordings with free plan
 | [Cloudflare Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-web-analytics/) | Free for any website, no Cloudflare proxy required. | No | ✅ Dec 8, 2026 |
 | [Microsoft Clarity](https://saidixitn.github.io/free-dev-tools/tool/microsoft-clarity/) | Completely free with no traffic limits. | No | ✅ Dec 9, 2026 |
 | [Google Analytics](https://saidixitn.github.io/free-dev-tools/tool/google-analytics/) | Free standard version of Google Analytics 4. | No | 🔗 Link checked, free plan not yet verified |
-| [Umami Cloud](https://saidixitn.github.io/free-dev-tools/tool/umami-cloud/) | Free hobby plan with a monthly event allowance and a few websites; self-hosting is free. | No | ✅ Dec 9, 2026 |
+| [Umami Cloud](https://saidixitn.github.io/free-dev-tools/tool/umami-cloud/) | Free hobby plan with a monthly event allowance and a few websites; self-hosting is free. | No | ✅ Dec 12, 2026 |
 | [Mixpanel](https://saidixitn.github.io/free-dev-tools/tool/mixpanel/) | Free plan with up to 1 million monthly events. | No | 🔗 Link checked, free plan not yet verified |
 | [Amplitude](https://saidixitn.github.io/free-dev-tools/tool/amplitude/) | Starter plan free with a monthly tracked user allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Vercel Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/vercel-web-analytics/) | Hobby plan includes a monthly allowance of analytics events. | No | ✅ Dec 11, 2026 |
@@ -314,10 +314,10 @@ Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects
 | [Cloudflare DNS](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-dns/) | Free plan: unlimited DNS queries and records for your domains. | No | 🔗 Link checked, free plan not yet verified |
 | [Let's Encrypt](https://saidixitn.github.io/free-dev-tools/tool/let-s-encrypt/) | Completely free TLS certificates, automated with ACME clients. | No | ✅ Dec 12, 2026 |
 | [deSEC](https://saidixitn.github.io/free-dev-tools/tool/desec/) | Free DNS hosting for your domains, run by a non-profit. | No | 🔗 Link checked, free plan not yet verified |
-| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 11, 2026 |
+| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 12, 2026 |
 | [Cloudflare Tunnel](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-tunnel/) | Free to use with a Cloudflare account. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare Zero Trust](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-zero-trust/) | Free plan for up to 50 users. | No | 🔗 Link checked, free plan not yet verified |
-| [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 9, 2026 |
+| [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 12, 2026 |
 | [Tailscale](https://saidixitn.github.io/free-dev-tools/tool/tailscale/) | Personal plan free for up to 3 users and 100 devices. | No | 🔗 Link checked, free plan not yet verified |
 | [Snyk](https://saidixitn.github.io/free-dev-tools/tool/snyk/) | Free plan with limits of 200 open-source tests, 100 code tests, 300 IaC tests, and 100 container tests. | No | ✅ Dec 11, 2026 |
 | [GitGuardian](https://saidixitn.github.io/free-dev-tools/tool/gitguardian/) | Free for individual developers and small teams (up to 25 developers). | No | 🔗 Link checked, free plan not yet verified |
