@@ -1,4 +1,4 @@
-# NewsAPI | https://newsapi.org/pricing | checked 2026-12-11T18:41:57Z
+# NewsAPI | https://newsapi.org/pricing | checked 2026-12-12T09:55:30Z
 Free for development, options if you're commercial
 totally free,
 For development and testing of all project types.

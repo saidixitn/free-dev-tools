@@ -1,4 +1,4 @@
-# GitHub Actions | https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions | checked 2026-12-11T18:41:57Z
+# GitHub Actions | https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-actions/about-billing-for-github-actions | checked 2026-12-12T09:55:30Z
 Usage-based licenses
 Understand which runner and storage costs your plan covers, how usage measured in different units draws from the included compute usage, and when additional charges apply.
 How storage billing works

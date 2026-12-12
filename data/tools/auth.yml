@@ -66,7 +66,7 @@ tools:
   url: "https://stytch.com"
   pricing_url: "https://stytch.com/pricing"
   description: Passwordless authentication, passkeys and fraud prevention APIs.
-  free_tier: Free for up to 10,000 monthly active users.
+  free_tier: Free for up to 10,000 monthly active users and AI agents.
   card_required: false
   tags:
   - passwordless

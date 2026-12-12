@@ -1,4 +1,4 @@
-# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-11T18:41:57Z
+# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-12T09:55:30Z
 Build
 Events
 Start Free

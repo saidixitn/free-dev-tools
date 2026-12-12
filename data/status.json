@@ -252,23 +252,24 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "azure-static-web-apps": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 42,
    "fingerprint": "398c2b53cc2bc646",
    "audit": {
-    "time": "2026-12-08T16:48:30Z",
+    "time": "2026-12-12T09:55:30Z",
     "verdict": "unclear",
     "provider": "gemini",
     "grounded": true,
     "confidence": 0.95,
-    "reason": "audit",
-    "rejected": "second opinion disagreed"
+    "reason": "reaudit",
+    "evidence": "Storage (Included Qty. / Max Size per Deployment) 0.50 GB / 0.25 GB/app",
+    "rejected": "number not on page"
    }
   },
   "backblaze-b2": {
@@ -407,11 +408,11 @@
    "last_ok": "2026-12-08T15:56:16Z",
    "link": "blocked",
    "code": 403,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
-   "plan": "blocked",
-   "plan_via": null,
-   "lines": 0,
+   "plan": "ok",
+   "plan_via": "reader",
+   "lines": 26,
    "fingerprint": "bdfd9eb0c38238ff",
    "audit": {
     "time": "2026-12-10T07:43:42Z",
@@ -504,22 +505,23 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "cloudflare-cdn": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 140,
-   "fingerprint": "792a959b0636ec23",
+   "lines": 141,
+   "fingerprint": "d39a7c26e1760949",
    "audit": {
-    "time": "2026-12-08T16:48:30Z",
-    "verdict": "matches",
-    "provider": "gemini",
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "unclear",
+    "provider": "groq",
     "grounded": true,
-    "confidence": 0.8,
-    "reason": "audit"
+    "confidence": 0.7,
+    "reason": "changed",
+    "evidence": "Free\nFor personal or hobby projects that aren't business-critical."
    },
    "verified": "2026-12-08T16:48:30Z"
   },
@@ -583,29 +585,30 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "cloudflare-pages": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 24,
    "fingerprint": "3842ca0e9644de24",
    "audit": {
-    "time": "2026-12-08T16:33:26Z",
+    "time": "2026-12-12T09:55:30Z",
     "verdict": "unclear",
-    "provider": "cloudflare",
+    "provider": "gemini",
     "grounded": true,
-    "confidence": 0.0,
-    "reason": "audit"
+    "confidence": 0.4,
+    "reason": "reaudit",
+    "evidence": "Free plans"
    }
   },
   "cloudflare-r2": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -661,22 +664,23 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "cloudflare-workers": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 211,
    "fingerprint": "2a4a41ece6dea2a5",
    "audit": {
-    "time": "2026-12-08T16:48:30Z",
+    "time": "2026-12-12T09:55:30Z",
     "verdict": "unclear",
     "provider": "gemini",
     "grounded": true,
-    "confidence": 1.0,
-    "reason": "audit",
+    "confidence": 0.95,
+    "reason": "reaudit",
+    "evidence": "100,000 per day\n10 million included per month",
     "rejected": "second opinion disagreed"
    }
   },
@@ -702,22 +706,23 @@
    "verified": "2026-12-10T07:43:42Z"
   },
   "cloudflare-zero-trust": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 25,
    "fingerprint": "c651e3c69464e1c1",
    "audit": {
-    "time": "2026-12-08T16:48:30Z",
+    "time": "2026-12-12T09:55:30Z",
     "verdict": "unclear",
     "provider": "gemini",
     "grounded": true,
     "confidence": 0.5,
-    "reason": "audit"
+    "reason": "reaudit",
+    "evidence": "Start a proof of concept with our free plan today."
    }
   },
   "cloudinary": {
@@ -784,10 +789,10 @@
    }
   },
   "codemagic": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -805,10 +810,10 @@
    "verified": "2026-12-10T07:43:42Z"
   },
   "codesandbox": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "blocked",
    "plan_via": null,
@@ -878,10 +883,10 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "cronitor": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -931,10 +936,10 @@
    }
   },
   "deno-deploy": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -950,10 +955,10 @@
    }
   },
   "descope": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1044,10 +1049,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "excalidraw": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1065,10 +1070,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "exchangerate-api": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1148,10 +1153,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "firebase-hosting": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1189,10 +1194,10 @@
    }
   },
   "formspree": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1251,10 +1256,10 @@
    }
   },
   "github-actions": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1314,10 +1319,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "github-pages": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1730,10 +1735,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "ipinfo-lite": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1914,21 +1919,31 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "let-s-encrypt": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 5,
-   "fingerprint": "135c12ab856dc64d"
+   "fingerprint": "135c12ab856dc64d",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "groq",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Free: Anyone who owns a domain name can use Let’s Encrypt to obtain a trusted certificate"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "linear": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1946,10 +1961,10 @@
    }
   },
   "logto-cloud": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1999,15 +2014,25 @@
    "fingerprint": "1958353b5bb27c28"
   },
   "mailersend": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 121,
-   "fingerprint": "269bd058fd8d50d7"
+   "fingerprint": "269bd058fd8d50d7",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "groq",
+    "grounded": true,
+    "confidence": 0.99,
+    "reason": "audit",
+    "evidence": "Once your account is approved, you can subscribe to a Free plan. This plan lets you send up to 500 emails per month for free!"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "mailgun": {
    "last_ok": "2026-12-11T18:41:57Z",
@@ -2042,15 +2067,15 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "mapbox": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 143,
-   "fingerprint": "31ba5bd5e339e4b2",
+   "lines": 142,
+   "fingerprint": "a34d90452c81f50d",
    "audit": {
     "time": "2026-12-11T18:41:57Z",
     "verdict": "unclear",
@@ -2169,10 +2194,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "mongodb-atlas": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2212,10 +2237,10 @@
    "fingerprint": "6a1cbde261337d99"
   },
   "neon": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2265,26 +2290,42 @@
    "fingerprint": "f4b025803d9fdf80"
   },
   "new-relic": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 68,
-   "fingerprint": "5338dedf68389b4d"
+   "fingerprint": "5338dedf68389b4d",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "unclear",
+    "provider": "groq",
+    "grounded": false,
+    "confidence": 0.99,
+    "reason": "audit"
+   }
   },
   "newsapi": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 23,
-   "fingerprint": "0b9e72f61ec63132"
+   "fingerprint": "0b9e72f61ec63132",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "unclear",
+    "provider": "groq",
+    "grounded": false,
+    "confidence": 0.99,
+    "reason": "audit"
+   }
   },
   "ngrok": {
    "last_ok": "2026-12-11T18:41:57Z",
@@ -2350,15 +2391,25 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "nvidia-api-catalog": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 8,
-   "fingerprint": "f2549eed6bf9461c"
+   "fingerprint": "f2549eed6bf9461c",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.9,
+    "reason": "audit",
+    "evidence": "Free serverless APIs for development"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "open-meteo": {
    "last_ok": "2026-12-11T19:44:54Z",
@@ -2434,15 +2485,25 @@
    "fingerprint": "a8f74a6aabcc9070"
   },
   "penpot": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 23,
-   "fingerprint": "9096d0f2b4b8d104"
+   "fingerprint": "9096d0f2b4b8d104",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.9,
+    "reason": "audit",
+    "evidence": "Sign up for free"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "percy": {
    "last_ok": "2026-12-11T18:41:57Z",
@@ -2561,15 +2622,25 @@
    }
   },
   "postmark": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 73,
-   "fingerprint": "ee38357b5a248d73"
+   "fingerprint": "ee38357b5a248d73",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "cloudflare",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "100 emails every month"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "prisma-postgres": {
    "last_ok": "2026-12-11T18:41:57Z",
@@ -2593,15 +2664,24 @@
    "verified": "2026-12-10T07:43:42Z"
   },
   "pusher-channels": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 23,
-   "fingerprint": "dec6762f3f531df1"
+   "fingerprint": "dec6762f3f531df1",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "unclear",
+    "provider": "cloudflare",
+    "grounded": true,
+    "confidence": 0.0,
+    "reason": "audit",
+    "evidence": "Start building with Pusher"
+   }
   },
   "pythonanywhere": {
    "last_ok": "2026-12-11T18:41:57Z",
@@ -2615,10 +2695,10 @@
    "fingerprint": "f0ab63627e6ef0ff"
   },
   "qdrant-cloud": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2636,26 +2716,46 @@
    "verified": "2026-12-10T07:43:42Z"
   },
   "read-the-docs": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 30,
-   "fingerprint": "0f23b80bafeb2b97"
+   "fingerprint": "0f23b80bafeb2b97",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Documenting an open source project? Read the Docs Community is free, forever."
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "redis-cloud": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 28,
-   "fingerprint": "7e31026e1914d1f3"
+   "fingerprint": "7e31026e1914d1f3",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "Free\n30 MB single DB"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "render": {
    "last_ok": "2026-12-11T19:44:54Z",
@@ -2712,15 +2812,25 @@
    "fingerprint": "90322bf92d3a5ae0"
   },
   "resend": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 69,
-   "fingerprint": "7aab879174011c66"
+   "fingerprint": "7aab879174011c66",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "3,000 emails / mo\n100 emails a day"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "rest-countries": {
    "last_ok": "2026-12-11T19:44:54Z",
@@ -2858,15 +2968,25 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "stytch": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 28,
-   "fingerprint": "a47723853a8d46dc"
+   "fingerprint": "a47723853a8d46dc",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "outdated",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "10,000 monthly active users and AI agents"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "supabase": {
    "last_ok": "2026-12-11T19:44:54Z",
@@ -2890,15 +3010,25 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "supabase-auth": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 152,
-   "fingerprint": "18060966b9e8a91b"
+   "fingerprint": "18060966b9e8a91b",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "50,000 monthly active users"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "supabase-storage": {
    "last_ok": "2026-12-11T19:44:54Z",
@@ -3110,15 +3240,25 @@
    }
   },
   "uploadthing": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 15,
-   "fingerprint": "48cf83bf0d40d7e1"
+   "fingerprint": "48cf83bf0d40d7e1",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 1.0,
+    "reason": "audit",
+    "evidence": "2GB of storage"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   },
   "upstash-qstash": {
    "last_ok": "2026-12-11T19:44:54Z",
@@ -3300,29 +3440,39 @@
    "fingerprint": "c9ebf9f72ff12dec"
   },
   "zilliz-cloud": {
-   "last_ok": "2026-12-11T18:41:57Z",
+   "last_ok": "2026-12-12T09:55:30Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-11T18:41:57Z",
+   "checked": "2026-12-12T09:55:30Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 38,
-   "fingerprint": "60b8e9c81e386914"
+   "fingerprint": "60b8e9c81e386914",
+   "audit": {
+    "time": "2026-12-12T09:55:30Z",
+    "verdict": "matches",
+    "provider": "gemini",
+    "grounded": true,
+    "confidence": 0.95,
+    "reason": "audit",
+    "evidence": "5 GB storage per month included From $0 /month (Serverless)"
+   },
+   "verified": "2026-12-12T09:55:30Z"
   }
  },
  "meta": {
-  "last_run": "2026-12-11T19:44:54Z",
+  "last_run": "2026-12-12T09:55:30Z",
   "first_run": "2026-12-08T15:56:16Z",
   "last_counts": {
-   "checked": 43,
-   "ok": 42,
-   "verified": 3,
+   "checked": 40,
+   "ok": 39,
+   "verified": 11,
    "updated": 1,
    "flagged": 0,
    "removed": 0,
    "dead": 0,
-   "ai_calls": 14
+   "ai_calls": 29
   }
  }
 }

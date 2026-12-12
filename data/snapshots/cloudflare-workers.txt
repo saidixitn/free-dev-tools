@@ -1,4 +1,4 @@
-# Cloudflare Workers | https://developers.cloudflare.com/workers/platform/pricing/ | checked 2026-12-11T18:41:57Z
+# Cloudflare Workers | https://developers.cloudflare.com/workers/platform/pricing/ | checked 2026-12-12T09:55:30Z
 By default, users have access to the Workers Free plan. The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive. Read more about the Free plan limits.
 All included usage is on a monthly basis.
 Set a Workers spending limit to block new invocations at a spending threshold. The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account.

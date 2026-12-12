@@ -1,4 +1,4 @@
-# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-11T18:41:57Z
+# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-12T09:55:30Z
 Build agents, apps, and vehicles that understand the physical world
 Events
 Sign up for free
@@ -6,13 +6,12 @@ Flexible pricing options so you can build without friction.
 Sign up and start building with meaningful free tiers for most products.
 Unlimited trips
 Embed navigation with routing and guidance directly into your app. Pay a lower fee for each monthly active user (MAU) of your app plus a fee for each trip your users take.
-Free
-per month
 Monthly active users
 A user of Mapbox services within your app during your month-long billing period. Monthly active users will appear on your invoice as Navigation SDK for Mobile.
 Monthly trips
 Active guidance trips will appear on your invoice as Active Guidance Trips for Mobile and free-drive trips will appear as Free Drive Trips for Mobile.
 Navigation SDK v3.x (Metered trips): monthly active user pricing
+Free
 $0.30
 Navigation SDK v3.x (Metered trips): monthly trip pricing
 Monthly trip counts
