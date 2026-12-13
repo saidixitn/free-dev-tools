@@ -25,7 +25,7 @@ tools:
   url: "https://www.maptiler.com"
   pricing_url: "https://www.maptiler.com/cloud/pricing/"
   description: Maps, geocoding and map tiles built on OpenStreetMap.
-  free_tier: Free plan for non-commercial use with 100,000 requests per month.
+  free_tier: Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month.
   card_required: false
   tags:
   - maps
