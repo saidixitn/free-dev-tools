@@ -359,7 +359,7 @@ Documentation sites, issue tracking, wikis and team chat with free plans.
 | [Read the Docs](https://saidixitn.github.io/free-dev-tools/tool/read-the-docs/) | Free for open-source projects (Community plan, ad-supported). | No | ✅ Dec 12, 2026 |
 | [Docusaurus](https://saidixitn.github.io/free-dev-tools/tool/docusaurus/) | Open source (MIT); host free on GitHub Pages, Netlify or Cloudflare Pages. | No | ✅ Dec 9, 2026 |
 | [Slack](https://saidixitn.github.io/free-dev-tools/tool/slack/) | Free plan with 90 days of message history and up to 10 app integrations. | No | ✅ Dec 8, 2026 |
-| [Discord](https://saidixitn.github.io/free-dev-tools/tool/discord/) | Free servers with unlimited message history and members. | No | 🔗 Link checked, free plan not yet verified |
+| [Discord](https://saidixitn.github.io/free-dev-tools/tool/discord/) | Free servers with unlimited message history and members. | No | ⚠️ Under review |
 
 <a id="apis-data"></a>
 
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-13 · **Discord**: Possible removal (under review)
 - 2026-12-13 · **Vercel**: Listing corrected → Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned
 - 2026-12-13 · **Pinecone**: Listing corrected → Starter plan with up to 2 GB storage and usage limits
 - 2026-12-13 · **MapTiler**: Listing corrected → Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month.
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-11 · **CockroachDB Cloud**: Moved to the Graveyard
 - 2026-12-10 · **CockroachDB Cloud**: Possible removal (under review)
 - 2026-12-10 · **Qdrant Cloud**: Listing corrected → Free 0.5 vCPU, 1GB RAM, 4GB disk cluster
-- 2026-12-10 · **Prisma Postgres**: Listing corrected → Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests.
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 
