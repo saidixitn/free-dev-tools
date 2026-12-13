@@ -1,4 +1,4 @@
-# AWS Lambda | https://aws.amazon.com/lambda/pricing/ | checked 2026-12-13T02:20:20Z
+# AWS Lambda | https://aws.amazon.com/lambda/pricing/ | checked 2026-12-13T16:40:43Z
 Build with Amazon Ergo
 Register free for 60+ top sessions and live Q&A on December 15
 Storage

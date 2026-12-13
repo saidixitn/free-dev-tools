@@ -1,7 +1,9 @@
-# Neon | https://neon.com/pricing | checked 2026-12-12T09:55:30Z
+# Neon | https://neon.com/pricing | checked 2026-12-13T16:40:43Z
 We ran a software factory for a month and tracked where the tokens went
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation
+Full-stack appsBuild apps with your coding agent
+Backends for agent platforms & app builders
 StartupsBuild with Neon
 Get started for free. Pay per usage as you grow.
 Free
