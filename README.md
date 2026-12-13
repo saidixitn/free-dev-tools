@@ -336,7 +336,7 @@ Design tools, diagramming, icons, fonts and images that are free to use in your 
 | [Excalidraw](https://saidixitn.github.io/free-dev-tools/tool/excalidraw/) | Free solo plan with unlimited collaborators and 10 requests a day of generative AI. | No | ✅ Dec 11, 2026 |
 | [tldraw](https://saidixitn.github.io/free-dev-tools/tool/tldraw/) | Free whiteboard app with collaboration. | No | 🔗 Link checked, free plan not yet verified |
 | [draw.io (diagrams.net)](https://saidixitn.github.io/free-dev-tools/tool/draw-io-diagrams-net/) | Completely free, in the browser or as a desktop app. | No | ✅ Dec 9, 2026 |
-| [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 10, 2026 |
+| [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 13, 2026 |
 | [Lucide Icons](https://saidixitn.github.io/free-dev-tools/tool/lucide-icons/) | Free and open source (ISC license). | No | 🔗 Link checked, free plan not yet verified |
 | [Iconify](https://saidixitn.github.io/free-dev-tools/tool/iconify/) | Free public icon API and open-source tools. | No | ✅ Dec 9, 2026 |
 | [Google Fonts](https://saidixitn.github.io/free-dev-tools/tool/google-fonts/) | All fonts free, including the Google Fonts API. | No | 🔗 Link checked, free plan not yet verified |

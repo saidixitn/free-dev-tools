@@ -1,4 +1,4 @@
-# Deno Deploy | https://deno.com/deploy/pricing | checked 2026-12-13T16:40:43Z
+# Deno Deploy | https://deno.com/deploy/pricing | checked 2026-12-13T17:57:03Z
 Easy serverless hosting for your JavaScript projects
 Enterprise support for runtime projects
 Whether you're shipping a hobby project or an international SaaS platform, Deno Deploy has a plan to fit your needs.

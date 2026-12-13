@@ -1,4 +1,4 @@
-# Redis Cloud | https://redis.io/pricing/ | checked 2026-12-13T16:40:43Z
+# Redis Cloud | https://redis.io/pricing/ | checked 2026-12-13T17:57:03Z
 Save your seat
 Session managementFast, persistent storage for sessions
 From one agent to many: Building memory that scales
