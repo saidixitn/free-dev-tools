@@ -1,7 +1,8 @@
-# Postman | https://www.postman.com/pricing/ | checked 2026-12-13T02:59:40Z
+# Postman | https://www.postman.com/pricing/ | checked 2026-12-14T06:46:21Z
 Design & Build
 Events
 Contact SalesSign InSign Up for Free
+For humansPer-seat plans for your teamFor agentsNewPay only for what your agent uses
 Pay monthlyPay annually (Save up to 25%)
 Free
 For individuals building and testing APIs
@@ -20,6 +21,25 @@ Unlimited workspace & collection viewers
 For organizations building, managing, and distributing APIs at scale
 800 AI credits / user / month (pooled)
 Unlimited private and Partner workspaces
+1 PCU = $1 · Local work is free · No account needed to start
+Free account
+Agents on a free account
+Start free. Sign up once from your agent.
+✦On top of the Free plan's allowances, which your agent uses first
+✦Add a card for more, at $1 per PCU
+✦Add more, at $1 per PCU
+Local work is always free. Work in the cloud uses your plan's allowances first, then PCU.
+Know what changed and why, without spending tokens to find out
+Usage-based
+Build against an API that doesn't exist yet
+See what happens when a dependency is slow, failing or rate-limited
+0.04 PCU / VU hour
+0.00075 PCU / request
+0.001 PCU / Flows credit
+Prices are in Postman Credit Units (PCU), $1 each, and are the same for people and agents.
+$npm install -g postman-cli
+$postman init
+$postman signup
 Postman AI credits
 $0.05 / credit
 $0.04 / credit
@@ -51,8 +71,12 @@ Detect Postman usage across your company network regardless of the email address
 Contractual SLAs – 1-hour response for critical issues, 4-hour for major degradation.
 Usage-Based Services
 Extend your API development and testing with pay-as-you-go capabilities on paid plans only. Usage-based pricing lets you start small and scale intentionally.
+Postman Credit Units (PCU)
 AI Credits
 Flows Credits
+1 PCU = $1, the same price for people and agents
+Local work is always free
+$1 per PCU
 Each paid plan includes a monthly allotment of AI credits to power AI-driven actions across Postman including generating requests, writing tests, updating documentation, and executing workflow steps.
 If you exceed your included credits, you can continue using Postman AI with pay-as-you-go pricing when enabled by your Billing Admin. Enterprise customers can contact Sales to discuss volume pricing options.
 AI credits can be used to:
@@ -83,4 +107,13 @@ Additional usage may be billed on eligible paid plans where pay-as-you-go is ena
 Or the specific usage-based feature may pause until the next billing cycle.
 You can find details for each service in the Usage-based services section above, or in our documentation.
 Yes. Teams can trial Enterprise features to evaluate advanced collaboration, security, and governance before upgrading.
+What are Postman Credit Units (PCU)?
+One balance for your team's people and agents, used after your plan's allowances run out. 1 PCU = $1. PCU last 1 year. Spend them on context, simulation and verification, in any mix.
+What costs PCU, and what is free?
+Local work is always free. PCU pay for cloud work and hosted services: Context Graph queries, Orbit, hosted mock servers, deployed Simulations, monitoring, cloud performance tests and Automation Flows.
+Do agents need a seat?
+No. Agents don't take seats. People use seats in the Postman app. Agents pay only for what they use, from your plan's allowances and then PCU.
+No. A free account gets 50 PCU one time. A paid plan gets 200 PCU for the team, one time. PCU last 1 year. Your plan's monthly allowances still refresh as usual.
+No. Your agent can manage your workspaces, collections and environments at no cost. Rate limits keep usage fair.
+Every agent has a budget. Free accounts have a spend cap on by default. On paid plans, you set a budget for each agent and get alerts.
 Sign up for Free

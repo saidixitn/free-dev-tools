@@ -1,4 +1,4 @@
-# Modal | https://modal.com/pricing | checked 2026-12-13T02:59:40Z
+# Modal | https://modal.com/pricing | checked 2026-12-14T06:46:21Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
 Per hourPer second
@@ -51,8 +51,12 @@ Early-stage startups can get free compute credits on Modal.
 Credit grants for academics
 Graduate students, labs, and researchers can get up to $10k free compute credits on Modal
 Per hour Per second
-$0.00003942 0.00003942 / core / sec
-$0.00000667 0.00000667 / GiB / sec
+$0.00003942/core/sec
+equivalent to $0.00001389/core/sec
+$0.00000667/GiB/sec
+equivalent to $0.000005/GiB/sec
+A default-sized Sandbox costs $0.0207/hour and can
+burst to 4 cores and 8 GiB reliably.
 down for you based on request volume. For spiky or unpredictable
 $5,400
 75 GPUs × 24 hrs × $3 / GPU-hr
