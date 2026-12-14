@@ -298,7 +298,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 9, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 13, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 14, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 10, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
@@ -378,7 +378,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | 🔗 Link checked, free plan not yet verified |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | 🔗 Link checked, free plan not yet verified |
 | [The Movie Database (TMDB) API](https://saidixitn.github.io/free-dev-tools/tool/the-movie-database-tmdb-api/) | Free for non-commercial use with attribution. | No | 🔗 Link checked, free plan not yet verified |
-| [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 13, 2026 |
+| [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 14, 2026 |
 
 ## 🪦 Free Tier Graveyard
 
