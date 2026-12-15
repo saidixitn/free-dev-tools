@@ -58,7 +58,7 @@ tools:
   url: "https://uploadcare.com"
   pricing_url: "https://uploadcare.com/pricing/"
   description: File uploading, processing and CDN delivery platform.
-  free_tier: Free plan with monthly upload, storage and traffic allowances.
+  free_tier: Free plan with 1,000 operations per month and 500 MB max file size
   card_required: false
   tags:
   - uploads

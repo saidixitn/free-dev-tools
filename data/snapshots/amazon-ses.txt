@@ -1,4 +1,4 @@
-# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-13T02:20:20Z
+# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-15T02:50:06Z
 Build with Amazon Ergo
 Register free for 60+ top sessions and live Q&A on December 15
 Storage

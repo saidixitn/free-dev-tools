@@ -1,25 +1,51 @@
-# Cloudflare Pages | https://www.cloudflare.com/plans/developer-platform/ | checked 2026-12-13T17:57:03Z
-Events
-Request a demo
-Email security
-1.1.1.1Free DNS resolver
-Application demosExplore what you can build
-TutorialsStep-by-step build tutorials
-WorkersBuild, deploy serverless apps
-RealtimeBuild real-time audio/video apps
-Storage & database
-WorkersBuild and deploy serverless apps
-Explore projectsCustomer stories
-Explore Workers PlaygroundBuild, test, and deploy
-Start building
-Build
-Cloudflare TVInnovative series and events
-EventsUpcoming regional events
-HumanitarianProject Galileo
-GovernmentAthenian Project
-HealthProject Fair Shot
-Application ServicesApplication security and performanceSASE and Workspace SecurityEmployees, apps, email, and dataNetwork ServicesOn-premise and hybrid networksDeveloper PlatformServerless applications
-Free plans
+# Cloudflare Pages | https://www.cloudflare.com/plans/developer-platform/ | checked 2026-12-15T02:50:06Z
+DashboardStart building
+Workers Free
+$0/mo100,000 requests per day (Across all of your Worker scripts, UTC+0)
+Includes 100k requests per day
+10ms CPU time per request
+Access to Developer Platform products. Limits apply
+Key-value storage features
+100,000 requests/day
+1,000 writes/deletes/lists/day
+1 GB storage + $0.50/GB-month
+Maintenance-free infrastructure that scales automatically
+200,000 logs per day
+Build scalable, production ready applications without usage limits.
+Starting at $5/mo$0.30/million requests per month
+10 million requests/month included + $0.30 per additional million
+30 million CPU milliseconds/month included, $0.02 per additional million CPU milliseconds
+10 million reads/month +$0.50 per additional million
+1M writes/deletes/lists/month +$5 per additional million
+20 million included per month +$0.60 per additional million, retained for 3 days
+Included with Workers Free
+1 GB - Key-value storage space
+100K - Key-value reads per day
+1K - Key-value writes per day
+1K - Key-value deletes per day
+1K - Key-value lists per day
+10M - Key-value reads per month
+1M - Key-value writes per month
+1M - Key-value deletes per month
+$0.50 GB/month - Additional storage
+$0.50 1M - Additional key-value reads
+$5 1M - Additional key-value writes
+$5/1M - Additional key-value deletes
+$5/1M - Additional key-value lists
+Forever Free
+Get started with R2 object storage with our generous free tier.
+$0/moAdd-ons billed monthly
+Storage: 10 GB/month
+Class A Operations: 1 million requests/month
+Class B Operations: 10 million requests/month
+Monthly rates
+Monthly billing for usage beyond the free allocation.
+See belowBilled monthly
+Storage: $0.015 / GB
+Class A operations: $4.50 per million
+Class B operations: $0.36 per million
 Project Galileo
 Athenian Project
 Project Fairshot
+Events
+Start Building

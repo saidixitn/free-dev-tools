@@ -1,26 +1,39 @@
-# Cloudflare Zero Trust | https://www.cloudflare.com/plans/zero-trust-services/ | checked 2026-12-13T17:57:03Z
-Events
-Request a demo
+# Cloudflare Zero Trust | https://www.cloudflare.com/plans/zero-trust-services/ | checked 2026-12-15T02:50:06Z
+DashboardStart building
+Free Plan
+$0 forever
+50 user limit
+up to 24 hours
+Securely connects resources to Cloudflare without a publicly routable IP address. Does not require VM infrastructure and has no throughput limitations.
+Securely and privately sends traffic from end user devices to Cloudflare’s global network. Enables capabilities like building device posture rules or enforcing filtering policies anywhere. Self-enroll or deploy via MDM.
+Provides network traffic visibility and real-time alerts for unified insights into network activity. Available for free to everyone.
+Limited predefined profiles
+Free and pay-as-you-go plan: Free for the first 10 GB, $1 per GB per month after
 Email security
-1.1.1.1Free DNS resolver
-Application demosExplore what you can build
-TutorialsStep-by-step build tutorials
-WorkersBuild, deploy serverless apps
-RealtimeBuild real-time audio/video apps
-Storage & database
-WorkersBuild and deploy serverless apps
-Explore projectsCustomer stories
-Explore Workers PlaygroundBuild, test, and deploy
-Start building
-Build
-Cloudflare TVInnovative series and events
-EventsUpcoming regional events
-HumanitarianProject Galileo
-GovernmentAthenian Project
-HealthProject Fair Shot
-Application ServicesApplication security and performanceSASE and Workspace SecurityEmployees, apps, email, and dataNetwork ServicesOn-premise and hybrid networksDeveloper PlatformServerless applications
+Email security helps block and isolate multichannel phishing threats, including malware and business email compromise.
+See tech docs > (https://developers.cloudflare.com/email-security/)
+Token authentication
+Service token support for automated services
+Configure local domain fallback. Define an internal DNS resolver to resolve private network requests.
+Control traffic based on source, destination country, domains, hosts, HTTP methods, URLs, and more. Unlimited TLS 1.3 inspection.
+Stop phishing and business email compromise.
+Phishing detection for cloud-based email apps
+Stop phishing and business email compromise with Cloudflare’s email security.
+24 hours
+Comprehensive details for all requests, users, and devices, including block reasons. Block policy decisions are stored for a week, and authentication logs for 6 months.
+By default, logs will not store any employee PII (source IP, user email, user ID, etc.) and be unavailable to all roles in your organization.
+Logpush to cloud storage
+Built-in support for one or more storage destinations concurrently including AWS, Azure, Google Cloud, and any S3-compatible API.
+$7/user/month
+No user limit
+Best for organizations building toward a full-featured SASE or workspace security deployment.
+Up to 6 months; Logpush to SIEM/cloud storage
+Unlimited out-of-band integrations (add-on)
+Unlimited out-of-band integrations
+Feature comparison for Free Plan, Pay-as-you-go, Contract Plan
 Start a proof of concept with our free plan today.
-Free plans
 Project Galileo
 Athenian Project
 Project Fairshot
+Events
+Start Building

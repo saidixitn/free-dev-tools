@@ -18,7 +18,7 @@ tools:
   url: "https://neon.com"
   pricing_url: "https://neon.com/pricing"
   description: Serverless Postgres with branching, autoscaling and scale-to-zero.
-  free_tier: Free plan with multiple projects, 0.5 GB storage per project and a monthly compute-hour allowance; scales to zero when idle.
+  free_tier: Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project.
   card_required: false
   tags:
   - postgres

@@ -1,6 +1,6 @@
-# Socket | https://socket.dev/pricing | checked 2026-12-14T06:46:21Z
+# Socket | https://socket.dev/pricing | checked 2026-12-15T02:50:06Z
 Events
-Billing cycleMonthlyYearly (save 20%)
+MonthlyYearly (save 20%)
 Free
 Stay secure as you build, solo or small team
 dev seat / month

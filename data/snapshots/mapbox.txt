@@ -1,4 +1,4 @@
-# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-13T17:57:03Z
+# Mapbox | https://www.mapbox.com/pricing | checked 2026-12-15T02:50:06Z
 Build agents, apps, and vehicles that understand the physical world
 Events
 Sign up for free
@@ -79,7 +79,9 @@ $0.50
 $0.40
 A single tile request from a raster tileset like Mapbox Satellite or another Mapbox-hosted raster tileset. This is typically one of a series of requests used to make slippy maps.
 Raster Tiles API: monthly tile request pricing
+A single tile request from a Japan Weather Layers tileset, served as vector or raster-array tiles.
 Japan Weather Layers: monthly tile request pricing
+A single tile request from the Indoor Map Tiles tileset.
 Indoor Map Tiles: monthly tile request pricing
 $7.00
 $4.25

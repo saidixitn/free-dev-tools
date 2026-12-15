@@ -1,4 +1,4 @@
-# REST Countries | https://restcountries.com | checked 2026-12-13T02:20:20Z
+# REST Countries | https://restcountries.com | checked 2026-12-15T02:50:06Z
 memberships, capitals and (much) more. Updated hourly
 Daily requests
 based on >1m requests

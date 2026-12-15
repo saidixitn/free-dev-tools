@@ -1,4 +1,4 @@
-# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-13T02:20:20Z
+# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-15T02:50:06Z
 How do I use the best free models in OpenRouter?How do I get started using decision models like Jev?
 Limits
 Debugging Requests
@@ -13,11 +13,15 @@ Making additional accounts or API keys will not affect your rate limits, as we g
 OpenRouter enforces three kinds of limits:
 Limit type
 How much you can spend (account balance, per-key credit caps, and the in-flight spending budget)
-GET /api/v1/key → limit_remaining; error.metadata.limit_source on the error response
+GET /api/v1/credits (account balance); GET /api/v1/key → limit_remaining (per-key cap); error.metadata.limit_source on the error response
 Spend caps an org admin configured: guardrail budgets, workspace budgets, and the key’s own limit once it is spent
 How many requests you can make (free-model request caps, key-management caps, per-IP burst limits, and DDoS protection)
 X-RateLimit-* headers on free-model and key-management errors
-To check the rate limit or credits left on an API key, make a GET request to https://openrouter.ai/api/v1/key.
+Key-scoped spend (usage, usage_daily, usage_weekly, usage_monthly), per-key limit and limit_remaining, and enforced budgets / effective_budget. Does not return total account credit balance.
+GET /api/v1/credits
+Account-wide total_credits purchased and total_usage (remaining balance is total_credits - total_usage). Returns 403 for workspace-scoped management keys and non-admin inference keys.
+All monetary values in both responses are in USD (1 credit = $1 USD).
+To check the spend, per-key limit, and enforced budgets for the current API key, make a GET request to https://openrouter.ai/api/v1/key.
 import requests
 response = requests.get(
 req, _ := http.NewRequest("GET", "https://openrouter.ai/api/v1/key", nil)
@@ -111,7 +115,6 @@ byok_usage, byok_usage_daily, byok_usage_weekly, byok_usage_monthly,
 is_free_tier, free_model_daily_requests
 Credit limits govern how much you can spend. They come from three places:
 Account balance, your available credits across the account. If your account has a negative credit balance, you may see 402 errors, including for free models. Adding credits to put your balance above zero allows you to use those models again.
-Per-key credit limits, an optional spending cap configured on an individual API key. The limit, limit_reset, and limit_remaining fields in the GET /api/v1/key response above describe this cap and how much of it remains.
 In-flight spending budget, a cap on the estimated cost of the paid requests you have running or recently completed, relative to your balance. See In-flight spending budget below.
 "reason": "weight_exceeds_budget" with "limit_source": "openrouter_credits": this single request’s estimated cost is larger than your whole budget, so retrying will not help. Lower max_tokens or the prompt size, or add credits.
 Every 402 whose metadata carries limit_source also carries remedy_hint, a one-line human-readable next step for that source. It is meant for people reading logs; branch on limit_source, not on the hint text.
@@ -152,7 +155,7 @@ DDoS protection: Cloudflare’s DDoS protection will block requests that dramati
 Requests rejected with 429 fail with a standard error response:
 "message": "Rate limit exceeded",
 "error_type": "rate_limit_exceeded"
-OpenRouter, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, or DDoS protection).
+OpenRouter, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, new-account limits, or DDoS protection).
 Retry with exponential backoff. Rate limits are transient; wait and retry rather than immediately re-sending. Honor the Retry-After header when present.
 On free variants, purchase at least 10 credits to raise your daily limit, or switch to the paid variant of the model, which has no platform-level request cap.
 For provider-side limits, add fallback models or relax provider routing preferences so more providers are eligible to serve the request.

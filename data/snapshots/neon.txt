@@ -1,5 +1,4 @@
-# Neon | https://neon.com/pricing | checked 2026-12-13T17:57:03Z
-We ran a software factory for a month and tracked where the tokens went
+# Neon | https://neon.com/pricing | checked 2026-12-15T02:50:06Z
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation
 Full-stack appsBuild apps with your coding agent
@@ -16,15 +15,14 @@ Sizes up to 2 CU (8 GB RAM)
 Unlimited team members
 5 GB of Object Storage
 Usage-based
-Typical spend: $15 /mo
-Based on:Intermittent load, 1 GB
+Estimated cost: $16 /mo
+Based on:Side project or MVP
 $0.106 per CU-hr
 $0.35 per GB-month
 500 GB of egress per project
 Sizes up to 16 CU (64 GB RAM)
 Object Storage
-Typical spend: $701 /mo
-Based on:High load, 100 GB
+Estimated cost: $932 /mo
 1,000+ projects
 $0.222 per CU-hr
 Sizes up to 56 CU (224 GB RAM)
@@ -32,6 +30,75 @@ Custom rates and limits for thousands of databases.
 Launch faster with up to $100k in credits.
 Open source projects
 Learn more about Open source projects
+Neon charges for usage, with no monthly minimum or per-project fee. These five estimates cover Postgres, Auth, Object Storage, Functions, and egress.
+Side project or MVP
+An app with its first users, used a few hours a day. Users sign in, upload files, and a few webhooks run in the background.
+Launch $16/mo
+One project with a production branch that scales to zero when idle, plus short-lived preview branches.
+One Postgres database, 1 GB. Active about 9 hours a day, mostly at 0.25 to 1 CU (≈1 to 4 GB RAM), peaking at 2 CU (≈8 GB RAM). Scales to zero when idle: 140 CU-hours a month.
+1,000 monthly active users, with email and social sign-in.
+2 GB stored in Object Storage.
+10 GB a month.
+Production, plus preview branches that live a few hours.
+Launch $26/mo
+One project with an always-on production branch, plus a staging branch kept all month that scales to zero when nobody is testing.
+One Postgres database, 5 GB. Always on (730 hours a month), mostly at 0.25 CU (≈1 GB RAM), with short bursts to 0.5 CU (≈2 GB RAM): 190 CU-hours a month.
+10,000 monthly active users.
+25 GB stored in Object Storage.
+50 GB a month.
+Production, plus one staging branch kept all month, used about 30 minutes a day.
+Launch $94/mo
+Scale $180/mo
+One project per creator. Each of the 100 backends has its own Postgres compute that scales to zero when idle. Functions run the agent loop. Usage and prices cover all 100 projects.
+100 separate Postgres databases, 100 MB each (10 GB in total). Each one is active about an hour a day at 0.25 CU (≈1 GB RAM) and idle the rest: 720 CU-hours a month in total.
+100 creators serving 5,000 monthly active users across all projects.
+50 GB stored in Object Storage.
+200 GB a month.
+Production, plus one dev branch per project (100 in total) kept all month for versioning, idle most of the time.
+A production app with sustained traffic all day, a growing user base, and a team shipping changes through pull requests.
+Launch $577/mo
+Scale $932/mo
+One project with an autoscaling production branch, a staging branch kept all month, and a preview branch for each open pull request.
+One Postgres database, 500 GB. Always on, autoscaling from 3 to 7 CU (≈12 to 28 GB RAM) and averaging about 4 CU (≈16 GB RAM): 3,000 CU-hours a month.
+250,000 monthly active users on Managed Better Auth.
+1 TB stored in Object Storage.
+750 GB a month.
+A consumer platform with a 1 TB database, heavy file traffic, and a busy API, with compliance and SLA needs.
+Scale $2,024/mo
+One project on Scale with an autoscaling production branch, a staging branch kept all month, and a preview branch for each open pull request.
+One Postgres database, 1 TB. Always on, autoscaling from 6 to 14 CU (≈24 to 56 GB RAM) and averaging about 8 CU (≈32 GB RAM): 6,000 CU-hours a month.
+750,000 monthly active users on Managed Better Auth.
+3 TB stored in Object Storage.
+1 TB a month.
+Monthly cost breakdown
+Monthly cost
+Side project or MVP Low load
+Lakebase Postgres Compute + storage
+$15.19
+$21.89
+$79.82
+$493
+$1,682
+$0.05
+$0.58
+$1.15
+$23
+$69
+$0.39
+$3.90
+$12.96
+$38.99
+$227.92
+Egress beyond 500 GB Per project
+$22.50
+$45
+$16/mo
+$26/mo
+$94/mo
+$577/mo
+$180/mo
+$932/mo
+$2,024/mo
 Projects and Branches
 Projects
 Branches per projectIncluded
@@ -95,7 +162,7 @@ Remember that when your database is idle, compute can scale down to zero, so you
 What does 100 CU-hours per project give me on the Free plan?
 On the Free plan, each project gets 100 CU-hours of database compute per month, and compute automatically scales down to zero when idle. What this means in practice:
 You can create up to 100 projects, each with its own independent 100 CU-hour allowance
-CU-hours are only consumed while a database is actively running queries. When a project is idle, compute scales to zero and uses no CU-hours
+CU-hours accrue while compute is running, including idle time before it scales to zero. Suspended compute uses no CU-hours
 A realistic example for a single project:
 The database runs at 0.25 CU, the default compute size for Free plan projects, for ~12 hours per day. It scales down to zero the rest of the time
 Over a month, this uses roughly 90 CU-hours (0.25 CU × 12 hours × 30 days), staying within the Free plan limits for that project
@@ -109,18 +176,78 @@ Branch creation fails once a project has 10 branches
 Upgrading to a paid plan lifts these limits immediately. If you'd rather not upgrade yet and need more room, reach out to us about credits. We're happy to support developers and startups.
 Does Neon pause Free plan projects when they are inactive?
 Do the backend services use my Free plan CU-hours?
-Database compute cost: Based on the specified CU-hours per month.
-Database storage cost: Based on the specified amount of database storage in GB.
-140 CU-hours compute, 1 GB-month of storage. Typical of a small database that doesn't need to run 24/7.
-A database using 140 CU-hours compute per month can scale to zero when idle, and start back up within a few hundred milliseconds when it's needed. When it's running it is set to a minimum size of 0.25 CU but can scale up to 2 CU when needed.
-190 CU-hours compute, 5 GB-month of storage. A small database that does need to run 24/7.
-720 CU-hours compute, 10 GB-month of storage. Representative of a constant-load application database.
-As you can see from the autoscaling chart above, 720 CU hours translates to a database that scales between 0.5 and 4 CU based on load.
-3,000 CU-hours compute, 100 GB-month of storage.
-As an example, a database that is scaling between 3 CU and 7 CU will often use around 3000 CU hours in a month. This level represents production applications with sustained traffic, higher data volumes, and more complex queries requiring consistent compute resources.
-6,000 CU-hours compute, 1,000 GB-month of storage.
-A database scaling between 6 and 14 CU can use in the range of 6,000 CU hours in a month. This is representative of large-scale production workloads with high traffic volumes, extensive datasets, and applications requiring significant compute capacity and storage.
-Your configured history window for instant restore (affects History storage costs)
+Each estimate covers the entire app for one month, across all projects and branches. Neon has no monthly minimum or per-project fee. We use 1 TB = 1,000 GB and round line items to the nearest cent and totals to the nearest dollar.
+Lakebase Postgres: CU-hours × $0.106 (Launch) or $0.222 (Scale), plus storage GB-months × $0.35. Add up compute size × hours running at each size. Suspended compute uses no CU-hours, but storage is still billed.
+Managed Better Auth: included up to 1M monthly active users per project on paid plans.
+Branches: $0 means no extra branch fee within the plan allowance (10 per project on Launch, 25 on Scale). The Postgres figures already include branch compute and billable storage.
+Object Storage: GB-months × $0.023.
+Functions: active Capacity-Hours × $0.10 (Launch) or $0.12 (Scale), plus waiting Capacity-Hours × $0.025 or $0.03, plus $0.60 per million invocations. API calls are modeled at 0.25 seconds and 30% CPU; agent runs at 20 seconds and 10% CPU.
+Egress: add up public transfer from Postgres, Object Storage, and Functions in each project. Only the amount above 500 GB per project per month costs $0.09/GB. For example, the production SaaS pays (750 GB − 500 GB) × $0.09 = $22.50.
+Side project or MVP (Low load)
+Neon setup: One project with a production branch that scales to zero when idle, plus short-lived preview branches.
+Database: One Postgres database, 1 GB. Active about 9 hours a day, mostly at 0.25 to 1 CU (≈1 to 4 GB RAM), peaking at 2 CU (≈8 GB RAM). Scales to zero when idle: 140 CU-hours a month.
+Users: 1,000 monthly active users, with email and social sign-in.
+Files: 2 GB stored in Object Storage.
+Egress: 10 GB a month.
+Branches: Production, plus preview branches that live a few hours.
+Monthly cost on Launch:
+Lakebase Postgres: 140 CU-hours and 1 GB of storage, $15.19.
+Branches: $0. No per-branch fee within your plan's included branches; their compute is part of the CU-hours above.
+Object Storage: $0.05.
+Functions: 100k API calls of 0.25 s: about 2 active and 5 waiting Capacity-Hours, $0.39.
+Egress: within the 500 GB included per project, $0.
+Total: $16/month on Launch.
+140 CU-hours a month scales to zero when idle and runs between 0.25 and 2 CU when active.
+Neon setup: One project with an always-on production branch, plus a staging branch kept all month that scales to zero when nobody is testing.
+Database: One Postgres database, 5 GB. Always on (730 hours a month), mostly at 0.25 CU (≈1 GB RAM), with short bursts to 0.5 CU (≈2 GB RAM): 190 CU-hours a month.
+Users: 10,000 monthly active users.
+Files: 25 GB stored in Object Storage.
+Egress: 50 GB a month.
+Branches: Production, plus one staging branch kept all month, used about 30 minutes a day.
+Lakebase Postgres: 190 CU-hours and 5 GB of storage, $21.89.
+Object Storage: $0.58.
+Functions: 1M API calls of 0.25 s: about 21 active and 49 waiting Capacity-Hours, $3.90.
+Total: $26/month on Launch.
+190 CU-hours a month has scale to zero disabled and stays near 0.25 CU (about 182.5 CU-hours is the always-on minimum).
+Neon setup: One project per creator. Each of the 100 backends has its own Postgres compute that scales to zero when idle. Functions run the agent loop. Usage and prices cover all 100 projects.
+Database: 100 separate Postgres databases, 100 MB each (10 GB in total). Each one is active about an hour a day at 0.25 CU (≈1 GB RAM) and idle the rest: 720 CU-hours a month in total.
+Users: 100 creators serving 5,000 monthly active users across all projects.
+Files: 50 GB stored in Object Storage.
+Egress: 200 GB a month.
+Branches: Production, plus one dev branch per project (100 in total) kept all month for versioning, idle most of the time.
+Lakebase Postgres: 720 CU-hours and 10 GB of storage, $79.82.
+Object Storage: $1.15.
+Functions: 50k agent runs of 20 s and 1M API calls of 0.25 s: about 49 active and 299 waiting Capacity-Hours, $12.96.
+On Scale: Lakebase Postgres costs $163.34 and Functions cost $15.42. The other line items stay the same.
+Total: $94/month on Launch, $180/month on Scale.
+Neon setup: One project with an autoscaling production branch, a staging branch kept all month, and a preview branch for each open pull request.
+Database: One Postgres database, 500 GB. Always on, autoscaling from 3 to 7 CU (≈12 to 28 GB RAM) and averaging about 4 CU (≈16 GB RAM): 3,000 CU-hours a month.
+Users: 250,000 monthly active users on Managed Better Auth.
+Files: 1 TB stored in Object Storage.
+Egress: 750 GB a month.
+Lakebase Postgres: 3,000 CU-hours and 500 GB of storage, $493.
+Object Storage: $23.
+Functions: 10M API calls of 0.25 s: about 208 active and 486 waiting Capacity-Hours, $38.99.
+Egress: $22.50 for transfer beyond the 500 GB included in the project.
+On Scale: Lakebase Postgres costs $841 and Functions cost $45.58. The other line items stay the same.
+Total: $577/month on Launch, $932/month on Scale.
+3,000 CU-hours a month is typical of a database scaling between 3 and 7 CU.
+Neon setup: One project on Scale with an autoscaling production branch, a staging branch kept all month, and a preview branch for each open pull request.
+Database: One Postgres database, 1 TB. Always on, autoscaling from 6 to 14 CU (≈24 to 56 GB RAM) and averaging about 8 CU (≈32 GB RAM): 6,000 CU-hours a month.
+Users: 750,000 monthly active users on Managed Better Auth.
+Files: 3 TB stored in Object Storage.
+Egress: 1 TB a month.
+Monthly cost on Scale:
+Lakebase Postgres: 6,000 CU-hours and 1,000 GB of storage, $1,682.
+Object Storage: $69.
+Functions: 50M API calls of 0.25 s: about 1,042 active and 2,431 waiting Capacity-Hours, $227.92.
+Egress: $45 for transfer beyond the 500 GB included in the project.
+Total: $2,024/month on Scale.
+6,000 CU-hours a month is typical of a database scaling between 6 and 14 CU.
+How much data you store in Object Storage and transfer out
+Compare the same workload and the same level of isolation. Include plan fees, compute credits, branch lifetimes, monthly active users, file storage, Functions, and egress. Check which allowances apply per project and which apply across the account.
+For an always-on instance, price the hours it's provisioned and state whether you sized it for average or peak load. For autoscaling, use actual CU-hours, not peak size × 730 hours.
+Match security, compliance, and uptime requirements. The production SaaS with 250,000 monthly active users costs about $577/month on Launch or $932/month on Scale. Both include Auth at that volume. Choose Scale if you need an uptime SLA.
 Object Storage, Functions, and AI Gateway are billed separately from Postgres compute (CU-hours). Managed Better Auth, the Data API, and Realtime have no separate charge.
 Managed Better Auth is included up to 60,000 MAU per project on Free and 1 million MAU per project on paid plans.
 Realtime is free during the beta. Database compute and network transfer it generates are billed as usual.
@@ -139,7 +266,6 @@ Idle databases scale to zero, so you don't pay for compute while they're suspend
 Autoscaling sizes compute to the load within the limits you set, so you don't pay for peak capacity all month.
 Neon's pricing is built for this pattern. Each tenant gets its own project, an isolated Postgres database with its own compute, and there's no per-project or per-database fee:
 Free plan: up to 100 projects at $0, each with its own 100 CU-hours and 1 GB of storage, enough to build and test a database-per-tenant app.
-For example, 100 tenant databases on Launch, each running at 0.25 CU for about an hour a day and storing 150 MB, use about 750 CU-hours and 15 GB of storage: roughly $85 a month in total, or about $0.85 per tenant.
 What does "no monthly minimum" mean on paid plans?
 Neon's paid plans don't require a minimum monthly spend or base fee. You're billed purely based on usage. If one month you barely use Neon, your bill might be just a few dollars.
 For example, if your databases are mostly idle that month, or you only run them briefly for development or testing, you'll only pay for the compute and storage actually consumed during that time. Remember that Neon databases scale to zero by default.
@@ -152,14 +278,10 @@ How is Postgres database storage billed in Neon?
 In Neon, you don't provision or manage database storage in advance. It scales automatically and invisibly as your data grows. At the end of each month, you're billed for the database storage actually consumed per project, measured in GB-months.
 Neon bills storage usage using two separate metrics:
 History storage (or instant restore storage)
-History storage is billed based on the amount of Write-Ahead Log (WAL) retained within that history window, at $0.20 per GB-month on paid plans. This is billed separately from your regular database storage.
+On paid plans, Neon charges $0.20 per GB-month for write-ahead log (WAL) history retained on root branches. Child branches don't add instant restore charges. Database storage is billed separately.
 Database storage (root and child branches)
-This is the storage used by your database data itself. Since Neon databases can branch, this is how branches contribute to database storage:
-Root branches are billed based on their actual data size (for example, 5 GB)
-The sum of both components will be billed as your database storage at $0.35 per GB-month.
-A child branch that has no data changes compared to its parent and is still within the history window does not incur additional database storage costs.
-As a child branch accumulates changes over time, its storage usage increases.
-If a child branch falls out of the history window, it becomes as expensive as a root branch, since it no longer shares storage with its parent.
+On paid plans, Postgres storage costs $0.35 per GB-month:
+Child branches share data with their parent through copy-on-write. A new branch adds no storage charge. You pay for accumulated changes on the child branch, capped at its logical data size.
 To keep database storage costs low, keep child branches short-lived: set expiration times, reset them frequently, or delete branches when they're no longer needed.
 Each paid plan includes a set number of branches per project at no additional cost (10 branches per project on Launch, 25 branches per project on Scale). You can create and delete branches freely within that allowance:
 If the total number of concurrent branches in a project exceeds your plan's allowance, the extra branches are billed as branch-months, prorated hourly.
