@@ -1,4 +1,4 @@
-# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-14T08:00:03Z
+# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-16T00:45:41Z
 Free$0/mo.Free forever for production apps within its limits. No credit card.
 StarterMost popular$10/mo.For apps that need backups or outgrow Free.
 Pro$49/mo.For apps with real traffic.
@@ -20,6 +20,8 @@ $1.50 per GB
 $1.00 per GB
 Daily, 7-day retention
 Daily, 30-day retention
+12 hours
+24 hours
 Spend limits
 Fixed at $0
 Start for free
@@ -73,7 +75,6 @@ Egress $0.05 per GB; app-to-database traffic stays on the private network
 Email alerts and a hard usage limit you set; services go offline when it's hit
 $72–90/month
 Estimated at list prices for about 50K monthly active users: 10M requests, 10–20M database operations, a 40 GB database, about 250 GB of data out and 1–3 developer seats. Prices checked 3 December 2026.
-The Free plan costs $0 a month, credit card not required, and includes 200k operations a month, 2 GB of storage and 50 databases. It has no backups. Paid plans include more of each, add daily backups, and bill usage beyond what they include.
 Price, credit card, included operations and storage, databases, backups and point-in-time recovery for each plan
 Credit card
 $0 a month
@@ -104,14 +105,14 @@ Cache purge requests
 5 per hour
 10 per hour
 20 per hour
-Point-in-time recoveryRestore to any moment from your earliest backup up to 10 minutes ago, into a new database.
+Point-in-time recoveryRestore to any moment in the plan's window, up to 10 minutes ago, into a new database.
 Start freeStarterProBusiness
 Feature and limit comparison across the Free, Starter, Pro and Business plans
 Free$0/ month
 StarterMost popular$10/ month
 Pro$49/ month
 Business$129/ month
-Restore to any moment from your earliest backup up to 10 minutes ago, into a new database.
+Restore to any moment in the plan's window, up to 10 minutes ago, into a new database.
 Real teams, real builds
 Start building on Prisma today
 Prisma ORM is free and always will be. Spin up a Prisma Postgres database and deploy your first app in minutes.

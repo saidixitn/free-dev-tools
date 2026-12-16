@@ -1,4 +1,4 @@
-# Google Cloud Run | https://cloud.google.com/run/pricing | checked 2026-12-14T08:00:03Z
+# Google Cloud Run | https://cloud.google.com/run/pricing | checked 2026-12-16T00:45:41Z
 Cloud Run charges you only for the resources you use, rounded up to the nearest 100 millisecond. Your total Cloud Run bill will be the sum of the resource usage in the pricing table after the free tier is applied.
 When setting concurrency higher than one request at a time, multiple requests can share the allocated CPU and memory of an instance.
 The following pricing tables use the GiB-second unit. A GiB-second means for example running a 1 gibibyte instance for 1 second, or running a 256 mebibyte instance for 4 seconds. The same principle applies for the vCPU-second unit. CUD refers to committed use discounts.
@@ -124,7 +124,6 @@ Cloud Storage for Firebase
 Object storage for storing and serving user-generated content.
 Block storage that is locally attached for high-performance needs.
 File storage service for NFS, SMB, and multi-protocol environments.
-Enterprise-grade RPC for building on the blockchain.
 Google Cloud's pay-as-you-go pricing offers automatic savings based on monthly usage and discounted rates for prepaid resources. Contact us today to get a quote.
 Request a quote
 Google Cloud free tier
@@ -135,3 +134,5 @@ $300 in free credits and 20+ free products.
 Events and webinars
 Browse upcoming and on demand events.
 Work with our experts on cloud projects.
+Builders Hub
+Events

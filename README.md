@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 15, 2026** · 120 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 16, 2026** · 120 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -70,7 +70,7 @@ Run APIs, backends, containers and serverless functions without paying, from edg
 | [Render](https://saidixitn.github.io/free-dev-tools/tool/render/) | Free web services that spin down after 15 minutes of inactivity, with 750 instance hours per month. | No | ✅ Dec 13, 2026 |
 | [Koyeb](https://saidixitn.github.io/free-dev-tools/tool/koyeb/) | One free web service (512 MB RAM, 0.1 vCPU) and one free Postgres database, scaling to zero when idle. | No | 🔗 Link checked, free plan not yet verified |
 | [Deno Deploy](https://saidixitn.github.io/free-dev-tools/tool/deno-deploy/) | Free plan: 1M requests and 100 GB egress per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Google Cloud Run](https://saidixitn.github.io/free-dev-tools/tool/google-cloud-run/) | Always free: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month. | 💳 | ✅ Dec 11, 2026 |
+| [Google Cloud Run](https://saidixitn.github.io/free-dev-tools/tool/google-cloud-run/) | Always free: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month. | 💳 | ✅ Dec 16, 2026 |
 | [AWS Lambda](https://saidixitn.github.io/free-dev-tools/tool/aws-lambda/) | Always free: 1 million requests and 400,000 GB-seconds of compute per month. | 💳 | ✅ Dec 10, 2026 |
 | [Azure Functions](https://saidixitn.github.io/free-dev-tools/tool/azure-functions/) | Consumption plan grant: 1 million executions and 400,000 GB-s per month. | 💳 | ✅ Dec 8, 2026 |
 | [Oracle Cloud Always Free](https://saidixitn.github.io/free-dev-tools/tool/oracle-cloud-always-free/) | Always free: Arm Ampere A1 compute up to 4 OCPUs and 24 GB RAM, 2 AMD micro VMs, 200 GB block storage. | 💳 | 🔗 Link checked, free plan not yet verified |
@@ -97,7 +97,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | [Firebase Firestore](https://saidixitn.github.io/free-dev-tools/tool/firebase-firestore/) | Spark plan: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes per day. | No | ✅ Dec 9, 2026 |
 | [Aiven](https://saidixitn.github.io/free-dev-tools/tool/aiven/) | Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node). | No | ✅ Dec 8, 2026 |
 | [Redis Cloud](https://saidixitn.github.io/free-dev-tools/tool/redis-cloud/) | Free database with 30 MB memory. | No | ✅ Dec 12, 2026 |
-| [Prisma Postgres](https://saidixitn.github.io/free-dev-tools/tool/prisma-postgres/) | Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests. | No | ✅ Dec 10, 2026 |
+| [Prisma Postgres](https://saidixitn.github.io/free-dev-tools/tool/prisma-postgres/) | Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests. | No | ✅ Dec 16, 2026 |
 | [Convex](https://saidixitn.github.io/free-dev-tools/tool/convex/) | Free plan with database storage, function calls and file storage allowances for small projects. | No | ✅ Dec 10, 2026 |
 | [Appwrite Cloud](https://saidixitn.github.io/free-dev-tools/tool/appwrite-cloud/) | Free plan with 75,000 monthly active users, 10 GB bandwidth and 2 GB storage per project. | No | 🔗 Link checked, free plan not yet verified |
 | [PocketBase](https://saidixitn.github.io/free-dev-tools/tool/pocketbase/) | Open source (MIT) and free to self-host; runs on any free VM. | No | ✅ Dec 9, 2026 |
@@ -298,7 +298,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 9, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 14, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 16, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 10, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
@@ -378,7 +378,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | 🔗 Link checked, free plan not yet verified |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | 🔗 Link checked, free plan not yet verified |
 | [The Movie Database (TMDB) API](https://saidixitn.github.io/free-dev-tools/tool/the-movie-database-tmdb-api/) | Free for non-commercial use with attribution. | No | 🔗 Link checked, free plan not yet verified |
-| [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 14, 2026 |
+| [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 16, 2026 |
 
 ## 🪦 Free Tier Graveyard
 

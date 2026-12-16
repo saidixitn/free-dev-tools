@@ -1,8 +1,6 @@
-# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-14T08:00:03Z
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-16T00:45:41Z
 Build and deploy invincible AI agents.
 See what we're building next.
-Building an AI agent that warns API customers about breaking changes
-Build an AI onboarding agent with Clerk and Trigger.dev
 Build AI agents
 Begin for free, invite your team, and scale without limits.
 Free
