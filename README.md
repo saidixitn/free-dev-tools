@@ -89,7 +89,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [Supabase](https://saidixitn.github.io/free-dev-tools/tool/supabase/) | 2 free projects with 500 MB database, 1 GB file storage and 50,000 monthly active users; projects pause after 1 week of inactivity. | No | ✅ Dec 9, 2026 |
-| [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 15, 2026 |
+| [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 16, 2026 |
 | [MongoDB Atlas](https://saidixitn.github.io/free-dev-tools/tool/mongodb-atlas/) | Free M0 cluster with 512 MB storage, shared vCPU and RAM. | No | ✅ Dec 11, 2026 |
 | [Turso](https://saidixitn.github.io/free-dev-tools/tool/turso/) | Free plan with up to 100 databases, 5 GB total storage and generous monthly row reads. | No | 🔗 Link checked, free plan not yet verified |
 | [Upstash Redis](https://saidixitn.github.io/free-dev-tools/tool/upstash-redis/) | Free database with 256 MB data and 500,000 commands per month. | No | ✅ Dec 13, 2026 |
@@ -336,7 +336,7 @@ Design tools, diagramming, icons, fonts and images that are free to use in your 
 | [Excalidraw](https://saidixitn.github.io/free-dev-tools/tool/excalidraw/) | Free solo plan with unlimited collaborators and 10 requests a day of generative AI. | No | ✅ Dec 11, 2026 |
 | [tldraw](https://saidixitn.github.io/free-dev-tools/tool/tldraw/) | Free whiteboard app with collaboration. | No | 🔗 Link checked, free plan not yet verified |
 | [draw.io (diagrams.net)](https://saidixitn.github.io/free-dev-tools/tool/draw-io-diagrams-net/) | Completely free, in the browser or as a desktop app. | No | ✅ Dec 9, 2026 |
-| [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 13, 2026 |
+| [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 16, 2026 |
 | [Lucide Icons](https://saidixitn.github.io/free-dev-tools/tool/lucide-icons/) | Free and open source (ISC license). | No | 🔗 Link checked, free plan not yet verified |
 | [Iconify](https://saidixitn.github.io/free-dev-tools/tool/iconify/) | Free public icon API and open-source tools. | No | ✅ Dec 9, 2026 |
 | [Google Fonts](https://saidixitn.github.io/free-dev-tools/tool/google-fonts/) | All fonts free, including the Google Fonts API. | No | 🔗 Link checked, free plan not yet verified |
