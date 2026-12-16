@@ -1,4 +1,4 @@
-# Cloudflare R2 | https://developers.cloudflare.com/r2/pricing/ | checked 2026-12-15T05:17:44Z
+# Cloudflare R2 | https://developers.cloudflare.com/r2/pricing/ | checked 2026-12-16T01:18:46Z
 For the Infrequent Access storage class, data retrieval fees apply. There are no charges for egress for any storage class.
 All included usage is on a monthly basis.
 Standard storage pricing change
@@ -40,7 +40,8 @@ Free operations include DeleteObject, DeleteBucket and AbortMultipartUpload.
 Each Cloudflare account has a default R2 bandwidth limit of up to 100 Gbps for uploads and 100 Gbps for downloads. For more details, refer to R2 bandwidth limits.
 If your workload needs faster throughput for data ingestion or delivery, high-bandwidth options are available:
 Reserved bandwidth: Guaranteed bandwidth through dedicated network links, reserved for your usage. Dedicated network links are available in increments of 100 Gbps.
-Higher bandwidth limit: A higher R2 bandwidth limit across locations in Cloudflare's shared network.
+Higher bandwidth limit: Request a higher R2 bandwidth limit across locations in Cloudflare's shared network.
+For reserved bandwidth, contact the Cloudflare Sales team ↗︎ or your account team.
 Data retrieval fees apply when you access or retrieve data from the Infrequent Access storage class. This includes any time objects are read or copied.
 Minimum storage duration
 For objects stored in Infrequent Access storage, you will be charged for the object for the minimum storage duration even if the object was deleted, moved, or replaced before the specified duration.
