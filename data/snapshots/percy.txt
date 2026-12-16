@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-16T00:45:41Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-16T12:31:49Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -96,8 +96,9 @@ Convert custom dashboard data into pre-filled, editable VPAT report baselines in
 Additional test executions
 Reports Across All Projects
 Get QA insights across all projects
-Customize, standardize, personalize, and govern agent behavior across every user, project, and team
 Create custom dashboards for precise monitoring - combining data from multiple projects, use extensive filters and drill down into any data point easily
+Build custom test artifacts tailored to your specific use cases such as release candidates, hotfixes, regression cycles
+Customize, standardize, personalize, and govern agent behavior across every user, project, and team
 Custom API Rate Limit
 Custom Data Storage
 Boost productivity with intuitive workflows and unlimited test cases
@@ -110,6 +111,8 @@ Storage Space for Attachments
 100 GB
 150 GB
 Reuse a single test case across projects with one source of truth and no duplicates
+Instantly build dashboards, get ad-hoc answers, and interpret test data trends using plain language.
+Turns feature descriptions into executable test plans in minutes, complete with runs, sequences, dates, and assigned owners
 Set reusable rules at user, project, or org levels to standardize AI outputs
 Automatically remember user and project preferences across sessions, with full edit control
 Test Reporting & Analytics for Automated Test Executions - Scaled to Match Your Team
@@ -142,5 +145,3 @@ Capture, validate and extract key information such as subject, OTP and more from
 Accessibility issue detection on all builds
 Start by creating your first Low Code Automation test in 2 minutes
 Intelligently detects optimal wait time-out based on network requests and page navigations and waits for element to become actionable
-Immediate Email Notification of Build result
-Get the build results wherever you are

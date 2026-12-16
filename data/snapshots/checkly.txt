@@ -1,25 +1,34 @@
-# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-16T00:45:41Z
+# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-16T12:31:49Z
 Start for freeBook a demoTalk to SalesMonitoring as Code
 DocumentationLearn key concepts and featuresAPI DocsBuild on the Checkly REST APICLI DocsBring monitoring to your terminal
 BlogRead about the latest news at ChecklyLearnTips and best practices for learning Playwright and moreWebinarsRegister or view webinars on-demandEventsMeet the team in person
 LoginStart for free
 Start for freeLogin
-MonthlyAnnualSave up to 20%
+Start free across all three packages. Upgrade only the ones you need.
+Detect per month, billed annually: Starter $24, Team $64, Enterprise Custom
 Hobby
 Perfect for personal projects and learning
-$0 per month
-Email, Slack, Webhooks for Alerting
+The basic features at the heart of every Detect, Communicate, and Resolve plan. Free forever.
+Start for free
+Email, Slack, and webhook alerts
 Starter
 Great for startups and growing projects
-$24 per month
-Try for Free
-Email, Slack, SMS, Webhooks for Alerting
-$64 per month
+$24/ month
 MonthlyAnnually
-$0 per month, billed annually
-$24 per month, billed annually
-$64 per month, billed annually
-Browser Check / Playwright Check Suite RunsThe total number of browser check or Playwright check suite executions included per month.
+Try for free
+50 included+$8 per 25
+3,000 included+$4 per 1k
+25,000 included+$1.80 per 10k
+Everything in Hobby, plus
+$64/ month
+75 included+$8 per 25
+12,000 included+$4 per 1k
+100,000 included+$1.80 per 10k
+Everything in Starter, plus
+$0 / month
+$24 / month
+$64 / month
+$8 per 25
 1,000per month
 3,000per month
 12,000per month
@@ -27,24 +36,22 @@ $4.00 per 1k
 $6.50
 $6.25
 API & Multistep ChecksMonitor API endpoints with HTTP requests. Multistep checks chain multiple API calls together to test complex workflows.
-API Check RunsThe total number of API check executions included per month.
 10,000per month
 25,000per month
 100,000per month
 $1.80 per 10k
 $2.60
 $2.50
-Email AlertsReceive alert notifications via email when a check fails or recovers.
-SMS AlertsReceive alert notifications via text message. The number shown is your included monthly SMS credits.
-100/month
-200/month
-Phone AlertsReceive alert notifications via automated phone calls. The number shown is your included monthly call credits.
-$9 per month, billed annually
-$30 per month, billed annually
-SubscribersThe number of people who can subscribe to receive status page updates via email or RSS.
-$12 per month, billed annually
-$39 per month, billed annually
-InvocationsYour AI invocations for each billing period. AI conversations, root cause analyses and check repairs share this budget. A check repair uses 1 more on top of its analysis. Annual plans get the full year's allowance up front.
+Email alerts
+SMS alertsReceive alert notifications via text message. The number shown is your included monthly SMS credits.
+100per month
+200per month
+Phone alertsReceive alert notifications via automated phone calls. The number shown is your included monthly call credits.
+$9 / month
+$30 / month
+Included subscribersThe number of people who can subscribe to receive status page updates via email or RSS.
+$12 / month
+$39 / month
 Playwright Check Suites are similar to Browser Checks, but are able to run your Playwright test suites completely natively, with custom dependencies, shared storage state, and more.
 How does the Hobby plan work?
 By signing up for the Hobby plan, you get access to almost all of Checkly’s features. You do not need a credit card to get started. You get access to 10 Uptime Monitors and can execute up to 10,000 API and 1,000 Browser Check runs per month.

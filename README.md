@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-123-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-124-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 16, 2026** · 123 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 16, 2026** · 124 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -246,7 +246,7 @@ Uptime checks, logs, metrics, traces and error tracking so you hear about proble
 | [Healthchecks.io](https://saidixitn.github.io/free-dev-tools/tool/healthchecks-io/) | Free hobbyist plan with 20 checks. | No | ✅ Dec 11, 2026 |
 | [Cronitor](https://saidixitn.github.io/free-dev-tools/tool/cronitor/) | Free plan with 5 monitors. | No | 🔗 Link checked, free plan not yet verified |
 | [Honeybadger](https://saidixitn.github.io/free-dev-tools/tool/honeybadger/) | Free developer plan with a monthly error allowance. | No | ✅ Dec 9, 2026 |
-| [Checkly](https://saidixitn.github.io/free-dev-tools/tool/checkly/) | Hobby plan with monthly API and browser check runs. | No | 🔗 Link checked, free plan not yet verified |
+| [Checkly](https://saidixitn.github.io/free-dev-tools/tool/checkly/) | Hobby plan with monthly API and browser check runs. | No | ✅ Dec 16, 2026 |
 
 <a id="analytics"></a>
 
