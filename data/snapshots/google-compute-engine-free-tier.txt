@@ -1,4 +1,4 @@
-# Google Compute Engine Free Tier | https://cloud.google.com/free/docs/free-cloud-features | checked 2026-12-15T02:50:06Z
+# Google Compute Engine Free Tier | https://cloud.google.com/free/docs/free-cloud-features | checked 2026-12-16T11:56:43Z
 Cloud Storage
 Storage
 Google Cloud Free Program
@@ -71,6 +71,8 @@ services if you sign up for a free trial or upgrade to a paid
 The $300 credit can't pay for
 Gemini API Free tier, or sign up for a
 You can't access or use the $300 credit for a
+The $300 credit can't pay for Google
+your Free Trial billing account to a
 Free trial account,
 Request a quota increase. For an overview of
 Free Trial.
@@ -119,6 +121,8 @@ or to keep the resources you create during the Free Trial, upgrade
 your Free Trial; you will be billed for usage not covered by
 your $300 Welcome credit or for usage on products that aren't
 part of the Free Trial.
+Free Trial billing account. To use Antigravity with
+Free Trial billing account to a Paid billing account and then
 you have a Free Trial billing account.
 Administrator for the Free Trial billing account.
 Google Cloud Free Tier

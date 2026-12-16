@@ -1,4 +1,4 @@
-# Figma | https://www.figma.com/pricing/ | checked 2026-12-15T02:50:06Z
+# Figma | https://www.figma.com/pricing/ | checked 2026-12-16T11:56:43Z
 Build and ship products
 Events
 Learn best practices at virtual events
@@ -31,7 +31,6 @@ $35/mo
 SCIM seat management
 If you're on a paid plan, you can let others view and comment on your files without purchasing extra seats.
 Figma Motion beta is available on Full seats.
-Figma Sites beta is available on Full seats.
 Figma Specs beta is available on all seats.
 Figma Buzz beta is available on all seats.
 AI credits
@@ -76,7 +75,7 @@ Limit the ability for external collaborators to join your organization.
 Set a custom time limit to log users out of their session if they’ve been idle.
 What is a seat?
 Seats give users access to Figma’s products. The different seats are designed to support different user workflows.
-The Full seat includes full access to all Figma products, including Figma Design, Figma Make, Figma Draw, Figma Motion, Figma Sites, Dev Mode, FigJam, Figma Slides, Figma Buzz, and Figma Specs.
+The Full seat includes full access to all Figma products, including Figma Design, Figma Make, Figma Draw, Figma Motion, Dev Mode, FigJam, Figma Slides, Figma Buzz, and Figma Specs.
 The Dev seat includes full access to Dev Mode, FigJam, Figma Slides, Figma Buzz, and Figma Specs. It also gives users view and comment access in Figma Design files.
 The Collab seat includes full access to FigJam, Figma Slides, Figma Buzz, and Figma Specs. It also gives users view and comment access in Figma Design files. It only includes basic inspection on Dev Mode.
 If you’re on a paid plan, you can also let others view and comment on your files without purchasing extra seats. This view and comment access only includes basic inspection on Dev Mode.

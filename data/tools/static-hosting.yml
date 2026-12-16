@@ -48,7 +48,7 @@ tools:
   url: "https://docs.gitlab.com/user/project/pages/"
   pricing_url: "https://about.gitlab.com/pricing/"
   description: Static site hosting built into GitLab, deployed from GitLab CI.
-  free_tier: "Included in GitLab Free: static sites from any project with custom domains and HTTPS."
+  free_tier: static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project
   card_required: false
   tags:
   - static

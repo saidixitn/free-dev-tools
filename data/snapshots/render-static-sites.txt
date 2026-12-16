@@ -1,4 +1,4 @@
-# Render Static Sites | https://render.com/pricing | checked 2026-12-15T02:50:06Z
+# Render Static Sites | https://render.com/pricing | checked 2026-12-16T11:56:43Z
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
 Migration Credits

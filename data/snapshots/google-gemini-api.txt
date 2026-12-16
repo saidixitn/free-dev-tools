@@ -1,4 +1,4 @@
-# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-15T02:50:06Z
+# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-16T11:56:43Z
 Building managed agents
 Ephemeral tokens
 Token counting
@@ -47,9 +47,6 @@ Estimated pricing is based on 25 audio tokens per second for input and 175 text 
 Input price Free of charge $2.50 or $0.0038/min* (audio)
 Output price Free of charge $15.00 or $0.0026/min* (text)
 Estimated pricing is based on 25 audio tokens per second for input and 175 text tokens per minute for output, for an effective blended rate of approximately $0.0064 per min ($0.38 per hour) for Gemini Transcribe Live 1.
-Contributor Tier eligibility is managed separately and does not transfer automatically through the redirect.
-Gemini 4 Argon is a deprecated Gemini 4 frontier reasoning model. Starting , requests automatically route to Gemini 4 Carbon.
-Gemini 4 Argon is not available on the Free tier. Every token the model processes is counted and billed, including thinking tokens and internal tool system instructions and function declarations when using grounding.
 Input price Free of charge $0.75 through .
 $1.50 starting .
 Output price (including thinking tokens) Free of charge $3.75 through .
@@ -157,7 +154,10 @@ Image output is priced at $30 per 1,000,000 tokens. Output images up to 1024x102
 Output price Free of charge $10.00 (audio)
 Input price Not available $1.00 (text)
 Output price Not available $20.00 (audio)
+Google's music generation and editing model for 48 kHz stereo songs up to 5 minutes, instrumental audio references, and iterative song and stem editing.
 Feature Free Tier Paid Tier, per request in USD
+Lyria 4 (Full Song) Not available $0.10 per song
+Billed per request, including each editing turn. Blocked requests aren't billed. See Pricing and billing.
 Lyria 3.5 (Full Song) Not available $0.08 per song
 Lyria 3 Clip Preview (30s) Not available $0.04 per song
 Lyria 3 Pro Preview (Full Song) Not available $0.08 per song
