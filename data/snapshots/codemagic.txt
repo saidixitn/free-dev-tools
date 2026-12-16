@@ -1,5 +1,5 @@
-# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-16T01:18:46Z
-Individuals get 500 free build minutes per month. For faster machines or teams, pay as you go or pick a fixed plan.
+# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-16T21:23:50Z
+Individuals get 250 free build minutes per month. For faster machines or teams, pay as you go or pick a fixed plan.
 Pay as you go
 Only pay for what you use, billed monthly.
 Mac mini M2 minutes $0.095/minute
@@ -27,9 +27,9 @@ Monthly Active Users
 Monthly
 $891 / month
 $9,622 / year
-Single-user plan with unlimited number of applications and 500 free build minutes refilled every month.
+Single-user plan with unlimited number of applications and 250 free build minutes refilled every month.
 Unlimited applications
-500 free macOS M2 minutes / month
+250 free macOS M2 minutes / month
 Max 1 parallel build
 Starting from $24,000 / year
 Custom regions & dedicated servers available on request
@@ -42,7 +42,7 @@ Unlimited
 Default build machines
 Included number of parallel builds
 Included build minutes
-500 minutes refilled monthly, then standard rates apply
+250 minutes refilled monthly, then standard rates apply
 Build history & artifact storage
 Additional parallel builds
 $49 / concurrency / month
@@ -53,7 +53,7 @@ Cache storage
 10GB per build
 Build minutes rates
 $0.045 / minute
-first 500 / month - $0, then $0.095 / minute
+first 250 / month - $0, then $0.095 / minute
 $0.095 / minute
 $0.114 / minute
 Available on request

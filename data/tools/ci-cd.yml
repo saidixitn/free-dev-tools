@@ -54,7 +54,7 @@ tools:
   url: "https://codemagic.io"
   pricing_url: "https://codemagic.io/pricing/"
   description: "CI/CD for mobile apps: Flutter, React Native, iOS and Android."
-  free_tier: 500 free build minutes per month on macOS M2 machines for personal accounts.
+  free_tier: Individuals get 250 free build minutes per month on macOS M2 machines.
   card_required: false
   tags:
   - mobile

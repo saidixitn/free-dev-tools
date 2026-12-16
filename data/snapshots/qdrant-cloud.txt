@@ -1,23 +1,28 @@
-# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-16T01:18:46Z
+# Qdrant Cloud | https://qdrant.tech/pricing/ | checked 2026-12-16T21:23:50Z
 Build
 Events
-Start Free
+Log in (opens in a new tab)Contact UsStart Free (opens in a new tab)
 Start free. Scale to production with fully managed vector search. Meet all enterprise security and compliance requirements.
+Start Free (opens in a new tab)Talk to Our Team
 Free Tier
 Free forever
-0.5 vCPU / 1GB RAM/ 4 GB Disk.
-Free Cloud Inference on All Qdrant-Hosted Models
+Start Free (opens in a new tab)
+Single Node: 0.5 vCPU / 1 GB RAM / 4 GB disk
+Free Cloud Inference on Selected Qdrant-Hosted Models
 Usage-based pricing
+Everything in Free, plus:
+Free Cloud Inference on All Qdrant-Hosted Models
+24/7 Support With a 1-Hour Response SLA
 Run managed Qdrant clusters on your own infrastructure using your compute, network and storage.
 Free
-On Request
 Helpdesk Hours
+Email / Ticket Portal
 10h/day (Business Hours)
 4h (Business Hours)
-Email / Ticket Portal
+On Request
 What Happens if I Exceed Free Tier Limits?
 If your data size growth exceeds the Free Tier limits (1GB RAM and 4GB disk), you can easily upgrade to a Standard Tier and scale up your cluster.
-Qdrant Cloud pricing is based on resource usage, if you have a bigger cluster, you pay for more. The free tier includes 1GB RAM and 4GB disk storage, upgrading will get you a dedicated cluster.
+Qdrant Cloud pricing is based on resource usage. A bigger cluster costs more. The Free Tier includes 1 GB RAM and 4 GB disk storage. Upgrading gets you a dedicated cluster.
 How Do I Choose Between Free Tier and Standard Tier?
-The Free Tier is ideal for testing, and prototypes being limited to 1GB RAM and 4GB disk without high availability. Choose the Standard Tier for workloads that require dedicated clusters, higher availability, and advanced features.
-Start Building for Free
+The Free Tier is ideal for testing and prototypes. It’s limited to 1 GB RAM and 4 GB disk, without high availability. Choose the Standard Tier for workloads that require dedicated clusters, higher availability, and advanced features.
+Start Building for Free (opens in a new tab)

@@ -1,4 +1,4 @@
-# Cloudflare R2 | https://developers.cloudflare.com/r2/pricing/ | checked 2026-12-16T01:18:46Z
+# Cloudflare R2 | https://developers.cloudflare.com/r2/pricing/ | checked 2026-12-16T21:23:50Z
 For the Infrequent Access storage class, data retrieval fees apply. There are no charges for egress for any storage class.
 All included usage is on a monthly basis.
 Standard storage pricing change

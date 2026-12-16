@@ -147,7 +147,7 @@ Vector search, LLM observability, notebooks and GPU compute you can start using 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [Pinecone](https://saidixitn.github.io/free-dev-tools/tool/pinecone/) | Starter plan with up to 2 GB storage and usage limits | No | ✅ Dec 13, 2026 |
-| [Qdrant Cloud](https://saidixitn.github.io/free-dev-tools/tool/qdrant-cloud/) | Free 0.5 vCPU, 1GB RAM, 4GB disk cluster | No | ✅ Dec 10, 2026 |
+| [Qdrant Cloud](https://saidixitn.github.io/free-dev-tools/tool/qdrant-cloud/) | Free 0.5 vCPU, 1GB RAM, 4GB disk cluster | No | ✅ Dec 16, 2026 |
 | [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | ✅ Dec 12, 2026 |
 | [Upstash Vector](https://saidixitn.github.io/free-dev-tools/tool/upstash-vector/) | Free plan with a daily query and update allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Langfuse Cloud](https://saidixitn.github.io/free-dev-tools/tool/langfuse-cloud/) | Hobby plan with a monthly allowance of observation units and 2 users; self-hosting is free. | No | 🔗 Link checked, free plan not yet verified |
@@ -226,7 +226,7 @@ Build, test and deploy automatically on every push with free CI minutes.
 | [CircleCI](https://saidixitn.github.io/free-dev-tools/tool/circleci/) | Free plan with a monthly allowance of credits (several thousand build minutes on small Linux machines). | No | ✅ Dec 8, 2026 |
 | [Bitbucket Pipelines](https://saidixitn.github.io/free-dev-tools/tool/bitbucket-pipelines/) | Free plan: 50 build minutes per month for up to 5 users. | No | ✅ Dec 8, 2026 |
 | [Azure Pipelines](https://saidixitn.github.io/free-dev-tools/tool/azure-pipelines/) | Free Microsoft-hosted parallel job with 1,800 minutes per month for private projects (public projects can request more). | No | ✅ Dec 8, 2026 |
-| [Codemagic](https://saidixitn.github.io/free-dev-tools/tool/codemagic/) | 500 free build minutes per month on macOS M2 machines for personal accounts. | No | ✅ Dec 10, 2026 |
+| [Codemagic](https://saidixitn.github.io/free-dev-tools/tool/codemagic/) | Individuals get 250 free build minutes per month on macOS M2 machines. | No | ✅ Dec 16, 2026 |
 
 <a id="monitoring"></a>
 
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-16 · **Codemagic**: Free plan reduced → Individuals get 250 free build minutes per month on macOS M2 machines.
 - 2026-12-16 · **GitLab Pages**: Listing corrected → static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project
 - 2026-12-15 · **Uploadcare**: Listing corrected → Free plan with 1,000 operations per month and 500 MB max file size
 - 2026-12-15 · **Neon**: Listing corrected → Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project.
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-11 · **Render Static Sites**: Free plan reduced → Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace.
 - 2026-12-11 · **Excalidraw**: Listing corrected → Free solo plan with unlimited collaborators and 10 requests a day of generative AI.
 - 2026-12-11 · **Snyk**: Listing corrected → Free plan with limits of 200 open-source tests, 100 code tests, 300 IaC tests, and 100 container tests.
-- 2026-12-11 · **Amazon SES**: Possible removal (under review)
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 
