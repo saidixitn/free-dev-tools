@@ -1,4 +1,4 @@
-# Inngest | https://www.inngest.com/pricing | checked 2026-12-16T11:56:43Z
+# Inngest | https://www.inngest.com/pricing | checked 2026-12-17T02:30:26Z
 Sign inStart free
 AI Workflows & AgentsBuild AI agents with Inngest
 Webhooks & EventsInngest events from any source, reliably
@@ -31,6 +31,7 @@ $499/mo
 Custom seats
 Custom executions
 Custom events ingested
+New customers that are bootstrapped or have raised between $100K and $5M can apply for the Inngest Startup Program.
 “Inngest completely transformed how Otto (by Cohere) handles AI orchestration. What would have taken us a month on other providers we evaluated took us only a couple hours.”
 ResourcePer secondPer hour
 $0.000011$0.0396
@@ -101,6 +102,7 @@ What happens when I exceed my plan's included executions?
 On Pro, overage is metered at tiered rates that decrease as volume grows (from $0.000050 down to $0.000015 per execution, based on current published rates). On Free, there's no metered overage — execution pauses once you hit the free quota, and you'll need to upgrade to resume.
 Which limits are most likely to affect me?
 Core execution, concurrency, seats, and workers are part of your plan's base allowance and overage rates. Advanced observability and HIPAA compliance are separate paid add-ons, not included in the base Pro, Business, or Enterprise price.
+Yes. Through the Inngest Startup Program, qualifying early-stage startups get 50% off the Pro plan for 12 months. It's for new customers founded in the last 5 years, with 3 to 24 employees, that are bootstrapped or have raised between $100K and $5M.
 Yes. You can upgrade from Free to Pro or Business at any time, and switch to Enterprise once you need custom scale, SAML, or dedicated support. Plan changes take effect immediately and prorate the current billing cycle.
 Email us at support@inngest.com or open a support ticket from the dashboard. Pro and Enterprise customers get faster SLAs on billing and account questions.
 Start for free in under two minutes

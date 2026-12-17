@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 16, 2026** · 124 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 17, 2026** · 124 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -206,7 +206,7 @@ Plug-in backend services for forms, realtime messaging, background jobs, notific
 | [Pusher Channels](https://saidixitn.github.io/free-dev-tools/tool/pusher-channels/) | Sandbox plan: 200,000 messages per day and 100 concurrent connections. | No | 🔗 Link checked, free plan not yet verified |
 | [Ably](https://saidixitn.github.io/free-dev-tools/tool/ably/) | Free plan with 1K monthly active users and community & email support. | No | ✅ Dec 8, 2026 |
 | [Upstash QStash](https://saidixitn.github.io/free-dev-tools/tool/upstash-qstash/) | Free plan with a daily message allowance. | No | 🔗 Link checked, free plan not yet verified |
-| [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 9, 2026 |
+| [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 17, 2026 |
 | [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with monthly usage credit included. | No | ✅ Dec 11, 2026 |
 | [cron-job.org](https://saidixitn.github.io/free-dev-tools/tool/cron-job-org/) | Completely free, with jobs as often as every minute. | No | ✅ Dec 9, 2026 |
 | [Novu](https://saidixitn.github.io/free-dev-tools/tool/novu/) | Free plan with a monthly allowance of workflow runs. | No | ✅ Dec 9, 2026 |
@@ -314,7 +314,7 @@ Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects
 | [Cloudflare DNS](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-dns/) | Free plan: unlimited DNS queries and records for your domains. | No | 🔗 Link checked, free plan not yet verified |
 | [Let's Encrypt](https://saidixitn.github.io/free-dev-tools/tool/let-s-encrypt/) | Completely free TLS certificates, automated with ACME clients. | No | ✅ Dec 12, 2026 |
 | [deSEC](https://saidixitn.github.io/free-dev-tools/tool/desec/) | Free DNS hosting for your domains, run by a non-profit. | No | ✅ Dec 13, 2026 |
-| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 16, 2026 |
+| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 17, 2026 |
 | [Cloudflare Tunnel](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-tunnel/) | Free to use with a Cloudflare account. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare Zero Trust](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-zero-trust/) | Free plan for up to 50 users. | No | ✅ Dec 15, 2026 |
 | [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 12, 2026 |

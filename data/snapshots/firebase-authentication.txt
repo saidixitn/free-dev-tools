@@ -1,4 +1,4 @@
-# Firebase Authentication | https://firebase.google.com/pricing | checked 2026-12-16T11:56:43Z
+# Firebase Authentication | https://firebase.google.com/pricing | checked 2026-12-17T02:30:26Z
 Build
 Go to Build
 Build Products
@@ -67,7 +67,7 @@ No-cost up to 50K/month
 Multiple buckets per project
 330 MiB/day
 during 3-month trial
-8,300K/day
+8,200/day
 No-cost up to 250K operations per month
 Then $0.90 per million operations
 no-cost trial.

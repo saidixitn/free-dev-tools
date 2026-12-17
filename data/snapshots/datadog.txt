@@ -1,4 +1,4 @@
-# Datadog | https://www.datadoghq.com/pricing/ | checked 2026-12-16T11:56:43Z
+# Datadog | https://www.datadoghq.com/pricing/ | checked 2026-12-17T02:30:26Z
 Storage Management
 Build, test, secure and ship quality code faster
 Bits Agent Builder
@@ -75,7 +75,7 @@ Billed annually or $0.075 on-demand
 Per instance-hour,
 Flex Logs Starter
 One simple rate for storage and query compute, with nothing to size or manage
-For log volumes below 2B per month (10B total stored)
+Recommended for up to 10B cumulative log events
 Billed annually or $0.90 on-demand
 Multi-Year/Volume discounts available (3B+ events/mo)
 Per GB outbound,

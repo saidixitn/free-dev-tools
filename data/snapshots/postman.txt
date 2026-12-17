@@ -1,4 +1,4 @@
-# Postman | https://www.postman.com/pricing/ | checked 2026-12-16T11:56:43Z
+# Postman | https://www.postman.com/pricing/ | checked 2026-12-17T02:30:26Z
 Design & Build
 Events
 Contact SalesSign InSign Up for Free
@@ -30,7 +30,6 @@ Start free. Sign up once from your agent.
 ✦Add more, at $1 per PCU
 Local work is always free. Work in the cloud uses your plan's allowances first, then PCU.
 Know what changed and why, without spending tokens to find out
-Usage-based
 Build against an API that doesn't exist yet
 See what happens when a dependency is slow, failing or rate-limited
 0.04 PCU / VU hour
@@ -110,7 +109,7 @@ Yes. Teams can trial Enterprise features to evaluate advanced collaboration, sec
 What are Postman Credit Units (PCU)?
 One balance for your team's people and agents, used after your plan's allowances run out. 1 PCU = $1. PCU last 1 year. Spend them on context, simulation and verification, in any mix.
 What costs PCU, and what is free?
-Local work is always free. PCU pay for cloud work and hosted services: Context Graph queries, Orbit, hosted mock servers, deployed Simulations, monitoring, cloud performance tests and Automation Flows.
+Local work is always free. PCU pay for cloud work and hosted services: Context Graph queries, hosted mock servers, deployed Simulations, monitoring, cloud performance tests and Automation Flows.
 Do agents need a seat?
 No. Agents don't take seats. People use seats in the Postman app. Agents pay only for what they use, from your plan's allowances and then PCU.
 No. A free account gets 50 PCU one time. A paid plan gets 200 PCU for the team, one time. PCU last 1 year. Your plan's monthly allowances still refresh as usual.

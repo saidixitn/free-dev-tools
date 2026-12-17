@@ -1,4 +1,4 @@
-# Netlify | https://www.netlify.com/pricing/ | checked 2026-12-16T11:56:43Z
+# Netlify | https://www.netlify.com/pricing/ | checked 2026-12-17T02:30:26Z
 Netlify Unwrapped is live: ship a holiday app and compete for $10K in prizes. Join the hackathon
 Build with AI
 Start building
@@ -19,6 +19,14 @@ Prevents exposed keys and secrets
 Pick your level of credits.
 $20See pricing in your dashboard / month with
 unlimited members
+Monthly credits from plan: 3,000 credits/month Change
+Monthly credits from plan
+3,000 credits/month Included
+5,000 credits/month $33/month
+10,000 credits/month $63/month
+15,000 credits/month $95/month
+20,000 credits/month $126/month
+Unused credits on paid tiers roll over for one month.
 Pro includes unlimited members.
 Monthly usage
 15 credits each
