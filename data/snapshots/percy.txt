@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-16T12:31:49Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-17T16:40:04Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.

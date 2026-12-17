@@ -1,4 +1,4 @@
-# Firebase Studio | https://firebase.google.com/docs/studio | checked 2026-12-16T12:31:49Z
+# Firebase Studio | https://firebase.google.com/docs/studio | checked 2026-12-17T16:40:04Z
 Build
 Go to Build
 Build Products
@@ -17,6 +17,7 @@ Build and scale your apps using a fully-managed PostgreSQL relational database s
 Storage
 Run backend code in response to events without provisioning or managing a server.
 Engage your active users with targeted, contextual messages within your app.
+Build an app using an AI agent
 Firebase Studio sunset and project migration
 Get started with an existing project
 Firebase Studio pricing, quotas, and limits

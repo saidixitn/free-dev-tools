@@ -1,4 +1,4 @@
-# Azure Functions | https://azure.microsoft.com/pricing/details/functions/ | checked 2026-12-16T12:31:49Z
+# Azure Functions | https://azure.microsoft.com/pricing/details/functions/ | checked 2026-12-17T16:40:04Z
 Azure Container Storage
 Free Azure services
 Events and Webinars
@@ -64,3 +64,4 @@ Total monthly cost
 Get a walkthrough of Azure pricing. Understand pricing for your cloud solution, learn about cost optimization and request a custom proposal.
 Estimate your expected monthly costs for using any combination of Azure products.
 Get free cloud services and a $200 credit to explore Azure for 30 days.
+What is cloud storage?

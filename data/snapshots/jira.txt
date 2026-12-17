@@ -1,45 +1,64 @@
-# Jira | https://www.atlassian.com/software/jira/pricing | checked 2026-12-16T12:31:49Z
+# Jira | https://www.atlassian.com/software/jira/pricing | checked 2026-12-17T16:40:04Z
+Agile Project Management
 Get it free
-Usage-based billing starts . To prepare, review your included allowance, current usage, and forecast in Atlassian Administration.
-Monthly
+Usage-based billing starts . To prepare, review your included allowance, current usage, and forecast in Atlassian Administration.View your usage
+Bill me:MonthlyAnnuallySAVE UP TO 17%
 Free
 Free forever for 10 users
 Unlimited goals, projects, tasks, and forms
+Align projects and tasks to goals. Collect data with forms.
 150 automation steps per subscription per month
 2 GB of storage
-$8.48
+$8.48per user / month
 Start free trial
 Everything from Free, plus:
+Unlock AI-powered teamwork with access to Rovo Search, Chat, and Rovo Agents. Streamline project management with integrated AI features that simplify setting up, tracking, and collaborating across work.
+Build shared understanding across teams with a governed data catalog, metrics, and business glossary definitions
 400 automation steps per user per month
 250 GB of storage
-$15.56
+$15.56per user / month
+Plan and track goals, projects, and dependencies in one place.
 750 automation steps per user per month
 Unlimited storage
 1,000 automation steps per user per month
 Project management essentials
 Unlimited goals
+Create goals to align teams and projects to desired outcomes.
 Unlimited work items
+In Jira, teams use issues to track individual pieces of work that must be completed. Depending on how your team uses Jira, an issue could represent a project task, a helpdesk ticket, a leave request form, etc.
 Unlimited spaces
+Jira Spaces are flexible containers that organize your work – whether they’re around a time-boxed project, a team, or a topic. For recommended usage thresholds for optimal performance, refer to the Atlassian Guardrails.
 Unlimited forms
+Create dynamic forms with our drag-and-drop, user-friendly form builder so your teams can collect the data they need. Learn more about forms.
 25 Rovo credits per user per month
 70 Rovo credits per user per month
 150 Rovo credits per user per month
+Build agents, automations, and apps in plain language, no code required. Studio assembles the right skills, context, and integrations with built-in access controls and versioning. Learn about Rovo Studio.
 User limit per site
 Storage
+Products in the Jira suite and Confluence all come with their own file storage space.
+Learn more about storage.
 2 GB file storage
 250 GB file storage
 Unlimited file storage
 Email notifications
+On the Free plan, Jira sends up to 100 emails per day across your entire site, counting notifications and automation together, to any recipient. Reach the limit and email pauses until the next day. Paid plans remove the cap.
 100 emails per day
 Unlimited
+Assign roles to different users, like administrator or end-user. In the Free plan, every user is a admin. Different permissions apply to users depending on their role.
+Anonymous access lets people outside of your organization view and create work items without logging in. Allow external partners to see work in progress on joint projects or give customers the ability to submit bugs and feature requests.
 Free guest access
+Invite people outside your organization to collaborate on work as guests, at no extra cost and without using a paid seat.
+Dependencies show the relationship between work items in a project or plan. Dependencies within a single team or project can be visualized in the timeline view of a project.
+Dependencies across multiple teams and projects can be visualized in a plan using the pre-configured dependency management view or Dependencies tab.
 Single Project
 Cross-project
-Goals, projects, and communication
+Plan individual capacity right where your work lives. Allocate each person's time to epics, tasks, or non-specific work like leave or KTLO, in hours, days, or percentages. Spot over-allocation early, so deadlines hold. Learn more about capacity management.
+Goals, projects, and communicationBeta
+Share status updates on how projects and goals are progressing.
 1,000 objects per month
+With options to control Atlassian cloud releases, release tracks make your daily management of our cloud products more predictable. This helps you plan, prepare, and ensure success for upcoming product changes.
 Product requests
+Bolster your team’s security by limiting your site access to trusted IP ranges.
 Local Business Hours
-Get Jira, Confluence, Loom, and Rovo in one collection to bring together projects, knowledge, video communication, and AI-powered insights.
-What are Jira free trial period, refunds, & subscription plan details?
-What are automation limits in Jira?
 Events

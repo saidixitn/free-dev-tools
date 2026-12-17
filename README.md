@@ -97,7 +97,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | [Firebase Firestore](https://saidixitn.github.io/free-dev-tools/tool/firebase-firestore/) | Spark plan: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes per day. | No | ✅ Dec 9, 2026 |
 | [Aiven](https://saidixitn.github.io/free-dev-tools/tool/aiven/) | Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node). | No | ✅ Dec 8, 2026 |
 | [Redis Cloud](https://saidixitn.github.io/free-dev-tools/tool/redis-cloud/) | Free database with 30 MB memory. | No | ✅ Dec 12, 2026 |
-| [Prisma Postgres](https://saidixitn.github.io/free-dev-tools/tool/prisma-postgres/) | Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests. | No | ✅ Dec 16, 2026 |
+| [Prisma Postgres](https://saidixitn.github.io/free-dev-tools/tool/prisma-postgres/) | Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests. | No | ✅ Dec 17, 2026 |
 | [Convex](https://saidixitn.github.io/free-dev-tools/tool/convex/) | Free plan with database storage, function calls and file storage allowances for small projects. | No | ✅ Dec 10, 2026 |
 | [Appwrite Cloud](https://saidixitn.github.io/free-dev-tools/tool/appwrite-cloud/) | Free plan with 75,000 monthly active users, 10 GB bandwidth and 2 GB storage per project. | No | 🔗 Link checked, free plan not yet verified |
 | [PocketBase](https://saidixitn.github.io/free-dev-tools/tool/pocketbase/) | Open source (MIT) and free to self-host; runs on any free VM. | No | ✅ Dec 9, 2026 |
@@ -222,7 +222,7 @@ Build, test and deploy automatically on every push with free CI minutes.
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [GitHub Actions](https://saidixitn.github.io/free-dev-tools/tool/github-actions/) | Free and unlimited on standard GitHub-hosted runners for public repositories; 2,000 minutes per month for private repositories on the Free plan. | No | ✅ Dec 11, 2026 |
-| [GitLab CI/CD](https://saidixitn.github.io/free-dev-tools/tool/gitlab-ci-cd/) | GitLab Free: 400 compute minutes per month on GitLab-hosted runners. | No | ✅ Dec 11, 2026 |
+| [GitLab CI/CD](https://saidixitn.github.io/free-dev-tools/tool/gitlab-ci-cd/) | GitLab Free: 400 compute minutes per month on GitLab-hosted runners. | No | ✅ Dec 17, 2026 |
 | [CircleCI](https://saidixitn.github.io/free-dev-tools/tool/circleci/) | Free plan with a monthly allowance of credits (several thousand build minutes on small Linux machines). | No | ✅ Dec 8, 2026 |
 | [Bitbucket Pipelines](https://saidixitn.github.io/free-dev-tools/tool/bitbucket-pipelines/) | Free plan: 50 build minutes per month for up to 5 users. | No | ✅ Dec 8, 2026 |
 | [Azure Pipelines](https://saidixitn.github.io/free-dev-tools/tool/azure-pipelines/) | Free Microsoft-hosted parallel job with 1,800 minutes per month for private projects (public projects can request more). | No | ✅ Dec 8, 2026 |
@@ -352,7 +352,7 @@ Documentation sites, issue tracking, wikis and team chat with free plans.
 |---|---|:---:|---|
 | [Notion](https://saidixitn.github.io/free-dev-tools/tool/notion/) | Free plan for individuals with unlimited pages and blocks, and limited guests. | No | 🔗 Link checked, free plan not yet verified |
 | [Linear](https://saidixitn.github.io/free-dev-tools/tool/linear/) | Free plan for small teams with a limit on active issues. | No | 🔗 Link checked, free plan not yet verified |
-| [Jira](https://saidixitn.github.io/free-dev-tools/tool/jira/) | Free for up to 10 users. | No | ✅ Dec 13, 2026 |
+| [Jira](https://saidixitn.github.io/free-dev-tools/tool/jira/) | Free for up to 10 users. | No | ✅ Dec 17, 2026 |
 | [Trello](https://saidixitn.github.io/free-dev-tools/tool/trello/) | Free plan with unlimited cards and up to 10 collaborators per Workspace | No | ✅ Dec 11, 2026 |
 | [GitBook](https://saidixitn.github.io/free-dev-tools/tool/gitbook/) | Free plan for one user, with a public documentation site. | No | ✅ Dec 11, 2026 |
 | [Mintlify](https://saidixitn.github.io/free-dev-tools/tool/mintlify/) | Free Hobby plan for a docs site on a custom domain. | No | ✅ Dec 10, 2026 |

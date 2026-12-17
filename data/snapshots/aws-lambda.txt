@@ -1,6 +1,6 @@
-# AWS Lambda | https://aws.amazon.com/lambda/pricing/ | checked 2026-12-16T12:31:49Z
+# AWS Lambda | https://aws.amazon.com/lambda/pricing/ | checked 2026-12-17T16:40:04Z
 Build with Amazon Ergo
-Register free for 60+ top sessions and live Q&A on December 15
+Now free on demand
 Storage
 Get production-ready AI that automates, builds, creates, decides, and engages at scale
 The trusted platform to run inference and build agents at scale

@@ -1,4 +1,4 @@
-# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-16T12:31:49Z
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-17T16:40:04Z
 Build and deploy invincible AI agents.
 See what we're building next.
 Build AI agents
@@ -50,6 +50,7 @@ What happens when I use up my monthly credits?
 The Free plan includes $5 of usage credits every month and 20 concurrent runs. Once those credits are used, you'll need to upgrade to keep running tasks. On paid plans, your tasks keep running and usage past your included credits is billed at our compute usage rates .
 Can I set spend limits or billing alerts?
 Yes. Configure billing alerts in your dashboard's organization settings. Standard alerts fire at 75%, 90%, 100%, 200%, and 500% of your monthly budget, and spike alerts catch runaway usage at up to 100x. See the billing alerts docs .
+Yes. Trigger.dev is SOC 2 Type II compliant. Our latest report is available on request for Enterprise customers. See our security page for details, or browse every control on our Security Portal .
 Yes. A signed Business Associate Agreement is available as a $500/month add-on, so you can run tasks that process Protected Health Information on Trigger.dev Cloud. Request a BAA .
 Yes. Trigger.dev supports running Python scripts from inside your TypeScript tasks using our Python build extension . It handles installing Python and your dependencies during the build, then you call into Python from a task at runtime.
 Start building for free, or talk to our team.

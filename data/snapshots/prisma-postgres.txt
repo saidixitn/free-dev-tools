@@ -1,4 +1,4 @@
-# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-16T12:31:49Z
+# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-17T16:40:04Z
 Free$0/mo.Free forever for production apps within its limits. No credit card.
 StarterMost popular$10/mo.For apps that need backups or outgrow Free.
 Pro$49/mo.For apps with real traffic.
@@ -128,7 +128,7 @@ Are connection limits per database or per workspace?
 Not for your database. Unlimited data transfer is included with Prisma Postgres on all plans. Prisma Compute includes 10 GB of outbound bandwidth per month on Free. Paid plans bill outbound bandwidth at $0.025 per GB.
 Yes. Set a spending limit on any paid plan. It counts usage charges for your apps and databases, not the plan fee. Your team gets an email at 75%, and at 100% database queries are blocked until you raise the limit. No data is deleted.
 Deploying and creating preview branches are free. A preview only costs money when it does work, such as serving traffic, and an idle one scales to zero. In the Compute pricing docs, a preview an agent deploys several times while fixing a change comes to about $0.03.
-Prisma Postgres vs NeonManaged PostgreSQL compared: optional Prisma ORM and Prisma Compute in one project, or Neon Functions, Auth, Object Storage, and AI Gateway.
-Prisma Postgres vs PlanetScaleManaged PostgreSQL compared: optional Prisma ORM and Prisma Compute in one project, or database-first SKUs, Metal, and Neki.
-Prisma Postgres vs SupabaseManaged PostgreSQL compared: optional Prisma ORM and Prisma Compute in one project, or Auth, Storage, Realtime, and Edge Functions.
+Prisma Postgres vs NeonManaged PostgreSQL compared: any Postgres client (pg, Drizzle, Kysely or Prisma ORM) and Prisma Compute in one project, or Neon Functions, Auth, Object Storage, and AI Gateway.
+Prisma Postgres vs PlanetScaleManaged PostgreSQL compared: any Postgres client (pg, Drizzle, Kysely or Prisma ORM) and Prisma Compute in one project, or database-first SKUs, Metal, and Neki.
+Prisma Postgres vs SupabaseManaged PostgreSQL compared: any Postgres client (pg, Drizzle, Kysely or Prisma ORM) and Prisma Compute in one project, or Auth, Storage, Realtime, and Edge Functions.
 Neon vs Prisma Postgres for hosting and the database in one placeNeon alternatives when the app and its database should live in one project.
