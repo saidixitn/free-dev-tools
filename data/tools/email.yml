@@ -66,7 +66,7 @@ tools:
   url: "https://mailtrap.io"
   pricing_url: "https://mailtrap.io/pricing/"
   description: Email testing sandbox and email sending platform.
-  free_tier: Free sandbox for testing emails and a free sending plan with a monthly email allowance.
+  free_tier: Free plan with 4,000 emails per month and 150 emails/day
   card_required: false
   tags:
   - testing

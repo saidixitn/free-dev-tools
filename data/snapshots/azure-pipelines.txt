@@ -1,4 +1,4 @@
-# Azure Pipelines | https://azure.microsoft.com/pricing/details/devops/azure-devops-services/ | checked 2026-12-16T11:56:43Z
+# Azure Pipelines | https://azure.microsoft.com/pricing/details/devops/azure-devops-services/ | checked 2026-12-17T11:16:32Z
 Azure Container Storage
 Free Azure services
 Events and Webinars
@@ -76,3 +76,4 @@ No, a credit card isn’t necessary to get started. When you’re ready to use m
 How do the free minutes for CI/CD work?
 Additionally, each Azure DevOps organization gets one free self-hosted agent that can be used to run one parallel job with unlimited minutes. If you need to run more parallel jobs, simply buy more self-hosted pipelines.
 You’ll be charged daily based on the number of users assigned, the number of build and deployment agents you purchased, and your actual usage of other services. The free build and cloud-based load testing reset on the first day of each month.
+What is cloud storage?

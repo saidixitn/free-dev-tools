@@ -1,9 +1,10 @@
-# Better Stack | https://betterstack.com/pricing | checked 2026-12-16T11:56:43Z
+# Better Stack | https://betterstack.com/pricing | checked 2026-12-17T11:16:32Z
 Communicate downtime & build trust
 Try Better Stack today risk‑free with our 60‑day guarantee for most products (Incident management, headless observability with logs, metrics, traces, errors, RUM, session replay, error tracking, monitoring, and status pages). Free for personal use.
 Monthly
 Get ~2 months free
 Build iOS and macOS apps
+See https://betterstack.com/pricing.md for every region, paid annually and monthly.
 Servers are billed hourly up to a monthly cap
 1 GB
 20 GB
