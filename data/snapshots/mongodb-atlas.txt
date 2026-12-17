@@ -1,4 +1,4 @@
-# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-17T09:59:17Z
+# MongoDB Atlas | https://www.mongodb.com/pricing | checked 2026-12-17T21:18:00Z
 AtlasBuild with the intelligent data platform
 DatabasePower critical apps with real-time dataSearchDeliver fast, relevant search at scaleVector SearchBuild AI apps with accurate contextVoyage AIEmbed meaning and rerank resultsAtlas Agent EngineBuild, deploy, and govern agents in production
 Build with MongoDB Atlas
@@ -11,7 +11,7 @@ Free
 $0/hour
 Explore AtlasFree forever
 512MB of storageShared RAMShared vCPU
-$0.011/hour
+$0.01/hour
 Build a PrototypeUp to $30/month
 5GB of storageShared RAMShared vCPUView flex pricing
 $0.08/hour
@@ -22,11 +22,11 @@ High-performance Atlas deployment option built for extreme elasticity, AI-scale 
 $0.09/hour
 Enhanced performance for dedicated workloads: architected with decoupled compute and storage for modern agentic workloads. Rapidly scale storage up to 128TB per HA shard with sub-second scaling triggers. Available on M10+ dedicated clusters.
 Storage: 128TB per HA shard capacityThroughput: 1M + IOPS burst performanceView Infinite pricing
-Build scalable full-text and semantic search apps across any cloud.
+Build semantic search and AI retrieval on your operational data across any cloud.
 Build event-driven applications with data-in-motion and data-at-rest.
 Tier data automatically to scale storage, reduce costs, and keep it accessible.
 Free and Flex include free Basic Support. Dedicated includes free Developer Support starting Jan 2027.
-MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default one hour.
+Embedding and reranking models are priced based on usage, with a free tier included for all models.
 Is there a free tier available for MongoDB Atlas? What does it include?
 Get started with a free tier →
 Atlas Free tier features and limitations →
@@ -52,4 +52,10 @@ Be an educator, faculty member, or researcher at an accredited educational insti
 Have a verifiable school-issued email address or upload documents that prove your school affiliation
 $50 in Atlas Credits
 Have a verifiable school-issued email or documents proving your student status
+Download FreeCopy as Markdown
+MongoDB support engineers provide a helpful first response to Severity 1 issues in 30 minutes instead of the default 1 hour.
+A fully managed cloud database on AWS, Azure, and Google Cloud. MongoDB runs the infrastructure so your team can focus on building
+Automated provisioning, patches, monitoring, upgrades; backups on eligible tiers
+MongoDB Enterprise Advanced is ideal when you need the freedom to run anywhere: on-premises or in a private or hybrid cloud. It is also useful when trying to satisfy compliance or regulatory requirements that are difficult in a public cloud environment.
+Download Free
 Build
