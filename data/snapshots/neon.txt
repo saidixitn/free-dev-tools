@@ -1,8 +1,7 @@
-# Neon | https://neon.com/pricing | checked 2026-12-16T21:48:54Z
+# Neon | https://neon.com/pricing | checked 2026-12-17T09:59:17Z
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation
 Full-stack appsBuild apps with your coding agent
-Software factoryTurn requests into PRs with agents
 Backends for agent platforms & app builders
 StartupsBuild with Neon
 Get started for free. Pay per usage as you grow.
@@ -299,3 +298,4 @@ Consumption limits, set per project with the Neon API, suspend compute when a pr
 Do you offer credits or programs for startups, agent platforms, or open source?
 Startups: early startups that have received venture funding can apply for up to $100k in credits through the Startup Program.
 Agent platforms: platforms that provision databases for their users can apply to the Agent Plan, with sponsored free-tier infrastructure and up to $25,000 in paid-tier credits.
+Open source: the Open Source Program offers monthly sponsorships for maintainers.

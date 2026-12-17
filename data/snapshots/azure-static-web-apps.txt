@@ -1,4 +1,4 @@
-# Azure Static Web Apps | https://azure.microsoft.com/pricing/details/app-service/static/ | checked 2026-12-16T21:48:54Z
+# Azure Static Web Apps | https://azure.microsoft.com/pricing/details/app-service/static/ | checked 2026-12-17T09:59:17Z
 Azure Container Storage
 Free Azure services
 Events and Webinars
@@ -41,3 +41,4 @@ In the free plan if your site exceeds the 100 GB quota, we will not be able to s
 Is the standard plan charged in increments of whole hours?
 Azure Static Web Apps is billed on a per second basis and metered hourly, in fractional hours calculated based on the number of seconds of usage incurred.
 Get free cloud services and a $200 credit to explore Azure for 30 days.
+What is cloud storage?
