@@ -1,4 +1,4 @@
-# GitLab Pages | https://about.gitlab.com/pricing/ | checked 2026-12-17T02:48:53Z
+# GitLab Pages | https://about.gitlab.com/pricing/ | checked 2026-12-17T18:03:31Z
 To search repositories and projects, login to gitlab.com.
 Higher agent accuracy, lower token cost
 Events
@@ -38,6 +38,7 @@ Storage per project
 10 GiB
 500 GiB
 Merge Request Guardrails
+Uses included GitLab Credits
 Add-on GitLab Credits
 Included GitLab Credits
 8 credits/user/month
@@ -112,6 +113,9 @@ Can I share credits across my organization?
 Credit sharing depends on how the credits were acquired:
 Included credits are allocated on a per-user basis and cannot be shared between users.
 Monthly commitment pool credits are shared across your entire organization. This pool creates an efficient way for teams to access GitLab Duo Agent Platform capabilities based on actual usage rather than seat assignments.
+Do GitLab Duo Pro and GitLab Duo Enterprise use GitLab Credits?
+Duo Pro and Duo Enterprise seats don't consume GitLab Credits for non-agentic GitLab Duo Chat and Code Suggestions. GitLab Duo Agent Platform features, including the Onboarding Agent, use GitLab Credits.
+Does the GitLab Duo Onboarding Agent use GitLab Credits?
 Can I purchase GitLab Flex with a credit card?
 Reserved: seats and GitLab Credits you commit to in advance for a given month. The full reserved amount is locked at the start of each month and is use-it-or-lose-it. Your Flex discount applies.
 On-demand: any usage above your reserved amounts. GitLab Credits are billed at list rate ($1/credit); seats are billed at the same discounted rate as your reserved seats.

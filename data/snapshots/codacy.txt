@@ -1,6 +1,6 @@
-# Codacy | https://www.codacy.com/pricing | checked 2026-12-17T02:48:53Z
+# Codacy | https://www.codacy.com/pricing | checked 2026-12-17T18:03:31Z
 Start free
-Plug and play. Predictable cost. No usage limits.
+Plug and play. Predictable cost. Unlimited scans.
 Free forever
 Monthly
 $18

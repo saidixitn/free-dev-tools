@@ -51,7 +51,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 | [Netlify](https://saidixitn.github.io/free-dev-tools/tool/netlify/) | Free plan with a 300 credit limit covering production deploys, compute, form submissions, bandwidth, and web requests; hard monthly limits that cannot be exceeded. | No | ✅ Dec 9, 2026 |
 | [Cloudflare Pages](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-pages/) | Unlimited sites, unlimited static requests and bandwidth, 500 builds per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitHub Pages](https://saidixitn.github.io/free-dev-tools/tool/github-pages/) | Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month. | No | ✅ Dec 15, 2026 |
-| [GitLab Pages](https://saidixitn.github.io/free-dev-tools/tool/gitlab-pages/) | static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project | No | ✅ Dec 16, 2026 |
+| [GitLab Pages](https://saidixitn.github.io/free-dev-tools/tool/gitlab-pages/) | static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project | No | ✅ Dec 17, 2026 |
 | [Firebase Hosting](https://saidixitn.github.io/free-dev-tools/tool/firebase-hosting/) | Spark plan: 10 GB storage and 360 MB/day data transfer. | No | ✅ Dec 11, 2026 |
 | [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace. | No | ✅ Dec 11, 2026 |
 | [Azure Static Web Apps](https://saidixitn.github.io/free-dev-tools/tool/azure-static-web-apps/) | Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size. | No | 🔗 Link checked, free plan not yet verified |
@@ -296,7 +296,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 |---|---|:---:|---|
 | [Codecov](https://saidixitn.github.io/free-dev-tools/tool/codecov/) | Free for open-source projects and for individual developers. | No | ✅ Dec 13, 2026 |
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
-| [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 9, 2026 |
+| [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
 | [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 16, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |

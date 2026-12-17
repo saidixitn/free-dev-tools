@@ -1,4 +1,4 @@
-# Inngest | https://www.inngest.com/pricing | checked 2026-12-17T02:48:53Z
+# Inngest | https://www.inngest.com/pricing | checked 2026-12-17T18:03:31Z
 Sign inStart free
 AI Workflows & AgentsBuild AI agents with Inngest
 Webhooks & EventsInngest events from any source, reliably
