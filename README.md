@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-124-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-125-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 18, 2026** · 124 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 18, 2026** · 125 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -373,7 +373,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [OpenWeather](https://saidixitn.github.io/free-dev-tools/tool/openweather/) | Free plan with 1,000 calls per day (One Call API) and current weather and forecast endpoints. | No | ✅ Dec 9, 2026 |
 | [MapTiler](https://saidixitn.github.io/free-dev-tools/tool/maptiler/) | Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month. | No | ✅ Dec 13, 2026 |
 | [Mapbox](https://saidixitn.github.io/free-dev-tools/tool/mapbox/) | Free monthly allowance, including 50,000 web map loads. | No | ✅ Dec 15, 2026 |
-| [IPinfo Lite](https://saidixitn.github.io/free-dev-tools/tool/ipinfo-lite/) | Lite API and database free with unlimited requests for country and ASN data. | No | 🔗 Link checked, free plan not yet verified |
+| [IPinfo Lite](https://saidixitn.github.io/free-dev-tools/tool/ipinfo-lite/) | Free forever API with unlimited country-level requests only (no ASN data). | No | ✅ Dec 18, 2026 |
 | [ExchangeRate-API](https://saidixitn.github.io/free-dev-tools/tool/exchangerate-api/) | Free plan with 1,500 requests per month and daily updates; an open no-key endpoint is also available. | No | ✅ Dec 11, 2026 |
 | [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | 🔗 Link checked, free plan not yet verified |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | ✅ Dec 16, 2026 |
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-18 · **IPinfo Lite**: Listing corrected → Free forever API with unlimited country-level requests only (no ASN data).
 - 2026-12-17 · **Mailtrap**: Free plan updated → Free plan with 4,000 emails per month and 150 emails/day
 - 2026-12-16 · **Codemagic**: Free plan reduced → Individuals get 250 free build minutes per month on macOS M2 machines.
 - 2026-12-16 · **GitLab Pages**: Listing corrected → static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-13 · **MapTiler**: Listing corrected → Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month.
 - 2026-12-12 · **Stytch**: Listing corrected → Free for up to 10,000 monthly active users and AI agents.
 - 2026-12-11 · **Render Static Sites**: Free plan reduced → Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace.
-- 2026-12-11 · **Excalidraw**: Listing corrected → Free solo plan with unlimited collaborators and 10 requests a day of generative AI.
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

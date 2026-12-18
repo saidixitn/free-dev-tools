@@ -43,7 +43,7 @@ tools:
   url: "https://ipinfo.io/lite"
   pricing_url: "https://ipinfo.io/pricing"
   description: IP geolocation (country and ASN) API and database.
-  free_tier: Lite API and database free with unlimited requests for country and ASN data.
+  free_tier: Free forever API with unlimited country-level requests only (no ASN data).
   card_required: false
   tags:
   - ip
