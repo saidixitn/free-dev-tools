@@ -61,10 +61,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "algolia-docsearch": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -174,10 +174,10 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "aws-lambda": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -215,10 +215,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "azure-functions": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -346,15 +346,15 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "brevo": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
    "lines": 52,
-   "fingerprint": "ad11733bc0c5adf7",
+   "fingerprint": "89ead17a75a415ec",
    "audit": {
     "time": "2026-12-08T16:33:26Z",
     "verdict": "matches",
@@ -366,10 +366,10 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "browserstack-open-source": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -386,10 +386,10 @@
    "verified": "2026-12-08T16:33:26Z"
   },
   "bruno": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -428,10 +428,10 @@
    "verified": "2026-12-18T01:46:39Z"
   },
   "checkly": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -449,10 +449,10 @@
    "verified": "2026-12-16T12:31:49Z"
   },
   "chromatic": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -490,10 +490,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "clerk": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -531,10 +531,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "cloudflare-d1": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -551,10 +551,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "cloudflare-dns": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -571,10 +571,10 @@
    }
   },
   "cloudflare-email-routing": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -631,10 +631,10 @@
    "verified": "2026-12-08T16:48:30Z"
   },
   "cloudflare-tunnel": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -694,10 +694,10 @@
    }
   },
   "cloudflare-workers-ai": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -736,10 +736,10 @@
    "verified": "2026-12-15T02:50:06Z"
   },
   "cloudinary": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -778,10 +778,10 @@
    "verified": "2026-12-17T18:03:31Z"
   },
   "codecov": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -830,10 +830,10 @@
    "lines": 0
   },
   "cohere": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -851,10 +851,10 @@
    "verified": "2026-12-13T16:40:43Z"
   },
   "convex": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -986,10 +986,10 @@
    "verified": "2026-12-10T07:43:42Z"
   },
   "desec": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "reader",
@@ -1206,15 +1206,15 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "firebase-studio": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 45,
-   "fingerprint": "ed9ecb5fc097b42d",
+   "lines": 46,
+   "fingerprint": "c10183c200ba2e93",
    "audit": {
     "time": "2026-12-16T00:45:41Z",
     "verdict": "unclear",
@@ -1247,10 +1247,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "gitbook": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1268,10 +1268,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "gitguardian": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1310,10 +1310,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "github-codespaces": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1331,10 +1331,10 @@
    }
   },
   "github-copilot-free": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1373,10 +1373,10 @@
    "verified": "2026-12-15T02:50:06Z"
   },
   "gitlab-ci-cd": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1415,10 +1415,10 @@
    "verified": "2026-12-17T18:03:31Z"
   },
   "goatcounter": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "error",
    "plan_via": null,
@@ -1436,10 +1436,10 @@
    "lines": 0
   },
   "google-cloud-run": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1487,10 +1487,10 @@
    }
   },
   "google-fonts": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "reader",
@@ -1550,10 +1550,10 @@
    "verified": "2026-12-18T15:22:43Z"
   },
   "grafana-k6-cloud": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1571,10 +1571,10 @@
    "verified": "2026-12-18T08:46:20Z"
   },
   "groq": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1592,10 +1592,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "healthchecks-io": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1655,10 +1655,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "hugging-face-inference-providers": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1738,10 +1738,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "improvmx": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1841,10 +1841,10 @@
    }
   },
   "jira": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -1862,10 +1862,10 @@
    "verified": "2026-12-17T16:40:04Z"
   },
   "jsdelivr": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "reader",
@@ -1925,10 +1925,10 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "koyeb": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2070,10 +2070,10 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "lucide-icons": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2111,10 +2111,10 @@
    "verified": "2026-12-12T09:55:30Z"
   },
   "mailgun": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2174,10 +2174,10 @@
    "verified": "2026-12-15T02:50:06Z"
   },
   "maptiler": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2216,10 +2216,10 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "mintlify": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2237,10 +2237,10 @@
    "verified": "2026-12-10T07:43:42Z"
   },
   "mistral-ai": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2258,10 +2258,10 @@
    }
   },
   "mixpanel": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2322,10 +2322,10 @@
    "verified": "2026-12-17T21:18:00Z"
   },
   "nasa-apis": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "reader",
@@ -2343,10 +2343,10 @@
    "verified": "2026-12-16T00:45:41Z"
   },
   "neocities": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2405,15 +2405,15 @@
    "verified": "2026-12-09T18:04:18Z"
   },
   "netlify-functions": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 131,
-   "fingerprint": "8cd07e2cb046dda5",
+   "lines": 132,
+   "fingerprint": "72bdce036ec33d09",
    "audit": {
     "time": "2026-12-17T16:40:04Z",
     "verdict": "unclear",
@@ -2616,10 +2616,10 @@
    "verified": "2026-12-09T03:50:14Z"
   },
   "oracle-cloud-always-free": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2657,15 +2657,15 @@
    "verified": "2026-12-12T09:55:30Z"
   },
   "percy": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 148,
-   "fingerprint": "700b1c065d7ad28b",
+   "lines": 147,
+   "fingerprint": "e8a3c7851069434d",
    "audit": {
     "time": "2026-12-18T08:46:20Z",
     "verdict": "matches",
@@ -2678,10 +2678,10 @@
    "verified": "2026-12-18T08:46:20Z"
   },
   "pinecone": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2804,10 +2804,10 @@
    "verified": "2026-12-12T09:55:30Z"
   },
   "prisma-postgres": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2845,10 +2845,10 @@
    }
   },
   "pythonanywhere": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -2973,10 +2973,10 @@
    "verified": "2026-12-11T19:44:54Z"
   },
   "replit": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3077,10 +3077,10 @@
    "verified": "2026-12-15T02:50:06Z"
   },
   "snyk": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3119,10 +3119,10 @@
    "verified": "2026-12-15T02:50:06Z"
   },
   "sonarqube-cloud": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3140,10 +3140,10 @@
    }
   },
   "stackblitz": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "reader",
@@ -3309,7 +3309,7 @@
    "last_ok": "2026-12-08T16:48:30Z",
    "link": "ok",
    "code": null,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3347,15 +3347,15 @@
    "verified": "2026-12-11T19:44:54Z"
   },
   "trigger-dev": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
-   "lines": 58,
-   "fingerprint": "12a5bfc8a8b2f6ca",
+   "lines": 59,
+   "fingerprint": "e6b8727c552f8d24",
    "audit": {
     "time": "2026-12-16T00:45:41Z",
     "verdict": "unclear",
@@ -3368,10 +3368,10 @@
    "verified": "2026-12-11T18:41:57Z"
   },
   "turso": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3493,10 +3493,10 @@
    }
   },
   "upstash-redis": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3576,10 +3576,10 @@
    }
   },
   "vercel": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3659,10 +3659,10 @@
    "verified": "2026-12-11T19:44:54Z"
   },
   "workos-authkit": {
-   "last_ok": "2026-12-18T08:46:20Z",
+   "last_ok": "2026-12-18T20:48:48Z",
    "link": "ok",
    "code": 200,
-   "checked": "2026-12-18T08:46:20Z",
+   "checked": "2026-12-18T20:48:48Z",
    "fail_streak": 0,
    "plan": "ok",
    "plan_via": "direct",
@@ -3702,17 +3702,17 @@
   }
  },
  "meta": {
-  "last_run": "2026-12-18T18:59:10Z",
+  "last_run": "2026-12-18T20:48:48Z",
   "first_run": "2026-12-08T15:56:16Z",
   "last_counts": {
-   "checked": 36,
-   "ok": 36,
-   "verified": 1,
+   "checked": 60,
+   "ok": 60,
+   "verified": 0,
    "updated": 0,
    "flagged": 0,
    "removed": 0,
    "dead": 0,
-   "ai_calls": 9
+   "ai_calls": 0
   }
  }
 }

@@ -1,4 +1,4 @@
-# Firebase Studio | https://firebase.google.com/docs/studio | checked 2026-12-18T08:46:20Z
+# Firebase Studio | https://firebase.google.com/docs/studio | checked 2026-12-18T20:48:48Z
 Build
 Go to Build
 Build Products
@@ -8,6 +8,7 @@ Manage Firebase projects
 Firebase projects
 Learn about project infrastructure, config files, API keys, service accounts, and installation IDs.
 Project access (IAM)
+Manage, view, and deploy to Firebase projects from the command line.
 Build and ship full-stack AI-infused apps right from your browser.
 Build AI-powered apps
 Build genAI features and securely access Gemini models directly from your mobile & web apps.

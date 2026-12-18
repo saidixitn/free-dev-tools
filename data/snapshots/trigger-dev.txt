@@ -1,6 +1,7 @@
-# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-18T08:46:20Z
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-18T20:48:48Z
 Build and deploy invincible AI agents.
 See what we're building next.
+Keep secrets out of your builds
 Build AI agents
 Begin for free, invite your team, and scale without limits.
 Free

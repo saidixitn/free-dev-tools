@@ -1,3 +1,3 @@
-# Lucide Icons | https://lucide.dev/license | checked 2026-12-18T08:46:20Z
+# Lucide Icons | https://lucide.dev/license | checked 2026-12-18T20:48:48Z
 Icon eligibility
 The following Lucide icons are derived from the Feather project:

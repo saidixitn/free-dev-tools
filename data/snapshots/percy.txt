@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-18T08:46:20Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-18T20:48:48Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -96,9 +96,9 @@ Convert custom dashboard data into pre-filled, editable VPAT report baselines in
 Additional test executions
 Reports Across All Projects
 Get QA insights across all projects
-Customize, standardize, personalize, and govern agent behavior across every user, project, and team
 Create custom dashboards for precise monitoring - combining data from multiple projects, use extensive filters and drill down into any data point easily
 Build custom test artifacts tailored to your specific use cases such as release candidates, hotfixes, regression cycles
+Customize, standardize, personalize, and govern agent behavior across every user, project, and team
 Custom API Rate Limit
 Custom Data Storage
 Boost productivity with intuitive workflows and unlimited test cases
@@ -146,4 +146,3 @@ Accessibility issue detection on all builds
 Start by creating your first Low Code Automation test in 2 minutes
 Intelligently detects optimal wait time-out based on network requests and page navigations and waits for element to become actionable
 Immediate Email Notification of Build result
-Get the build results wherever you are
