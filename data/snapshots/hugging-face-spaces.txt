@@ -1,4 +1,4 @@
-# Hugging Face Spaces | https://huggingface.co/pricing | checked 2026-12-17T22:29:11Z
+# Hugging Face Spaces | https://huggingface.co/pricing | checked 2026-12-18T06:42:59Z
 Daily Papers
 Storage Buckets
 Give your personal account or your organization the most advanced platform to build AI.
