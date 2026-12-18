@@ -119,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users and AI agents. | No | ✅ Dec 12, 2026 |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 17, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 18, 2026 |
 
 <a id="ai-apis"></a>
 
@@ -239,7 +239,7 @@ Uptime checks, logs, metrics, traces and error tracking so you hear about proble
 | [Sentry](https://saidixitn.github.io/free-dev-tools/tool/sentry/) | Developer plan for one user: 5,000 errors per month plus tracing and session replay allowances. | No | ✅ Dec 9, 2026 |
 | [UptimeRobot](https://saidixitn.github.io/free-dev-tools/tool/uptimerobot/) | 50 monitors checked every 5 minutes, free for non-commercial use. | No | 🔗 Link checked, free plan not yet verified |
 | [Better Stack](https://saidixitn.github.io/free-dev-tools/tool/better-stack/) | Free plan with 10 monitors, a status page and a small monthly log allowance. | No | 🔗 Link checked, free plan not yet verified |
-| [Grafana Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-cloud/) | Free forever: 10,000 metrics series, 50 GB logs, 50 GB traces and 14-day retention. | No | ✅ Dec 13, 2026 |
+| [Grafana Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-cloud/) | Free forever: 10,000 metrics series, 50 GB logs, 50 GB traces and 14-day retention. | No | ✅ Dec 18, 2026 |
 | [New Relic](https://saidixitn.github.io/free-dev-tools/tool/new-relic/) | Free tier with 100 GB of data ingest per month and one full platform user. | No | ✅ Dec 16, 2026 |
 | [Datadog](https://saidixitn.github.io/free-dev-tools/tool/datadog/) | Free plan for infrastructure monitoring of up to 5 hosts with 1-day metric retention. | No | ⚠️ Under review |
 | [Axiom](https://saidixitn.github.io/free-dev-tools/tool/axiom/) | Free personal plan with a monthly data ingest allowance and 30-day retention. | No | ✅ Dec 8, 2026 |
