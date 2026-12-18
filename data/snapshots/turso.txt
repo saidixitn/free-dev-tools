@@ -1,4 +1,4 @@
-# Turso | https://turso.tech/pricing | checked 2026-12-17T16:40:04Z
+# Turso | https://turso.tech/pricing | checked 2026-12-18T00:43:14Z
 LoginTry Cloud free
 Try Cloud freeOpen main menu
 Start free, no credit card required. The same architecture carries you from your first prototype to your ten-millionth customer. When a database is as lightweight as a file, creating one costs almost nothing.
@@ -33,6 +33,7 @@ Priority Email
 24x7 Priority Email
 Extra storage, reads, writes, and syncs beyond your plan are billed automatically once enabled, at per-unit rates that drop as you scale up.
 Start for free nowTalk to sales→
+Monthly plans are billed on the first day of each month.
 Will I be charged if I exceed my plan's usage limits?
 If I hit the limit on one metric, am I blocked from using the others?
 Can I restore a database that was deleted while I was on the Free plan?
