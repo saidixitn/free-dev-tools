@@ -148,7 +148,7 @@ Vector search, LLM observability, notebooks and GPU compute you can start using 
 |---|---|:---:|---|
 | [Pinecone](https://saidixitn.github.io/free-dev-tools/tool/pinecone/) | Starter plan with up to 2 GB storage and usage limits | No | ✅ Dec 13, 2026 |
 | [Qdrant Cloud](https://saidixitn.github.io/free-dev-tools/tool/qdrant-cloud/) | Free 0.5 vCPU, 1GB RAM, 4GB disk cluster | No | ✅ Dec 16, 2026 |
-| [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | ✅ Dec 12, 2026 |
+| [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | ✅ Dec 18, 2026 |
 | [Upstash Vector](https://saidixitn.github.io/free-dev-tools/tool/upstash-vector/) | Free plan with a daily query and update allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Langfuse Cloud](https://saidixitn.github.io/free-dev-tools/tool/langfuse-cloud/) | Hobby plan with a monthly allowance of observation units and 2 users; self-hosting is free. | No | 🔗 Link checked, free plan not yet verified |
 | [LangSmith](https://saidixitn.github.io/free-dev-tools/tool/langsmith/) | Developer plan for one seat with a monthly allowance of base traces. | No | ✅ Dec 11, 2026 |
@@ -336,7 +336,7 @@ Design tools, diagramming, icons, fonts and images that are free to use in your 
 | [Excalidraw](https://saidixitn.github.io/free-dev-tools/tool/excalidraw/) | Free solo plan with unlimited collaborators and 10 requests a day of generative AI. | No | ✅ Dec 11, 2026 |
 | [tldraw](https://saidixitn.github.io/free-dev-tools/tool/tldraw/) | Free whiteboard app with collaboration. | No | 🔗 Link checked, free plan not yet verified |
 | [draw.io (diagrams.net)](https://saidixitn.github.io/free-dev-tools/tool/draw-io-diagrams-net/) | Completely free, in the browser or as a desktop app. | No | ✅ Dec 9, 2026 |
-| [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 17, 2026 |
+| [Canva](https://saidixitn.github.io/free-dev-tools/tool/canva/) | Free plan with limited AI allowance and 5 GB storage. | No | ✅ Dec 18, 2026 |
 | [Lucide Icons](https://saidixitn.github.io/free-dev-tools/tool/lucide-icons/) | Free and open source (ISC license). | No | 🔗 Link checked, free plan not yet verified |
 | [Iconify](https://saidixitn.github.io/free-dev-tools/tool/iconify/) | Free public icon API and open-source tools. | No | ✅ Dec 9, 2026 |
 | [Google Fonts](https://saidixitn.github.io/free-dev-tools/tool/google-fonts/) | All fonts free, including the Google Fonts API. | No | 🔗 Link checked, free plan not yet verified |

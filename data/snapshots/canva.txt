@@ -1,11 +1,16 @@
-# Canva | https://www.canva.com/pricing/ | checked 2026-12-17T21:18:00Z
+# Canva | https://www.canva.com/pricing/ | checked 2026-12-18T01:46:39Z
 Monthly
 Free
 US$
 /month for one person
+With Free, get:
+5GB of cloud storage
 Limited AI allowance^
 Start a free trial
+100GB of cloud storage
 /month per person
+500GB of cloud storage
+1TB of cloud storage
 ¹Fair use limits apply. Learn more here.
 †For enterprise customers with 150+ contracted seats
 K-12 educational organizations and not-for-profits can enjoy most premium features for free.
@@ -19,9 +24,4 @@ Can I invite other team members during my trial?
 How can I request a trial of Canva Enterprise?
 Download Canva for free
 Events
-Monthly allowance shared across AI tools
 Your creative AI assistant to research, write, design, and build your best ideas
-Monthly allowance shared across AI tools, plus AI Pass to access more
-Monthly allowance shared across AI tools, plus options to access more
-Monthly allowance shared across AI tools, plus custom options to access more
-Build bespoke integrations for your organization
