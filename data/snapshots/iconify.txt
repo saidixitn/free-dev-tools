@@ -1,4 +1,4 @@
-# Iconify | https://iconify.design/docs/ | checked 2026-12-18T18:59:10Z
+# Iconify | https://iconify.design/docs/ | checked 2026-12-18T22:51:27Z
 buildIcon()
 Getting Access Token
 Import Limitations

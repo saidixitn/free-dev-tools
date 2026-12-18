@@ -1,4 +1,4 @@
-# Netlify | https://www.netlify.com/pricing/ | checked 2026-12-18T18:59:10Z
+# Netlify | https://www.netlify.com/pricing/ | checked 2026-12-18T22:51:27Z
 Netlify Unwrapped is live: ship a holiday app and compete for $10K in prizes. Join the hackathon
 Build with AI
 Start building
@@ -75,6 +75,7 @@ Run your app’s backend as a long-lived Node.js server that keeps state between
 Up to 4 GB, 2-hour requests
 Cloud-hosted development environment for instant changes without rebuilds.
 (then $15 each)
+Hide the Powered by Netlify badge that new public projects on the Free plan show by default.
 Limit environment variable usage per feature (builds, functions, or post processing). Set team-level variables with project-level overrides available.
 Increase execution limits, increase memory, or set a custom AWS region.
 Priority build environment

@@ -173,7 +173,7 @@ Send transactional email, receive inbound mail and forward custom-domain address
 | [Mailtrap](https://saidixitn.github.io/free-dev-tools/tool/mailtrap/) | Free plan with 4,000 emails per month and 150 emails/day | No | ✅ Dec 17, 2026 |
 | [Cloudflare Email Routing](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-email-routing/) | Free for domains on Cloudflare: custom addresses, catch-all and routing to verified inboxes. | No | ✅ Dec 8, 2026 |
 | [ImprovMX](https://saidixitn.github.io/free-dev-tools/tool/improvmx/) | Free plan: 500 emails forwarded per day with 7-day email log retention. | No | ✅ Dec 10, 2026 |
-| [Loops](https://saidixitn.github.io/free-dev-tools/tool/loops/) | Unlimited contacts and up to 4,000 total marketing and transactional sends per rolling 30‑day window. | No | ✅ Dec 9, 2026 |
+| [Loops](https://saidixitn.github.io/free-dev-tools/tool/loops/) | Unlimited contacts and up to 4,000 total marketing and transactional sends per rolling 30‑day window. | No | ✅ Dec 18, 2026 |
 
 <a id="storage-cdn"></a>
 
@@ -206,7 +206,7 @@ Plug-in backend services for forms, realtime messaging, background jobs, notific
 | [Pusher Channels](https://saidixitn.github.io/free-dev-tools/tool/pusher-channels/) | Sandbox plan: 200,000 messages per day and 100 concurrent connections. | No | 🔗 Link checked, free plan not yet verified |
 | [Ably](https://saidixitn.github.io/free-dev-tools/tool/ably/) | Free plan with 1K monthly active users and community & email support. | No | ✅ Dec 8, 2026 |
 | [Upstash QStash](https://saidixitn.github.io/free-dev-tools/tool/upstash-qstash/) | Free plan with a daily message allowance. | No | 🔗 Link checked, free plan not yet verified |
-| [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 17, 2026 |
+| [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 18, 2026 |
 | [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with monthly usage credit included. | No | ✅ Dec 11, 2026 |
 | [cron-job.org](https://saidixitn.github.io/free-dev-tools/tool/cron-job-org/) | Completely free, with jobs as often as every minute. | No | ✅ Dec 9, 2026 |
 | [Novu](https://saidixitn.github.io/free-dev-tools/tool/novu/) | Free plan with a monthly allowance of workflow runs. | No | ✅ Dec 9, 2026 |
