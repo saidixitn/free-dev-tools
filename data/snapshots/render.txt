@@ -1,4 +1,4 @@
-# Render | https://render.com/pricing | checked 2026-12-19T22:15:17Z
+# Render | https://render.com/pricing | checked 2026-12-19T23:31:56Z
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
 Migration Credits

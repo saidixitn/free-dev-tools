@@ -53,7 +53,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 | [GitHub Pages](https://saidixitn.github.io/free-dev-tools/tool/github-pages/) | Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month. | No | ✅ Dec 15, 2026 |
 | [GitLab Pages](https://saidixitn.github.io/free-dev-tools/tool/gitlab-pages/) | static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project | No | ✅ Dec 17, 2026 |
 | [Firebase Hosting](https://saidixitn.github.io/free-dev-tools/tool/firebase-hosting/) | Spark plan: 10 GB storage and 360 MB/day data transfer. | No | ✅ Dec 11, 2026 |
-| [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace. | No | ✅ Dec 11, 2026 |
+| [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace. | No | ✅ Dec 19, 2026 |
 | [Azure Static Web Apps](https://saidixitn.github.io/free-dev-tools/tool/azure-static-web-apps/) | Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size. | No | ✅ Dec 19, 2026 |
 | [Surge](https://saidixitn.github.io/free-dev-tools/tool/surge/) | Free: unlimited publishing with custom domains and basic SSL on surge.sh subdomains. | No | ✅ Dec 9, 2026 |
 | [Neocities](https://saidixitn.github.io/free-dev-tools/tool/neocities/) | Free: 1 GB storage and 200 GB bandwidth per month. | No | 🔗 Link checked, free plan not yet verified |
@@ -239,7 +239,7 @@ Uptime checks, logs, metrics, traces and error tracking so you hear about proble
 | [Sentry](https://saidixitn.github.io/free-dev-tools/tool/sentry/) | Developer plan for one user: 5,000 errors per month plus tracing and session replay allowances. | No | ✅ Dec 9, 2026 |
 | [UptimeRobot](https://saidixitn.github.io/free-dev-tools/tool/uptimerobot/) | 50 monitors checked every 5 minutes, free for non-commercial use. | No | 🔗 Link checked, free plan not yet verified |
 | [Better Stack](https://saidixitn.github.io/free-dev-tools/tool/better-stack/) | Free plan with 10 monitors, a status page and a small monthly log allowance. | No | 🔗 Link checked, free plan not yet verified |
-| [Grafana Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-cloud/) | Free forever: 10,000 metrics series, 50 GB logs, 50 GB traces and 14-day retention. | No | ✅ Dec 18, 2026 |
+| [Grafana Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-cloud/) | Free forever: 10,000 metrics series, 50 GB logs, 50 GB traces and 14-day retention. | No | ✅ Dec 19, 2026 |
 | [New Relic](https://saidixitn.github.io/free-dev-tools/tool/new-relic/) | Free tier with 100 GB of data ingest per month and one full platform user. | No | ✅ Dec 16, 2026 |
 | [Datadog](https://saidixitn.github.io/free-dev-tools/tool/datadog/) | Free plan for infrastructure monitoring of up to 5 hosts with 1-day metric retention. | No | ⚠️ Under review |
 | [Axiom](https://saidixitn.github.io/free-dev-tools/tool/axiom/) | Free personal plan with a monthly data ingest allowance and 30-day retention. | No | ✅ Dec 8, 2026 |
