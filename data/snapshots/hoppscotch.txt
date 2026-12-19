@@ -1,4 +1,4 @@
-# Hoppscotch | https://hoppscotch.com/pricing | checked 2026-12-19T18:31:35Z
+# Hoppscotch | https://hoppscotch.com/pricing | checked 2026-12-19T18:49:44Z
 Hoppscotch is free to use for everyone. We also offer paid plans with additional features and support.
 PlatformCloudSelf-HostPlan PeriodAnnuallyMonthly
 Free
