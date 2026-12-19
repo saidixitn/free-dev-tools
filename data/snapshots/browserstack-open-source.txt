@@ -1,4 +1,4 @@
-# BrowserStack Open Source | https://www.browserstack.com/open-source | checked 2026-12-18T20:48:48Z
+# BrowserStack Open Source | https://www.browserstack.com/open-source | checked 2026-12-19T08:00:12Z
 Requestly
 Deliver bug-free web experiences
 Deliver bug-free app experiences

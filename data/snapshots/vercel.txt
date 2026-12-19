@@ -1,15 +1,29 @@
-# Vercel | https://vercel.com/pricing | checked 2026-12-18T20:48:48Z
+# Vercel | https://vercel.com/pricing | checked 2026-12-19T08:00:12Z
 Build and deploy
 Build
 Hobby
 $0/mo.
+$10Regular price $25first month
 $20/mo.
+All the tokens and infrastructure you need to ship your idea to production.
 Everything you need to build and scale your app.
 All Hobby features, plus:
+$5 Token Pass included (up to $100 in AI usage)
 $20 of included usage credit
 Team collaboration & free viewer seats
 Free custom domain
 Start a free trial
+Token Pass
+Use featured open models for $5 on Token Pass or $20 on Token Pass Plus per team, per month. No hosting subscription required.
+Monthly allowance
+$5/mo
+Plus $20/mo
+GLM 5.3$10020×
+DeepSeek V4.1 Flash 1214$5010×
+Kimi / Kimi 3.1$255×
+GLM 5.3 Flash$255×
+Ergo 1.0$255×
+Monthly allowance is shared across all featured models.
 Set a limit, get alerts, and we'll stop usage before you go over budget.
 HobbyProEnterprise
 CDN Requests
@@ -75,6 +89,10 @@ Workflow Storage Retention
 $0.50 per GB-month
 Starting at $0.60 per 1M
 Build, deploy, and scale AI features with secure inference, durable workflows, and intelligent assistance.
+Token Pass availability
+$5 / team / month
+Token Pass Plus
+$20 / team / month
 $0.25 / million tokens
 + pass-through token cost
 Token Requests

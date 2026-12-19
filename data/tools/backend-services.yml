@@ -64,7 +64,7 @@ tools:
   url: "https://trigger.dev"
   pricing_url: "https://trigger.dev/pricing"
   description: Open-source background jobs and AI agent workflows in TypeScript.
-  free_tier: Free plan with monthly usage credit included.
+  free_tier: Free plan with $5/month usage credits and unlimited tasks
   card_required: false
   tags:
   - background-jobs

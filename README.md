@@ -207,7 +207,7 @@ Plug-in backend services for forms, realtime messaging, background jobs, notific
 | [Ably](https://saidixitn.github.io/free-dev-tools/tool/ably/) | Free plan with 1K monthly active users and community & email support. | No | ✅ Dec 8, 2026 |
 | [Upstash QStash](https://saidixitn.github.io/free-dev-tools/tool/upstash-qstash/) | Free plan with a daily message allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 18, 2026 |
-| [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with monthly usage credit included. | No | ✅ Dec 11, 2026 |
+| [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with $5/month usage credits and unlimited tasks | No | ✅ Dec 19, 2026 |
 | [cron-job.org](https://saidixitn.github.io/free-dev-tools/tool/cron-job-org/) | Completely free, with jobs as often as every minute. | No | ✅ Dec 9, 2026 |
 | [Novu](https://saidixitn.github.io/free-dev-tools/tool/novu/) | Free plan with a monthly allowance of workflow runs. | No | ✅ Dec 9, 2026 |
 | [Algolia](https://saidixitn.github.io/free-dev-tools/tool/algolia/) | Build plan: 10,000 search requests and up to 1 GB index size per month. | No | ✅ Dec 8, 2026 |
@@ -298,7 +298,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 18, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 19, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 18, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
@@ -378,7 +378,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | 🔗 Link checked, free plan not yet verified |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | ✅ Dec 16, 2026 |
 | [The Movie Database (TMDB) API](https://saidixitn.github.io/free-dev-tools/tool/the-movie-database-tmdb-api/) | Free for non-commercial use with attribution. | No | 🔗 Link checked, free plan not yet verified |
-| [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 16, 2026 |
+| [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 19, 2026 |
 
 ## 🪦 Free Tier Graveyard
 
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-19 · **Trigger.dev**: Free plan updated → Free plan with $5/month usage credits and unlimited tasks
 - 2026-12-18 · **IPinfo Lite**: Listing corrected → Free forever API with unlimited country-level requests only (no ASN data).
 - 2026-12-17 · **Mailtrap**: Free plan updated → Free plan with 4,000 emails per month and 150 emails/day
 - 2026-12-16 · **Codemagic**: Free plan reduced → Individuals get 250 free build minutes per month on macOS M2 machines.
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-13 · **Pinecone**: Listing corrected → Starter plan with up to 2 GB storage and usage limits
 - 2026-12-13 · **MapTiler**: Listing corrected → Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month.
 - 2026-12-12 · **Stytch**: Listing corrected → Free for up to 10,000 monthly active users and AI agents.
-- 2026-12-11 · **Render Static Sites**: Free plan reduced → Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace.
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 
