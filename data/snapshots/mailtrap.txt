@@ -1,4 +1,4 @@
-# Mailtrap | https://mailtrap.io/pricing/ | checked 2026-12-18T15:22:43Z
+# Mailtrap | https://mailtrap.io/pricing/ | checked 2026-12-19T22:15:17Z
 Email tools menu
 Email Live SendingRESTful API and SMTP for reliable email sending.
 Email SandboxInspect and debug emails in staging, dev & QA environments.

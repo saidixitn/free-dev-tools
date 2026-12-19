@@ -1,16 +1,14 @@
-# Render | https://render.com/pricing | checked 2026-12-18T15:22:43Z
+# Render | https://render.com/pricing | checked 2026-12-19T22:15:17Z
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
 Migration Credits
 Build
-Start for free
-Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting.
-Deploy for freeDeploy for free
 Hobby
 For individuals building personal projects and prototypes.
 $0/mo
 $25/mo
 $499/mo
+Deploy for freeDeploy for free
 5 GB of bandwidth included
 All Hobby features, plus:
 Unlimited users & services
@@ -113,14 +111,18 @@ $0.70/hour
 $1.00/hour
 $1.50/hour
 $2.50/hour
-Scale up to 8 CPU and 16 GB of RAM
+Up to 32 CPUs and 128 GB of RAM per sandbox
 Snapshot storage for $0.08/GB per month
-Default limit of 1,000 concurrent sandboxes on Pro, Scale workspaces
+Run up to 100 sandboxes at once per group on Hobby, 5,000 on Pro, or 10,000 on Scale
 $0.12 / active CPU hour
 $0.038/hour for provisioned memory
 $0.076/hour for provisioned memory
 $0.152/hour for provisioned memory
 $0.304/hour for provisioned memory
+$0.608/hour for provisioned memory
+$1.216/hour for provisioned memory
+128 GB RAM
+$2.432/hour for provisioned memory
 Always free to deploy
 Render Services & Storage
 Unlimited
@@ -128,10 +130,7 @@ $0.25 per GB per month
 Expandable storage
 $0.30 per GB
 40,000 GB RAM
-128 GB RAM
 $0.25 per GB
-Up to 5,000 on request
-Up to 10,000 on request
 No limit
 Snapshot storage
 $0.08 per GB per month

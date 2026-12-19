@@ -1,4 +1,4 @@
-# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-18T15:22:43Z
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-19T22:15:17Z
 AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
 Our goal continues to be building the best AI engineering platform
 Set request rate limits in the AI Gateway
