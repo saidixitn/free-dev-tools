@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-125-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-126-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 18, 2026** · 125 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 19, 2026** · 126 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -54,7 +54,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 | [GitLab Pages](https://saidixitn.github.io/free-dev-tools/tool/gitlab-pages/) | static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project | No | ✅ Dec 17, 2026 |
 | [Firebase Hosting](https://saidixitn.github.io/free-dev-tools/tool/firebase-hosting/) | Spark plan: 10 GB storage and 360 MB/day data transfer. | No | ✅ Dec 11, 2026 |
 | [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace. | No | ✅ Dec 11, 2026 |
-| [Azure Static Web Apps](https://saidixitn.github.io/free-dev-tools/tool/azure-static-web-apps/) | Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size. | No | 🔗 Link checked, free plan not yet verified |
+| [Azure Static Web Apps](https://saidixitn.github.io/free-dev-tools/tool/azure-static-web-apps/) | Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size. | No | ✅ Dec 19, 2026 |
 | [Surge](https://saidixitn.github.io/free-dev-tools/tool/surge/) | Free: unlimited publishing with custom domains and basic SSL on surge.sh subdomains. | No | ✅ Dec 9, 2026 |
 | [Neocities](https://saidixitn.github.io/free-dev-tools/tool/neocities/) | Free: 1 GB storage and 200 GB bandwidth per month. | No | 🔗 Link checked, free plan not yet verified |
 
@@ -89,7 +89,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [Supabase](https://saidixitn.github.io/free-dev-tools/tool/supabase/) | 2 free projects with 500 MB database, 1 GB file storage and 50,000 monthly active users; projects pause after 1 week of inactivity. | No | ✅ Dec 9, 2026 |
-| [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 17, 2026 |
+| [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 19, 2026 |
 | [MongoDB Atlas](https://saidixitn.github.io/free-dev-tools/tool/mongodb-atlas/) | Free M0 cluster with 512 MB storage, shared vCPU and RAM. | No | ✅ Dec 17, 2026 |
 | [Turso](https://saidixitn.github.io/free-dev-tools/tool/turso/) | Free plan with up to 100 databases, 5 GB total storage and generous monthly row reads. | No | 🔗 Link checked, free plan not yet verified |
 | [Upstash Redis](https://saidixitn.github.io/free-dev-tools/tool/upstash-redis/) | Free database with 256 MB data and 500,000 commands per month. | No | ✅ Dec 13, 2026 |

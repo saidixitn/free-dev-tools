@@ -1,4 +1,4 @@
-# MailerSend | https://www.mailersend.com/pricing | checked 2026-12-18T13:58:16Z
+# MailerSend | https://www.mailersend.com/pricing | checked 2026-12-19T01:41:47Z
 Email API
 Inbound email routing
 Marketing emails
@@ -6,10 +6,10 @@ Email verification
 Email validation API
 Email activity
 Create emails
-Drag & drop builder
 HTML builder
-Rich-text email editor
 Dynamic email templates
+Drag & drop builder
+Rich-text email editor
 Email split testing
 Email for SaaS
 Email for agencies
