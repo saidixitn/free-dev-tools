@@ -1,4 +1,4 @@
-# Modal | https://modal.com/pricing | checked 2026-12-18T22:51:27Z
+# Modal | https://modal.com/pricing | checked 2026-12-19T02:16:32Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
 Per hourPer second
@@ -30,6 +30,7 @@ Prompt:$0.30 Cached prompt:$0.03 Completion:$1.00per 1M tokens. Try model
 Prompt:$1.20 Cached prompt:$0.27 Completion:$5.00per 1M tokens. Try model
 Prompt:$3.00 Cached prompt:$0.30 Completion:$15.00per 1M tokens. Try model
 Prompt:$2.00 Cached prompt:$0.20 Completion:$10.00per 1M tokens. Try model
+Prompt:$0.80 Cached prompt:$0.05 Completion:$3.10per 1M tokens. Try model
 Prompt:$1.25 Cached prompt:$0.15 Completion:$4.25per 1M tokens. Try model
 Prompt:$2.00 Cached prompt:$0.25 Completion:$6.00per 1M tokens. Try model
 Prompt:$0.06 Cached prompt:$0.003 Completion:$0.36per 1M tokens. Try model
