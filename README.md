@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-126-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-127-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 19, 2026** · 126 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 19, 2026** · 127 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -262,8 +262,8 @@ Web analytics, product analytics, heatmaps and session recordings with free plan
 | [Google Analytics](https://saidixitn.github.io/free-dev-tools/tool/google-analytics/) | Free standard version of Google Analytics 4. | No | 🔗 Link checked, free plan not yet verified |
 | [Umami Cloud](https://saidixitn.github.io/free-dev-tools/tool/umami-cloud/) | Free hobby plan with a monthly event allowance and a few websites; self-hosting is free. | No | ✅ Dec 12, 2026 |
 | [Mixpanel](https://saidixitn.github.io/free-dev-tools/tool/mixpanel/) | Free plan with up to 1 million monthly events. | No | ✅ Dec 13, 2026 |
-| [Amplitude](https://saidixitn.github.io/free-dev-tools/tool/amplitude/) | Starter plan free with a monthly tracked user allowance. | No | 🔗 Link checked, free plan not yet verified |
-| [Vercel Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/vercel-web-analytics/) | Hobby plan includes a monthly allowance of analytics events. | No | ✅ Dec 11, 2026 |
+| [Amplitude](https://saidixitn.github.io/free-dev-tools/tool/amplitude/) | Free plan includes 2 million events per month forever, no credit card required. | No | ✅ Dec 19, 2026 |
+| [Vercel Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/vercel-web-analytics/) | Hobby plan includes a monthly allowance of analytics events. | No | ✅ Dec 19, 2026 |
 | [GoatCounter](https://saidixitn.github.io/free-dev-tools/tool/goatcounter/) | Free for non-commercial use with a reasonable monthly pageview allowance. | No | 🔗 Link checked, free plan not yet verified |
 
 <a id="dev-tools"></a>
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-19 · **Amplitude**: Listing corrected → Free plan includes 2 million events per month forever, no credit card required.
 - 2026-12-19 · **Trigger.dev**: Free plan updated → Free plan with $5/month usage credits and unlimited tasks
 - 2026-12-18 · **IPinfo Lite**: Listing corrected → Free forever API with unlimited country-level requests only (no ASN data).
 - 2026-12-17 · **Mailtrap**: Free plan updated → Free plan with 4,000 emails per month and 150 emails/day
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-13 · **Vercel**: Listing corrected → Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned
 - 2026-12-13 · **Pinecone**: Listing corrected → Starter plan with up to 2 GB storage and usage limits
 - 2026-12-13 · **MapTiler**: Listing corrected → Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month.
-- 2026-12-12 · **Stytch**: Listing corrected → Free for up to 10,000 monthly active users and AI agents.
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

@@ -63,7 +63,7 @@ tools:
   url: "https://amplitude.com"
   pricing_url: "https://amplitude.com/pricing"
   description: Digital analytics platform for product and growth teams.
-  free_tier: Starter plan free with a monthly tracked user allowance.
+  free_tier: Free plan includes 2 million events per month forever, no credit card required.
   card_required: false
   tags:
   - product-analytics
