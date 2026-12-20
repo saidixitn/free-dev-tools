@@ -1,10 +1,10 @@
-# is-a.dev | https://github.com/is-a-dev/register | checked 2026-12-19T22:15:17Z
+# is-a.dev | https://github.com/is-a-dev/register | checked 2026-12-20T06:30:27Z
 CopilotAI coding agent for tasks, projects, and automated work
 Build & Ship
 Build
 Build with Copilot
 Events & webinars
-Pull requests486 (486)
+Pull requests519 (519)
 cloudflaredevdeveloperdnsdomainfossfreefree-domainfree-for-devfree-for-developersgithub-pagesosssubdomainvercelwebsite
 We've launched another free subdomain service! Claim your .is-a.bot subdomain here.
 Do not use AI to generate your request, it WILL always get it wrong and will delay you getting a domain.
