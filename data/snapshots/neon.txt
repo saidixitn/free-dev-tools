@@ -1,4 +1,4 @@
-# Neon | https://neon.com/pricing | checked 2026-12-19T01:41:47Z
+# Neon | https://neon.com/pricing | checked 2026-12-20T01:03:59Z
 Just launched: set up spending limits for your organizations
 Object StorageS3-compatible storage that branches
 Lakebase ArchitectureStorage-compute separation
