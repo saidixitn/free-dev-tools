@@ -1,4 +1,4 @@
-# Grafana Cloud | https://grafana.com/pricing/ | checked 2026-12-19T23:31:56Z
+# Grafana Cloud | https://grafana.com/pricing/ | checked 2026-12-20T23:51:07Z
 free
 Always free
 Perfect for personal projects, exploring new ideas, and early-stage startups. No charges ever.

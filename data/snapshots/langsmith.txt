@@ -1,4 +1,4 @@
-# LangSmith | https://www.langchain.com/pricing | checked 2026-12-19T23:31:56Z
+# LangSmith | https://www.langchain.com/pricing | checked 2026-12-20T23:51:07Z
 New: LangSmith Managed Agents. The simplest way to build and deploy persistent agents. New users can build for free through 12/31.
 Build and deploy persistent agents
 Build long-running agents for complex tasks
