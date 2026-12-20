@@ -1,4 +1,4 @@
-# ngrok | https://ngrok.com/pricing | checked 2026-12-20T18:32:14Z
+# ngrok | https://ngrok.com/pricing | checked 2026-12-20T18:49:56Z
 Build & test
 Inspect, replay, and verify requests while you build
 Route, authenticate, and protect requests through an API gateway
