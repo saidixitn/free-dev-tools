@@ -1,0 +1,62 @@
+# CodeSandbox | https://codesandbox.io/pricing | checked 2026-12-21T09:03:21Z
+Try for free
+Free to learn and experiment.
+Build
+Get started for free
+Unlimited Browser & VM Sandboxes
+VM specs up to 4 vCPUs + 8 GiB RAM
+Pay as you go with a monthly subscription
+$170
+per month per workspace
+Everything in Build, plus:
+160 hours of monthly VM credits
+Access to on-demand VM credits priced at $0.15 per hour
+1,000 new Sandboxes an hour
+10,000 hourly requests
+Unlimited members
+Up to 50% off bulk VM credit packs
+Hourly request limits tailored to your requirements
+VM specs up to 64 vCPUs + 128 GiB RAM
+Get special conditions and free or low-cost access to CodeSandbox if you're working on educational projects, licensed open-source software, developer community projects or for non-profit organizations.
+Unlimited
+Storage
+The maximum amount of storage space available per VM.
+20 GB
+The number of Sandboxes you can create in an hour using the CodeSandbox SDK.
+SDK Requests Per Hour
+The hourly rate limit for requests to CodeSandbox SDK.
+8 GiB RAM
+32 GiB RAM
+128 GiB RAM
+Private projects
+Credits / hour
+Cost / hour
+5 credits
+$0.075
+2 GB
+10 credits
+$0.15
+4 GB
+20 credits
+$0.3
+8 GB
+40 credits
+$0.6
+16 GB
+80 credits
+$1.2
+32 GB
+160 credits
+$2.4
+64 GB
+320 credits
+$4.8
+128 GB
+How much do credits cost and how can I add more to my workspace?
+VM credits are only used on VM Sandboxes to translate virtual machine (VM) runtime per hour into precise costs. They are priced at $0.015 each.
+You can conveniently purchase credits as add-ons to your base package. Adding more credits is a breeze. From your workspace dashboard, go to the settings and navigate to billing. You'll find the option to add to or upgrade your plan effortlessly.
+Can I define a spending limit for credits?
+Do I use credits if someone runs my public VM Sandbox? And will I continue to be billed for credits after hitting the limit?
+What will happen when I hit my workspace member limit on a Scale plan? Will I have the option to pay for more members individually?
+Join the future of building
+Start for free

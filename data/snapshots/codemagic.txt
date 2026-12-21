@@ -1,4 +1,4 @@
-# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-20T13:28:40Z
+# Codemagic | https://codemagic.io/pricing/ | checked 2026-12-21T09:03:21Z
 Individuals get 250 free build minutes per month. For faster machines or teams, pay as you go or pick a fixed plan.
 Pay as you go
 Only pay for what you use, billed monthly.
