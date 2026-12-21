@@ -53,7 +53,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 | [GitHub Pages](https://saidixitn.github.io/free-dev-tools/tool/github-pages/) | Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month. | No | ✅ Dec 15, 2026 |
 | [GitLab Pages](https://saidixitn.github.io/free-dev-tools/tool/gitlab-pages/) | static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project | No | ✅ Dec 17, 2026 |
 | [Firebase Hosting](https://saidixitn.github.io/free-dev-tools/tool/firebase-hosting/) | Spark plan: 10 GB storage and 360 MB/day data transfer. | No | ✅ Dec 11, 2026 |
-| [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace. | No | ✅ Dec 19, 2026 |
+| [Render Static Sites](https://saidixitn.github.io/free-dev-tools/tool/render-static-sites/) | Run a small full-stack app for free, with web services, Key Value, Postgres, and static site hosting, with 5 GB of bandwidth included on the Hobby workspace. | No | ✅ Dec 21, 2026 |
 | [Azure Static Web Apps](https://saidixitn.github.io/free-dev-tools/tool/azure-static-web-apps/) | Free plan: 100 GB bandwidth per month, 2 custom domains per app, 250 MB app size. | No | ✅ Dec 19, 2026 |
 | [Surge](https://saidixitn.github.io/free-dev-tools/tool/surge/) | Free: unlimited publishing with custom domains and basic SSL on surge.sh subdomains. | No | ✅ Dec 9, 2026 |
 | [Neocities](https://saidixitn.github.io/free-dev-tools/tool/neocities/) | Free: 1 GB storage and 200 GB bandwidth per month. | No | 🔗 Link checked, free plan not yet verified |
@@ -119,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users and AI agents. | No | ✅ Dec 12, 2026 |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 20, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 21, 2026 |
 
 <a id="ai-apis"></a>
 
@@ -257,7 +257,7 @@ Web analytics, product analytics, heatmaps and session recordings with free plan
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [PostHog](https://saidixitn.github.io/free-dev-tools/tool/posthog/) | Free every month: 1 million analytics events, 5,000 session recordings and 1 million feature flag requests. | No | 🔗 Link checked, free plan not yet verified |
-| [Cloudflare Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-web-analytics/) | Free for any website, no Cloudflare proxy required. | No | ✅ Dec 8, 2026 |
+| [Cloudflare Web Analytics](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-web-analytics/) | Free for any website, no Cloudflare proxy required. | No | ✅ Dec 21, 2026 |
 | [Microsoft Clarity](https://saidixitn.github.io/free-dev-tools/tool/microsoft-clarity/) | Completely free with no traffic limits. | No | ✅ Dec 9, 2026 |
 | [Google Analytics](https://saidixitn.github.io/free-dev-tools/tool/google-analytics/) | Free standard version of Google Analytics 4. | No | 🔗 Link checked, free plan not yet verified |
 | [Umami Cloud](https://saidixitn.github.io/free-dev-tools/tool/umami-cloud/) | Free hobby plan with a monthly event allowance and a few websites; self-hosting is free. | No | ✅ Dec 12, 2026 |

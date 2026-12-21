@@ -1,4 +1,4 @@
-# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-19T23:31:56Z
+# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-21T19:08:15Z
 Building managed agents
 Ephemeral tokens
 Token counting
@@ -46,7 +46,7 @@ Full-duplex audio-visual peer model released on v1beta via the Live Interactions
 Feature Free Tier Paid Tier, in USD
 Session time: audio Free of charge $0.09 per minute, billed per second
 Session time: audio + video (1 FPS) Free of charge $0.105 per minute, billed per second ($0.09 audio + $0.015 video)
-Session time: standby Not available $0.02 per minute (coming soon; see Standby billing)
+Session time: standby Not available $0.02 per minute (see Standby billing)
 Thinking input (text) Free of charge $1.50 per 1M tokens
 Thinking output (including thoughts and function calls) Free of charge $7.50 per 1M tokens
 Context caching (thinking input) Free of charge $0.075 per 1M tokens (implicit caching only, 95% discount)

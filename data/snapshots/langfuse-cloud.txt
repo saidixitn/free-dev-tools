@@ -1,8 +1,7 @@
-# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-20T23:51:07Z
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-21T19:08:15Z
 AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
 Our goal continues to be building the best AI engineering platform
 Set request rate limits in the AI Gateway
-Customize requests in AI Gateway virtual models
 Get started on the Hobby plan for free. No credit card required.
 Hobby
 Get started, no credit card required. Great for hobby projects and POCs.
