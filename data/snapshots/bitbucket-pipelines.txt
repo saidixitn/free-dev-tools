@@ -1,4 +1,4 @@
-# Bitbucket Pipelines | https://www.atlassian.com/software/bitbucket/pricing | checked 2026-12-21T19:08:15Z
+# Bitbucket Pipelines | https://www.atlassian.com/software/bitbucket/pricing | checked 2026-12-21T23:15:28Z
 Get it Free
 Free
 Free forever for up to 5 users
