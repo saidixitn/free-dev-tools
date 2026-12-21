@@ -71,7 +71,7 @@ Run APIs, backends, containers and serverless functions without paying, from edg
 | [Koyeb](https://saidixitn.github.io/free-dev-tools/tool/koyeb/) | One free web service (512 MB RAM, 0.1 vCPU) and one free Postgres database, scaling to zero when idle. | No | 🔗 Link checked, free plan not yet verified |
 | [Deno Deploy](https://saidixitn.github.io/free-dev-tools/tool/deno-deploy/) | Free plan: 1M requests and 100 GB egress per month. | No | 🔗 Link checked, free plan not yet verified |
 | [Google Cloud Run](https://saidixitn.github.io/free-dev-tools/tool/google-cloud-run/) | Always free: 2 million requests, 180,000 vCPU-seconds and 360,000 GiB-seconds per month. | 💳 | ✅ Dec 16, 2026 |
-| [AWS Lambda](https://saidixitn.github.io/free-dev-tools/tool/aws-lambda/) | Always free: 1 million requests and 400,000 GB-seconds of compute per month. | 💳 | ✅ Dec 10, 2026 |
+| [AWS Lambda](https://saidixitn.github.io/free-dev-tools/tool/aws-lambda/) | Always free: 1 million requests and 400,000 GB-seconds of compute per month. | 💳 | ✅ Dec 21, 2026 |
 | [Azure Functions](https://saidixitn.github.io/free-dev-tools/tool/azure-functions/) | Consumption plan grant: 1 million executions and 400,000 GB-s per month. | 💳 | ✅ Dec 8, 2026 |
 | [Oracle Cloud Always Free](https://saidixitn.github.io/free-dev-tools/tool/oracle-cloud-always-free/) | Always free: Arm Ampere A1 compute up to 4 OCPUs and 24 GB RAM, 2 AMD micro VMs, 200 GB block storage. | 💳 | 🔗 Link checked, free plan not yet verified |
 | [Google Compute Engine Free Tier](https://saidixitn.github.io/free-dev-tools/tool/google-compute-engine-free-tier/) | One e2-micro VM per month in select US regions, 30 GB standard disk, 1 GB egress to most regions. | 💳 | 🔗 Link checked, free plan not yet verified |
@@ -298,7 +298,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 20, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 21, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 20, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
