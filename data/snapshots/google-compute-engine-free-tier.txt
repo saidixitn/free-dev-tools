@@ -1,4 +1,4 @@
-# Google Compute Engine Free Tier | https://cloud.google.com/free/docs/free-cloud-features | checked 2026-12-22T16:09:52Z
+# Google Compute Engine Free Tier | https://cloud.google.com/free/docs/free-cloud-features | checked 2026-12-22T22:05:48Z
 Cloud Storage
 Storage
 Google Cloud Free Program
@@ -158,6 +158,10 @@ eliminating usage limits, with 30 days' advance notice.
 The following table details the usage limits for Google Cloud products
 that are part of the Free Tier. If a product isn't listed, then
 Free Tier offerings.
+2 million API calls per month.
+The Free Tier usage limit applies only to API calls.
+API calls are tracked through Service Control, and this monthly usage
+limit is shared with your other services that Service Control
 Free Tier benefits for App Engine are applicable only to usage within the Standard Environment:
 28 hours per day of
 9 hours per day of
