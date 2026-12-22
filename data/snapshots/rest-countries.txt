@@ -1,4 +1,4 @@
-# REST Countries | https://restcountries.com | checked 2026-12-21T23:15:28Z
+# REST Countries | https://restcountries.com | checked 2026-12-22T07:02:17Z
 memberships, capitals and (much) more. Updated hourly
 Daily requests
 based on >1m requests
@@ -18,6 +18,8 @@ Names, ISO codes, currencies, languages, capitals, borders, flags and timezones 
 Email Intelligence API
 One lookup on an address returns the operator handling its mail, its SPF and DMARC posture, and flags for free, disposable and role-based addresses.
 Synced from official sources every 4 hours. Names, leaders, memberships, and statistical fields land in the API the same day they update upstream.
+What's free, what's paid?
+The free tier covers most prototypes and small apps outright. See plans →
 Free Flag CDN
 Free Favicon CDN
 Credits

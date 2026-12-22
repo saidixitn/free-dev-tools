@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-127-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-128-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 22, 2026** · 127 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 22, 2026** · 128 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -119,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users and AI agents. | No | ✅ Dec 12, 2026 |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 21, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 22, 2026 |
 
 <a id="ai-apis"></a>
 
@@ -375,7 +375,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [Mapbox](https://saidixitn.github.io/free-dev-tools/tool/mapbox/) | Free monthly allowance, including 50,000 web map loads. | No | ✅ Dec 15, 2026 |
 | [IPinfo Lite](https://saidixitn.github.io/free-dev-tools/tool/ipinfo-lite/) | Free forever API with unlimited country-level requests only (no ASN data). | No | ✅ Dec 18, 2026 |
 | [ExchangeRate-API](https://saidixitn.github.io/free-dev-tools/tool/exchangerate-api/) | Free plan with 1,500 requests per month and daily updates; an open no-key endpoint is also available. | No | ✅ Dec 11, 2026 |
-| [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | 🔗 Link checked, free plan not yet verified |
+| [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | ✅ Dec 22, 2026 |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | ✅ Dec 16, 2026 |
 | [The Movie Database (TMDB) API](https://saidixitn.github.io/free-dev-tools/tool/the-movie-database-tmdb-api/) | Free for non-commercial use with attribution. | No | 🔗 Link checked, free plan not yet verified |
 | [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 19, 2026 |
