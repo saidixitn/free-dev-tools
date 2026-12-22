@@ -47,7 +47,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [Vercel](https://saidixitn.github.io/free-dev-tools/tool/vercel/) | Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned | No | ✅ Dec 13, 2026 |
+| [Vercel](https://saidixitn.github.io/free-dev-tools/tool/vercel/) | Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned | No | ✅ Dec 22, 2026 |
 | [Netlify](https://saidixitn.github.io/free-dev-tools/tool/netlify/) | Free plan with a 300 credit limit covering production deploys, compute, form submissions, bandwidth, and web requests; hard monthly limits that cannot be exceeded. | No | ✅ Dec 20, 2026 |
 | [Cloudflare Pages](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-pages/) | Unlimited sites, unlimited static requests and bandwidth, 500 builds per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitHub Pages](https://saidixitn.github.io/free-dev-tools/tool/github-pages/) | Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month. | No | ✅ Dec 15, 2026 |
@@ -298,7 +298,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 21, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 22, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 20, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
@@ -314,7 +314,7 @@ Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects
 | [Cloudflare DNS](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-dns/) | Free plan: unlimited DNS queries and records for your domains. | No | 🔗 Link checked, free plan not yet verified |
 | [Let's Encrypt](https://saidixitn.github.io/free-dev-tools/tool/let-s-encrypt/) | Completely free TLS certificates, automated with ACME clients. | No | ✅ Dec 12, 2026 |
 | [deSEC](https://saidixitn.github.io/free-dev-tools/tool/desec/) | Free DNS hosting for your domains, run by a non-profit. | No | ✅ Dec 13, 2026 |
-| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 21, 2026 |
+| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 22, 2026 |
 | [Cloudflare Tunnel](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-tunnel/) | Free to use with a Cloudflare account. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare Zero Trust](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-zero-trust/) | Free plan for up to 50 users. | No | ✅ Dec 15, 2026 |
 | [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 12, 2026 |

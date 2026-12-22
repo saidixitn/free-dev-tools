@@ -1,4 +1,4 @@
-# Vercel Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | checked 2026-12-21T06:19:40Z
+# Vercel Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | checked 2026-12-22T16:09:52Z
 Build
 Build with AI
 Storage
@@ -11,10 +11,8 @@ Project Configuration
 Build Output API
 Limits and Pricing
 Custom Events
-Hobby
-What happens when you reach the maximum number of events?
-Is usage shared across projects?
 Vercel prices Web Analytics by the number of collected events across all projects in your team.
+Hobby
 Included Events
 50,000 events / month included
 Additional Events
@@ -42,8 +40,11 @@ Pro teams can set up Spend Management to get notified or to automatically take a
 Analytics data is not collected while your project is paused, but becomes accessible again once you upgrade to Pro.
 Teams on the Pro plan can optionally extend usage and capabilities through the Web Analytics Plus add-on for an additional $10/month per team.
 When enabled, all projects within the team have access to additional features.
+What happens when you reach the maximum number of events?
 Hobby teams pay no overage fees. Collection pauses after the 3-day grace period.
+Is usage shared across projects?
 Yes, events are shared across all projects under the same Vercel account in Web Analytics.
 This means that the events collected by each project count towards the total event limit for your account.
 Keep in mind that if you have high-traffic websites or multiple projects with heavy event usage, you may need to upgrade to a higher-tier plan to accommodate your needs.
+PricingUsageBilling informationHobbyProPro with Web Analytics PlusFAQWhat is an event in Vercel Web Analytics?What happens when you reach the maximum number of events?Is usage shared across projects?What is the reporting window?
 Build and deploy

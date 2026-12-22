@@ -1,8 +1,9 @@
-# Firebase Firestore | https://firebase.google.com/pricing | checked 2026-12-21T06:19:40Z
+# Firebase Firestore | https://firebase.google.com/pricing | checked 2026-12-22T16:09:52Z
 Build
 Go to Build
 Build Products
 Cloud Storage
+Products – Build your app
 if eligible, get $300 in free credit
 Generous no-cost usage limits
 Pay as you go

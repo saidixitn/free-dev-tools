@@ -1,4 +1,4 @@
-# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-21T16:14:20Z
+# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-22T16:09:52Z
 Start for freeBook a demoTalk to SalesMonitoring as Code
 DocumentationLearn key concepts and featuresAPI DocsBuild on the Checkly REST APICLI DocsBring monitoring to your terminal
 BlogRead about the latest news at ChecklyLearnTips and best practices for learning Playwright and moreWebinarsRegister or view webinars on-demandEventsMeet the team in person

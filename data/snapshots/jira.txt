@@ -1,4 +1,4 @@
-# Jira | https://www.atlassian.com/software/jira/pricing | checked 2026-12-21T16:14:20Z
+# Jira | https://www.atlassian.com/software/jira/pricing | checked 2026-12-22T16:09:52Z
 Agile Project Management
 Get it free
 Usage-based billing starts . To prepare, review your included allowance, current usage, and forecast in Atlassian Administration.View your usage

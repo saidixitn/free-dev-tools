@@ -1,4 +1,4 @@
-# Modal | https://modal.com/pricing | checked 2026-12-21T06:19:40Z
+# Modal | https://modal.com/pricing | checked 2026-12-22T16:09:52Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
 Per hourPer second
@@ -81,6 +81,7 @@ Workspaces receive a free allotment of compute per month, but usage on the Start
 Can I add more than three team members on the starter plan?
 The starter plan allows up to three users in a workspace. Upgrading to the team plan unlocks an unlimited number of seats.
 Can I use my AWS, GCP, or Azure credits on Modal?
+At the moment, credits from AWS, GCP, or Azure cannot be applied towards your Modal usage.
 Included usage applies to compute: Functions and Sandboxes, billed by the second for CPU, memory, and GPU time. Volumes include up to 1 TiB free.
 It does not apply to Model APIs, which are billed per token rather than per second. Token usage is always billed, starting from your first request. To cap out-of-pocket charges, see spend limits.
 I'm on the Starter plan. Why am I being charged?
