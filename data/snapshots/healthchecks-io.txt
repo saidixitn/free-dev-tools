@@ -1,4 +1,4 @@
-# Healthchecks.io | https://healthchecks.io/pricing/ | checked 2026-12-22T16:09:52Z
+# Healthchecks.io | https://healthchecks.io/pricing/ | checked 2026-12-22T16:54:33Z
 Fully Managed, Worry-Free Cron Job Monitoring Service
 Hobbyist
 $0 / month
