@@ -1,8 +1,9 @@
-# Firebase Hosting | https://firebase.google.com/pricing | checked 2026-12-22T09:03:31Z
+# Firebase Hosting | https://firebase.google.com/pricing | checked 2026-12-22T21:40:55Z
 Build
 Go to Build
 Build Products
 Cloud Storage
+Products – Build your app
 if eligible, get $300 in free credit
 Generous no-cost usage limits
 Pay as you go
