@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 21, 2026** · 127 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 22, 2026** · 127 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -89,7 +89,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [Supabase](https://saidixitn.github.io/free-dev-tools/tool/supabase/) | 2 free projects with 500 MB database, 1 GB file storage and 50,000 monthly active users; projects pause after 1 week of inactivity. | No | ✅ Dec 9, 2026 |
-| [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 19, 2026 |
+| [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 22, 2026 |
 | [MongoDB Atlas](https://saidixitn.github.io/free-dev-tools/tool/mongodb-atlas/) | Free M0 cluster with 512 MB storage, shared vCPU and RAM. | No | ✅ Dec 17, 2026 |
 | [Turso](https://saidixitn.github.io/free-dev-tools/tool/turso/) | Free plan with up to 100 databases, 5 GB total storage and generous monthly row reads. | No | 🔗 Link checked, free plan not yet verified |
 | [Upstash Redis](https://saidixitn.github.io/free-dev-tools/tool/upstash-redis/) | Free database with 256 MB data and 500,000 commands per month. | No | ✅ Dec 13, 2026 |
