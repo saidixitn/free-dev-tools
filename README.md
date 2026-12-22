@@ -183,7 +183,7 @@ Object storage, image and video optimization, file uploads and CDNs with free al
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [Cloudflare R2](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-r2/) | 10 GB-month storage, 1 million Class A and 10 million Class B operations per month, no egress fees. | 💳 | ✅ Dec 8, 2026 |
+| [Cloudflare R2](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-r2/) | 10 GB-month storage, 1 million Class A and 10 million Class B operations per month, no egress fees. | 💳 | ✅ Dec 22, 2026 |
 | [Backblaze B2](https://saidixitn.github.io/free-dev-tools/tool/backblaze-b2/) | First 10 GB of storage free. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudinary](https://saidixitn.github.io/free-dev-tools/tool/cloudinary/) | Free plan with 25 monthly credits shared across storage, bandwidth and transformations. | No | ✅ Dec 10, 2026 |
 | [ImageKit](https://saidixitn.github.io/free-dev-tools/tool/imagekit/) | Free plan with 20 GB bandwidth per month and media storage. | No | ✅ Dec 9, 2026 |
