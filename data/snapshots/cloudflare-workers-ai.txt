@@ -1,4 +1,4 @@
-# Cloudflare Workers AI | https://developers.cloudflare.com/workers-ai/platform/pricing/ | checked 2026-12-22T16:54:33Z
+# Cloudflare Workers AI | https://developers.cloudflare.com/workers-ai/platform/pricing/ | checked 2026-12-23T23:08:33Z
 OverviewPay with AI Gateway creditsWhat are Neurons?LLM model pricingEmbeddings model pricingImage model pricingAudio model pricingOther model pricing
 Workers AI is included in both the Free and Paid Workers plans and is priced at $0.011 per 1,000 Neurons.
 All limits reset daily at . If you exceed any one of the above limits, further operations will fail with an error.
@@ -170,8 +170,9 @@ $0.005830 per 512x512 tile
 $0.000110 per step
 $0.00021 per input 512x512 tile, per step
 $0.00041 per output 512x512 tile, per step
-$0.000059 per input 512x512 tile
-$0.000287 per output 512x512 tile
+$0.001146 per first MP (1024x1024)
+$0.001146 per subsequent MP
+$0.000236 per input image MP
 $0.015 per first MP (1024x1024)
 $0.002 per subsequent MP
 $0.002 per input image MP
