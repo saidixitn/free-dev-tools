@@ -1,6 +1,6 @@
-# Neon | https://neon.com/pricing | checked 2026-12-22T21:40:55Z
+# Neon | https://neon.com/pricing | checked 2026-12-23T17:25:04Z
+Neon Realtime now supports query-driven sync: build live views over large datasets without loading it all upfront
 Object StorageS3-compatible storage that branches
-Lakebase ArchitectureStorage-compute separation
 Full-stack appsBuild apps with your coding agent
 Backends for agent platforms & app builders
 StartupsBuild with Neon

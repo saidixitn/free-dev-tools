@@ -1,4 +1,4 @@
-# Postmark | https://postmarkapp.com/pricing | checked 2026-12-22T21:40:55Z
+# Postmark | https://postmarkapp.com/pricing | checked 2026-12-23T17:25:04Z
 Teach your AI coding agent how to send email with Postmark Skills
 Email API
 Transactional Email
