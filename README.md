@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-128-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-129-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 23, 2026** · 128 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 23, 2026** · 129 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -282,7 +282,7 @@ Code editors, cloud dev environments, AI coding assistants and API clients you c
 | [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | 🔗 Link checked, free plan not yet verified |
 | [JetBrains IDEs (non-commercial)](https://saidixitn.github.io/free-dev-tools/tool/jetbrains-ides-non-commercial/) | Several IDEs are free for non-commercial use, and Community editions are free and open source. | No | 🔗 Link checked, free plan not yet verified |
 | [Visual Studio Code](https://saidixitn.github.io/free-dev-tools/tool/visual-studio-code/) | Completely free, with thousands of free extensions. | No | 🔗 Link checked, free plan not yet verified |
-| [Postman](https://saidixitn.github.io/free-dev-tools/tool/postman/) | Free plan for individuals with collections, environments and a monthly mock and monitor allowance. | No | 🔗 Link checked, free plan not yet verified |
+| [Postman](https://saidixitn.github.io/free-dev-tools/tool/postman/) | Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month. | No | ✅ Dec 23, 2026 |
 | [Hoppscotch](https://saidixitn.github.io/free-dev-tools/tool/hoppscotch/) | Free cloud for individuals; open source and self-hostable. | No | ✅ Dec 9, 2026 |
 | [Bruno](https://saidixitn.github.io/free-dev-tools/tool/bruno/) | Open-source edition is free forever. | No | 🔗 Link checked, free plan not yet verified |
 
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-23 · **Postman**: Listing corrected → Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month.
 - 2026-12-19 · **Amplitude**: Listing corrected → Free plan includes 2 million events per month forever, no credit card required.
 - 2026-12-19 · **Trigger.dev**: Free plan updated → Free plan with $5/month usage credits and unlimited tasks
 - 2026-12-18 · **IPinfo Lite**: Listing corrected → Free forever API with unlimited country-level requests only (no ASN data).
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-13 · **Discord**: Possible removal (under review)
 - 2026-12-13 · **Vercel**: Listing corrected → Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned
 - 2026-12-13 · **Pinecone**: Listing corrected → Starter plan with up to 2 GB storage and usage limits
-- 2026-12-13 · **MapTiler**: Listing corrected → Free plan with 5 GB storage, 1 file limit, and API requests up to 100k per month.
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

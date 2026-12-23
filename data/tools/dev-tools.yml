@@ -81,7 +81,7 @@ tools:
   url: "https://www.postman.com"
   pricing_url: "https://www.postman.com/pricing/"
   description: API platform for designing, testing and documenting APIs.
-  free_tier: Free plan for individuals with collections, environments and a monthly mock and monitor allowance.
+  free_tier: Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month.
   card_required: false
   tags:
   - api-client
