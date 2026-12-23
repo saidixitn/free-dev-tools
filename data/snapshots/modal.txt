@@ -1,7 +1,8 @@
-# Modal | https://modal.com/pricing | checked 2026-12-22T22:05:48Z
+# Modal | https://modal.com/pricing | checked 2026-12-23T02:30:29Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
-Per hourPer second
+Storage & Networking
+Hour Per hourSecond Per second
 Nvidia B300 $0.002497 0.002497 / sec
 Nvidia B200 $0.002081 0.002081 / sec
 Nvidia H200 SXM $0.001386 0.001386 / sec
@@ -15,54 +16,55 @@ Nvidia L4 $0.000206 0.000206 / sec
 Nvidia T4 $0.000150 0.000150 / sec
 CPU $0.0000131 0.0000131 / core / sec
 Memory $0.00000222 0.00000222 / GiB / sec
-Volumes $0.09 0.09 / GiB / mo
+Limit
+Grows past the request when needed. Pay only for what you use.
+Request
+Hour Per hour Second Per second
+$0.00003942 0.00003942 / core / sec
+$0.1419 0.1419 / core / h
+$0.05/core/h
+$0.00001389/core/sec
+$0.00000667 0.00000667 / GiB / sec
+$0.024 0.024 / GiB / h
+$0.018/GiB/h
+$0.000005/GiB/sec
+A default-sized Sandbox costs $0.0207/hour on
+average and can burst to 4 cores and 8 GiB reliably.
+$0.09 / GiB / mo
 includes 1 TiB / mo free
-Network Egress $0.04 0.04 / GiB
-Prompt Cached prompt Completion / 1M tokens
-Prompt:$0.30 Cached prompt:$0.03 Completion:$1.20per 1M tokens. Try model
-Prompt:$0.25 Cached prompt:$0.005 Completion:$1.00per 1M tokens. Try model
-Prompt:$0.375 Cached prompt:$0.0075 Completion:$1.50per 1M tokens. Try model
-Prompt:$0.50 Cached prompt:$0.01 Completion:$2.00per 1M tokens. Try model
-Prompt:$1.40 Cached prompt:$0.26 Completion:$4.40per 1M tokens. Try model
-Prompt:$0.45 Cached prompt:$0.09 Completion:$1.50per 1M tokens. Try model
-Prompt:$0.15 Cached prompt:$0.03 Completion:$0.50per 1M tokens. Try model
-Prompt:$0.30 Cached prompt:$0.03 Completion:$1.00per 1M tokens. Try model
-Prompt:$1.20 Cached prompt:$0.27 Completion:$5.00per 1M tokens. Try model
-Prompt:$3.00 Cached prompt:$0.30 Completion:$15.00per 1M tokens. Try model
-Prompt:$2.00 Cached prompt:$0.20 Completion:$10.00per 1M tokens. Try model
-Prompt:$0.80 Cached prompt:$0.05 Completion:$3.10per 1M tokens. Try model
-Prompt:$1.25 Cached prompt:$0.15 Completion:$4.25per 1M tokens. Try model
-Prompt:$2.00 Cached prompt:$0.25 Completion:$6.00per 1M tokens. Try model
-Prompt:$0.06 Cached prompt:$0.003 Completion:$0.36per 1M tokens. Try model
-Starter
-$0 + compute / month
-$30 / month free credits
-3 workspace seats included
-Scheduled and Web Functions (limited)
-1 TiB / month free network egress
-Get started with $30 / month free credit Get started
-$250 + compute / month
-$100 / month free credits
-Unlimited seats
-Unlimited Scheduled Functions
-10 TiB / month free network egress
-100 TiB / month free network egress
-Credit grants for startups
-Early-stage startups can get free compute credits on Modal.
-Credit grants for academics
-Graduate students, labs, and researchers can get up to $10k free compute credits on Modal
-Per hour Per second
-$0.00003942/core/sec
-equivalent to $0.00001389/core/sec
-$0.00000667/GiB/sec
-equivalent to $0.000005/GiB/sec
-A default-sized Sandbox costs $0.0207/hour and can
-burst to 4 cores and 8 GiB reliably.
+$0.04 / GiB
+DeepSeek V4.1 Flash $0.30 / Mtok $0.03 / Mtok $1.20 / Mtok Try model
+DeepSeek V4.1 Flash 1017 $0.25 / Mtok $0.005 / Mtok $1.00 / Mtok Try model
+DeepSeek V4.1 Flash 1017 EU $0.375 / Mtok $0.0075 / Mtok $1.50 / Mtok Try model
+DeepSeek V4.1 Flash 1017 Fast $0.50 / Mtok $0.01 / Mtok $2.00 / Mtok Try model
+DeepSeek V4.1 Flash 1214 $0.25 / Mtok $0.005 / Mtok $1.00 / Mtok Try model
+DeepSeek V4.1 Flash 1214 EU $0.375 / Mtok $0.0075 / Mtok $1.50 / Mtok Try model
+DeepSeek V4.1 Flash 1214 Fast $0.50 / Mtok $0.01 / Mtok $2.00 / Mtok Try model
+GLM 5.3 $1.40 / Mtok $0.26 / Mtok $4.40 / Mtok Try model
+GLM 5.3 Flash $0.45 / Mtok $0.09 / Mtok $1.50 / Mtok Try model
+GLM 5.3 Flash NVFP4 $0.15 / Mtok $0.03 / Mtok $0.50 / Mtok Try model
+GLM 5.4 $1.40 / Mtok $0.26 / Mtok $4.40 / Mtok Try model
+Inkling 2 Small $0.30 / Mtok $0.03 / Mtok $1.00 / Mtok Try model
+Inkling NVFP4 $1.20 / Mtok $0.27 / Mtok $5.00 / Mtok Try model
+Kimi K3 $3.00 / Mtok $0.30 / Mtok $15.00 / Mtok Try model
+Kimi K3.1 Pro $2.00 / Mtok $0.20 / Mtok $10.00 / Mtok Try model
+MiniMax M4 $0.80 / Mtok $0.05 / Mtok $3.10 / Mtok Try model
+Muse Spark Open $1.25 / Mtok $0.15 / Mtok $4.25 / Mtok Try model
+Qwen3.8-Max $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
+Qwen3.8-Max VL $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
+Qwen4 35B A3B $0.06 / Mtok $0.003 / Mtok $0.36 / Mtok Try model
 down for you based on request volume. For spiky or unpredictable
 $5,400
 75 GPUs × 24 hrs × $3 / GPU-hr
 $4,740
 Avg 50 GPUs × 24 hrs × $3.95 / GPU-hr
+Credit grants for startups
+Early-stage startups can get free compute credits on Modal.
+Credit grants for academics
+Graduate students, labs, and researchers can get up to $10k free compute credits on Modal.
+Starter
+$0 + $30/m compute credits
+$250 + $100/m compute credits
 Compare Starter, Team, and Enterprise plans
 Starter: $0 + compute / month
 Team: $250 + compute / month
@@ -71,6 +73,7 @@ Unlimited
 Credits and variable costs
 $30 / month
 $100 / month
+StarterTeamEnterprise
 You'll be charged based on whichever is higher: the amount you request or the amount you actually use. Each container has a minimum request of 128 MiB of memory and 0.125 CPU cores, which you can increase if you need more resources.
 You schedule a job to run once a day for an hour. The job uses 50% of one CPU core and 256 MiB of memory.
 This job will cost $0.02365/day for the CPU, and $0.00200/day for the memory, adding up to $0.02565/day, or $0.77 over 30 days.
