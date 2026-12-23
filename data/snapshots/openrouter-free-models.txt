@@ -1,4 +1,4 @@
-# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-22T07:02:17Z
+# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-23T11:50:14Z
 How do I use the best free models in OpenRouter?How do I get started using decision models like Jev?
 Limits
 Debugging Requests
@@ -15,8 +15,8 @@ Limit type
 How much you can spend (account balance, per-key credit caps, and the in-flight spending budget)
 GET /api/v1/credits (account balance); GET /api/v1/key → limit_remaining (per-key cap); error.metadata.limit_source on the error response
 Spend caps an org admin configured: guardrail budgets, workspace budgets, and the key’s own limit once it is spent
-How many requests you can make (free-model request caps, key-management caps, per-IP burst limits, and DDoS protection)
-X-RateLimit-* headers on free-model and key-management errors
+How many requests or tokens you can send (org-configured capacity limits, free-model request caps, key-management caps, per-IP burst limits, new-account limits, and DDoS protection)
+X-Ratelimit-*-Tokens / X-Ratelimit-*-Requests headers when a capacity limit applies; X-RateLimit-* headers on free-model, key-management, and per-IP errors
 Key-scoped spend (usage, usage_daily, usage_weekly, usage_monthly), per-key limit and limit_remaining, and enforced budgets / effective_budget. Does not return total account credit balance.
 GET /api/v1/credits
 Account-wide total_credits purchased and total_usage (remaining balance is total_credits - total_usage). Returns 403 for workspace-scoped management keys and non-admin inference keys.
@@ -155,8 +155,6 @@ DDoS protection: Cloudflare’s DDoS protection will block requests that dramati
 Requests rejected with 429 fail with a standard error response:
 "message": "Rate limit exceeded",
 "error_type": "rate_limit_exceeded"
-OpenRouter, when you hit one of the platform limits above (free-model requests per minute or per day, key-management requests per day, per-IP burst limits, new-account limits, or DDoS protection).
-Retry with exponential backoff. Rate limits are transient; wait and retry rather than immediately re-sending. Honor the Retry-After header when present.
 On free variants, purchase at least 10 credits to raise your daily limit, or switch to the paid variant of the model, which has no platform-level request cap.
 For provider-side limits, add fallback models or relax provider routing preferences so more providers are eligible to serve the request.
 If a rate limit is hit after streaming has started, the error arrives as an SSE event with finish_reason: "error" instead of an HTTP 429, since the 200 status was already sent:

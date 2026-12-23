@@ -1,4 +1,4 @@
-# Ably | https://ably.com/pricing | checked 2026-12-22T07:02:17Z
+# Ably | https://ably.com/pricing | checked 2026-12-23T11:50:14Z
 LoginStart free
 How many monthly active users (MAUs)?
 1K monthly active users. Free: $0. Pro: $29. Business: $349. Enterprise: Let’s talk
@@ -27,8 +27,8 @@ Email / ticketing
 Scheduled on-call engineer (pre-booked during planned events)
 The plan you choose never limits which products or features you can use.
 What is classed as an MAU?
-What happens if I go over my MAU subscription?
-We charge $0.05 for each additional MAU, billed on your next invoice.
+What happens if I go over my MAU allowance?
+Paid packages are charged $0.05 for each MAU over your bundle, on your next invoice. Free accounts aren't charged; they're restricted once they pass 500 MAUs.
 Nothing changes. If you want to change your package going forwards, you can only switch to an MAU one. If you have a managed contract, talk to your Customer Success Manager.
 On MAU the price doesn't move with which products your users use or how much they use (within the Fair Usage Policy). Add Chat, LiveObjects, Spaces or push notifications and your bill stays where it was.
 Do you have any limits on packages?

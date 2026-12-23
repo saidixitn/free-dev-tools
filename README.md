@@ -119,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users and AI agents. | No | ✅ Dec 12, 2026 |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 22, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 23, 2026 |
 
 <a id="ai-apis"></a>
 
@@ -204,7 +204,7 @@ Plug-in backend services for forms, realtime messaging, background jobs, notific
 | [Formspree](https://saidixitn.github.io/free-dev-tools/tool/formspree/) | Free plan with 50 submissions per month. | No | ✅ Dec 11, 2026 |
 | [Web3Forms](https://saidixitn.github.io/free-dev-tools/tool/web3forms/) | Free plan with 250 submissions per month. | No | ✅ Dec 11, 2026 |
 | [Pusher Channels](https://saidixitn.github.io/free-dev-tools/tool/pusher-channels/) | Sandbox plan: 200,000 messages per day and 100 concurrent connections. | No | 🔗 Link checked, free plan not yet verified |
-| [Ably](https://saidixitn.github.io/free-dev-tools/tool/ably/) | Free plan with 1K monthly active users and community & email support. | No | ✅ Dec 8, 2026 |
+| [Ably](https://saidixitn.github.io/free-dev-tools/tool/ably/) | Free plan with 1K monthly active users and community & email support. | No | ✅ Dec 23, 2026 |
 | [Upstash QStash](https://saidixitn.github.io/free-dev-tools/tool/upstash-qstash/) | Free plan with a daily message allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 18, 2026 |
 | [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with $5/month usage credits and unlimited tasks | No | ✅ Dec 19, 2026 |
