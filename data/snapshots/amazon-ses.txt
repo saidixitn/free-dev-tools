@@ -1,4 +1,4 @@
-# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-23T23:08:33Z
+# Amazon SES | https://aws.amazon.com/ses/pricing/ | checked 2026-12-24T03:24:03Z
 Build with Amazon Ergo
 Now free on demand
 Storage

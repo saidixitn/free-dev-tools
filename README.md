@@ -375,7 +375,7 @@ Weather, maps, geolocation, currency and other data APIs with free tiers for you
 | [Mapbox](https://saidixitn.github.io/free-dev-tools/tool/mapbox/) | Free monthly allowance, including 50,000 web map loads. | No | ✅ Dec 15, 2026 |
 | [IPinfo Lite](https://saidixitn.github.io/free-dev-tools/tool/ipinfo-lite/) | Free forever API with unlimited country-level requests only (no ASN data). | No | ✅ Dec 18, 2026 |
 | [ExchangeRate-API](https://saidixitn.github.io/free-dev-tools/tool/exchangerate-api/) | Free plan with 1,500 requests per month and daily updates; an open no-key endpoint is also available. | No | ✅ Dec 11, 2026 |
-| [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required. | No | ✅ Dec 22, 2026 |
+| [REST Countries](https://saidixitn.github.io/free-dev-tools/tool/rest-countries/) | Free, no API key required, 130+ fields | No | ✅ Dec 24, 2026 |
 | [NewsAPI](https://saidixitn.github.io/free-dev-tools/tool/newsapi/) | Developer plan: 100 requests per day for development use only. | No | ✅ Dec 16, 2026 |
 | [The Movie Database (TMDB) API](https://saidixitn.github.io/free-dev-tools/tool/the-movie-database-tmdb-api/) | Free for non-commercial use with attribution. | No | 🔗 Link checked, free plan not yet verified |
 | [NASA APIs](https://saidixitn.github.io/free-dev-tools/tool/nasa-apis/) | Free API key with 1,000 requests per hour. | No | ✅ Dec 19, 2026 |
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-24 · **REST Countries**: Free plan improved → Free, no API key required, 130+ fields
 - 2026-12-23 · **Postman**: Listing corrected → Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month.
 - 2026-12-19 · **Amplitude**: Listing corrected → Free plan includes 2 million events per month forever, no credit card required.
 - 2026-12-19 · **Trigger.dev**: Free plan updated → Free plan with $5/month usage credits and unlimited tasks
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-15 · **Neon**: Listing corrected → Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project.
 - 2026-12-13 · **Discord**: Possible removal (under review)
 - 2026-12-13 · **Vercel**: Listing corrected → Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned
-- 2026-12-13 · **Pinecone**: Listing corrected → Starter plan with up to 2 GB storage and usage limits
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

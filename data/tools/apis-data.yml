@@ -61,7 +61,7 @@ tools:
   url: "https://restcountries.com"
   pricing_url: "https://restcountries.com"
   description: Information about countries via a free REST API.
-  free_tier: Free, no API key required.
+  free_tier: Free, no API key required, 130+ fields
   card_required: false
   tags:
   - countries

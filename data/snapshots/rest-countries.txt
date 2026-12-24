@@ -1,4 +1,4 @@
-# REST Countries | https://restcountries.com | checked 2026-12-23T23:08:33Z
+# REST Countries | https://restcountries.com | checked 2026-12-24T03:24:03Z
 memberships, capitals and (much) more. Updated hourly
 Daily requests
 based on >1m requests
@@ -14,7 +14,7 @@ Limit Response
 Cap how many countries come back in a single call, useful for previews, autocomplete menus, or quick sanity checks while building.
 Page through the full list with limit and offset, pulling the dataset down in steady, predictable chunks your client can render.
 The same bearer token works across all of them, and a single plan covers your combined usage rather than metering each one separately.
-Names, ISO codes, currencies, languages, capitals, borders, flags and timezones for 250+ countries, at 90+ fields a record, refreshed every 4 hours.
+Names, ISO codes, currencies, languages, capitals, borders, flags and timezones for 250+ countries, at 130+ fields a record, refreshed every 4 hours.
 Email Intelligence API
 One lookup on an address returns the operator handling its mail, its SPF and DMARC posture, and flags for free, disposable and role-based addresses.
 Synced from official sources every 4 hours. Names, leaders, memberships, and statistical fields land in the API the same day they update upstream.
