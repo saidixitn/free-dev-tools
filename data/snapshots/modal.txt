@@ -1,4 +1,4 @@
-# Modal | https://modal.com/pricing | checked 2026-12-23T10:18:09Z
+# Modal | https://modal.com/pricing | checked 2026-12-24T17:26:53Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
 Storage & Networking
@@ -28,8 +28,8 @@ $0.00000667 0.00000667 / GiB / sec
 $0.024 0.024 / GiB / h
 $0.018/GiB/h
 $0.000005/GiB/sec
-A default-sized Sandbox costs $0.0207/hour on
-average and can burst to 4 cores and 8 GiB reliably.
+A default-sized Sandbox costs $0.0207/hour on average and can burst to 4 cores and 8
+GiB reliably.
 $0.09 / GiB / mo
 includes 1 TiB / mo free
 $0.04 / GiB
@@ -53,7 +53,7 @@ Muse Spark Open $1.25 / Mtok $0.15 / Mtok $4.25 / Mtok Try model
 Qwen3.8-Max $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
 Qwen3.8-Max VL $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
 Qwen4 35B A3B $0.06 / Mtok $0.003 / Mtok $0.36 / Mtok Try model
-down for you based on request volume. For spiky or unpredictable
+Modal is serverless, which means that we instantly autoscale up and down for you based on request volume. For spiky or unpredictable workloads, we are more cost-effective than fixed on-demand/reserved compute.
 $5,400
 75 GPUs × 24 hrs × $3 / GPU-hr
 $4,740
@@ -81,8 +81,8 @@ You run stable diffusion on an A10G GPU. This will run for about 1.5 seconds to 
 This will cost approximately $0.000412/image in GPU charges, $0.000020/image in CPU charges, and $0.000013/image in memory charges, adding up to $0.000446/image in total charges, i.e., $0.446 per 1,000 images.
 Do I need to purchase credits?
 Workspaces receive a free allotment of compute per month, but usage on the Starter and Team plans is pay-as-you-go and does not require pre-purchasing compute or tokens. If you want to limit your monthly spend, you can set a Workspace budget.
-Can I add more than three team members on the starter plan?
-The starter plan allows up to three users in a workspace. Upgrading to the team plan unlocks an unlimited number of seats.
+Can I add more than 3 team members on the starter plan?
+The starter plan allows up to 3 users in a workspace. Upgrading to the team plan unlocks an unlimited number of seats.
 Can I use my AWS, GCP, or Azure credits on Modal?
 At the moment, credits from AWS, GCP, or Azure cannot be applied towards your Modal usage.
 Included usage applies to compute: Functions and Sandboxes, billed by the second for CPU, memory, and GPU time. Volumes include up to 1 TiB free.
