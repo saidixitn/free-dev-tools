@@ -1,28 +1,15 @@
 ---
-title: 'Best free database tools for developers (2026)'
+title: Best free databases for developers (December 2026)
 category: databases
-updated: '2026-12-08'
-description: 'Compare free managed Postgres, SQLite, Redis, and document databases on storage limits, pause policies, and connection behavior.'
+updated: '2026-12-24'
+description: 13 free databases options with verified free plans, checked daily. Updated
+  December 2026.
 ---
 
-Free managed databases rarely run out of disk first; they fail when a vendor pauses an idle project or drains a monthly compute or operation quota. None of the databases listed here require a credit card, so the main decision is how the database handles inactivity and which data model fits: relational SQL, edge SQLite, or key-value caching. Pick [Neon](/tool/neon/) for serverless Postgres with automatic scale-to-zero, [Supabase](/tool/supabase/) for Postgres paired with auth and file storage, or [Turso](/tool/turso/) and [Cloudflare D1](/tool/cloudflare-d1/) when SQLite gives you a 5 GB ceiling.
+Supabase, Neon and Turso give developers a fully managed Postgres or SQLite‑compatible store without upfront cost, handling auth, realtime sync and edge functions out of the box. In practice the free tiers bite on inactivity pauses (Supabase stops after a week idle), egress caps (Neon limits 5 GB per project) and storage or row‑read limits (Turso caps at 5 GB total and generous but finite reads). The Spark plan for Firebase Firestore and the free Cloudflare D1 also hit daily read/write quotas that can throttle active prototypes. Choose the service whose hard limits align with your expected traffic rather than assuming unlimited usage.
 
-## Quick comparison
+## How to choose
+Pick a provider that does not require a credit‑card if you want to avoid accidental upgrades; Supabase, Neon, Turso, Upstash Redis, Cloudflare D1, Firebase Firestore, Aiven, Redis Cloud, Prisma Postgres, Convex, Appwrite Cloud and PocketBase all let you start without a card, while many other services stop you at a card wall. Check the pause rules: Supabase shuts down a project after a week of inactivity, which can add cold‑start latency, whereas Neon, Turso, Upstash Redis and Cloudflare D1 stay live but enforce hard caps such as 5 GB egress per Neon project, 5 GB total storage on Cloudflare D1, 500 000 commands per month on Upstash, or 10 GB bandwidth on Appwrite.
 
-| Tool | Free tier | Card needed | Idle policy or quota limit |
-| --- | --- | --- | --- |
-| [Neon](/tool/neon/) | Multiple projects, 0.5 GB storage/project, monthly compute-hour cap | No | Scales to zero when idle |
-| [Supabase](/tool/supabase/) | 2 projects, 500 MB DB, 1 GB storage, 50,000 MAUs | No | Pauses after 1 week of inactivity |
-| [Turso](/tool/turso/) | Up to 100 databases, 5 GB total storage | No | Monthly row-read allowance |
-| [Cloudflare D1](/tool/cloudflare-d1/) | 5 GB storage, 5M row reads/day, 100,000 row writes/day | No | Tied to Cloudflare Workers |
-| [Aiven](/tool/aiven/) | 1 CPU, 1 GB RAM, up to 1 GB storage (Postgres, MySQL, Valkey) | No | Single-node instance only |
-
-## Tradeoffs and gotchas
-
-- Weekly pauses take quiet apps offline on [Supabase](/tool/supabase/): projects pause after 7 days without activity and require manual unpausing, whereas [Neon](/tool/neon/) scales to zero and wakes on the next query.
-- Unclosed connections and polling drain compute budgets: [Neon](/tool/neon/) meters compute hours and [Prisma Postgres](/tool/prisma-postgres/) caps free plans at 100,000 operations per month, so chatty healthchecks burn quota fast.
-- Memory and daily read/write caps constrain NoSQL and cache tiers: [Redis Cloud](/tool/redis-cloud/) offers 30 MB memory versus 256 MB and 500,000 commands/month on [Upstash Redis](/tool/upstash-redis/), while [Firebase Firestore](/tool/firebase-firestore/) enforces 50,000 reads and 20,000 writes per day.
-- Multi-tenant and self-hosted patterns stretch free limits: [Turso](/tool/turso/) supports up to 100 isolated SQLite databases on Free, and [PocketBase](/tool/pocketbase/) bundles SQLite, auth, and realtime into a single MIT-licensed binary you can run on any free VM.
-
-> [!TIP]
-> Weigh scale-to-zero branching against bundled auth and storage in [Supabase vs Neon](/compare/supabase-vs-neon/) before committing your schema.
+## No credit card needed
+Supabase, Neon, MongoDB Atlas, Turso, Upstash Redis, Cloudflare D1, Firebase Firestore, Aiven, Redis Cloud, Prisma Postgres, Convex, Appwrite Cloud, PocketBase.
