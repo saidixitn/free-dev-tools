@@ -1,4 +1,4 @@
-# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-24T11:37:52Z
+# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-24T23:15:46Z
 How do I use the best free models in OpenRouter?How do I get started using decision models like Jev?
 Limits
 Debugging Requests
@@ -16,7 +16,7 @@ How much you can spend (account balance, per-key credit caps, and the in-flight 
 GET /api/v1/credits (account balance); GET /api/v1/key → limit_remaining (per-key cap); error.metadata.limit_source on the error response
 Spend caps an org admin configured: guardrail budgets, workspace budgets, and the key’s own limit once it is spent
 How many requests or tokens you can send (org-configured capacity limits, free-model request caps, key-management caps, per-IP burst limits, new-account limits, and DDoS protection)
-X-Ratelimit-*-Tokens / X-Ratelimit-*-Requests headers when a capacity limit applies; X-RateLimit-* headers on free-model, key-management, and per-IP errors
+X-Ratelimit-*-Tokens / X-Ratelimit-*-Requests headers when a capacity limit applies; X-RateLimit-* headers on free-model, key-management, per-IP, and new-account limit errors
 Key-scoped spend (usage, usage_daily, usage_weekly, usage_monthly), per-key limit and limit_remaining, and enforced budgets / effective_budget. Does not return total account credit balance.
 GET /api/v1/credits
 Account-wide total_credits purchased and total_usage (remaining balance is total_credits - total_usage). Returns 403 for workspace-scoped management keys and non-admin inference keys.
@@ -116,6 +116,7 @@ is_free_tier, free_model_daily_requests
 Credit limits govern how much you can spend. They come from three places:
 Account balance, your available credits across the account. If your account has a negative credit balance, you may see 402 errors, including for free models. Adding credits to put your balance above zero allows you to use those models again.
 In-flight spending budget, a cap on the estimated cost of the paid requests you have running or recently completed, relative to your balance. See In-flight spending budget below.
+In Chat, open Advanced settings on the model, expand Sampling Parameters, and set Max tokens to a positive value (a value of 0 leaves the limit unset). If Max tokens is already set, lower it to reduce the estimated cost.
 "reason": "weight_exceeds_budget" with "limit_source": "openrouter_credits": this single request’s estimated cost is larger than your whole budget, so retrying will not help. Lower max_tokens or the prompt size, or add credits.
 Every 402 whose metadata carries limit_source also carries remedy_hint, a one-line human-readable next step for that source. It is meant for people reading logs; branch on limit_source, not on the hint text.
 "message": "This request would exceed your available credits given your current in-flight requests. Retry after in-flight requests settle, or add credits.",
@@ -138,6 +139,7 @@ A request that a budget blocks fails with 403 before it reaches a provider. The 
 "limit_source": "openrouter_guardrail_budget",
 limit_source is openrouter_guardrail_budget for a guardrail budget, openrouter_workspace_budget for a workspace budget, and openrouter_key_limit for the key’s own limit.
 resets_at is the ISO 8601 UTC instant the window rolls over, or null for a lifetime workspace budget. Retrying before it will fail the same way; there is no Retry-After header because the wait is usually hours or days.
+Learn how budget policies cap per-member and per-key spend and how they work alongside workspace budgets. Takes 8 minutes.
 Rate limits govern how many requests you can make. There are a few rate limits that apply to certain types of requests, regardless of account status:
 Free usage limits: If you’re using a free model variant (with an ID ending in :free), the following limits apply:
 Credits purchased (all time)
