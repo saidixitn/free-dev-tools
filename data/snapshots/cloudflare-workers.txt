@@ -1,4 +1,4 @@
-# Cloudflare Workers | https://developers.cloudflare.com/workers/platform/pricing/ | checked 2026-12-25T13:58:15Z
+# Cloudflare Workers | https://developers.cloudflare.com/workers/platform/pricing/ | checked 2026-12-25T21:36:36Z
 By default, users have access to the Workers Free plan. The Workers Free plan includes limited usage of Workers, Pages Functions, Workers KV and Hyperdrive. Read more about the Free plan limits.
 All included usage is on a monthly basis.
 Set a Workers spending limit to block new invocations at a spending threshold. The limit counts request and CPU charges after included usage, excludes the subscription fee, and can interrupt every Worker on your account.
@@ -125,7 +125,7 @@ SQLite-backed Durable Objects (recommended): SQLite storage backend is recommend
 Key-value backed Durable Objects: Key-value storage backend is only available on the Workers Paid plan.
 SQLite storage backend
 Storage billing on SQLite-backed Durable Objects
-Storage billing for SQLite-backed Durable Objects will be enabled in January 2026, with a target date of (no earlier). Only SQLite storage usage on and after the billing target date will incur charges. For more information, refer to Billing for SQLite Storage.
+On Workers Paid, SQLite rows read, rows written, and stored data are billed after included usage. Workers Free has separate storage limits. For current allowances and rates, refer to SQLite storage pricing.
 Workers Free plan
 5 GB-month, + $0.20/ GB-month
 1 Rows read and rows written included limits and rates match D1 pricing, Cloudflare's serverless SQL database.
