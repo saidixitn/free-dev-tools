@@ -1,4 +1,4 @@
-# Supabase | https://supabase.com/pricing | checked 2026-12-24T23:32:07Z
+# Supabase | https://supabase.com/pricing | checked 2026-12-25T15:58:26Z
 Sign inStart your project
 Storage
 Serverless storage for any media
