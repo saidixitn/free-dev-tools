@@ -92,7 +92,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | [Neon](https://saidixitn.github.io/free-dev-tools/tool/neon/) | Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project. | No | ✅ Dec 23, 2026 |
 | [MongoDB Atlas](https://saidixitn.github.io/free-dev-tools/tool/mongodb-atlas/) | Free M0 cluster with 512 MB storage, shared vCPU and RAM. | No | ✅ Dec 17, 2026 |
 | [Turso](https://saidixitn.github.io/free-dev-tools/tool/turso/) | Free plan with up to 100 databases, 5 GB total storage and generous monthly row reads. | No | 🔗 Link checked, free plan not yet verified |
-| [Upstash Redis](https://saidixitn.github.io/free-dev-tools/tool/upstash-redis/) | Free database with 256 MB data and 500,000 commands per month. | No | ✅ Dec 13, 2026 |
+| [Upstash Redis](https://saidixitn.github.io/free-dev-tools/tool/upstash-redis/) | Free database with 256 MB data and 500,000 commands per month. | No | ✅ Dec 25, 2026 |
 | [Cloudflare D1](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-d1/) | 5 GB total storage, 5 million rows read and 100,000 rows written per day. | No | ✅ Dec 8, 2026 |
 | [Firebase Firestore](https://saidixitn.github.io/free-dev-tools/tool/firebase-firestore/) | Spark plan: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes per day. | No | ✅ Dec 20, 2026 |
 | [Aiven](https://saidixitn.github.io/free-dev-tools/tool/aiven/) | Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node). | No | ✅ Dec 8, 2026 |
@@ -298,7 +298,7 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 24, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 25, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 23, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
@@ -355,7 +355,7 @@ Documentation sites, issue tracking, wikis and team chat with free plans.
 | [Jira](https://saidixitn.github.io/free-dev-tools/tool/jira/) | Free for up to 10 users. | No | ✅ Dec 17, 2026 |
 | [Trello](https://saidixitn.github.io/free-dev-tools/tool/trello/) | Free plan with unlimited cards and up to 10 collaborators per Workspace | No | ✅ Dec 11, 2026 |
 | [GitBook](https://saidixitn.github.io/free-dev-tools/tool/gitbook/) | Free plan for one user, with a public documentation site. | No | ✅ Dec 23, 2026 |
-| [Mintlify](https://saidixitn.github.io/free-dev-tools/tool/mintlify/) | Free Hobby plan for a docs site on a custom domain. | No | ✅ Dec 10, 2026 |
+| [Mintlify](https://saidixitn.github.io/free-dev-tools/tool/mintlify/) | Free Hobby plan for a docs site on a custom domain. | No | ✅ Dec 25, 2026 |
 | [Read the Docs](https://saidixitn.github.io/free-dev-tools/tool/read-the-docs/) | Free for open-source projects (Community plan, ad-supported). | No | ✅ Dec 12, 2026 |
 | [Docusaurus](https://saidixitn.github.io/free-dev-tools/tool/docusaurus/) | Open source (MIT); host free on GitHub Pages, Netlify or Cloudflare Pages. | No | ✅ Dec 15, 2026 |
 | [Slack](https://saidixitn.github.io/free-dev-tools/tool/slack/) | Free plan with 90 days of message history and up to 10 app integrations. | No | ✅ Dec 15, 2026 |

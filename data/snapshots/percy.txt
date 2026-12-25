@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-24T00:49:05Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-25T06:58:31Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -83,7 +83,7 @@ Retain 1 month of Build History
 App Percy determines the optimal base build for comparison on every build you create and maintains your baselines
 View comprehensive reports on review efficiency, time saved, and ROI from your App Percy builds
 Unlimited Figma file scans
-Monitor build health
+Continuous build monitoring to prevent compliance regressions
 Unlimited website accessibility scans for up to 5 pages
 Accessibility Design Toolkit (upto 20 frames/month)
 Report Notifications via Email

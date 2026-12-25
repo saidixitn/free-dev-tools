@@ -1,4 +1,4 @@
-# Mintlify | https://www.mintlify.com/pricing | checked 2026-12-24T00:49:05Z
+# Mintlify | https://www.mintlify.com/pricing | checked 2026-12-25T06:58:31Z
 Start for free and scale as you grow.
 MonthlyAnnual
 Free
@@ -24,7 +24,7 @@ Credits
 25 credits / answerFree when the Assistant can't answer.
 250 credits / updateFree when nothing needs updating.
 Custom React components, CSS, and JavaScript are included on every plan, including Free. Build interactive demos and reusable components while Mintlify handles hosting and search.
-Publish on your own domain with SEO, GEO, and agent optimizations on every plan. Starter adds preview deployments, Pro adds grammar and spelling checks and narration, and Enterprise adds instant rollbacks.
+Publish on your own domain with SEO, GEO, and agent optimizations on every plan. Starter adds preview deployments, Pro adds grammar and spelling checks, and Enterprise adds instant rollbacks.
 Lovable builds its AI-native coding platform and developer experience on top of Mintlify.
 Polymarket builds clear, AI-native documentation on Mintlify.
 Is Mintlify free?

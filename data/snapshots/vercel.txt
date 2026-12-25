@@ -1,4 +1,4 @@
-# Vercel | https://vercel.com/pricing | checked 2026-12-24T00:49:05Z
+# Vercel | https://vercel.com/pricing | checked 2026-12-25T06:58:31Z
 Build and deploy
 Build
 Hobby
@@ -14,11 +14,15 @@ Team collaboration & free viewer seats
 Free custom domain
 Start a free trial
 Token Pass
-Use featured open models for $5 on Token Pass or $20 on Token Pass Plus per team, per month. No hosting subscription required.
+Use featured open models on Token Pass for $5/team/month. Double your allowance and remove the 5-hour usage limit with Token Pass Plus for $20/team/month. No hosting subscription required.
+Get Token PassLearn more
+Includes a 5-hour usage limit
+2× monthly usage · No 5-hour usage limit
 $5/mo
 Plus $20/mo
 GLM 5.3$10020×
 DeepSeek V4.1 Flash 1214up to $10020×
+GLM 5.4$7515×
 Kimi / Kimi 3.1$255×
 GLM 5.3 Flash$255×
 Ergo 1.0$255×

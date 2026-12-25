@@ -1,5 +1,4 @@
-# Chromatic | https://www.chromatic.com/pricing | checked 2026-12-24T00:49:05Z
-Start free with your whole team. Add more billed snapshots, control, and coverage as you grow.
+# Chromatic | https://www.chromatic.com/pricing | checked 2026-12-25T06:58:31Z
 Free
 No credit card required
 $0/ month
@@ -9,17 +8,22 @@ Starter
 Start for free
 $179/ month
 Everything in Free
-Extra billed snapshots $0.008
+Est. extra snapshots with TurboSnap $0.004Extra billed snapshots $0.008
 Ship bug-free at scale
 $399/ month
 Everything in Starter
 Unlimited accessibility usage
-Most visual testing tools snapshot every test on every build. As your team ships faster, you run more builds against a bigger test suite, and cost compounds.
+Most testing tools snapshot every test on every build. As your team ships faster, you run more builds against a bigger test suite, and cost compounds.
+TurboSnap tracks your code changes to determine which tests need new snapshots. For the rest, Chromatic reuses snapshots from previous builds. You get faster test runs and lower costs for the same coverage. How it works
 FreeStarterProEnterprise
+Monthly price
+$179
+Billed snapshots per month
+$0.008
 Projects
 Unlimited
-Billed snapshots per month
-Email support
+Chat and email support
+$399
 Free for open source
 Building in the open? We’d love to support your project. Contact us to see if you’re eligible.
 Get started for freeBook a demo
