@@ -148,7 +148,7 @@ Vector search, LLM observability, notebooks and GPU compute you can start using 
 |---|---|:---:|---|
 | [Pinecone](https://saidixitn.github.io/free-dev-tools/tool/pinecone/) | Starter plan with up to 2 GB storage and usage limits | No | ✅ Dec 13, 2026 |
 | [Qdrant Cloud](https://saidixitn.github.io/free-dev-tools/tool/qdrant-cloud/) | Free 0.5 vCPU, 1GB RAM, 4GB disk cluster | No | ✅ Dec 16, 2026 |
-| [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | ✅ Dec 18, 2026 |
+| [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | ✅ Dec 25, 2026 |
 | [Upstash Vector](https://saidixitn.github.io/free-dev-tools/tool/upstash-vector/) | Free plan with a daily query and update allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Langfuse Cloud](https://saidixitn.github.io/free-dev-tools/tool/langfuse-cloud/) | Hobby plan with a monthly allowance of observation units and 2 users; self-hosting is free. | No | 🔗 Link checked, free plan not yet verified |
 | [LangSmith](https://saidixitn.github.io/free-dev-tools/tool/langsmith/) | Developer plan for one seat with a monthly allowance of base traces. | No | ✅ Dec 11, 2026 |
