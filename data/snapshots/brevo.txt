@@ -1,4 +1,4 @@
-# Brevo | https://www.brevo.com/pricing/ | checked 2026-12-25T06:58:31Z
+# Brevo | https://www.brevo.com/pricing/ | checked 2026-12-26T00:10:23Z
 Sign up freeGet a demo
 Transactional messagingReal-time email, SMS and WhatsApp via API
 Email

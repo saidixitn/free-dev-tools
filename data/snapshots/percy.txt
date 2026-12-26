@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-25T06:58:31Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-26T00:10:23Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -144,4 +144,3 @@ Test workflows with email interactions
 Capture, validate and extract key information such as subject, OTP and more from emails
 Accessibility issue detection on all builds
 Start by creating your first Low Code Automation test in 2 minutes
-Intelligently detects optimal wait time-out based on network requests and page navigations and waits for element to become actionable

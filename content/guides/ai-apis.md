@@ -1,27 +1,15 @@
 ---
-title: 'Best free AI and LLM API tools for developers (2026)'
+title: Best free ai & llm apis for developers (December 2026)
 category: ai-apis
-updated: '2026-12-08'
-description: 'Compare free LLM and AI APIs on daily request caps, rate limits, verification steps, and non-production restrictions.'
+updated: '2026-12-26'
+description: 8 free ai & llm apis options with verified free plans, checked daily.
+  Updated December 2026.
 ---
 
-Free LLM API tiers keep prototype bills at zero without a credit card, but daily request caps, requests-per-minute throttling, and non-production license clauses keep them out of live traffic. None of the providers here ask for a credit card upfront, though phone verification or a one-time credit purchase raises daily limits on some endpoints. Start with [Google Gemini API](/tool/google-gemini-api/) for daily Flash model quotas, [Groq](/tool/groq/) for low-latency open models, or [Cloudflare Workers AI](/tool/cloudflare-workers-ai/) for 10,000 free Neurons per day on edge GPUs.
+These free AI and LLM APIs solve tasks such as text and image processing, speech recognition, and embeddings, but their free tiers come with constraints like rate limits, idle pausing, and egress restrictions that can limit their usefulness in practice. Free-tier constraints that actually bite include per-model rate limits, daily request limits, and requirements for phone or credit card verification to access higher limits. Tools like Groq, Google Gemini API, and OpenRouter Free Models offer free plans with varying rate limits, such as per-minute and per-day request limits. These APIs also often have limits on the number of requests or neurons that can be used per day, such as Cloudflare Workers AI's 10,000 Neurons per day free.
 
-## Quick comparison
+## How to choose
+Developers should choose among free AI and LLM APIs based on rate limits and requirements, such as Groq's per-model rate limits with no card required, or OpenRouter Free Models' 20 requests per minute and 50 requests per day limit without a card, but 1,000 requests per day after a one-time $10 credit purchase. Some options like Mistral AI require phone verification for the free experiment plan, while others like Hugging Face Inference Providers offer a small amount of monthly inference credits without explicit rate limits. Cloudflare Workers AI offers 10,000 Neurons per day for free, providing a different type of usage cap compared to the request-based limits of other APIs.
 
-| Tool | Free tier | Card needed | Primary limit |
-| --- | --- | --- | --- |
-| [Google Gemini API](/tool/google-gemini-api/) | Per-project daily request limits on Flash and Flash-Lite | No | Pro models require paid billing |
-| [Groq](/tool/groq/) | Per-model RPM and RPD limits | No | Rate-limited by model tier |
-| [OpenRouter Free Models](/tool/openrouter-free-models/) | Rotating `:free` models at 20 RPM, 50 RPD | No | 1,000 RPD needs a one-time $10 credit |
-| [Cloudflare Workers AI](/tool/cloudflare-workers-ai/) | 10,000 Neurons/day | No | Shared across text, speech, and embeddings |
-| [Cohere](/tool/cohere/) | Trial API key for LLMs, embeddings, and rerank | No | Non-production use only |
-
-## Tradeoffs and gotchas
-
-- Free model lineups rotate and flagship models stay behind billing: [Google Gemini API](/tool/google-gemini-api/) limits free access to Flash and Flash-Lite models, while [OpenRouter Free Models](/tool/openrouter-free-models/) rotates which `:free` endpoints remain available.
-- Burst traffic hits RPM walls before daily quotas run out: [OpenRouter Free Models](/tool/openrouter-free-models/) caps free keys at 20 requests per minute and 50 requests per day, so background batch loops need backoff queues.
-- Verification and non-commercial gates catch automated signups: [Mistral AI](/tool/mistral-ai/) requires phone verification for its experiment tier, [Cohere](/tool/cohere/) restricts trial keys to non-production work, and [Hugging Face Inference Providers](/tool/hugging-face-inference-providers/) and [NVIDIA API Catalog](/tool/nvidia-api-catalog/) enforce prototyping rate limits.
-
-> [!WARNING]
-> Check each provider's free-tier data logging policy before sending customer PII or proprietary code, because some zero-cost prototype endpoints allow prompt logging for model evaluation.
+## No credit card needed
+Groq, Google Gemini API, OpenRouter Free Models, Cloudflare Workers AI, Mistral AI, Hugging Face Inference Providers, NVIDIA API Catalog, Cohere.

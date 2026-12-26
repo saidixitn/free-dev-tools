@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 25, 2026** · 130 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 26, 2026** · 130 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
