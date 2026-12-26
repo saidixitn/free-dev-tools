@@ -1,4 +1,4 @@
-# MailerSend | https://www.mailersend.com/pricing | checked 2026-12-26T13:20:11Z
+# MailerSend | https://www.mailersend.com/pricing | checked 2026-12-26T21:58:07Z
 Email API
 Inbound email routing
 Marketing emails
