@@ -1,4 +1,4 @@
-# Redis Cloud | https://redis.io/pricing/ | checked 2026-12-26T09:04:45Z
+# Redis Cloud | https://redis.io/pricing/ | checked 2026-12-26T13:20:11Z
 Save your seat
 Session managementFast, persistent storage for sessions
 saw over a billion API requests per month with Redis. See how
