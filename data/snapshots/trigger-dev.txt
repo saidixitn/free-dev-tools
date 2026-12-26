@@ -1,4 +1,4 @@
-# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-26T00:10:23Z
+# Trigger.dev | https://trigger.dev/pricing | checked 2026-12-26T16:39:34Z
 Build and deploy invincible AI agents.
 See what we're building next.
 Keep secrets out of your builds

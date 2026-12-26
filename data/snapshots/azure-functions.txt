@@ -1,4 +1,4 @@
-# Azure Functions | https://azure.microsoft.com/pricing/details/functions/ | checked 2026-12-26T00:10:23Z
+# Azure Functions | https://azure.microsoft.com/pricing/details/functions/ | checked 2026-12-26T16:39:34Z
 Azure Container Storage
 Free Azure services
 Events and Webinars
