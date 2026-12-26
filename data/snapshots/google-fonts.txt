@@ -1,4 +1,4 @@
-# Google Fonts | https://developers.google.com/fonts/faq | checked 2026-12-26T00:10:23Z
+# Google Fonts | https://developers.google.com/fonts/faq | checked 2026-12-26T20:27:46Z
 How do I use Material Symbols in my project?
 For real-time issues, reach out to @googlefonts on Instagram, Threads, or Twitter/X. For technical questions, post an issue on our GitHub issue tracker. If you need to send a private message, email fonts@google.com.
 Outdated font: ensure the loaded font is the latest available version. Using the web API prevents this issue. If the font was downloaded, try downloading the font again. Android's Jetpack Compose doesn't yet support Material Symbols.
