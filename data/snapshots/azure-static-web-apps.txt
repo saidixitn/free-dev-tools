@@ -1,4 +1,4 @@
-# Azure Static Web Apps | https://azure.microsoft.com/pricing/details/app-service/static/ | checked 2026-12-26T21:58:07Z
+# Azure Static Web Apps | https://azure.microsoft.com/pricing/details/app-service/static/ | checked 2026-12-27T01:38:23Z
 Azure Container Storage
 Free Azure services
 Events and Webinars

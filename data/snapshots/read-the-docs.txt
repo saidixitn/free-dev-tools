@@ -1,4 +1,4 @@
-# Read the Docs | https://about.readthedocs.com/pricing/ | checked 2026-12-26T21:58:07Z
+# Read the Docs | https://about.readthedocs.com/pricing/ | checked 2026-12-27T01:38:23Z
 Which site best fits your project?
 For free and open-source projects
 Free for open-source software.
