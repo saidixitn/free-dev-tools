@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-130-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-133-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Dec 26, 2026** · 130 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Dec 27, 2026** · 133 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -75,7 +75,7 @@ Run APIs, backends, containers and serverless functions without paying, from edg
 | [Azure Functions](https://saidixitn.github.io/free-dev-tools/tool/azure-functions/) | Consumption plan grant: 1 million executions and 400,000 GB-s per month. | 💳 | ✅ Dec 8, 2026 |
 | [Oracle Cloud Always Free](https://saidixitn.github.io/free-dev-tools/tool/oracle-cloud-always-free/) | Always free: Arm Ampere A1 compute up to 4 OCPUs and 24 GB RAM, 2 AMD micro VMs, 200 GB block storage. | 💳 | 🔗 Link checked, free plan not yet verified |
 | [Google Compute Engine Free Tier](https://saidixitn.github.io/free-dev-tools/tool/google-compute-engine-free-tier/) | One e2-micro VM per month in select US regions, 30 GB standard disk, 1 GB egress to most regions. | 💳 | 🔗 Link checked, free plan not yet verified |
-| [PythonAnywhere](https://saidixitn.github.io/free-dev-tools/tool/pythonanywhere/) | Beginner account: one web app on a pythonanywhere.com subdomain, 512 MB storage, limited outbound internet. | No | 🔗 Link checked, free plan not yet verified |
+| [PythonAnywhere](https://saidixitn.github.io/free-dev-tools/tool/pythonanywhere/) | Beginner account: one web app on a pythonanywhere.com subdomain, 512 MB storage, limited outbound internet. | No | ✅ Dec 27, 2026 |
 | [Hugging Face Spaces](https://saidixitn.github.io/free-dev-tools/tool/hugging-face-spaces/) | Free CPU Basic hardware (2 vCPU, 16 GB RAM); Spaces sleep after inactivity. | No | ✅ Dec 9, 2026 |
 | [Val Town](https://saidixitn.github.io/free-dev-tools/tool/val-town/) | Free plan with HTTP vals, cron jobs and email, with daily run limits. | No | 🔗 Link checked, free plan not yet verified |
 | [Netlify Functions](https://saidixitn.github.io/free-dev-tools/tool/netlify-functions/) | Included in the Netlify Free plan's monthly credit allowance. | No | ✅ Dec 13, 2026 |
@@ -279,7 +279,7 @@ Code editors, cloud dev environments, AI coding assistants and API clients you c
 | [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Dec 18, 2026 |
 | [CodeSandbox](https://saidixitn.github.io/free-dev-tools/tool/codesandbox/) | Free plan with monthly VM credits and unlimited browser sandboxes. | No | 🔗 Link checked, free plan not yet verified |
 | [Firebase Studio](https://saidixitn.github.io/free-dev-tools/tool/firebase-studio/) | Free with a limited number of workspaces. | No | 🔗 Link checked, free plan not yet verified |
-| [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | 🔗 Link checked, free plan not yet verified |
+| [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | ✅ Dec 27, 2026 |
 | [JetBrains IDEs (non-commercial)](https://saidixitn.github.io/free-dev-tools/tool/jetbrains-ides-non-commercial/) | Several IDEs are free for non-commercial use, and Community editions are free and open source. | No | 🔗 Link checked, free plan not yet verified |
 | [Visual Studio Code](https://saidixitn.github.io/free-dev-tools/tool/visual-studio-code/) | Completely free, with thousands of free extensions. | No | 🔗 Link checked, free plan not yet verified |
 | [Postman](https://saidixitn.github.io/free-dev-tools/tool/postman/) | Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month. | No | ✅ Dec 23, 2026 |
@@ -295,10 +295,10 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
 | [Codecov](https://saidixitn.github.io/free-dev-tools/tool/codecov/) | Free for open-source projects and for individual developers. | No | ✅ Dec 13, 2026 |
-| [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | 🔗 Link checked, free plan not yet verified |
+| [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | ✅ Dec 27, 2026 |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 26, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 27, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
 | [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 26, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
