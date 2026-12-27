@@ -276,7 +276,7 @@ Code editors, cloud dev environments, AI coding assistants and API clients you c
 |---|---|:---:|---|
 | [GitHub Codespaces](https://saidixitn.github.io/free-dev-tools/tool/github-codespaces/) | Personal accounts get 120 core hours and 15 GB storage per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitHub Copilot Free](https://saidixitn.github.io/free-dev-tools/tool/github-copilot-free/) | Copilot Free: a monthly allowance of code completions and chat requests. | No | ✅ Dec 11, 2026 |
-| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Dec 18, 2026 |
+| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Dec 27, 2026 |
 | [CodeSandbox](https://saidixitn.github.io/free-dev-tools/tool/codesandbox/) | Free plan with monthly VM credits and unlimited browser sandboxes. | No | 🔗 Link checked, free plan not yet verified |
 | [Firebase Studio](https://saidixitn.github.io/free-dev-tools/tool/firebase-studio/) | Free with a limited number of workspaces. | No | 🔗 Link checked, free plan not yet verified |
 | [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | ✅ Dec 27, 2026 |

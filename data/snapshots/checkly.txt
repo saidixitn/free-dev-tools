@@ -1,4 +1,4 @@
-# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-27T00:03:41Z
+# Checkly | https://www.checklyhq.com/pricing/ | checked 2026-12-27T08:57:04Z
 Start for freeBook a demoTalk to SalesMonitoring as Code
 DocumentationLearn key concepts and featuresAPI DocsBuild on the Checkly REST APICLI DocsBring monitoring to your terminal
 BlogRead about the latest news at ChecklyLearnTips and best practices for learning Playwright and moreWebinarsRegister or view webinars on-demandEventsMeet the team in person
@@ -53,6 +53,7 @@ Included subscribersThe number of people who can subscribe to receive status pag
 $12 / month
 $39 / month
 Playwright Check Suites are similar to Browser Checks, but are able to run your Playwright test suites completely natively, with custom dependencies, shared storage state, and more.
+The paid Team plan includes unlimited private locations. You can run as many agents as you need in each location. We recommend at least two per location so checks can keep running if one agent goes offline.
 How does the Hobby plan work?
 By signing up for the Hobby plan, you get access to almost all of Checkly’s features. You do not need a credit card to get started. You get access to 10 Uptime Monitors and can execute up to 10,000 API and 1,000 Browser Check runs per month.
 Yes. You can change between our Hobby, Starter, and Team plans using our self-serve billing portal.
