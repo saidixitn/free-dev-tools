@@ -1,4 +1,4 @@
-# Cloudflare Email Routing | https://developers.cloudflare.com/email-routing/ | checked 2026-12-27T16:18:53Z
+# Cloudflare Email Routing | https://developers.cloudflare.com/email-routing/ | checked 2026-12-27T20:44:07Z
 Fetch the complete documentation index at: https://developers.cloudflare.com/email-service/llms.txt
 /Email Service
 Cloudflare Email Service
