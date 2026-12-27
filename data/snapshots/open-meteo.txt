@@ -1,4 +1,4 @@
-# Open-Meteo | https://open-meteo.com/en/pricing | checked 2026-12-27T06:35:05Z
+# Open-Meteo | https://open-meteo.com/en/pricing | checked 2026-12-27T19:09:41Z
 normalised to hourly resolution.
 free tier — only the domain and key parameter differ.
 Use the free tier for evaluation and prototyping. For custom volume requirements or

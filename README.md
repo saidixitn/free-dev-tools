@@ -208,7 +208,7 @@ Plug-in backend services for forms, realtime messaging, background jobs, notific
 | [Upstash QStash](https://saidixitn.github.io/free-dev-tools/tool/upstash-qstash/) | Free plan with a daily message allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Inngest](https://saidixitn.github.io/free-dev-tools/tool/inngest/) | Free Hobby plan with a monthly allowance of function runs. | No | ✅ Dec 18, 2026 |
 | [Trigger.dev](https://saidixitn.github.io/free-dev-tools/tool/trigger-dev/) | Free plan with $5/month usage credits and unlimited tasks | No | ✅ Dec 19, 2026 |
-| [cron-job.org](https://saidixitn.github.io/free-dev-tools/tool/cron-job-org/) | Completely free, with jobs as often as every minute. | No | ✅ Dec 9, 2026 |
+| [cron-job.org](https://saidixitn.github.io/free-dev-tools/tool/cron-job-org/) | Completely free, with jobs as often as every minute. | No | ✅ Dec 27, 2026 |
 | [Novu](https://saidixitn.github.io/free-dev-tools/tool/novu/) | Free plan with a monthly allowance of workflow runs. | No | ✅ Dec 9, 2026 |
 | [Algolia](https://saidixitn.github.io/free-dev-tools/tool/algolia/) | Build plan: 10,000 search requests and up to 1 GB index size per month. | No | ✅ Dec 8, 2026 |
 | [Algolia DocSearch](https://saidixitn.github.io/free-dev-tools/tool/algolia-docsearch/) | Free for public technical documentation and open-source projects. | No | ✅ Dec 8, 2026 |

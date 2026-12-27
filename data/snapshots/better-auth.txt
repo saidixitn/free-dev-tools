@@ -1,10 +1,10 @@
-# Better Auth | https://github.com/better-auth/better-auth | checked 2026-12-27T06:35:05Z
+# Better Auth | https://github.com/better-auth/better-auth | checked 2026-12-27T19:09:41Z
 CopilotAI coding agent for tasks, projects, and automated work
 Build & Ship
 Build
 Build with Copilot
 Events & webinars
-Pull requests660 (660)
+Pull requests670 (670)
 Projects
 Better Auth is a free and open source project licensed under the MIT License. You are free to do whatever you want with it.
 All reports will be promptly addressed, and you'll be credited accordingly.
