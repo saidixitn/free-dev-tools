@@ -1,10 +1,10 @@
-# Docusaurus | https://github.com/facebook/docusaurus | checked 2026-12-26T18:12:16Z
+# Docusaurus | https://github.com/facebook/docusaurus | checked 2026-12-27T06:35:05Z
 CopilotAI coding agent for tasks, projects, and automated work
 Build & Ship
 Build
 Build with Copilot
 Events & webinars
-Pull requests216 (216)
+Pull requests215 (215)
 Projects
 .oxfmtrc.website.build.json
 project-words.txt

@@ -119,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users and AI agents. | No | ✅ Dec 12, 2026 |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 25, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 27, 2026 |
 
 <a id="ai-apis"></a>
 
@@ -314,7 +314,7 @@ Free DNS, SSL, subdomains, tunnels, VPNs and security scanning for your projects
 | [Cloudflare DNS](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-dns/) | Free plan: unlimited DNS queries and records for your domains. | No | 🔗 Link checked, free plan not yet verified |
 | [Let's Encrypt](https://saidixitn.github.io/free-dev-tools/tool/let-s-encrypt/) | Completely free TLS certificates, automated with ACME clients. | No | ✅ Dec 12, 2026 |
 | [deSEC](https://saidixitn.github.io/free-dev-tools/tool/desec/) | Free DNS hosting for your domains, run by a non-profit. | No | ✅ Dec 13, 2026 |
-| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 26, 2026 |
+| [is-a.dev](https://saidixitn.github.io/free-dev-tools/tool/is-a-dev/) | Free subdomain for personal developer sites and portfolios. | No | ✅ Dec 27, 2026 |
 | [Cloudflare Tunnel](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-tunnel/) | Free to use with a Cloudflare account. | No | 🔗 Link checked, free plan not yet verified |
 | [Cloudflare Zero Trust](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-zero-trust/) | Free plan for up to 50 users. | No | ✅ Dec 15, 2026 |
 | [ngrok](https://saidixitn.github.io/free-dev-tools/tool/ngrok/) | Free plan with 3 online endpoints, a development domain, and a one-time $5 usage credit. | No | ✅ Dec 12, 2026 |
