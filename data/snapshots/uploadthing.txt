@@ -1,4 +1,4 @@
-# UploadThing | https://uploadthing.com/pricing | checked 2026-12-27T13:58:46Z
+# UploadThing | https://uploadthing.com/pricing | checked 2026-12-28T01:16:50Z
 Get Started for FreeDocumentation →
 Your Auth. Our Bandwidth.
 .middleware(async ({ req }) => {
