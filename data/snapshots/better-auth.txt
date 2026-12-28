@@ -1,4 +1,4 @@
-# Better Auth | https://github.com/better-auth/better-auth | checked 2026-12-28T19:10:34Z
+# Better Auth | https://github.com/better-auth/better-auth | checked 2026-12-28T19:26:38Z
 CopilotAI coding agent for tasks, projects, and automated work
 Build & Ship
 Build
