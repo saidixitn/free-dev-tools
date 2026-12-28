@@ -1,4 +1,4 @@
-# Groq | https://console.groq.com/docs/rate-limits | checked 2026-12-28T00:16:24Z
+# Groq | https://console.groq.com/docs/rate-limits | checked 2026-12-28T08:16:29Z
 OverviewQuickstartModelsOpenAI CompatibilityResponses APIRate LimitsTemplatesAPI Reference
 Spend LimitsProjectsModel PermissionsBilling FAQsYour Data
 Rate Limits

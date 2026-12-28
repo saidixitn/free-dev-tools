@@ -1,4 +1,4 @@
-# Upstash Redis | https://upstash.com/pricing/redis | checked 2026-12-28T00:16:24Z
+# Upstash Redis | https://upstash.com/pricing/redis | checked 2026-12-28T08:16:29Z
 Pay only for what you use with per-request pricing.
 Free
 Perfect for prototypes and hobby projects.
