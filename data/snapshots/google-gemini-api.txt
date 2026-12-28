@@ -1,4 +1,4 @@
-# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-25T15:58:26Z
+# Google Gemini API | https://ai.google.dev/gemini-api/docs/pricing | checked 2026-12-28T19:10:34Z
 Building managed agents
 Ephemeral tokens
 Token counting
