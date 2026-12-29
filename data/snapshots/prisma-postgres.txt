@@ -1,4 +1,4 @@
-# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-28T08:16:29Z
+# Prisma Postgres | https://www.prisma.io/pricing | checked 2026-12-29T18:54:40Z
 Free$0/mo.Free forever for production apps within its limits. No credit card.
 StarterMost popular$10/mo.For apps that need daily backups or outgrow Free.
 Pro$49/mo.For apps with real traffic.
@@ -123,7 +123,7 @@ No credit card required to start
 Free tier with no time limit
 Get started freeTalk to us
 At around 50K monthly active users, Prisma Pro comes to about $72–90 a month, against $70–125 for Railway Pro, $95–145 for Supabase Pro and $130–240 for Netlify Pro. Database data transfer is included, and you can set a hard spend limit. See the comparison.
-Is usage-based pricing cheaper than a fixed plan for a small app?
+How much does a side project cost on Free?
 Can I run a production app on the Free plan?
 Is Prisma ORM really free?
 Yes. Prisma ORM is open source and will always be free. The paid plans cover Prisma Postgres (managed database hosting) and Prisma Compute (app hosting).

@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-28T08:16:29Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2026-12-29T18:54:40Z
 Events
 Free Trial
 Now it takes an hour. We can release daily if we wanted to.
@@ -12,17 +12,10 @@ Monthly
 500 pages: $1039
 Requestly API Platform
 Save over $10,000 of real device cost per tester in your team
-Requestly Pro (HTTP Interceptor)
-Modify HTTP requests/responses, redirect URLs, and mock API responses. Access advanced HTTP Interception & Mocking for Teams
-Test Case Generator Agent (10 PRD uploads per user per month)
 Unlimited Testing Minutes
 24X7 Active Support via Email
 Idle Session Timeout Limit
 Easily clear Cache Storage as well as Memory Cache from your browser
-Requestly
-HTTP interception, debugging and mocking tool. Unlimited Rules, Groups, Mock Endpoints, Unlimited Files (JS / CSS), Collaborate with teammates & Daily backups (Encrypted)
-Includes Requestly Pro (HTTP Interceptor)
-10 test case generations per month
 24/5 Support with 6 hour response times SLA
 Freelancer Plan
 Billed Annually. $19 month-to-month.
@@ -145,3 +138,5 @@ Capture, validate and extract key information such as subject, OTP and more from
 Accessibility issue detection on all builds
 Start by creating your first Low Code Automation test in 2 minutes
 Intelligently detects optimal wait time-out based on network requests and page navigations and waits for element to become actionable
+Immediate Email Notification of Build result
+Get the build results wherever you are

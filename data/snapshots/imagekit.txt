@@ -1,4 +1,4 @@
-# ImageKit | https://imagekit.io/plans | checked 2026-12-29T02:29:14Z
+# ImageKit | https://imagekit.io/plans | checked 2026-12-29T18:54:40Z
 Forever free
 For low-traffic websites and apps, side projects, or just testing with all essential features.
 20 GB bandwidth
