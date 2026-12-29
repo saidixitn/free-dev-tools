@@ -1,4 +1,4 @@
-# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-28T19:26:38Z
+# OpenRouter Free Models | https://openrouter.ai/docs/api-reference/limits | checked 2026-12-29T03:13:28Z
 How do I use the best free models in OpenRouter?How do I get started using decision models like Jev?
 Limits
 Debugging Requests

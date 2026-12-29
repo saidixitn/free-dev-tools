@@ -1,4 +1,4 @@
-# Upstash Vector | https://upstash.com/pricing/vector | checked 2026-12-28T19:26:38Z
+# Upstash Vector | https://upstash.com/pricing/vector | checked 2026-12-29T03:13:28Z
 Pay only for what you use with per-request pricing.
 Free
 Perfect for prototypes and hobby projects.
