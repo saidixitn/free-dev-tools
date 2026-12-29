@@ -1,4 +1,4 @@
-# Logto Cloud | https://logto.io/pricing | checked 2026-12-29T13:05:12Z
+# Logto Cloud | https://logto.io/pricing | checked 2026-12-29T21:34:00Z
 API resourcesRBACOrg rolesApp-level accessCustom claimsToken validation
 Password policyMFA & step-upBot protectionLockout & limitsAudit logs
 Third-party appsM2M & API keysToken exchangeManagement APIWebhooks & ActionsSecret Vault
