@@ -1,4 +1,4 @@
-# Azure Pipelines | https://azure.microsoft.com/pricing/details/devops/azure-devops-services/ | checked 2026-12-29T03:13:28Z
+# Azure Pipelines | https://azure.microsoft.com/pricing/details/devops/azure-devops-services/ | checked 2026-12-29T11:13:06Z
 Azure Container Storage
 Free Azure services
 Events and Webinars

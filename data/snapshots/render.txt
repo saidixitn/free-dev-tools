@@ -1,4 +1,4 @@
-# Render | https://render.com/pricing | checked 2026-12-29T03:13:28Z
+# Render | https://render.com/pricing | checked 2026-12-29T11:13:06Z
 Happy holidays! New customers get $15 in Render credits.
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
