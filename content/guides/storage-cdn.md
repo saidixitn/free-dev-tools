@@ -1,27 +1,15 @@
 ---
-title: 'Best free storage and CDN tools for developers (2026)'
+title: Best free storage, media & cdn for developers (December 2026)
 category: storage-cdn
-updated: '2026-12-08'
-description: 'Compare free object storage, media optimization, upload APIs, and CDNs on storage caps, egress fees, and credit card gates.'
+updated: '2026-12-29'
+description: 9 free storage, media & cdn options with verified free plans, checked
+  daily. Updated December 2026.
 ---
 
-Free object storage looks cheap until egress bandwidth bills hit or shared credit pools burn through image transformations. [Cloudflare R2](/tool/cloudflare-r2/) charges zero egress fees on 10 GB-month of storage, though it requires a credit card on file; every other option here lets you start with no card. Pick [Backblaze B2](/tool/backblaze-b2/) for no-card S3-compatible backups up to 10 GB, [ImageKit](/tool/imagekit/) or [Cloudinary](/tool/cloudinary/) for resized media delivery, and [Cloudflare CDN](/tool/cloudflare-cdn/) for unmetered static caching.
+These services give developers a way to store static assets and serve them globally without paying for a full cloud contract. The free tiers that actually limit production use are the storage caps (10 GB on Cloudflare R2, 10 GB on Backblaze B2, 1 GB on Supabase) and bandwidth or credit caps (25 credits on Cloudinary, 20 GB on ImageKit, 2 GB on UploadThing). Zero‑egress on Cloudflare R2 and unmetered open‑source delivery on jsDelivr avoid hidden costs, but Cloudflare CDN’s free plan still applies rate limits on custom domains. Choose Cloudflare R2 for S3‑compatible storage with free egress, Cloudinary for on‑the‑fly image/video transforms, or jsDelivr for unlimited CDN bandwidth of public packages.
 
-## Quick comparison
+## How to choose
+Pick a service that doesn’t require a credit card if you want pure free access: Cloudflare R2, Cloudflare CDN, jsDelivr, and Supabase Storage have no card wall, while Backblaze B2, Cloudinary, ImageKit, UploadThing and Uploadcare all ask for payment details before you can use the free tier. R2 and Supabase Storage pause only when you exceed their storage caps (10 GB and 1 GB respectively) and have no egress fees, whereas Cloudinary, ImageKit and Uploadcare will stop serving media once their shared bandwidth or operation credits (25 credits, 20 GB, or 1 000 ops) are exhausted. If you need unlimited open‑source delivery, jsDelivr and Cloudflare CDN give unmetered bandwidth, but they don’t provide persistent storage beyond the small limits of the other options.
 
-| Tool | Free tier | Card needed | Catch |
-| --- | --- | --- | --- |
-| [Cloudflare R2](/tool/cloudflare-r2/) | 10 GB-month storage, 1M Class A, 10M Class B ops/month | Yes | Requires card; zero egress fees |
-| [Backblaze B2](/tool/backblaze-b2/) | First 10 GB storage | No | Egress rules apply beyond free allowance |
-| [ImageKit](/tool/imagekit/) | 20 GB bandwidth/month plus media storage | No | Media-focused delivery |
-| [Cloudinary](/tool/cloudinary/) | 25 monthly credits | No | Storage, bandwidth, and transforms share credits |
-| [UploadThing](/tool/uploadthing/) | 2 GB storage | No | Built for full-stack TypeScript apps |
-
-## Tradeoffs and gotchas
-
-- Egress and operation counts trip up media apps faster than raw gigabytes: [Cloudflare R2](/tool/cloudflare-r2/) eliminates egress fees altogether, whereas [Cloudinary](/tool/cloudinary/) pulls storage, bandwidth, and on-the-fly transformations from a single 25-credit monthly budget.
-- [Cloudflare R2](/tool/cloudflare-r2/) is the only service in this category that asks for a credit card upfront, so use [Backblaze B2](/tool/backblaze-b2/), [UploadThing](/tool/uploadthing/), or [Supabase Storage](/tool/supabase-storage/) (1 GB included on Supabase Free) when a card is off the table.
-- Static open-source assets do not need a paid bucket: [jsDelivr](/tool/jsdelivr/) serves npm packages and GitHub files with no bandwidth limits, and [Cloudflare CDN](/tool/cloudflare-cdn/) adds unmetered caching, universal SSL, and DDoS mitigation in front of any origin.
-
-> [!WARNING]
-> Do not point uncached `<img>` tags straight at an object storage bucket without a CDN in front, or repeated page loads will exhaust monthly Class B read operations or bandwidth allowances within days.
+## No credit card needed
+Backblaze B2, Cloudinary, ImageKit, UploadThing, Uploadcare, jsDelivr, Cloudflare CDN, Supabase Storage.
