@@ -1,4 +1,4 @@
-# Sentry | https://sentry.io/pricing/ | checked 2026-12-29T11:13:06Z
+# Sentry | https://sentry.io/pricing/ | checked 2026-12-30T07:59:25Z
 Events
 New accounts start with a free 14-day trial. You’re never charged for it, and if you don’t pick a paid plan, you move to the free Developer plan when it ends.
 MonthlyAnnually

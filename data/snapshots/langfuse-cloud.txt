@@ -1,4 +1,4 @@
-# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-29T11:13:06Z
+# Langfuse Cloud | https://langfuse.com/pricing | checked 2026-12-30T07:59:25Z
 AcademyWorkshopBlogChangelogRoadmapExample ProjectWalkthroughsSupport
 Our goal continues to be building the best AI engineering platform
 Get started on the Hobby plan for free. No credit card required.

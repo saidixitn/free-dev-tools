@@ -1,4 +1,4 @@
-# Visual Studio Code | https://code.visualstudio.com/license | checked 2026-12-29T11:13:06Z
+# Visual Studio Code | https://code.visualstudio.com/license | checked 2026-12-30T07:59:25Z
 Events
 Limitation of Liability.
 LIMITATION ON AND EXCLUSION OF DAMAGES. You can recover from Microsoft and its suppliers only direct damages up to U.S. $5.00. You cannot recover any other damages, including consequential, lost profits, special, indirect or incidental damages.
