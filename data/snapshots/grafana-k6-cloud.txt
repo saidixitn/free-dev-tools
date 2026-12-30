@@ -1,4 +1,4 @@
-# Grafana k6 Cloud | https://grafana.com/pricing/ | checked 2026-12-30T00:46:42Z
+# Grafana k6 Cloud | https://grafana.com/pricing/ | checked 2026-12-30T12:17:19Z
 free
 Always free
 Perfect for personal projects, exploring new ideas, and early-stage startups. No charges ever.

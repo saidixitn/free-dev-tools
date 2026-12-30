@@ -1,4 +1,4 @@
-# MapTiler | https://www.maptiler.com/cloud/pricing/ | checked 2026-12-30T00:46:42Z
+# MapTiler | https://www.maptiler.com/cloud/pricing/ | checked 2026-12-30T12:17:19Z
 Ready to use mapsCreate mapsBuild applicationsLocation servicesBring your dataOn-prem
 Build applications
 Flexible pricing for maps, data processing & storage
