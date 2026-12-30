@@ -1,4 +1,4 @@
-# Modal | https://modal.com/pricing | checked 2026-12-29T18:54:40Z
+# Modal | https://modal.com/pricing | checked 2026-12-30T02:59:59Z
 Blog Changelog Startup Credits Partners Slack Community
 About Careers Events
 Storage & Networking
@@ -48,6 +48,7 @@ Inkling 2 Small $0.30 / Mtok $0.03 / Mtok $1.00 / Mtok Try model
 Inkling NVFP4 $1.20 / Mtok $0.27 / Mtok $5.00 / Mtok Try model
 Kimi K3 $3.00 / Mtok $0.30 / Mtok $15.00 / Mtok Try model
 Kimi K3.1 Pro $2.00 / Mtok $0.20 / Mtok $10.00 / Mtok Try model
+Kimi K3.2 Flash $0.30 / Mtok $0.006 / Mtok $1.20 / Mtok Try model
 MiniMax M4 $0.80 / Mtok $0.05 / Mtok $3.10 / Mtok Try model
 Muse Spark Open $1.25 / Mtok $0.15 / Mtok $4.25 / Mtok Try model
 Qwen3.8-Max $2.00 / Mtok $0.25 / Mtok $6.00 / Mtok Try model
