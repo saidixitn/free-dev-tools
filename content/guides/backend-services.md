@@ -1,27 +1,15 @@
 ---
-title: 'Best free backend service tools for developers (2026)'
+title: Best free forms, realtime, queues & search for developers (December 2026)
 category: backend-services
-updated: '2026-12-08'
-description: 'Compare free form backends, WebSocket services, job queues, cron runners, and hosted search APIs by monthly and daily quotas.'
+updated: '2026-12-30'
+description: 11 free forms, realtime, queues & search options with verified free plans,
+  checked daily. Updated December 2026.
 ---
 
-Small glue services for contact forms, WebSockets, background jobs, and search save days of backend setup, but their free tiers split sharply on daily message caps and submission ceilings. Every tool listed here starts free with no credit card. Use [Web3Forms](/tool/web3forms/) for static site contact forms, [Pusher Channels](/tool/pusher-channels/) or [Ably](/tool/ably/) for hosted WebSockets, [Inngest](/tool/inngest/) or [Upstash QStash](/tool/upstash-qstash/) for async jobs, and [Algolia](/tool/algolia/) or [Algolia DocSearch](/tool/algolia-docsearch/) for search.
+Formspree and Web3Forms solve the problem of handling form submissions without a server, with free plans that limit the number of submissions per month. In practice, free-tier constraints like rate limits, idle pausing rules, and egress caps can bite, but for many developers, the main constraints are the limits on submissions, messages, or concurrent connections. Pusher Channels and Ably offer hosted WebSockets and realtime messaging with free plans that include limits on messages per day and monthly active users. Algolia provides hosted search with a free plan that limits search requests and index size per month.
 
-## Quick comparison
+## How to choose
+Developers should choose Formspree if they expect fewer than 50 form submissions per month, while Web3Forms is a better option for up to 250 submissions per month. For realtime features, Pusher Channels offers 200,000 messages per day but requires a card for plans above the sandbox, whereas Ably's free plan has a 1K monthly active user limit. When evaluating message queues and search options, consider the daily or monthly allowances, such as Upstash QStash's daily message limit or Algolia's 10,000 search requests per month.
 
-| Tool | Free tier | Card needed | Main limit |
-| --- | --- | --- | --- |
-| [Web3Forms](/tool/web3forms/) | 250 form submissions/month | No | Static form endpoints only |
-| [Formspree](/tool/formspree/) | 50 form submissions/month | No | Tight monthly submission cap |
-| [Pusher Channels](/tool/pusher-channels/) | 200,000 messages/day, 100 concurrent connections | No | 100 concurrent WebSocket limit |
-| [Ably](/tool/ably/) | 1K monthly active users | No | Community and email support only |
-| [Algolia](/tool/algolia/) | 10,000 search requests/month, 1 GB index | No | Hard 10,000-search monthly ceiling |
-
-## Tradeoffs and gotchas
-
-- Search-as-you-type UIs burn [Algolia](/tool/algolia/) quotas fast: every keystroke fires a request against the 10,000 monthly search limit unless you debounce input, whereas [Algolia DocSearch](/tool/algolia-docsearch/) is free for qualifying public technical documentation and open-source sites.
-- Form spam drains [Formspree](/tool/formspree/) (50 submissions/month) and [Web3Forms](/tool/web3forms/) (250 submissions/month) unless you add honeypot fields or CAPTCHA protection before going live.
-- Background job platforms meter differently: [Upstash QStash](/tool/upstash-qstash/) gives a daily HTTP message allowance, [Inngest](/tool/inngest/) caps monthly function runs, [Trigger.dev](/tool/trigger-dev/) provides a monthly usage credit, and [cron-job.org](/tool/cron-job-org/) runs URL schedules down to 1-minute intervals free without usage credits.
-
-> [!TIP]
-> Debounce search inputs by 250–300 ms and skip queries shorter than 2 characters on [Algolia](/tool/algolia/) or [Orama Cloud](/tool/orama-cloud/) so idle typing never wastes your monthly search quota.
+## No credit card needed
+Formspree, Web3Forms, Pusher Channels, Ably, Upstash QStash, Inngest, Trigger.dev, cron-job.org, Novu, Algolia, Algolia DocSearch.
