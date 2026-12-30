@@ -1,5 +1,6 @@
-# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-30T02:59:59Z
+# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-30T22:11:47Z
 Build, deploy, secure, and observe your app from one platform, all under one subscription.
+AnnualSave 20%Monthly
 Build
 Choose serverless or dedicated compute for each database. Pay for usage when traffic is variable, or pick a fixed monthly tier when you need reserved resources and predictable costs.
 Monthly compute
@@ -33,6 +34,7 @@ $4,099/mo
 Discover our plans and find the one that fits your project's needs.
 Common questions about plans, billing, and usage limits.
 Appwrite currently supports credit and debit card payments. We are actively working on adding support for more methods. Please contact us in case this is an issue for you.
+You pay for the whole year at once. Pro is $240 instead of $300, which saves 20%. Add-ons and usage beyond your plan are still billed monthly. You can switch back to monthly at any time, and the unused part of the year becomes credit for your organization.
 What happens if I reach a resource limit in my Pro plan?
 What happens if I reach a resource limit in my Free plan?
 Your project will freeze, and Appwrite Console will continue running in read-only mode. You need to upgrade to Pro, remove resources that exceed their limit, or wait for the next billing cycle, which resets usage limits. Learn more in our docs.

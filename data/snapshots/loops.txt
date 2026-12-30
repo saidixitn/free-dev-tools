@@ -1,4 +1,4 @@
-# Loops | https://loops.so/pricing | checked 2026-12-30T02:59:59Z
+# Loops | https://loops.so/pricing | checked 2026-12-30T22:11:47Z
 Start for free
 One price for marketing, product, and transactional email. No seat fees, no per-send charges, and every feature on every plan.
 Free $0 · Growth $49 / month · Enterprise Custom
@@ -8,12 +8,33 @@ $49 / month
 Up to 1,000 emails per second
 Marketing sends: Unlimited marketing sends
 Transactional sends: Unlimited transactional sends
-Free stores unlimited contacts and includes 4,000 total marketing and transactional sends per rolling 30 days to your first 1,000.
+Free includes 4,000 emails per rolling 30 days, transactional email included. Campaigns and workflows can reach your first 1,000 subscribed contacts, and transactional email can go to anyone.
 Free $0 Start for free
 Growth From $49 / month Start for free
 Unlimited
 Unlimited, no seat fees
 Transactional email
+The free plan includes 4,000 emails per rolling 30 days, transactional email included. Campaigns and workflows can reach your first 1,000 subscribed contacts, and transactional email can go to anyone.
+Growth prices are in USD and include unlimited marketing and transactional sends. For more than 1.5 million contacts, contact us.
+Price per month
+$49 a month
+$99 a month
+$149 a month
+$199 a month
+$249 a month
+$399 a month
+$599 a month
+$799 a month
+$1,199 a month
+$1,599 a month
+$1,999 a month
+$2,399 a month
+$2,799 a month
+$3,199 a month
+$3,599 a month
+$3,999 a month
+$4,399 a month
+$4,799 a month
 100% of Framer’s email goes through Loops.
 Is Loops free?
 Loops pricing is based on subscribed contacts. Transactional email sending is included at no additional charge on paid plans, and the free plan includes up to 4,000 sends in any rolling 30-day window for getting started.

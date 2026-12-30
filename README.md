@@ -173,7 +173,7 @@ Send transactional email, receive inbound mail and forward custom-domain address
 | [Mailtrap](https://saidixitn.github.io/free-dev-tools/tool/mailtrap/) | Free plan with 4,000 emails per month and 150 emails/day | No | ✅ Dec 17, 2026 |
 | [Cloudflare Email Routing](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-email-routing/) | Free for domains on Cloudflare: custom addresses, catch-all and routing to verified inboxes. | No | ✅ Dec 8, 2026 |
 | [ImprovMX](https://saidixitn.github.io/free-dev-tools/tool/improvmx/) | Free plan: 500 emails forwarded per day with 7-day email log retention. | No | ✅ Dec 10, 2026 |
-| [Loops](https://saidixitn.github.io/free-dev-tools/tool/loops/) | Unlimited contacts and up to 4,000 total marketing and transactional sends per rolling 30‑day window. | No | ✅ Dec 18, 2026 |
+| [Loops](https://saidixitn.github.io/free-dev-tools/tool/loops/) | Up to 1,000 subscribed contacts; up to 4,000 emails (marketing and transactional) per rolling 30‑day window. | No | ✅ Dec 30, 2026 |
 
 <a id="storage-cdn"></a>
 
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-30 · **Loops**: Free plan reduced → Up to 1,000 subscribed contacts; up to 4,000 emails (marketing and transactional) per rolling 30‑day window.
 - 2026-12-24 · **REST Countries**: Free plan improved → Free, no API key required, 130+ fields
 - 2026-12-23 · **Postman**: Listing corrected → Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month.
 - 2026-12-19 · **Amplitude**: Listing corrected → Free plan includes 2 million events per month forever, no credit card required.
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-15 · **Uploadcare**: Listing corrected → Free plan with 1,000 operations per month and 500 MB max file size
 - 2026-12-15 · **Neon**: Listing corrected → Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project.
 - 2026-12-13 · **Discord**: Possible removal (under review)
-- 2026-12-13 · **Vercel**: Listing corrected → Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

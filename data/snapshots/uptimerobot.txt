@@ -1,4 +1,4 @@
-# UptimeRobot | https://uptimerobot.com/pricing/ | checked 2026-12-30T02:59:59Z
+# UptimeRobot | https://uptimerobot.com/pricing/ | checked 2026-12-30T22:11:47Z
 Get started free
 Free tools
 AnnualMonthly
@@ -24,6 +24,7 @@ Port monitoringAllows you to monitor specific port, e.g. port for email service 
 Heartbeat monitoringUseful for recurring background job monitoring. You send requests to UptimeRobot and we check if they arrive on time.
 Email, SMS, Voice call, Email2SMSThese personal notification channels are available to all team members.
 Monthly email reportsGet uptime reports emailed to you every month.
+SLA reportsGenerate a report or schedule it by email, and share it as a public link or a PDF.
 Recurring and prolonging notificationsSet threshold (alert when down for 'x' minutes) and recurrence (alert every 'y' minutes) parameters.
 Unlimited
 Notify-only seats includedAlert your customers or other team members, without giving them access to your dashboard. Each seat includes email, sms and voice call alert contact.
