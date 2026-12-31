@@ -1,4 +1,4 @@
-# Datadog | https://www.datadoghq.com/pricing/ | checked 2026-12-30T22:11:47Z
+# Datadog | https://www.datadoghq.com/pricing/ | checked 2026-12-31T02:49:19Z
 Storage Management
 Build, test, secure and ship quality code faster
 Bits Agent Builder

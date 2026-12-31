@@ -1,4 +1,4 @@
-# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-30T22:11:47Z
+# Appwrite Cloud | https://appwrite.io/pricing | checked 2026-12-31T02:49:19Z
 Build, deploy, secure, and observe your app from one platform, all under one subscription.
 AnnualSave 20%Monthly
 Build
