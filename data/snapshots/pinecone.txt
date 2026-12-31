@@ -1,4 +1,4 @@
-# Pinecone | https://www.pinecone.io/pricing/ | checked 2026-12-30T16:48:51Z
+# Pinecone | https://www.pinecone.io/pricing/ | checked 2026-12-31T23:54:38Z
 ContactLog inStart for free
 Start free, scale effortlessly
 Pinecone runs on fully managed infrastructure that scales with you. Start building today with product and support plans tailored to your needs.
@@ -7,7 +7,6 @@ Starter
 Builder
 Start for free
 Free
-Promo: Twice the included embedding tokens through
 Example Starter workloads
 $20/month flat
 Everything in Starter

@@ -47,7 +47,7 @@ Host static sites, SPAs and frontend frameworks for free, usually with HTTPS, a 
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [Vercel](https://saidixitn.github.io/free-dev-tools/tool/vercel/) | Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned | No | ✅ Dec 22, 2026 |
+| [Vercel](https://saidixitn.github.io/free-dev-tools/tool/vercel/) | Hobby plan: 100 GB not mentioned, 1M service requests, Function Invocations $0.60 per 1M | No | ✅ Dec 31, 2026 |
 | [Netlify](https://saidixitn.github.io/free-dev-tools/tool/netlify/) | Free plan with a 300 credit limit covering production deploys, compute, form submissions, bandwidth, and web requests; hard monthly limits that cannot be exceeded. | No | ✅ Dec 20, 2026 |
 | [Cloudflare Pages](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-pages/) | Unlimited sites, unlimited static requests and bandwidth, 500 builds per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitHub Pages](https://saidixitn.github.io/free-dev-tools/tool/github-pages/) | Free for public repositories: 1 GB published site size and a soft limit of 100 GB bandwidth per month. | No | ✅ Dec 15, 2026 |
@@ -97,7 +97,7 @@ Managed Postgres, MySQL, MongoDB, SQLite, Redis and more with free tiers that ar
 | [Firebase Firestore](https://saidixitn.github.io/free-dev-tools/tool/firebase-firestore/) | Spark plan: 1 GiB stored, 50,000 reads, 20,000 writes and 20,000 deletes per day. | No | ✅ Dec 20, 2026 |
 | [Aiven](https://saidixitn.github.io/free-dev-tools/tool/aiven/) | Free plans for PostgreSQL, MySQL and Valkey with 1 CPU, 1 GB RAM and up to 1 GB storage (single node). | No | ✅ Dec 8, 2026 |
 | [Redis Cloud](https://saidixitn.github.io/free-dev-tools/tool/redis-cloud/) | Free database with 30 MB memory. | No | ✅ Dec 12, 2026 |
-| [Prisma Postgres](https://saidixitn.github.io/free-dev-tools/tool/prisma-postgres/) | Free plan with 2 GB storage and 360 GB-hours, 4 vCPU-hours and 10 GB included requests. | No | ✅ Dec 29, 2026 |
+| [Prisma Postgres](https://saidixitn.github.io/free-dev-tools/tool/prisma-postgres/) | Free plan with 2 GB storage, 360 GB-hours, 4 vCPU-hours and 10 GB included | No | ✅ Dec 31, 2026 |
 | [Convex](https://saidixitn.github.io/free-dev-tools/tool/convex/) | Free plan with database storage, function calls and file storage allowances for small projects. | No | ✅ Dec 10, 2026 |
 | [Appwrite Cloud](https://saidixitn.github.io/free-dev-tools/tool/appwrite-cloud/) | Free plan with 75,000 monthly active users, 10 GB bandwidth and 2 GB storage per project. | No | 🔗 Link checked, free plan not yet verified |
 | [PocketBase](https://saidixitn.github.io/free-dev-tools/tool/pocketbase/) | Open source (MIT) and free to self-host; runs on any free VM. | No | ✅ Dec 9, 2026 |
@@ -276,7 +276,7 @@ Code editors, cloud dev environments, AI coding assistants and API clients you c
 |---|---|:---:|---|
 | [GitHub Codespaces](https://saidixitn.github.io/free-dev-tools/tool/github-codespaces/) | Personal accounts get 120 core hours and 15 GB storage per month. | No | 🔗 Link checked, free plan not yet verified |
 | [GitHub Copilot Free](https://saidixitn.github.io/free-dev-tools/tool/github-copilot-free/) | Copilot Free: a monthly allowance of code completions and chat requests. | No | ✅ Dec 11, 2026 |
-| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Dec 30, 2026 |
+| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Dec 31, 2026 |
 | [CodeSandbox](https://saidixitn.github.io/free-dev-tools/tool/codesandbox/) | Free plan with monthly VM credits and unlimited browser sandboxes. | No | 🔗 Link checked, free plan not yet verified |
 | [Firebase Studio](https://saidixitn.github.io/free-dev-tools/tool/firebase-studio/) | Free with a limited number of workspaces. | No | 🔗 Link checked, free plan not yet verified |
 | [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | ✅ Dec 27, 2026 |
@@ -298,9 +298,9 @@ Code coverage, static analysis, visual testing and load testing with free plans,
 | [SonarQube Cloud](https://saidixitn.github.io/free-dev-tools/tool/sonarqube-cloud/) | Free for public projects, and a free tier for small private codebases. | No | ✅ Dec 27, 2026 |
 | [Codacy](https://saidixitn.github.io/free-dev-tools/tool/codacy/) | Free for open-source projects and individual developers. | No | ✅ Dec 17, 2026 |
 | [Chromatic](https://saidixitn.github.io/free-dev-tools/tool/chromatic/) | Free plan with 5,000 snapshots per month. | No | 🔗 Link checked, free plan not yet verified |
-| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 30, 2026 |
+| [Percy](https://saidixitn.github.io/free-dev-tools/tool/percy/) | Free plan with 5,000 screenshots per month. | No | ✅ Dec 31, 2026 |
 | [BrowserStack Open Source](https://saidixitn.github.io/free-dev-tools/tool/browserstack-open-source/) | Free for qualifying open-source projects. | No | ✅ Dec 8, 2026 |
-| [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 30, 2026 |
+| [Grafana k6 Cloud](https://saidixitn.github.io/free-dev-tools/tool/grafana-k6-cloud/) | Included in the Grafana Cloud free tier with a monthly allowance limited to 500 virtual user hours. | No | ✅ Dec 31, 2026 |
 | [Playwright](https://saidixitn.github.io/free-dev-tools/tool/playwright/) | Open source (Apache 2.0) and completely free. | No | ✅ Dec 11, 2026 |
 
 <a id="networking-security"></a>
@@ -398,6 +398,8 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2026-12-31 · **Vercel**: Free plan reduced → Hobby plan: 100 GB not mentioned, 1M service requests, Function Invocations $0.60 per 1M
+- 2026-12-31 · **Prisma Postgres**: Free plan updated → Free plan with 2 GB storage, 360 GB-hours, 4 vCPU-hours and 10 GB included
 - 2026-12-30 · **Loops**: Free plan reduced → Up to 1,000 subscribed contacts; up to 4,000 emails (marketing and transactional) per rolling 30‑day window.
 - 2026-12-24 · **REST Countries**: Free plan improved → Free, no API key required, 130+ fields
 - 2026-12-23 · **Postman**: Listing corrected → Free plan for individuals includes core API development, collections, environments, and 100 AI credits per month.
@@ -408,8 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-16 · **Codemagic**: Free plan reduced → Individuals get 250 free build minutes per month on macOS M2 machines.
 - 2026-12-16 · **GitLab Pages**: Listing corrected → static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project
 - 2026-12-15 · **Uploadcare**: Listing corrected → Free plan with 1,000 operations per month and 500 MB max file size
-- 2026-12-15 · **Neon**: Listing corrected → Free plan with up to 100 projects, 1 GB storage per project, 100 CU-hrs monthly per project, and 5 GB of egress per project.
-- 2026-12-13 · **Discord**: Possible removal (under review)
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

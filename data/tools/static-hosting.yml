@@ -8,7 +8,7 @@ tools:
   url: "https://vercel.com"
   pricing_url: "https://vercel.com/pricing"
   description: Frontend cloud from the makers of Next.js with Git deploys, preview URLs and serverless functions.
-  free_tier: "Hobby plan: 100 GB fast data transfer, 1M service requests and no function invocations limit mentioned"
+  free_tier: "Hobby plan: 100 GB not mentioned, 1M service requests, Function Invocations $0.60 per 1M"
   card_required: false
   tags:
   - nextjs
