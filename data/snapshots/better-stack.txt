@@ -1,4 +1,4 @@
-# Better Stack | https://betterstack.com/pricing | checked 2026-12-30T19:54:15Z
+# Better Stack | https://betterstack.com/pricing | checked 2026-12-31T11:10:38Z
 Communicate downtime & build trust
 Try Better Stack today risk‑free with our 60‑day guarantee for most products (Incident management, headless observability with logs, metrics, traces, errors, RUM, session replay, error tracking, monitoring, and status pages). Free for personal use.
 Monthly
@@ -48,7 +48,27 @@ $182.33/mo
 $0.3165/hr
 $202.73/mo
 $0.3516/hr
-IPv4 address costs $2.50/month paid annually$3.00/month paid monthly, IPv6 is free. Ingress and intra-data center traffic is free. Egress is pooled. First 5,000 GB egress is free, then $0.005/GB in the US or $0.004/GB in EU.
+IPv4 address costs $2.50/month paid annually$3.00/month paid monthly, IPv6 is free. Ingress and intra-data center traffic is free. Egress is pooled. First 5,000 GB egress is free, then $0.005/GB in the US or $0.004/GB in EU. Up to 10 Gbps bandwidth.
+10 Gbps bandwidth
+5 TB per month includedpooled across servers
+$0.005 per GB
+$0.004 per GB
+$3.00 per month$2.50 per monthbilled monthlybilled annually
+$4.00 per month, billed monthly$3.33 per month, billed annually
+Free
+$1.00 per month, billed monthly$0.83 per month, billed annually
+$5.00 per serverper month
+Load balancers are billed hourly up to a monthly cap
+$48.88/mo
+$0.0849/hr
+$98.46/mo
+$0.1710/hr
+$283.33/mo
+$0.4919/hr
+$561.00/mo
+$0.9740/hr
+$1,110.67/mo
+$1.9283/hr
 Focus on building the application logic and leave the database scaling, tuning, maintenance, and backup to us. Priced per replica.
 Replicas are billed hourly up to a monthly cap
 64 GB
@@ -75,25 +95,6 @@ $3.7791/hr
 1,536 GB
 $4,309.87/mo
 $7.4825/hr
-5 TB per month includedpooled across servers
-$0.005 per GB
-$0.004 per GB
-$3.00 per month$2.50 per monthbilled monthlybilled annually
-$4.00 per month, billed monthly$3.33 per month, billed annually
-Free
-$1.00 per month, billed monthly$0.83 per month, billed annually
-$5.00 per serverper month
-Load balancers are billed hourly up to a monthly cap
-$48.88/mo
-$0.0849/hr
-$98.46/mo
-$0.1710/hr
-$283.33/mo
-$0.4919/hr
-$561.00/mo
-$0.9740/hr
-$1,110.67/mo
-$1.9283/hr
 $0.10 per GBper month
 $0.05 per GBper month
 Object storage cache
