@@ -1,27 +1,15 @@
 ---
-title: 'Best free CI/CD and build tools for developers (2026)'
+title: Best free ci/cd & build for developers (December 2026)
 category: ci-cd
-updated: '2026-12-08'
-description: 'Compare free CI/CD runners by private repo build minutes, macOS runner access, and parallel job limits.'
+updated: '2026-12-31'
+description: 6 free ci/cd & build options with verified free plans, checked daily.
+  Updated December 2026.
 ---
 
-Public open-source repositories rarely hit CI/CD paywalls, while private repositories and macOS iOS builds burn through free monthly minutes in a few busy pull requests. None of the CI/CD platforms here require a credit card to sign up. Use [GitHub Actions](/tool/github-actions/) for unlimited free builds on public repos and 2,000 private minutes per month, [Azure Pipelines](/tool/azure-pipelines/) for 1,800 private minutes on a hosted parallel job, or [Codemagic](/tool/codemagic/) when you need free macOS M2 build minutes for mobile apps.
+CI/CD and build tools solve the problem of automating testing, building, and deployment of software applications. Free-tier constraints that actually bite in practice include idle pausing, egress limits, and rate or seat limits, such as GitHub Actions' 2,000 minutes per month for private repositories and Bitbucket Pipelines' 50 build minutes per month for up to 5 users. GitHub Actions, GitLab CI/CD, and CircleCI are examples of tools that offer free plans with varying constraints, including compute minutes per month on hosted runners. These tools help developers automate their workflows while managing the limitations of their free plans.
 
-## Quick comparison
+## How to choose
+Developers should choose GitHub Actions for public repositories due to its unlimited free plan, while private repositories are limited to 2,000 minutes per month. For other options, GitLab CI/CD and Azure Pipelines have hard caps at 400 and 1,800 minutes per month respectively, and CircleCI's free plan requires a credit card and has a complex credit system. Bitbucket Pipelines and Codemagic have lower caps at 50 and 250 minutes per month, with Bitbucket Pipelines also limited to 5 users.
 
-| Tool | Free tier | Card needed | Bottleneck |
-| --- | --- | --- | --- |
-| [GitHub Actions](/tool/github-actions/) | Unlimited public repos; 2,000 mins/month private | No | Private repo Linux/Windows/macOS multipliers |
-| [Azure Pipelines](/tool/azure-pipelines/) | 1,800 mins/month private, 1 parallel job | No | Single parallel hosted job |
-| [GitLab CI/CD](/tool/gitlab-ci-cd/) | 400 compute minutes/month | No | Tighter minute pool on GitLab-hosted runners |
-| [Codemagic](/tool/codemagic/) | 500 build minutes/month on macOS M2 | No | Personal accounts only |
-| [Bitbucket Pipelines](/tool/bitbucket-pipelines/) | 50 build minutes/month, up to 5 users | No | Only 50 minutes/month |
-
-## Tradeoffs and gotchas
-
-- Minute multipliers drain private quotas unevenly: [GitHub Actions](/tool/github-actions/) gives 2,000 standard minutes per month on private repositories, so heavy test matrices or macOS jobs exhaust that pool much faster than Linux runs.
-- [Bitbucket Pipelines](/tool/bitbucket-pipelines/) gives only 50 build minutes per month on Free (up to 5 users), which covers occasional deploys but breaks under routine PR test suites compared with [CircleCI](/tool/circleci/) or [GitHub Actions](/tool/github-actions/).
-- Mobile builds need Apple hardware: [Codemagic](/tool/codemagic/) gives personal accounts 500 minutes per month specifically on macOS M2 machines for Flutter, React Native, iOS, and Android pipelines.
-
-> [!TIP]
-> Add `concurrency` cancellation on pull-request workflows and cache package dependencies in [GitHub Actions](/tool/github-actions/) or [GitLab CI/CD](/tool/gitlab-ci-cd/) so duplicate commits do not burn private runner minutes.
+## No credit card needed
+GitHub Actions, GitLab CI/CD, CircleCI, Bitbucket Pipelines, Azure Pipelines, Codemagic.

@@ -1,5 +1,4 @@
-# Neon | https://neon.com/pricing | checked 2026-12-29T21:34:00Z
-Neon Realtime now supports query-driven sync: build live views over large datasets without loading it all upfront
+# Neon | https://neon.com/pricing | checked 2026-12-31T01:19:20Z
 Object StorageS3-compatible storage that branches
 Full-stack appsBuild apps with your coding agent
 Backends for agent platforms & app builders
@@ -299,3 +298,4 @@ Do you offer credits or programs for startups, agent platforms, or open source?
 Startups: early startups that have received venture funding can apply for up to $100k in credits through the Startup Program.
 Agent platforms: platforms that provision databases for their users can apply to the Agent Plan, with sponsored free-tier infrastructure and up to $25,000 in paid-tier credits.
 Open source: the Open Source Program offers monthly sponsorships for maintainers.
+Migrations: teams moving a production database to Neon can request migration assistance. Qualifying migrations can get credits toward migration costs.
