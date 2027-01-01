@@ -1,4 +1,4 @@
-# Upstash QStash | https://upstash.com/pricing/qstash | checked 2027-01-01T07:38:53Z
+# Upstash QStash | https://upstash.com/pricing/qstash | checked 2027-01-01T23:48:43Z
 Pay only for what you use with per-request pricing.
 Free
 Perfect for prototypes and hobby projects.
