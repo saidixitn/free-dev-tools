@@ -1,4 +1,4 @@
-# Cloudflare CDN | https://www.cloudflare.com/plans/ | checked 2026-12-31T09:51:55Z
+# Cloudflare CDN | https://www.cloudflare.com/plans/ | checked 2027-01-01T16:55:56Z
 Start building
 Network & CDNSASE / Zero TrustCompute & Storage
 Free
@@ -58,7 +58,7 @@ $0.002 / Dynamic Worker
 Object storage without egress fees
 Standard Storage
 10 GB-month
-$0.015 / GB-month
+$0.0185 / GB-month
 $4.50 / million requests
 $0.36 / million requests
 Infrequent Access Storage

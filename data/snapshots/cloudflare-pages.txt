@@ -1,4 +1,4 @@
-# Cloudflare Pages | https://www.cloudflare.com/plans/developer-platform/ | checked 2026-12-31T09:51:55Z
+# Cloudflare Pages | https://www.cloudflare.com/plans/developer-platform/ | checked 2027-01-01T16:55:56Z
 DashboardStart building
 Workers Free
 $0/mo100,000 requests per day (Across all of your Worker scripts, UTC+0)
@@ -41,7 +41,7 @@ Class B Operations: 10 million requests/month
 Monthly rates
 Monthly billing for usage beyond the free allocation.
 See belowBilled monthly
-Storage: $0.015 / GB
+Storage: $0.0185 / GB
 Class A operations: $4.50 per million
 Class B operations: $0.36 per million
 Project Galileo

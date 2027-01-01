@@ -1,4 +1,4 @@
-# GitHub Pages | https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits | checked 2026-12-31T09:51:55Z
+# GitHub Pages | https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits | checked 2027-01-01T16:55:56Z
 GitHub Pages limits
 Jekyll build errors for Pages
 Learn about the limits and limitations of GitHub Pages.

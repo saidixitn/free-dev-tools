@@ -1,4 +1,4 @@
-# Cloudflare Zero Trust | https://www.cloudflare.com/plans/zero-trust-services/ | checked 2026-12-31T09:51:55Z
+# Cloudflare Zero Trust | https://www.cloudflare.com/plans/zero-trust-services/ | checked 2027-01-01T16:55:56Z
 DashboardStart building
 Free Plan
 $0 forever
