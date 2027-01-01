@@ -1,4 +1,4 @@
-# Cloudflare D1 | https://developers.cloudflare.com/d1/platform/pricing/ | checked 2027-01-01T00:46:15Z
+# Cloudflare D1 | https://developers.cloudflare.com/d1/platform/pricing/ | checked 2027-01-01T08:29:52Z
 Scale-to-zero: You are not billed for hours or capacity units. If you are not running queries against your database, you are not billed for compute.
 Storage: You are only billed for storage above the included limits of your plan.
 Databases: The Workers Paid plan includes 100,000 databases per account. Each additional database costs $0.10 per month.
