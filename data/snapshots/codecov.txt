@@ -1,4 +1,4 @@
-# Codecov | https://about.codecov.io/pricing/ | checked 2026-12-31T23:54:38Z
+# Codecov | https://about.codecov.io/pricing/ | checked 2027-01-01T00:46:15Z
 Get Started For Free
 Try Codecov for Free
 Free

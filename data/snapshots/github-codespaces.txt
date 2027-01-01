@@ -1,4 +1,4 @@
-# GitHub Codespaces | https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces | checked 2026-12-31T23:54:38Z
+# GitHub Codespaces | https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces | checked 2027-01-01T00:46:15Z
 Usage-based licenses
 Learn about the costs for using GitHub Codespaces, and the monthly usage quotas included with GitHub personal accounts.
 Free and billed use by personal accounts
