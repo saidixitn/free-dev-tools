@@ -1,4 +1,4 @@
-# Zilliz Cloud | https://zilliz.com/pricing | checked 2027-01-01T16:55:56Z
+# Zilliz Cloud | https://zilliz.com/pricing | checked 2027-01-01T17:32:38Z
 Get Started Free
 Free TierTry managed Milvus.
 Events
