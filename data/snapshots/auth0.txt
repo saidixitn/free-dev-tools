@@ -1,4 +1,4 @@
-# Auth0 | https://auth0.com/pricing | checked 2026-12-31T23:54:38Z
+# Auth0 | https://auth0.com/pricing | checked 2027-01-01T07:38:53Z
 Build
 Events Catalog
 Build in 30+ of your favorite languages & frameworks

@@ -53,7 +53,7 @@ tools:
   url: "https://www.langchain.com/langsmith"
   pricing_url: "https://www.langchain.com/pricing"
   description: Tracing, evaluation and monitoring for LLM applications.
-  free_tier: Developer plan for one seat with a monthly allowance of base traces.
+  free_tier: Developer plan for one seat with 5k base traces/month included
   card_required: false
   tags:
   - llm-observability

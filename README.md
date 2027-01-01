@@ -119,7 +119,7 @@ Add sign-up, login, social auth and user management without building it yourself
 | [Stytch](https://saidixitn.github.io/free-dev-tools/tool/stytch/) | Free for up to 10,000 monthly active users and AI agents. | No | ✅ Dec 12, 2026 |
 | [Descope](https://saidixitn.github.io/free-dev-tools/tool/descope/) | Free plan with up to 7,500 monthly active users. | No | ✅ Dec 10, 2026 |
 | [Logto Cloud](https://saidixitn.github.io/free-dev-tools/tool/logto-cloud/) | Free cloud plan with up to 50,000 monthly active users; self-hosting is free. | No | ✅ Dec 10, 2026 |
-| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Dec 31, 2026 |
+| [Better Auth](https://saidixitn.github.io/free-dev-tools/tool/better-auth/) | Open source (MIT) and free; runs inside your own app and database. | No | ✅ Jan 1, 2027 |
 
 <a id="ai-apis"></a>
 
@@ -151,7 +151,7 @@ Vector search, LLM observability, notebooks and GPU compute you can start using 
 | [Zilliz Cloud](https://saidixitn.github.io/free-dev-tools/tool/zilliz-cloud/) | Free plan with serverless clusters and a storage allowance. | No | ✅ Dec 25, 2026 |
 | [Upstash Vector](https://saidixitn.github.io/free-dev-tools/tool/upstash-vector/) | Free plan with a daily query and update allowance. | No | 🔗 Link checked, free plan not yet verified |
 | [Langfuse Cloud](https://saidixitn.github.io/free-dev-tools/tool/langfuse-cloud/) | Hobby plan with a monthly allowance of observation units and 2 users; self-hosting is free. | No | 🔗 Link checked, free plan not yet verified |
-| [LangSmith](https://saidixitn.github.io/free-dev-tools/tool/langsmith/) | Developer plan for one seat with a monthly allowance of base traces. | No | ✅ Dec 11, 2026 |
+| [LangSmith](https://saidixitn.github.io/free-dev-tools/tool/langsmith/) | Developer plan for one seat with 5k base traces/month included | No | ✅ Jan 1, 2027 |
 | [Google Colab](https://saidixitn.github.io/free-dev-tools/tool/google-colab/) | Free notebooks with access to GPUs when available, subject to usage limits. | No | 🔗 Link checked, free plan not yet verified |
 | [Kaggle Notebooks](https://saidixitn.github.io/free-dev-tools/tool/kaggle-notebooks/) | Free weekly GPU and TPU quota (around 30 GPU hours per week). | No | ✅ Dec 9, 2026 |
 | [Modal](https://saidixitn.github.io/free-dev-tools/tool/modal/) | Starter plan includes free compute credits every month. | No | ✅ Dec 23, 2026 |
@@ -398,6 +398,7 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2027-01-01 · **LangSmith**: Free plan updated → Developer plan for one seat with 5k base traces/month included
 - 2026-12-31 · **Vercel**: Free plan reduced → Hobby plan: 100 GB not mentioned, 1M service requests, Function Invocations $0.60 per 1M
 - 2026-12-31 · **Prisma Postgres**: Free plan updated → Free plan with 2 GB storage, 360 GB-hours, 4 vCPU-hours and 10 GB included
 - 2026-12-30 · **Loops**: Free plan reduced → Up to 1,000 subscribed contacts; up to 4,000 emails (marketing and transactional) per rolling 30‑day window.
@@ -409,7 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-17 · **Mailtrap**: Free plan updated → Free plan with 4,000 emails per month and 150 emails/day
 - 2026-12-16 · **Codemagic**: Free plan reduced → Individuals get 250 free build minutes per month on macOS M2 machines.
 - 2026-12-16 · **GitLab Pages**: Listing corrected → static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project
-- 2026-12-15 · **Uploadcare**: Listing corrected → Free plan with 1,000 operations per month and 500 MB max file size
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

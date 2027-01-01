@@ -1,5 +1,4 @@
-# LangSmith | https://www.langchain.com/pricing | checked 2026-12-31T23:54:38Z
-New: LangSmith Managed Agents. The simplest way to build and deploy persistent agents. New users can build for free through 12/31.
+# LangSmith | https://www.langchain.com/pricing | checked 2027-01-01T07:38:53Z
 Build and deploy persistent agents
 Build long-running agents for complex tasks
 Build agents with low-level control
@@ -14,7 +13,6 @@ $0 / seat per month
 then pay as you go
 Start for free
 1 seat
-Free for new users until 12/31
 For teams building and deploying agents.
 $39 / seat per month
 Add unlimited seats
@@ -40,6 +38,7 @@ Storage · 0.000123 LSU / GiB-hr
 Includes 8 LSU of Sandbox usage / mo for free.
 Pay-as-you-go model usage via Gateway Credits. ⓘ
 Request access to data protection controls here.
+0.00075 LSU per request, plus 0.0025 LSU per 1 million input tokens for the first 200,000 input tokens in each request. Input tokens beyond 200,000 in the same request are metered at 0.0005 LSU per 1 million input tokens (80% discount).
 Unlimited agents
 Create agents for daily tasks using everyday language, not code
 Rate limiting controls
