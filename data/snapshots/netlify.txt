@@ -1,4 +1,4 @@
-# Netlify | https://www.netlify.com/pricing/ | checked 2026-12-31T18:51:37Z
+# Netlify | https://www.netlify.com/pricing/ | checked 2027-01-02T06:38:24Z
 Netlify Unwrapped is live: ship a holiday app and compete for $10K in prizes. Join the hackathon
 Build with AI
 Start building
