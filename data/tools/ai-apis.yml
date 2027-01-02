@@ -57,7 +57,7 @@ tools:
   url: "https://huggingface.co/docs/inference-providers"
   pricing_url: "https://huggingface.co/pricing"
   description: Serverless access to thousands of models through Hugging Face and partner providers.
-  free_tier: Free accounts get a small amount of monthly inference credits.
+  free_tier: Free tier provides 16 GB of Spaces resources; no free inference credits are listed.
   card_required: false
   tags:
   - llm

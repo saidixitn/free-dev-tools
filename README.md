@@ -2,7 +2,7 @@
 
 **Free developer tools, verified every day.** A curated directory of free plans for developers, re-checked automatically several times a day against each tool's official pricing page. When a free plan changes or disappears, the directory updates and logs the change.
 
-![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-133-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
+![tools](https://img.shields.io/badge/tools-179-2ea44f) ![verified free](https://img.shields.io/badge/verified%20free-135-2ea44f) ![checked](https://img.shields.io/badge/checked-6%C3%97%20a%20day-0969da)
 
 🌐 **Website with search:** [saidixitn.github.io/free-dev-tools](https://saidixitn.github.io/free-dev-tools/) · 📰 [Changelog](https://saidixitn.github.io/free-dev-tools/changes/) · 🪦 [Free Tier Graveyard](https://saidixitn.github.io/free-dev-tools/graveyard/) · 🧭 [Comparisons](https://saidixitn.github.io/free-dev-tools/compare/) · 📡 [RSS](https://saidixitn.github.io/free-dev-tools/feed.xml)
 
@@ -12,7 +12,7 @@ Built and maintained by **[Sai Dixit Naidu](https://saidixit.vercel.app/)**.
 
 ✅ Verified free · ⚠️ Under review · ❌ Website unreachable · 🔗 Link checked, free plan not yet verified · ⏳ Waiting for first check
 
-Last check: **Jan 1, 2027** · 133 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
+Last check: **Jan 2, 2027** · 135 of 179 free plans verified against the tool's own plans page · 172 need no credit card.
 
 ## Contents
 
@@ -134,7 +134,7 @@ Call large language models and other AI models through free API tiers, ideal for
 | [OpenRouter Free Models](https://saidixitn.github.io/free-dev-tools/tool/openrouter-free-models/) | Free models are limited to 20 requests per minute and 50 requests per day (1,000 per day after a one-time $10 credit purchase). | No | ✅ Dec 15, 2026 |
 | [Cloudflare Workers AI](https://saidixitn.github.io/free-dev-tools/tool/cloudflare-workers-ai/) | 10,000 Neurons per day free. | No | ✅ Dec 23, 2026 |
 | [Mistral AI](https://saidixitn.github.io/free-dev-tools/tool/mistral-ai/) | Free experiment plan for API access with rate limits (phone verification required). | No | 🔗 Link checked, free plan not yet verified |
-| [Hugging Face Inference Providers](https://saidixitn.github.io/free-dev-tools/tool/hugging-face-inference-providers/) | Free accounts get a small amount of monthly inference credits. | No | 🔗 Link checked, free plan not yet verified |
+| [Hugging Face Inference Providers](https://saidixitn.github.io/free-dev-tools/tool/hugging-face-inference-providers/) | Free tier provides 16 GB of Spaces resources; no free inference credits are listed. | No | ✅ Jan 2, 2027 |
 | [NVIDIA API Catalog](https://saidixitn.github.io/free-dev-tools/tool/nvidia-api-catalog/) | Free API access to hosted models for prototyping, with rate limits. | No | ✅ Dec 12, 2026 |
 | [Cohere](https://saidixitn.github.io/free-dev-tools/tool/cohere/) | Free trial API key with rate limits for non-production use. | No | ✅ Dec 13, 2026 |
 
@@ -274,9 +274,9 @@ Code editors, cloud dev environments, AI coding assistants and API clients you c
 
 | Tool | Free plan | Card | Status |
 |---|---|:---:|---|
-| [GitHub Codespaces](https://saidixitn.github.io/free-dev-tools/tool/github-codespaces/) | Personal accounts get 120 core hours and 15 GB storage per month. | No | 🔗 Link checked, free plan not yet verified |
+| [GitHub Codespaces](https://saidixitn.github.io/free-dev-tools/tool/github-codespaces/) | Personal accounts receive 20 compute hours and 15 GB‑month storage per month. | No | ✅ Jan 2, 2027 |
 | [GitHub Copilot Free](https://saidixitn.github.io/free-dev-tools/tool/github-copilot-free/) | Copilot Free: a monthly allowance of code completions and chat requests. | No | ✅ Dec 11, 2026 |
-| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Jan 1, 2027 |
+| [StackBlitz](https://saidixitn.github.io/free-dev-tools/tool/stackblitz/) | Free personal plan for public projects. | No | ✅ Jan 2, 2027 |
 | [CodeSandbox](https://saidixitn.github.io/free-dev-tools/tool/codesandbox/) | Free plan with monthly VM credits and unlimited browser sandboxes. | No | 🔗 Link checked, free plan not yet verified |
 | [Firebase Studio](https://saidixitn.github.io/free-dev-tools/tool/firebase-studio/) | Free with a limited number of workspaces. | No | 🔗 Link checked, free plan not yet verified |
 | [Replit](https://saidixitn.github.io/free-dev-tools/tool/replit/) | Starter plan free with limited AI usage and public apps. | No | ✅ Dec 27, 2026 |
@@ -398,6 +398,8 @@ Free plans that were removed or shut down.
 
 ## Recent changes
 
+- 2027-01-02 · **Hugging Face Inference Providers**: Listing corrected → Free tier provides 16 GB of Spaces resources; no free inference credits are listed.
+- 2027-01-02 · **GitHub Codespaces**: Listing corrected → Personal accounts receive 20 compute hours and 15 GB‑month storage per month.
 - 2027-01-01 · **LangSmith**: Free plan updated → Developer plan for one seat with 5k base traces/month included
 - 2026-12-31 · **Vercel**: Free plan reduced → Hobby plan: 100 GB not mentioned, 1M service requests, Function Invocations $0.60 per 1M
 - 2026-12-31 · **Prisma Postgres**: Free plan updated → Free plan with 2 GB storage, 360 GB-hours, 4 vCPU-hours and 10 GB included
@@ -408,8 +410,6 @@ Free plans that were removed or shut down.
 - 2026-12-19 · **Trigger.dev**: Free plan updated → Free plan with $5/month usage credits and unlimited tasks
 - 2026-12-18 · **IPinfo Lite**: Listing corrected → Free forever API with unlimited country-level requests only (no ASN data).
 - 2026-12-17 · **Mailtrap**: Free plan updated → Free plan with 4,000 emails per month and 150 emails/day
-- 2026-12-16 · **Codemagic**: Free plan reduced → Individuals get 250 free build minutes per month on macOS M2 machines.
-- 2026-12-16 · **GitLab Pages**: Listing corrected → static sites from any project with custom domains and HTTPS, 400 compute minutes per top-level group per month, 10 GiB adjustable storage per project
 
 [Full changelog →](https://saidixitn.github.io/free-dev-tools/changes/)
 

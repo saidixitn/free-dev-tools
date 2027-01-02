@@ -1,4 +1,4 @@
-# NASA APIs | https://api.nasa.gov | checked 2027-01-01T08:29:52Z
+# NASA APIs | https://api.nasa.gov | checked 2027-01-02T00:11:35Z
 Web Service Rate Limits
 Limits are placed on the number of API requests you may make using your API key. Rate limits may vary by service, but the defaults are:
 Hourly Limit: 1,000 requests per hour

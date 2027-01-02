@@ -8,7 +8,7 @@ tools:
   url: "https://github.com/features/codespaces"
   pricing_url: "https://docs.github.com/en/billing/managing-billing-for-your-products/managing-billing-for-github-codespaces/about-billing-for-github-codespaces"
   description: Cloud development environments based on VS Code, launched from any repository.
-  free_tier: Personal accounts get 120 core hours and 15 GB storage per month.
+  free_tier: Personal accounts receive 20 compute hours and 15 GB‑month storage per month.
   card_required: false
   tags:
   - cloud-ide

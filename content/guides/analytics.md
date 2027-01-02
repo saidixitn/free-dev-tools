@@ -1,27 +1,15 @@
 ---
-title: 'Best free analytics tools for developers (2026)'
+title: Best free analytics & product insights for developers (January 2027)
 category: analytics
-updated: '2026-12-08'
-description: 'Compare free web and product analytics tools by monthly event caps, session replay quotas, privacy rules, and ad-blocker impact.'
+updated: '2027-01-02'
+description: 9 free analytics & product insights options with verified free plans,
+  checked daily. Updated January 2027.
 ---
 
-Free analytics split between lightweight pageview counters that skip cookie banners and full product-analytics suites that track user funnels, feature flags, and session replays. Every tool here requires no credit card. Choose [PostHog](/tool/posthog/) for product events, session recordings, and feature flags in one place, [Cloudflare Web Analytics](/tool/cloudflare-web-analytics/) or [Umami Cloud](/tool/umami-cloud/) for cookieless traffic stats, and [Microsoft Clarity](/tool/microsoft-clarity/) for unlimited free heatmaps and session replays.
+Best free analytics & product insights for developers (January 2027) let you collect usage data without paying for a full‑stack platform. In practice the only limits that bite are event caps – PostHog stops at 1 M events, 5 k recordings, and 1 M flag checks; Mixpanel caps at 1 M events; Amplitude allows 2 M events – once you exceed those numbers you lose data collection until the next month. All the other tools – Cloudflare Web Analytics, Microsoft Clarity, Google Analytics, Umami Cloud, Vercel Web Analytics, and GoatCounter – have no hard traffic limits or credit‑card walls, so they stay usable as long as you stay within their generous hobby allowances. Use PostHog, Mixpanel, or Amplitude for product‑focused funnels and experiments; fall back to the cookie‑free options for pure pageview and heatmap tracking.
 
-## Quick comparison
+## How to choose
+Developers should choose PostHog or Mixpanel if they need more than 1 million analytics events per month, as Amplitude offers 2 million events per month without requiring a credit card. Cloudflare Web Analytics and Microsoft Clarity have no traffic limits, making them suitable for high-traffic websites, while Umami Cloud and GoatCounter have more restrictive free plans with limited event allowances and website restrictions. Vercel Web Analytics and PostHog also have specific limits, such as PostHog's 1 million analytics events and 5,000 session recordings, which may constrain usage for larger projects.
 
-| Tool | Free tier | Card needed | Catch |
-| --- | --- | --- | --- |
-| [PostHog](/tool/posthog/) | 1M events, 5,000 session replays, 1M feature flags/month | No | Sampling or filtering needed past 1M events |
-| [Mixpanel](/tool/mixpanel/) | Up to 1M monthly events | No | No built-in session replay or feature flags |
-| [Microsoft Clarity](/tool/microsoft-clarity/) | Unlimited traffic heatmaps and session recordings | No | Behavioral UX only, not funnel event warehousing |
-| [Cloudflare Web Analytics](/tool/cloudflare-web-analytics/) | Free for any website, no Cloudflare proxy needed | No | Pageviews and page-load timing only |
-| [GoatCounter](/tool/goatcounter/) | Reasonable monthly pageview allowance | No | Free for non-commercial use only |
-
-## Tradeoffs and gotchas
-
-- Client-side scripts miss privacy-conscious users: browsers and ad blockers frequently strip third-party trackers like [Google Analytics](/tool/google-analytics/) and [Mixpanel](/tool/mixpanel/) unless you proxy ingestion through your own domain.
-- Product suites count custom events and tracked users differently: [PostHog](/tool/posthog/) and [Mixpanel](/tool/mixpanel/) meter up to 1 million events per month, while [Amplitude](/tool/amplitude/) meters monthly tracked users on its Starter plan.
-- Commercial terms and platform tie-ins restrict simpler counters: [GoatCounter](/tool/goatcounter/) is free only for non-commercial sites, [Vercel Web Analytics](/tool/vercel-web-analytics/) ties to Vercel deployments, and [Umami Cloud](/tool/umami-cloud/) caps websites on its hobby plan unless you self-host the open-source app.
-
-> [!TIP]
-> Route [PostHog](/tool/posthog/) or [Umami Cloud](/tool/umami-cloud/) analytics requests through a first-party reverse proxy path on your site to cut ad-blocker data loss while keeping cookie banners unnecessary for anonymous pageviews.
+## No credit card needed
+PostHog, Cloudflare Web Analytics, Microsoft Clarity, Google Analytics, Umami Cloud, Mixpanel, Amplitude, Vercel Web Analytics, GoatCounter.

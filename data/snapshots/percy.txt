@@ -1,4 +1,4 @@
-# Percy | https://www.browserstack.com/pricing?product=percy | checked 2027-01-01T16:55:56Z
+# Percy | https://www.browserstack.com/pricing?product=percy | checked 2027-01-02T00:11:35Z
 Events
 Free Trial
 Requestly
