@@ -1,4 +1,4 @@
-# Better Stack | https://betterstack.com/pricing | checked 2027-01-02T07:08:46Z
+# Better Stack | https://betterstack.com/pricing | checked 2027-01-02T15:50:52Z
 Communicate downtime & build trust
 Try Better Stack today risk‑free with our 60‑day guarantee for most products (Incident management, headless observability with logs, metrics, traces, errors, RUM, session replay, error tracking, monitoring, and status pages). Free for personal use.
 Monthly

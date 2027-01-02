@@ -1,4 +1,4 @@
-# LangSmith | https://www.langchain.com/pricing | checked 2027-01-02T07:08:46Z
+# LangSmith | https://www.langchain.com/pricing | checked 2027-01-02T15:50:52Z
 Build and deploy persistent agents
 Build long-running agents for complex tasks
 Build agents with low-level control

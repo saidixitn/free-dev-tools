@@ -1,4 +1,4 @@
-# Render Static Sites | https://render.com/pricing | checked 2027-01-02T07:08:46Z
+# Render Static Sites | https://render.com/pricing | checked 2027-01-02T15:50:52Z
 Happy holidays! New customers get $15 in Render credits.
 Deploy websites for free, forever
 How OpenAI’s DX team builds breakout apps on Render
