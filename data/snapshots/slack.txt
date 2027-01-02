@@ -1,4 +1,4 @@
-# Slack | https://slack.com/pricing | checked 2027-01-02T06:38:24Z
+# Slack | https://slack.com/pricing | checked 2027-01-02T14:37:25Z
 ListsManage projects in Slack
 Slack CodeNewBuild with people and agents
 BUILD
